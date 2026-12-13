@@ -1,0 +1,48 @@
+.horizon { --green:#8ce5bd; --red:#ff827d }
+.horizon .paper-title { padding:clamp(38px,4.4vw,62px) 0 }
+.horizon .paper-title h1 { margin:22px 0 18px }
+.horizon .paper-title .lead { max-width:38em }
+.horizon .paper-row { padding:clamp(34px,4vw,58px) 0 }
+.horizon .paper-row > * { min-width:0 }
+.horizon .choices { display:grid; grid-template-columns:.61fr 1.12fr 1.18fr }
+.horizon .choices label { font-size:clamp(12px,1.15vw,15px); padding:12px 2px }
+.horizon .field { font-size:14px; margin-top:18px }
+.horizon .field output { color:var(--violet); white-space:nowrap }
+.horizon .inputs h2 { font-size:clamp(25px,2.1vw,32px); letter-spacing:-.035em }
+.horizon .result { margin-top:32px }
+.horizon .result p { margin:12px 0 16px; font-size:16px; line-height:1.5 }
+.horizon .fig-head { flex-wrap:wrap; gap:6px 12px }
+.horizon .fig-head span:last-child { font:14px var(--mono); color:var(--violet) }
+.horizon figure svg { width:100%; display:block; overflow:visible; margin:15px 0 }
+.horizon figure text { fill:#aaaab2; font:12px var(--mono) }
+.horizon figure text.tag { font:14px "Helvetica Neue",Arial,sans-serif; fill:white }
+.horizon figure text.em { fill:var(--violet) }
+.horizon figure text.alert { fill:var(--red) }
+.horizon figure text.ok { fill:var(--green) }
+.horizon figcaption { min-height:0; max-width:none; text-wrap:pretty }
+.horizon .results { margin-top:28px; display:grid; grid-template-columns:repeat(3,1fr); gap:23px 16px; border-top:1px solid var(--line); padding-top:24px }
+.horizon .results dd { font-size:clamp(17px,1.5vw,22px); margin-top:5px; white-space:nowrap }
+.horizon .results dt { white-space:normal }
+.horizon .rays { margin-bottom:26px }
+.horizon .rays svg { margin-top:0 }
+@media(max-width:1000px) {
+  .horizon .results { grid-template-columns:repeat(2,1fr) }
+  .horizon .field { font-size:13px; gap:5px }
+  .horizon .field output { font-size:13px }
+}
+@media(max-width:800px) {
+  .horizon .lab { gap:34px }
+  .horizon .result { margin-top:22px }
+  .horizon .choices label { font-size:14px }
+  .horizon .field { margin-top:14px }
+  .horizon .results dd { font-size:18px }
+  .horizon .results dt { font-size:12px }
+  .horizon .paper-title h1 { font-size:clamp(36px,8.9vw,54px); text-wrap:balance }
+  .horizon .fig-head span:last-child { font-size:13px }
+  .horizon figure text.tag { font-size:12px }
+}
+@media(max-width:390px) {
+  .horizon .choices label { font-size:13px }
+  .horizon .results { gap:20px 7px }
+  .horizon .results dd { font-size:16px }
+}

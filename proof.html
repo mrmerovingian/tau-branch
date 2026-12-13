@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Limits on one-bit transmission — Branch τ</title>
+  <meta name="description" content="Conditional bounds on coherent encoding and weak extensions. The causal path, scattering and inner horizon stability.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <script defer src="assets/proof-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/proof-en.js"></script>
+  <link rel="alternate" hreflang="ru" href="proof.ru.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="proof.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="index.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Research results &nbsp; / &nbsp; 0.13</p>
+      <h1>Limits on one-bit transmission</h1>
+      <p class="lead">Inside the sphere, the classical signal reaches the receiver after the bounce. Transmission to a daughter universe remains hypothetical. For coherent encoding, we derive bounds on accuracy that hold even as the mass varies.</p>
+      <div class="jump"><a href="#limit">Accuracy</a><a href="#mass">Mass</a><a href="#route">Signal path</a><a href="#tail">Scattering</a><a href="#root">Alternative horizon</a><a href="#next">Next steps</a></div>
+    </section>
+    <noscript>The charts require JavaScript. <a href="THEORY.md">Research notes (RU)</a></noscript>
+    <section class="paper-row" id="limit">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Quantum encoding</p>
+        <h2>Readout accuracy</h2>
+        <div class="field"><label for="extent">Encoding radius d = R / Rᵦ</label><output for="extent" id="sizeVal">1.000</output></div>
+        <input id="extent" type="range" min="1" max="1000" value="1000" aria-describedby="sizes">
+        <div id="sizes" class="ticks"><button id="pulse">Pulse · 0.04</button><button id="whole">Full sphere · 1</button></div>
+        <div class="field"><label for="budget">Energy / Mc²</label><output for="budget" id="cost">1.00</output></div>
+        <input id="budget" type="range" min="0" max="100" value="100">
+        <div class="ticks"><span>0</span><span>0.5</span><span>1</span></div>
+        <div class="measure"><span>Upper bound on accuracy</span><output id="accuracy">92.9991%</output></div>
+        <div class="measure secondary"><span>Threshold for 95% ≈</span><output id="need">1.2344 Mc²</output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Probability of a correct answer, %</span><span class="key"><i class="mint"></i>Bound<i class="pink"></i>Target</span></div>
+          <canvas id="boundChart" role="img" aria-label="Upper bound on accuracy as a function of the encoding radius expressed as a fraction of the sphere’s radius"></canvas>
+          <figcaption>Even an ideal receiver cannot reach 95% accuracy with a mean budget of at most Mc². For the original pulse of amplitude 10⁻⁶, the upper bound is about 50.00032%. Random guessing yields 50%.</figcaption>
+        </figure>
+        <p class="fine">Two equally likely coherent states, one attempt and no extra copy. The free field is in the conformal vacuum before displacement on a complete spatially flat slice. We take κ = 2.13 and a bounce density of 0.41 times the Planck density. The budget is a separate assumption. The bound applies to all signal profiles at the selected energy.</p>
+        <div class="work-links"><a href="notes/coherent-bound.md">Proof (RU)</a><a href="data/coherent.csv" download>Bounds · CSV ↓</a><a href="data/coherent-check.csv" download>Two quadratures ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row reach" id="mass">
+      <div><p class="kicker">Across the full mass range</p><h2>Does greater mass help?</h2></div>
+      <div>
+        <p>A larger mass allows more energy for encoding. It also narrows the window in which the entire packet can enter before the surface becomes trapped and leave after the surface re-emerges beyond the outer horizon.</p>
+        <p>At the same density and with a budget of at most Mc², coherent encoding on this path gives an accuracy <strong>below 80.25%</strong> for any supercritical mass. For a symmetric packet of half-width 0.04, the bound is below <strong>63.68%</strong>. At sufficiently large masses the direct window closes.</p>
+        <div class="work-links"><a href="notes/window-bound.md">Derivation for all masses (RU)</a><a href="data/window-bound.csv" download>Intervals · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="route">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Causality</p>
+        <h2>Receiver location</h2>
+        <div class="field"><label for="place">Fractional radius u</label><output for="place" id="radius">0.770</output></div>
+        <input id="place" type="range" min="50" max="1000" value="770">
+        <div class="ticks"><button id="inside">Interior · 0.77</button><button id="beyond">Farther out · 0.88</button></div>
+        <div class="measure"><span>Arrival time η</span><output id="window"></output></div>
+        <div class="measure secondary"><span>Packet position</span><output id="where"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Time η after the bounce</span><span class="key"><i class="mint"></i>Packet<i class="violet"></i>Limiting ray</span></div>
+          <canvas id="pathChart" role="img" aria-label="Outgoing packet in the dust and limiting ingoing ray as functions of the fractional radius"></canvas>
+          <figcaption>On the fixed background, the entire packet arrives before the limiting ray for 0.04 &lt; u &lt; 0.78103. Beyond this range, parts of the signal may depend on the extension. The dashed line shows the assumed continuation of the path.</figcaption>
+        </figure>
+        <p class="fine">The previously computed nonlinear strip covers a different part of the horizon. A scattered wave can bypass the centre, so its sign alone cannot confirm that the encoded signal passed through the bounce.</p>
+        <div class="work-links"><a href="notes/causal-channel.md">Derivation and control test (RU)</a><a href="bit.html">Classical wave →</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="tail">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Outward leakage</p>
+        <h2>Radiation tail</h2>
+        <div class="field"><label for="epoch">Time v</label><output for="epoch" id="time">10,000</output></div>
+        <input id="epoch" type="range" min="1000" max="10000" step="100" value="10000">
+        <div class="ticks"><span>1,000</span><span>10,000</span></div>
+        <div class="measure"><span>Inward emission · Y / a</span><output id="directed"></output></div>
+        <div class="measure secondary"><span>Two-way emission · Y / a</span><output id="sheet"></output></div>
+        <p class="fine">The quantity a is the field rφ on the outer horizon. Y is the derivative of rφ with respect to v on a ray between the horizons.</p>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Ratio Y / a</span><span class="key"><i class="mint"></i>Inward<i class="violet"></i>Both ways</span></div>
+          <canvas id="tailChart" role="img" aria-label="Two numerical ratios approach the zero-frequency transmission coefficient"></canvas>
+          <figcaption>The dashed line marks the zero-frequency transmission coefficient M(0) ≈ 0.0138976654. At v = 10,000, both ratios remain about 2.1% below it. The calculation uses three grids on a fixed geometry.</figcaption>
+        </figure>
+        <p class="fine">For a nonzero outward signal, regular transverse data cannot cancel the tail. In the subsequent nonlinear strip, the flux diverges along every ray if the radius is bounded above and away from zero, the strip has finite volume and the metric coefficient F decays exponentially on the initial ray. This result applies to the branch with a positive conformal factor. Exterior backreaction remains an open question.</p>
+        <div class="work-links"><a href="notes/tail-origin.md">Origin of the tail (RU)</a><a href="notes/transfer.md">Proof (RU)</a><a href="data/long-tail.csv" download>6 runs · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="root">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Alternative model</p>
+        <h2>Cubic horizon</h2>
+        <div class="field"><label for="added">Added mass δM</label><output for="added" id="delta"></output></div>
+        <input id="added" type="range" min="0" max="13" value="10">
+        <div class="ticks"><span>0</span><span>10⁻³</span></div>
+        <div class="measure"><span>Surface gravity g₋</span><output id="gravity"></output></div>
+        <div class="measure secondary"><span>Amplification timescale · 1/g₋</span><output id="clock"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>g₋ versus added mass</span><span class="key"><i class="mint"></i>Calculation<i class="violet"></i>δM²ᐟ³ scaling</span></div>
+          <canvas id="massChart" role="img" aria-label="Surface gravity versus added mass on logarithmic axes"></canvas>
+          <figcaption id="stability">With the exterior medium unchanged, any sufficiently small positive mass increment turns the triple root into a simple root.</figcaption>
+        </figure>
+        <p class="fine">At δM = 0 and |χᵥ| ∼ v⁻ᵖ, the integrated flux is finite for p &gt; 5/4. The exponent p has yet to be calculated for this model. We compare static solutions in units of G = c = Rᵦ = 1. A change in mass requires a new bounce calculation.</p>
+        <div class="work-links"><a href="notes/degenerate.md">Geometry and pressure (RU)</a><a href="data/degenerate.csv" download>Table · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="next">
+      <div><p class="kicker">05 &nbsp; / &nbsp; Next stage · 0.14</p><h2>Testing the signal path</h2></div>
+      <div>
+        <p><strong>Geometry.</strong> In the coupled evolution of the sphere and its exterior, the main packet reached the surface under the assumed extension. On a fixed background, a nonzero outward signal leads to a divergent late-time flux along the packet’s path.</p>
+        <p><strong>Encoding.</strong> We construct an exact readout for two states of equal energy along a regular segment of the path. Their energy exceeds the budget. We also derive bounds for mixed states.</p>
+        <div class="work-links"><a href="channel.html">Results and charts →</a><a href="notes/validation.md">Validation (RU)</a><a href="weak.html">Receiver</a><a href="review.html">Literature review</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

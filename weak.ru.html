@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Бит за горизонтом — Ветвь τ</title>
+  <meta name="description" content="Слабое продолжение геометрии, проверка на падающем приёмнике и границы различимости одного бита.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/weak.css">
+  <script defer src="assets/weak-data.js"></script>
+  <script defer src="assets/weak.js"></script>
+  <link rel="alternate" hreflang="en" href="weak.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper signal evidence nonlinear weak">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="weak.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="index.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Внутренний горизонт &nbsp; / &nbsp; 0.12</p>
+      <h1>Бит за горизонтом</h1>
+      <p class="lead">Чтение реальным прибором не подтверждено. Если исходный степенной хвост сохраняется, поток у границы расходится. В опытах с ускоренным затуханием поле сохраняет знак, но ошибка чтения близка к 50 %.</p>
+      <div class="jump"><a href="#limit">Исходный хвост</a><a href="#crossing">Другой хвост</a><a href="#receiver">Приёмник</a><a href="#tests">Проверки</a></div>
+    </section>
+    <noscript>Для графиков включите JavaScript. <a href="notes/weak.md">Метод и результаты</a></noscript>
+    <section id="limit" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Исходные данные</p>
+        <h2>Предел продолжения</h2>
+        <div class="field"><label for="cutoff">Время среза v</label><output for="cutoff" id="cursor">2800</output></div>
+        <input id="cutoff" type="range" min="300" max="2800" step="10" value="2800">
+        <div class="ticks"><span>300</span><span>1550</span><span>2800</span></div>
+        <div class="measure"><span>Запись внутрь</span><output id="inward"></output></div>
+        <div class="measure violet-value"><span>Запись в обе стороны</span><output id="both"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Верхняя граница длины Δλ̄</span><span class="key"><i class="mint"></i>Внутрь<i class="violet"></i>В обе стороны</span></div>
+          <canvas id="lengthChart" role="img" aria-label="Убывающая граница аффинной длины на луче U = −32"></canvas>
+          <figcaption>Чем позже обрывается хвост излучения, тем меньше участок луча, на котором радиус может остаться положительным. Аффинная длина вдоль луча и время на часах приёмника различаются.</figcaption>
+        </figure>
+        <p class="fine">При степенном хвосте до бесконечности положительный поток накапливается без ограничения. Даже конечный слой вещества на границе не даёт слабого продолжения с тем же законом фокусировки.</p>
+        <div class="work-links"><a href="nonlinear.ru.html">Исходный расчёт →</a><a href="notes/weak-extension.md" download>Доказательство ↓</a><a href="data/weak-focus.csv" download>Луч U = −32 · CSV ↓</a></div>
+      </div>
+    </section>
+    <section id="crossing" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Контрольный опыт</p>
+        <h2>Другой хвост</h2>
+        <fieldset><legend>Направление записи</legend><div class="choices">
+          <label><input name="launch" type="radio" value="directed">Внутрь</label>
+          <label><input name="launch" type="radio" value="sheet" checked>В обе стороны</label>
+        </div></fieldset>
+        <label class="pick" for="cut">Момент замены хвоста v₀</label>
+        <select id="cut"><option>300</option><option>600</option><option selected>830</option></select>
+        <fieldset><legend>Скорость затухания β</legend><div class="choices rays">
+          <label><input name="beta" type="radio" value="0.625">0,625</label>
+          <label><input name="beta" type="radio" value="0.75" checked>0,75</label>
+          <label><input name="beta" type="radio" value="0.875">0,875</label>
+        </div></fieldset>
+        <fieldset><legend>Что постоянно на входном луче после перехода</legend><div class="choices">
+          <label><input name="rule" type="radio" value="chi" checked>χ</label>
+          <label><input name="rule" type="radio" value="psi">rφ</label>
+        </div></fieldset>
+      </div>
+      <div>
+        <p><strong>Условие изменено.</strong> После выбранного момента производная поля затухает экспоненциально. При β &gt; ½ суммарный поток конечен. На входном луче можно сохранить либо преобразованное поле χ, либо волну rφ. Выбор правила не следует из коллапса.</p>
+        <figure>
+          <div class="fig-head"><span>Вход приёмника Y = 4φ / α</span><span class="key"><i class="mint"></i>Бит 1<i class="pink"></i>Бит 0</span></div>
+          <canvas id="postChart" role="img" aria-label="Знаки поля после перехода по часам падающего приёмника"></canvas>
+          <dl class="numbers">
+            <div><dt>Z на границе при U = −32</dt><dd id="focus"></dd></div>
+            <div><dt>Δr / r за 0,022</dt><dd id="strain"></dd></div>
+            <div><dt>Поле при T = 0,022 · бит 1</dt><dd id="signal"></dd></div>
+          </dl>
+          <figcaption>Нуль часов T соответствует пересечению. Затенённый интервал показывает время измерения. Падающий приёмник включается с задержкой 0,002 и начинает с нулевого показания.</figcaption>
+        </figure>
+        <div class="work-links"><a href="#receiver">Проверить чтение ↓</a><a href="notes/weak.md" download>Численный метод ↓</a><a href="data/weak-paths.csv" download>Траектории · CSV ↓</a></div>
+      </div>
+    </section>
+    <section id="receiver" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Изменённый хвост</p>
+        <h2>Ошибка чтения</h2>
+        <p class="fine" id="currentCase"></p>
+        <fieldset><legend>Длительность измерения D</legend><div class="choices rays">
+          <label><input name="duration" type="radio" value="0.005">0,005</label>
+          <label><input name="duration" type="radio" value="0.01">0,01</label>
+          <label><input name="duration" type="radio" value="0.02" checked>0,02</label>
+        </div></fieldset>
+        <fieldset><legend>Время отклика τ</legend><div class="choices rays">
+          <label><input name="tau" type="radio" value="0.002">0,002</label>
+          <label><input name="tau" type="radio" value="0.01" checked>0,01</label>
+          <label><input name="tau" type="radio" value="0.05">0,05</label>
+        </div></fieldset>
+        <div class="field"><label for="noiseLevel">Интенсивность шума N</label><output id="noise" for="noiseLevel"></output></div>
+        <input type="range" id="noiseLevel" min="0" max="1000" value="1000" step="any">
+        <div class="ticks"><span>Меньше шума</span><span>0,004</span></div>
+        <div class="presets"><button id="reference">Исходный шум</button><button id="target">Точность 95 %</button></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Вероятность ошибки, %</span><span class="key"><i class="mint"></i>Фильтр<i class="violet"></i>Идеальная обработка</span></div>
+          <canvas id="riskChart" role="img" aria-label="Зависимость ошибки от уровня шума"></canvas>
+          <dl class="numbers" aria-live="polite">
+            <div><dt>Ошибка фильтра</dt><dd id="risk"></dd></div>
+            <div><dt>Идеальная обработка</dt><dd id="best"></dd></div>
+            <div><dt>Порог шума для 95 %</dt><dd id="threshold"></dd></div>
+          </dl>
+          <figcaption id="verdict"></figcaption>
+        </figure>
+        <p class="fine">Ошибку одного отсчёта сравниваем с оптимальной обработкой всей волны при белом гауссовском шуме. Полярность и момент прихода известны. Биты равновероятны. Измерение только φ² даёт ошибку 50 %.</p>
+        <div class="work-links"><a href="#crossing">Изменить хвост ↑</a><a href="notes/physical-detector.md" download>Модель прибора ↓</a><a href="data/weak-detector.csv" download>324 настройки · CSV ↓</a></div>
+      </div>
+    </section>
+    <section id="tests" class="paper-row">
+      <div><p class="kicker">04 &nbsp; / &nbsp; Проверка</p><h2>Что выдержит прибор</h2></div>
+      <div>
+        <p>В 177 расчётах проверены три шага сетки, оба знака записи, разные начальные скорости и сглаживание у границы. В 36 основных случаях расстояние между соседними свободно падающими траекториями в поперечном направлении за время 0,022 сокращается на 0,73–11,16 %. Это геометрическая оценка. Прочность материала по ней определить нельзя.</p>
+        <p>Даже при конечном смещении скорость деформации может расходиться. При принятой для примера плотности отскока 0,41 планковской окно 0,02 длится около 8,49 × 10⁻⁴⁶ с. Работоспособность классического приёмника на этом масштабе не обоснована.</p>
+        <p>Для исходного хвоста измерение за границей не определено. Для изменённого хвоста при N = 0,004 ни одна из 324 настроек не дала точности 95 %. Рассеянная волна может обойти центр шара. Её знак сам по себе не доказывает передачу через отскок.</p>
+        <div class="work-links"><a href="notes/tidal-limit.md" download>Приливные силы ↓</a><a href="data/weak.csv" download>177 прогонов · CSV ↓</a><a href="analysis/weak.cpp" download>Решатель · C++ ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="next">
+      <div><p class="kicker">05 &nbsp; / &nbsp; Дальше</p><h2>Что остаётся проверить</h2></div>
+      <div>
+        <p><a href="proof.ru.html">Следующий этап · Предел передачи бита →</a></p>
+        <p><strong>Источник.</strong> Вывести затухание из единой эволюции звезды и внешней среды. Проверить конечность потока без замены хвоста.</p>
+        <p><strong>Продолжение.</strong> Получить условия за границей из динамики вещества при большой кривизне. Проследить путь волны через центр отдельно от наружного рассеяния.</p>
+        <p><strong>Носитель.</strong> Задать квантовое состояние поля, размеры прибора, энергию связи и предел разрушения. Сравнить измеренный шум с рассчитанным порогом.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="review.ru.html">Обзор исследований →</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

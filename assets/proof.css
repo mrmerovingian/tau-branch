@@ -1,0 +1,20 @@
+.proof .paper-title .lead { max-width:45em }
+.proof .inputs input { cursor:pointer }
+.proof .ticks button { padding:3px 0; line-height:1.6; font-family:inherit; font-size:13px; color:#c5c5ce; background:none; border:none; border-bottom:1px dotted #71717c; border-radius:0; height:auto; min-height:0 }
+.proof .ticks button:hover { color:white; border-color:white }
+.proof .ticks+.field { margin-top:24px }
+.proof .measure.secondary output { color:var(--violet) }
+.proof #where { font-size:clamp(20px,1.65vw,26px); text-wrap:balance }
+.proof canvas { height:clamp(200px,16vw,265px) }
+.proof #pathChart { height:clamp(240px,18vw,300px) }
+.proof .field { flex-wrap:wrap; gap:4px }
+.proof .field output { font-variant-numeric:tabular-nums }
+.proof .work-links { gap:12px 22px }
+.proof .fig-head { align-items:baseline }
+@media(max-width:800px) {
+  .proof .paper-row h2 { margin-bottom:17px }
+  .proof .ticks+.field { margin-top:16px }
+  .proof .paper-row .fine { margin:12px 0 0 }
+  .proof .measure { padding-top:10px }
+  .proof .measure output { font-size:22px }
+}

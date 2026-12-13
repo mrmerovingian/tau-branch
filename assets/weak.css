@@ -1,0 +1,35 @@
+.weak .paper-title .lead { max-width:45em }
+.weak .paper-row h2 { text-wrap:balance }
+.weak .field { margin:18px 0 0 }
+.weak .field output { font:14px/1.35 var(--mono) }
+.weak .inputs .measure { padding-top:12px; margin-top:18px }
+.weak .measure output { margin-top:4px }
+.weak .violet-value output,.weak #best { color:var(--violet) }
+.weak #risk,.weak #focus { color:var(--mint) }
+.weak .scope { align-self:start }
+.weak .numbers dt { line-height:1.35 }
+.weak #cut { margin:7px 0 18px; min-height:42px }
+.weak #currentCase { color:#eee; margin:-10px 0 20px; font-size:14px }
+.weak .presets { display:flex; gap:7px; margin-top:14px; flex-wrap:wrap }
+.weak button { min-height:36px; padding:0 10px; font-size:13px }
+.weak #noiseLevel { height:27px }
+.weak #noise { font:15px/1.1 "Helvetica Neue",Arial,sans-serif; white-space:nowrap }
+.weak #postChart { height:clamp(195px,15vw,238px) }
+.weak .paper-row .numbers dd { white-space:nowrap; font-size:clamp(16px,1.35vw,21px) }
+@media(max-width:1000px) {
+  .weak .key { font-size:12px }
+  .weak .key i+i { margin-left:11px }
+  .weak .paper-row .numbers dd { font-size:16px }
+  .weak .paper-row .numbers dt { font-size:12px }
+  .weak #noise { font-size:13px }
+  .weak .field { flex-wrap:wrap }
+}
+@media(max-width:560px) {
+  .weak .paper-row .numbers div { gap:12px }
+  .weak .inputs .measure { display:flex; align-items:baseline; justify-content:space-between; gap:10px }
+  .weak .measure output { font-size:19px; white-space:nowrap }
+  .weak .inputs .measure span { font-size:13px }
+  .weak .paper-row .numbers dd { font-size:15px }
+  .weak .fig-head { gap:7px }
+  .weak .scope { min-width:0 }
+}

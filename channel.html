@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>One bit after the bounce — Branch τ</title>
+  <meta name="description" content="The direct path through the centre, the quantum bound on accuracy, the cost of local encoding and a test of causal contact after the bounce.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <script defer src="assets/channel-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/channel-en.js"></script>
+  <link rel="alternate" hreflang="ru" href="channel.ru.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="channel.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="index.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Research results &nbsp; / &nbsp; 0.14</p>
+      <h1>One bit after the bounce</h1>
+      <p class="lead">A single detector at the centre can recover some information after the bounce. The energy available in this model is insufficient for error-free readout of the direct signal. Transmission to an independent universe remains hypothetical.</p>
+      <div class="jump"><a href="#bound">Accuracy</a><a href="#path">Central ray</a><a href="#signal">Interference</a><a href="#quantum">Cost per bit</a><a href="#probe">Detector</a><a href="#future">Expansion</a></div>
+    </section>
+    <noscript>The charts require JavaScript. <a href="THEORY.md">Research notes (RU)</a></noscript>
+    <section class="paper-row" id="bound">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Conditional theorem</p>
+        <h2>Accuracy bound</h2>
+        <label class="pick" for="window">Window for passage through the centre</label>
+        <select id="window">
+          <option value="any">All allowed masses and widths</option>
+          <option value="width">All masses · half-width 0.04</option>
+          <option value="base">κ = 2.13 · half-width 0.04</option>
+        </select>
+        <div class="field"><label for="budget">Mean energy / Mc²</label><output id="cost" for="budget">1.00</output></div>
+        <input type="range" min="0" max="100" value="100" id="budget">
+        <div class="ticks"><span>0</span><span>0.5</span><span>1</span></div>
+        <div class="measure"><span>Upper bound on accuracy</span><output id="accuracy" for="budget window">84.32%</output></div>
+        <div class="measure secondary"><span>Error-free readout requires more than</span><output id="required" for="window">4.54 Mc²</output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Correct answers, %</span><span class="key"><i class="mint"></i>Bound<i class="pink"></i>95% target</span></div>
+          <canvas id="limitChart" role="img" aria-label="The upper bound on accuracy rises with the budget and remains below 95%"></canvas>
+          <figcaption>Two equally likely messages and one attempt. Mixed states and multiple frequencies are allowed. Across the full mass range, any single measurement yields less than 0.374 bits. Whether the bound is attainable remains open.</figcaption>
+        </figure>
+        <p class="fine">A free spherically symmetric field with one current in the vacuum sector. The mean excess energy vanishes outside the window. The signal enters before the surface becomes trapped and leaves after the surface crosses the outer radius again. The bounce density is 0.41 times the Planck density.</p>
+        <div class="work-links"><a href="notes/radial.md">Proof (RU)</a><a href="notes/codes.md">Other codes (RU)</a><a href="data/radial.csv" download>Bounds · CSV ↓</a><a href="data/codes.csv" download>Codes · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="path">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Classical field</p>
+        <h2>Central ray</h2>
+        <label for="flow" class="pick">External flux</label>
+        <select id="flow"><option value="main">Baseline · Λ = 0.10</option><option value="bright">Stronger · Λ = 0.24</option><option value="zero_dose">No irradiation · Λ = 0</option></select>
+        <div class="field"><label for="clock">Time η from the background minimum</label><output id="time" for="clock"></output></div>
+        <input type="range" id="clock" min="0" max="200" value="156">
+        <div class="ticks"><button id="axis">Centre</button><button id="meeting">Flux encounter</button><button id="end">η = 1</button></div>
+        <div class="measure"><span>Ray radius, Rᵦ</span><output id="radius" for="clock flow"></output></div>
+        <div class="measure secondary"><span>Solution region</span><output id="where" for="clock flow"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span id="plotName">Radius in units of Rᵦ</span>
+          <select id="quantity" aria-label="Plotted quantity"><option value="r_mid">Trajectory</option><option value="flux">Flux</option><option value="dust">Integrated radiation</option><option value="field">Integrated field</option></select></div>
+          <canvas id="pathChart" role="img" aria-label="Position of the central ray and the region affected by additional data after the bounce"></canvas>
+          <dl class="numbers"><div><dt>Integrated field</dt><dd id="valueA"></dd></div><div><dt>Integrated radiation</dt><dd id="valueB"></dd></div><div><dt>Arrival at the surface</dt><dd id="exit"></dd></div></dl>
+          <figcaption>On the violet segment, the ingoing wave depends on additional data. The accumulated flux is finite on the finite grid. This calculation does not determine its limit for irradiation of infinite duration.</figcaption>
+        </figure>
+        <p class="fine">For a test field on a fixed background and a nonzero outward signal of the class considered here, the integral of the squared derivative diverges along the central ray. For an evolving geometry we obtain a conditional criterion.</p>
+        <div class="work-links"><a href="notes/central.md">Equations (RU)</a><a href="notes/central-limit.md">Infinite tail (RU)</a><a href="data/central-path.csv" download>Trajectory · CSV ↓</a><a href="data/central-limit.csv" download>Tail · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="signal">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Surface test</p>
+        <h2>Readout with interference</h2>
+        <label for="source" class="pick">Input signal</label>
+        <select id="source"><option value="common">Positive · with interference</option><option value="common_neg">Negative · with interference</option><option value="main">Positive · no interference</option><option value="negative">Negative · no interference</option></select>
+        <div class="measure secondary"><span>Field rφ / α at η = 1</span><output id="raw" for="source"></output></div>
+        <div class="measure"><span>Outgoing wave response J</span><output id="score" for="source"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Amplitude rφ / α</span><span class="key"><i class="violet"></i>Total field<i class="mint"></i>From the centre</span></div>
+          <canvas id="wave" role="img" aria-label="Total wave at the surface and the contribution from the central part of the data at the minimum"></canvas>
+          <figcaption id="readout"></figcaption>
+        </figure>
+        <p class="fine">The receiver measures the total field and its derivatives. The green curve independently checks the origin of the signal. The absolute difference between the response and the central contribution is <span id="residual"></span>. Exact exclusion of an external copy remains unproved in the nonlinear problem.</p>
+        <div class="work-links"><a href="notes/central.md">Readout method (RU)</a><a href="data/central.csv" download>26 runs · CSV ↓</a><a href="data/central-wave.csv" download>Wave · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="quantum">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Equal energies</p>
+        <h2>Cost of exact encoding</h2>
+        <label for="code" class="pick">Measurement on a regular background</label>
+        <select id="code"><option value="half">Sign · two half-lines</option><option value="basis">Projectors · two levels</option><option value="weak">Sign · weak encoding</option></select>
+        <div class="field"><label id="controlLabel" for="control">Detector noise σ</label><output id="level" for="control"></output></div>
+        <input id="control" type="range" min="0" max="200" value="50">
+        <div class="ticks"><span>0</span><span id="max"></span></div>
+        <div class="measure"><span id="quality">Probability of a correct answer</span><output id="success" for="control code"></output></div>
+        <div class="measure secondary"><span id="energyName">Encoding energy</span><output id="energy" for="control code"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span id="quantLabel"></span></div>
+          <canvas id="quantChart" role="img" aria-label="Quantum readout as a function of the measurement method and receiver settings"></canvas>
+          <figcaption id="explain"></figcaption>
+        </figure>
+        <p class="fine">Inside the homogeneous sphere, only the initial shell contributes to the outgoing derivative. Initial data outside the shell cannot distinguish the two signs. Reception requires a spherical measurement, a regular path and a common region in which to collect the results. Physical preparation and backreaction of the quantum code have yet to be modelled.</p>
+        <div class="work-links"><a href="notes/receiver.md">Derivation and limitations (RU)</a><a href="data/receiver.csv" download>Energy · CSV ↓</a><a href="data/receiver-noise.csv" download>Errors · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="probe">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Local reception</p>
+        <h2>Detector at the centre</h2>
+        <label class="pick" for="total">Total field energy</label>
+        <select id="total">
+          <option value="0">1 Mc² · formal limit</option>
+          <option value="1" selected>0.01 Mc²</option>
+          <option value="2">0.0001 Mc²</option>
+          <option value="3">2.84 × 10⁻¹⁰ Mc²</option>
+        </select>
+        <div class="field"><label for="share">Encoding / readout</label><output id="split" for="share"></output></div>
+        <input type="range" id="share" min="0" max="100" value="50">
+        <div class="ticks"><span>0% for encoding</span><span>100%</span></div>
+        <div class="measure"><span>Probability of a correct answer</span><output for="share total" id="chance"></output></div>
+        <div class="measure secondary"><span>Mutual information</span><output for="share total" id="bits"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span id="probeUnits"></span><span class="key">Energy share for encoding</span></div>
+          <canvas id="probeChart" role="img" aria-label="Mutual information is positive when both encoding and readout receive a nonzero share of the energy"></canvas>
+          <figcaption>The signal is encoded in a spherical shell before trapping. A single two-level detector switches on only after the bounce and before the limiting ray arrives. Readout requires no external copy.</figcaption>
+        </figure>
+        <p class="fine">For any sufficiently small positive coupling to the field, the detector distinguishes the signs better than random guessing. The calculation includes the energy that measurement adds to the field. The detector’s effect on the geometry and its ability to operate near the bounce remain open questions.</p>
+        <div class="work-links"><a href="notes/local-probe.md">Proof and model (RU)</a><a href="data/probe.csv" download>404 runs · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="future">
+      <div><p class="kicker">06 &nbsp; / &nbsp; Causal contact</p><h2>Does a separate region form?</h2></div>
+      <div>
+        <p>In the original sphere, the centre can exchange light signals with the surface at arbitrarily late times. A signal sent from the centre at the bounce reaches the surface at t ≈ 1.442. The reply returns at t ≈ 4.897 in units of Rᵦ / c.</p>
+        <p>With an additional period of late accelerated expansion, the centre loses causal contact with the surface at t ≈ 10.132 in one example. This is a cosmological horizon. Spatial separation and the emergence of an independent universe have yet to be established.</p>
+        <p class="fine"><strong>Next test.</strong> Derive the limiting flux on the central ray from data in the parent region without prescribing a new ingoing wave. For quantum encoding, relate the budget to the energy that sources gravity and test a detector of finite size.</p>
+        <div class="work-links"><a href="notes/autonomy.md">Causal criterion (RU)</a><a href="data/autonomy.csv" download>Three geometries · CSV ↓</a><a href="proof.html">Previous stage</a><a href="THEORY.md">Hypothesis (RU)</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

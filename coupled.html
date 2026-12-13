@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A bit in an opposing flux — Branch τ</title>
+  <meta name="description" content="Coupled evolution of the conformally coupled field, effective matter and metric after the bounce. Bit readout in a finite pulse of ingoing radiation.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/coupled.css">
+  <script defer src="assets/coupled-data.js"></script>
+  <script defer src="assets/coupled-en.js"></script>
+  <link rel="alternate" hreflang="ru" href="coupled.ru.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper signal coupled">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="coupled.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="transit.html">Full propagation →</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Nonlinear dynamics &nbsp; / &nbsp; after the bounce</p>
+      <h1>A bit in an opposing flux</h1>
+      <p class="lead">Intense ingoing radiation stretches the signal in time. The same receiver can miss the bit at an early readout and distinguish it later.</p>
+    </section>
+    <noscript>Enable JavaScript to view the plots. <a href="notes/coupled.md">Methods and results (RU)</a></noscript>
+    <section class="paper-row experiment-row" aria-label="Numerical solution">
+      <div class="inputs">
+        <div class="field"><label for="dose">Flux strength Λ</label><output id="strength" for="dose"></output></div>
+        <input id="dose" type="range" min="0" max="33" value="33" step="1">
+        <fieldset>
+          <legend>Flux duration ΔV</legend>
+          <div class="choices">
+            <label><input name="duration" type="radio" value="0.04">0.04</label>
+            <label><input name="duration" type="radio" value="0.08" checked>0.08</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Encoded bit</legend>
+          <div class="choices">
+            <label><input name="sign" type="radio" value="0">0</label>
+            <label><input name="sign" type="radio" value="1" checked>1</label>
+          </div>
+        </fieldset>
+        <div class="timing">
+          <div class="field"><label for="clock">Readout time T</label><output id="timeRead" for="clock"></output></div>
+          <input type="range" id="clock" min="0" max="60000" step="1" value="50000">
+          <div class="presets"><button data-t="31024" type="button">Early</button><button data-t="50000" type="button">Late</button></div>
+        </div>
+      </div>
+      <div>
+        <figure>
+          <div class="fig-head"><span>Field at the detector, Y</span><span class="keys"><i></i>With flux <i></i>Without flux</span></div>
+          <svg id="wave" role="img" aria-label="Measured field as a function of proper time"></svg>
+          <figcaption>The dashed vertical line marks the readout time. In the grey band, the specified error can change the sign of the measured field.</figcaption>
+        </figure>
+        <div class="readout" aria-live="polite">
+          <div><span>Reading Y</span><output id="sample"></output></div>
+          <div><span>Error margin</span><output id="margin"></output></div>
+          <div><span>Result</span><output id="result"></output></div>
+        </div>
+      </div>
+    </section>
+    <section class="paper-row experiment-row">
+      <div class="inputs">
+        <h2>Common readout time</h2>
+        <p class="intro">At each time we take the weakest signal across 66 runs with ingoing radiation and two controls without it.</p>
+        <div class="field"><label for="noise">Field error ν</label><output id="noiseRead" for="noise"></output></div>
+        <input id="noise" type="range" min="0" max="200" step="1" value="100">
+        <div class="score">
+          <output id="count"></output>
+          <span>runs with a positive sign margin</span>
+        </div>
+        <button class="small" id="reset" type="button">Reset parameters</button>
+      </div>
+      <div>
+        <figure>
+          <div class="fig-head"><span>Minimum |Y| across all runs</span><span id="threshold"></span></div>
+          <svg id="envelope" role="img" aria-label="Weakest signal as a function of readout time"></svg>
+          <figcaption id="interval"></figcaption>
+        </figure>
+        <p class="fine">The time grid has a step of 0.0001. Select T on the plot. Time is measured from the arrival of the leading edge in units of R<sub>b</sub>/c. All runs require the same synchronisation procedure.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>Geometric response</h2>
+      <div>
+        <p>The wave travels out through the expanding ball against the ingoing radiation. The field, matter and metric evolve together. The table gives the solution for the selected flux.</p>
+        <table>
+          <thead><tr><th>Quantity</th><th>No flux</th><th>Selected</th></tr></thead>
+          <tbody>
+            <tr><td>Exterior mass M at the leading edge</td><td id="mass0"></td><td id="mass"></td></tr>
+            <tr><td>Exit radius, r / R<sub>b</sub></td><td id="exit0"></td><td id="exit"></td></tr>
+            <tr><td>Arrival time of the central ray</td><td id="center0"></td><td id="center"></td></tr>
+            <tr><td>Minimum 1 − 2m / r at the detector</td><td id="metric0"></td><td id="metric"></td></tr>
+          </tbody>
+        </table>
+        <p class="fine">The detector is at radius 4R<sub>b</sub>. The last row is positive in every run. Independent solutions for the two input signs yield the same geometry.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>Limits of the result</h2>
+      <div>
+        <h3>Finite flux</h3>
+        <p>For α = 10⁻⁶ and ν = 10⁻⁷, the condition |Y| &gt; 0.4 suffices. At T = 0.031024, three strong fluxes left no positive margin. At T = 0.05, the sign was distinguishable in all main runs and eight additional runs with ΔV = 0.06. For Λ = 1.10 and ΔV = 0.08, the calculation in the chosen coordinates stopped before readout. The outcome is unknown.</p>
+        <h3>Initial data</h3>
+        <p>This series prescribes a pulse inside the ball after the bounce. The <a href="transit.html">full propagation calculation</a> encodes the bit during contraction. The ingoing radiation has already entered the ball. Its strength Λ is the integral of the flux in the chosen null coordinate V. The relation to source power beyond the horizon is unknown.</p>
+        <h3>Open questions</h3>
+        <p>The inhomogeneous medium requires an additional pressure law. This experiment leaves passage through the bounce, an infinite tail at the <a href="stability.html">inner horizon</a> and the formation of a separate universe untested.</p>
+        <div class="work-links">
+          <a href="notes/coupled.md" download>Equations (RU) · MD ↓</a>
+          <a href="notes/double-null.md" download>Exterior region (RU) · MD ↓</a>
+          <a href="analysis/coupled.cpp" download>Solver · C++ ↓</a>
+          <a href="data/coupled.csv" download>Runs · CSV ↓</a>
+          <a href="data/coupled-wave.csv" download>Waves · CSV ↓</a>
+          <a href="data/coupled-checks.csv" download>Convergence · CSV ↓</a>
+          <a href="data/coupled-holdout.csv" download>Validation · CSV ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html#lab">← Calculations</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

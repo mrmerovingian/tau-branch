@@ -1,0 +1,41 @@
+.tails { --mint:#8ce5bd; --pink:#ff85c6 }
+.tails .paper-title { padding:clamp(36px,4vw,56px) 0 }
+.tails .paper-title h1 { margin:20px 0 16px; text-wrap:balance }
+.tails .paper-row { padding:clamp(36px,4vw,56px) 0 }
+.tails .paper-row > * { min-width:0 }
+.tails .choices label { flex:1; padding-inline:2px }
+.tails .exponents { display:grid; grid-template-columns:1.5fr repeat(6,1fr); gap:4px }
+.tails .exponents label { font-size:14px }
+.tails .summary { border-block:1px solid var(--line); padding:10px 0; margin:22px 0 0 }
+.tails .summary div { display:flex; justify-content:space-between; align-items:baseline; padding:7px 0; gap:6px }
+.tails dt { font-size:14px; color:#aeafb4 }
+.tails dd { font:500 clamp(14px,1.15vw,18px)/1.3 "Helvetica Neue",Arial,sans-serif; letter-spacing:0; margin:0 }
+.tails [data-tone=good],.tails #peak { color:var(--mint) }
+.tails [data-tone=warn] { color:var(--pink) }
+.tails canvas { display:block; width:100%; height:clamp(218px,20vw,300px); margin:10px 0 }
+#evolution { cursor:crosshair; touch-action:pan-y }
+.tails .fig-head { gap:6px 12px; flex-wrap:wrap; min-height:35px }
+.tails .switch { display:flex; gap:7px }
+.tails button { font-size:14px; padding:0 16px; min-height:38px }
+.tails .switch button { padding:0 10px; min-height:32px; font-size:13px; font-weight:400 }
+.tails .switch button[aria-pressed=true] { color:black; background:white }
+.tails .timeline { display:grid; align-items:center; grid-template-columns:75px auto 96px; gap:18px }
+.tails .timeline output { font:14px var(--mono); text-align:right }
+.tails figcaption { font-size:14px; min-height:0; max-width:none; text-wrap:pretty }
+#caption { min-height:3.5em; margin:14px 0 0; line-height:1.6 }
+#answer { margin:18px 0 22px; font-size:16px }
+#signal { height:190px }
+.tails .paper-row .fine { margin-top:16px }
+.tails .paper-row:first-of-type { gap:16px }
+@media(max-width:800px){
+  .tails .paper-title h1 { font-size:clamp(36px,8vw,54px) }
+  .tails fieldset { margin-bottom:14px }
+  .tails .paper-row { gap:28px }
+  .tails .timeline { grid-template-columns:64px auto 82px; gap:8px }
+  .tails .timeline output { font-size:13px }
+  .tails .timeline button { padding:0 }
+  .tails .fig-head { font-size:14px }
+  .tails .switch { gap:4px }
+  .tails .switch button { padding:0 7px }
+  .tails #caption { min-height:5em }
+}

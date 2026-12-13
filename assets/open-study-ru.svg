@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="48" viewBox="0 0 260 48" role="img" aria-label="Открыть исследование">
+  <rect x=".5" y=".5" width="259" height="47" rx="10" fill="#111115" stroke="#676772"/>
+  <text x="118" y="30" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">Открыть исследование</text>
+  <path d="M224 30l12-12m-11 0h11v11" fill="none" stroke="#8ce5bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

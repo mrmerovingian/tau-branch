@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Late-time radiation — Branch τ</title>
+  <meta name="description" content="Inner-horizon stability under sustained irradiation. Surface dynamics, counterstreaming fluxes and bit recovery.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/tails.css">
+  <script defer src="assets/tails-data.js"></script>
+  <script defer src="assets/receiver.js"></script>
+  <script defer src="assets/tails-en.js"></script>
+  <link rel="alternate" hreflang="ru" href="tails.ru.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper signal tails">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="tails.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="index.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Inner horizon &nbsp; / &nbsp; 0.9</p>
+      <h1>Late-time radiation</h1>
+      <p class="lead">The source can emit indefinitely. Even when the total radiated energy is finite, the energy density near the inner horizon can grow without bound.</p>
+    </section>
+    <noscript>Enable JavaScript to compare the decay laws. <a href="notes/tails.md">Methods and findings (RU)</a></noscript>
+    <section class="paper-row lab" aria-label="Decay of the external flux">
+      <div class="inputs">
+        <fieldset>
+          <legend>Luminosity decay law</legend>
+          <div class="choices">
+            <label><input type="radio" name="law" value="power" checked>Power law</label>
+            <label><input type="radio" name="law" value="exp">Exponential</label>
+          </div>
+        </fieldset>
+        <fieldset id="power">
+          <legend>Exponent n</legend>
+          <div class="choices">
+            <label><input type="radio" name="n" value="4" checked>4</label>
+            <label><input type="radio" name="n" value="8">8</label>
+          </div>
+        </fieldset>
+        <fieldset id="exp" hidden>
+          <legend>Decay rate k = σ / g<sub>c</sub></legend>
+          <div class="choices exponents">
+            <label><input type="radio" name="k" value="0.75">0.75</label>
+            <label><input type="radio" name="k" value="1">1</label>
+            <label><input type="radio" name="k" value="1.5">1.5</label>
+            <label><input type="radio" name="k" value="2">2</label>
+            <label><input type="radio" name="k" value="4" checked>4</label>
+            <label><input type="radio" name="k" value="6">6</label>
+            <label><input type="radio" name="k" value="8">8</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Total mass increase ΔM</legend>
+          <div class="choices">
+            <label><input type="radio" name="energy" value="0.00001">10⁻⁵</label>
+            <label><input type="radio" name="energy" value="0.0001" checked>10⁻⁴</label>
+            <label><input type="radio" name="energy" value="0.001">10⁻³</label>
+          </div>
+        </fieldset>
+        <dl class="summary" aria-live="polite">
+          <div><dt>Density</dt><dd id="density"></dd></div>
+          <div><dt>Mass jump</dt><dd id="jump"></dd></div>
+          <div><dt>Bit</dt><dd id="status"></dd></div>
+        </dl>
+      </div>
+      <figure>
+        <div class="fig-head">
+          <span id="quantity"></span>
+          <div class="switch"><button type="button" id="local" aria-pressed="true">Density</button><button type="button" id="shell" aria-pressed="false">Mass</button></div>
+        </div>
+        <canvas id="evolution" role="img" aria-label="Radiation energy density in the rest frame of the surface"></canvas>
+        <div class="timeline">
+          <button type="button" id="play">Play</button>
+          <input type="range" id="tailTime" min="1" max="192" step="1" value="24" aria-label="Time x">
+          <output id="now" for="tailTime"></output>
+        </div>
+        <figcaption id="caption"></figcaption>
+      </figure>
+    </section>
+    <section class="paper-row">
+      <div class="inputs">
+        <h2>Bit recovery</h2>
+        <p id="answer" aria-live="polite"></p>
+        <button type="button" id="example">Test k = 4</button>
+        <fieldset id="write" hidden>
+          <legend>Encoding before trapping</legend>
+          <div class="choices">
+            <label><input type="radio" name="bit" value="0">Bit 0</label>
+            <label><input type="radio" name="bit" value="1" checked>Bit 1</label>
+          </div>
+        </fieldset>
+      </div>
+      <div>
+        <div id="limit">
+          <h3 id="reason"></h3>
+          <p id="detail"></p>
+          <p class="fine">A calculation that stops before the signal reaches the detector cannot establish information loss. In the counterstreaming model, the mass jump refers to a separate null shell.</p>
+        </div>
+        <figure id="readout" hidden>
+          <div class="fig-head"><span>Field at the receiver, Y</span><span id="peak"></span></div>
+          <canvas id="signal" role="img" aria-label="Pulse profile at the detector"></canvas>
+          <figcaption id="clock"></figcaption>
+          <p class="fine">Dashed lines mark the thresholds ±0.5. The green band indicates the interval of reliable detection for field errors up to 10⁻⁷. The axis T shows the proper time of a detector at radius 4R<sub>b</sub>.</p>
+        </figure>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>Two thresholds</h2>
+      <div>
+        <p>In the Vaidya metric, the incoming radiation increases the mass. At the selected energy, the inner horizon approaches radius <span id="radius"></span> R<sub>b</sub>, with surface gravity g<sub>c</sub> ≈ <span id="gravity"></span>. The time coordinate on the plot is x = g<sub>c</sub>(v − v<sub>a</sub>), measured from the onset of irradiation.</p>
+        <p>For a luminosity tail of the form exp(−σv), the relevant exponent is k = σ / g<sub>c</sub>. At k ≤ 1 the mass jump across the outgoing shell grows without bound. At k &lt; 2 the energy density in the rest frame of the surface diverges. Both effects also occur for power-law tails v⁻ⁿ with n = 4 or 8.</p>
+        <p>At k = 1.5 the selected solution branch loses regularity at sufficiently high energy. The limiting normal derivative of the radius vanishes near ΔM ≈ 0.00093114. This marks the limit of the matter model.</p>
+        <p class="fine">Analysis of the equations determines the behaviour as x → ∞. The plot covers a finite interval. The density variable is I = 8πρ<sub>rad</sub>, and mass amplification is the ratio of the mass jump to its initial value. Units are G = c = R<sub>b</sub> = 1.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>Scope of the test</h2>
+      <div>
+        <p>We computed the exterior geometry for 27 cases. For nine profiles with k = 4, 6 or 8, we also solved the coupled equations for collapse, the field and the medium. The receiver distinguished the two inputs in each case. We set the additional radiation to zero beyond the limiting ray.</p>
+        <p>The source time conversion assumes a single ingoing flux. In the <a href="evidence.html">next calculation</a> the ingoing wave arises from scattering of the encoded pulse itself. Between the horizons, <a href="nonlinear.html">the model includes backscattering and feedback on the geometry</a>. Global horizon stability and the formation of a daughter universe remain unproven.</p>
+        <div class="work-links">
+          <a href="notes/tails.md" download>Calculation (RU) · MD ↓</a>
+          <a href="notes/tail-asymptotics.md" download>Asymptotic limit (RU) · MD ↓</a>
+          <a href="notes/tail-crossing.md" download>Counterstreaming fluxes (RU) · MD ↓</a>
+          <a href="data/tails.csv" download>Horizon · CSV ↓</a>
+          <a href="data/tail-transit.csv" download>Controls · CSV ↓</a>
+          <a href="data/tail-wave.csv" download>Both signs · CSV ↓</a>
+          <a href="transit.html">Transmission with a finite pulse →</a>
+          <a href="stability.html">Static background →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Research archive ↓</a></footer>
+</body>
+</html>
