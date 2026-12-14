@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Сигнал через отскок — Ветвь τ</title>
+  <meta name="description" content="Скалярная волна переносит запись через минимум объёма сжимающейся Вселенной. После чтения у приёмника и места отправки может не остаться ни одного общего события в будущем. Пространство остаётся связным. Чёрной дыры в этом решении нет.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <script defer src="assets/sky-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/sky.js"></script>
+  <link rel="alternate" hreflang="en" href="sky.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="sky.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="index.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Результаты исследования &nbsp; / &nbsp; 0.18</p>
+      <h1>Сигнал через отскок</h1>
+      <p class="lead">Скалярная волна переносит запись через минимум объёма сжимающейся Вселенной. После чтения у приёмника и места отправки может не остаться ни одного общего события в будущем. Пространство остаётся связным. Чёрной дыры в этом решении нет.</p>
+      <div class="jump"><a href="#wave">Волна</a><a href="#archive">Три бита</a><a href="#future">Световые конусы</a><a href="#tail">Поздний сигнал</a><a href="#conclusions">Вывод</a></div>
+    </section>
+    <noscript>Для графиков нужен JavaScript. <a href="notes/sky.md">Результаты</a></noscript>
+    <section class="paper-row" id="wave">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Эйнштейн — Клейн — Гордон</p>
+        <h2>Сжатие и расширение</h2>
+        <div class="field"><label for="epoch">Координатное время t</label><output id="stamp" for="epoch"></output></div>
+        <input id="epoch" type="range" min="0" max="56" value="52">
+        <div class="ticks"><button data-frame="0">Начало</button><button data-frame="6">Минимум</button><button data-frame="52">Чтение</button></div>
+        <div class="measure"><span>Объёмный радиус &nbsp; · &nbsp; ∛(V₃ / 2π²)</span><output id="volume" for="epoch"></output></div>
+        <div class="measure secondary"><span>Поле в центре &nbsp; · &nbsp; 10³ φ</span><output id="apex" for="epoch"></output></div>
+        <button id="run" class="button" type="button" style="margin-top:20px">Запустить</button>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Северная полусфера &nbsp; · &nbsp; B</span><select id="view" aria-label="Вид графика"><option value="3d">Поле в 3D</option><option value="line">Профиль &nbsp; · &nbsp; 10³ φ</option></select></div>
+          <canvas id="packet" style="height:clamp(245px,22vw,345px)" role="img" aria-label="Сначала к центру приходит общая волна, затем положительный импульс записи."></canvas>
+          <figcaption>Высота показывает амплитуду поля. Радиус дан в долях текущего экваториального радиуса. Первый пик в центре создаёт общая помеха, второй несёт бит 0. Поверхность изображает рассчитанное поле.</figcaption>
+        </figure>
+        <p class="fine">Геометрия и массивное скалярное поле эволюционируют совместно на замкнутой трёхмерной сфере. У двух записей одинаковы начальная плотность энергии и геометрия. Отличается только знак начальной скорости северного пакета.</p>
+        <div class="work-links"><a href="notes/sky-constraints.md">Начальные данные</a><a href="analysis/sky.cpp">Решатель · C++</a><a href="data/sky-packet.csv" download>Профили · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="archive">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Конечная запись</p>
+        <h2>Чтение трёх бит</h2>
+        <label class="pick" for="word">Переданная последовательность</label>
+        <select id="word"><option value="0">000</option><option value="1">001</option><option value="2">010</option><option value="3">011</option><option value="4">100</option><option value="5" selected>101</option><option value="6">110</option><option value="7">111</option></select>
+        <div class="field" style="margin-top:20px"><label for="error">Предел ошибки &nbsp; · &nbsp; 10³ δ</label><output id="limit" for="error"></output></div>
+        <input id="error" type="range" min="0" max="40" value="20">
+        <div class="ticks"><span>0</span><span>40</span></div>
+        <div class="measure"><span>Различимые на этой сетке биты</span><output id="decoded" for="error word"></output></div>
+        <p class="fine">Положительный знак даёт 0, отрицательный — 1. Вопросительный знак означает, что ошибка может скрыть знак.</p>
+      </div>
+      <div class="scope">
+        <dl class="numbers"><div><dt>τ ≈ 1,578</dt><dd id="pick0"></dd></div><div><dt>τ ≈ 1,694</dt><dd id="pick1"></dd></div><div><dt>τ ≈ 1,824</dt><dd id="pick2"></dd></div></dl>
+        <figure>
+          <div class="fig-head"><span>Поле в центре &nbsp; · &nbsp; 10³ φ</span><span class="key"><i class="mint"></i>0<i class="violet"></i>1<i class="pink"></i>Ошибка</span></div>
+          <canvas id="bits" role="img" aria-label="Три знака поля в заданные моменты собственного времени кодируют одну из восьми записей."></canvas>
+          <figcaption>Для всех восьми слов три измерения на сетке из 5 120 интервалов восстановили запись. Полоса показывает только ошибку прибора. Погрешность сетки оценивалась отдельно.</figcaption>
+        </figure>
+        <p class="fine">Доказательство охватывает любое фиксированное конечное число бит при достаточно малой амплитуде. Время, размер приёмника и допустимый шум зависят от длины записи. Для расчётной амплитуды ε = 0,08 глобальная устойчивость отдельно не доказана.</p>
+        <div class="work-links"><a href="notes/sky.md">Теорема</a><a href="notes/sky-signal.md">Приёмник</a><a href="data/sky-runs.csv" download>42 расчёта · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="future">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Причинность</p>
+        <h2>Могут ли сигналы встретиться?</h2>
+        <label for="case" class="pick">Опыт с одним битом</label>
+        <select id="case"><option value="A">A &nbsp; · &nbsp; χ = 1,10</option><option value="B" selected>B &nbsp; · &nbsp; χ = 1,30</option></select>
+        <div class="measure"><span>Общее событие в будущем</span><output id="joint" for="case"></output></div>
+        <div class="measure secondary"><span>Нижняя граница расстояния</span><output id="separation" for="case"></output></div>
+        <div class="measure"><span>Суммарный путь света, не более</span><output id="sum" for="case"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Конформная диаграмма</span><span class="key"><i class="mint"></i>Приёмник<i class="violet"></i>Источник</span></div>
+          <canvas id="futures" role="img" aria-label="В опыте A будущие конусы пересекаются, в B они разделены вплоть до границы."></canvas>
+          <figcaption>Время направлено вверх. Пунктирная диагональ показывает путь записи. Конусы начинаются в момент чтения по часам каждой стороны. В опыте A третий наблюдатель может получить новые сообщения от обеих сторон. В B такого наблюдателя нет.</figcaption>
+        </figure>
+        <p class="fine">Схема показывает меридиан фоновой геометрии. Границы учитывают малые возмущения. Верхняя линия соответствует будущей конформной бесконечности. Обе конечные точки лежат на одной связной границе.</p>
+        <div class="work-links"><a href="notes/sky-future.md">Глобальная эволюция</a><a href="https://arxiv.org/abs/1311.0700">Фридрих · 2014</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="tail">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Обратное влияние</p>
+        <h2>Что остаётся после импульса?</h2>
+        <label for="grid" class="pick">Интервалы сетки</label>
+        <select id="grid"><option value="2560">2 560</option><option value="5120">5 120</option><option value="10240" selected>10 240</option></select>
+        <div class="measure"><span>Бит 0 &nbsp; · &nbsp; 10³ φ / ε³</span><output id="tail0" for="grid"></output></div>
+        <div class="measure secondary"><span>Бит 1 &nbsp; · &nbsp; 10³ φ / ε³</span><output id="tail1" for="grid"></output></div>
+        <div class="measure"><span>Знак по сравнению с теорией</span><output id="agreement" for="grid"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>10³ φ / ε³ &nbsp; · &nbsp; t = 1,25</span><span class="key"><i class="mint"></i>0<i class="violet"></i>1</span></div>
+          <canvas id="residual" role="img" aria-label="Грубая сетка даёт противоположный знак. Две более мелкие приближаются к кубической оценке."></canvas>
+          <figcaption>Прямой линейный сигнал уже прошёл. Из-за его гравитации остаётся гораздо более слабый отклик порядка ε³ противоположного знака. Пунктир отмечает середины аналитических интервалов. Самая грубая сетка даёт ошибочный знак.</figcaption>
+        </figure>
+        <p class="fine">В опыте B взято ε = 0,08 и ранняя волна амплитудой 0,6 ε. В будущем физическое поле стремится к нулю. Для малых амплитуд нормированный предел сохраняет знак. При фиксированной точности читать его сколь угодно поздно нельзя.</p>
+        <div class="work-links"><a href="notes/sky-tail.md">Вывод</a><a href="data/sky-tail.csv" download>Границы · CSV ↓</a><a href="data/sky-late.csv" download>Сетки · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="conclusions">
+      <div><p class="kicker">05 &nbsp; / &nbsp; Вывод</p><h2>Возникла ли дочерняя вселенная?</h2></div>
+      <div>
+        <p>Нет. Области теряют связь из-за космологического расширения. Начальные данные уже описывают замкнутую Вселенную. Захваченные сферы у экватора есть даже без сигнала.</p>
+        <p>Дальше нужно проверить, возникает ли самостоятельная расширяющаяся область при локальном коллапсе в родительской вселенной. Подготовка записи, квантовый шум и отклик реального приёмника остаются открытыми вопросами.</p>
+        <div class="work-links"><a href="bridge.ru.html">Бит внутри чёрной дыры →</a><a href="analysis/sky.py">Расчёты · Python</a><a href="tests/check_sky.py">Проверки</a><a href="energy.ru.html">Предыдущий этап</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

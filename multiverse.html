@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A tree of universes — Branch τ</title>
+  <meta name="description" content="Explore a branching model of universes, life and collective intelligence. The transition is hypothetical.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/multiverse.css">
+  <script defer src="assets/generations.js"></script>
+  <script defer src="assets/quasar-data.js"></script>
+  <script defer src="assets/assembly-model.js"></script>
+  <script defer src="assets/accretion.js"></script>
+  <script defer src="assets/multiverse.js"></script>
+  <link rel="alternate" hreflang="ru" href="multiverse.ru.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper cosmos">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="multiverse.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="index.html">← Model</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section id="atlas">
+      <div id="intro">
+        <p class="kicker">Hypothesis &nbsp; / &nbsp; 3D</p>
+        <h1>A tree of<br> universes</h1>
+        <p id="premise">Life gives rise to a collective mind. In pursuit of unbounded growth, it creates new universes where life begins again.</p>
+        <a class="return" href="assembly.html">Calculate collapse ↗</a>
+      </div>
+      <div id="viewport">
+        <canvas id="cosmos" tabindex="0" role="img" aria-label="Rotate the family tree with the arrow keys. Select a universe with a click or Tab to the controls below."></canvas>
+        <div class="scene-nav"><button id="whole" aria-pressed="true">Multiverse</button><button id="within" aria-pressed="false">Inside a universe</button></div>
+        <div class="lens"><button id="minus" class="icon" aria-label="Zoom out">−</button><button id="plus" class="icon" aria-label="Zoom in">+</button><button id="home" class="icon" aria-label="Reset camera">↺</button></div>
+        <div class="location"><output id="address"></output><span id="hint">Drag to orbit · Select a sphere</span></div>
+        <noscript>Enable JavaScript to use the model.</noscript>
+      </div>
+      <div id="parameters">
+        <div id="controls">
+          <div class="pair"><label for="depth">Generation <i>n</i></label><output id="depthValue" for="depth"></output></div>
+          <input type="range" min="0" max="5" value="4" step="1" id="depth">
+          <div class="pair"><label for="chance">Success per attempt <i>p</i></label><output id="pValue" for="chance"></output></div>
+          <input type="range" min="0" max="100" value="100" id="chance">
+          <div class="pair"><span id="kl">Attempts per mind <i>k</i></span>
+            <div id="arity" role="group" aria-labelledby="kl"><button>1</button><button>2</button><button aria-pressed="true">3</button><button>4</button></div>
+          </div>
+          <p class="micro">Each success creates a universe with a new mind capable of repeating the cycle. The values are assumptions.</p>
+        </div>
+        <div id="interior" hidden>
+          <div class="pair"><label for="phase">Stage</label><output id="phaseName"></output></div>
+          <input type="range" min="0" max="7" value="0" step="1" id="phase">
+          <p id="stageText"></p>
+          <a class="return" href="#quasar">Testing the quasar hypothesis ↘</a><br>
+          <button class="return" id="back">← Back to tree</button>
+        </div>
+        <div class="playline"><button class="primary" id="grow">Play</button><button id="again">New sample</button></div>
+      </div>
+    </section>
+    <dl class="results" aria-live="polite">
+      <div><dt>Universes shown</dt><dd id="total"></dd></div>
+      <div><dt>Generation n</dt><dd id="count"></dd></div>
+      <div><dt>Mean at n</dt><dd id="mean"></dd></div>
+      <div><dt>Reach n</dt><dd id="sn"></dd></div>
+      <div><dt>Infinite lineage</dt><dd id="infinite"></dd></div>
+    </dl>
+    <section class="paper-row" id="origin">
+      <h2>One universe from within</h2>
+      <div>
+        <p>In this hypothesis the universe computes its own evolution. A collective mind runs simulations to learn. Life is one such process. Its participants may form a new collective mind, with no single individual in charge.</p>
+        <p>A collective mind gathers matter to build a nonbiological network. Loss of pressure could trigger collapse. The stronger hypothesis links the mind to a quasar and the hot beginning of our universe to a black hole formed in a previous cycle.</p>
+        <p class="fine">Observations link <a href="https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-are-active-galactic-nuclei/">quasar emission</a> to accretion. The <a href="https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/">microwave background</a> traces a hot early universe. Neither observation establishes intelligence or a parent universe.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="quasar">
+      <div>
+        <h2>Could a quasar host a mind?</h2>
+        <label for="sizeQ" class="pick">Inner radius R</label>
+        <select id="sizeQ">
+          <option value="0">10 Rₛ</option>
+          <option value="1">150 light-days</option>
+          <option value="2" selected>1 pc</option>
+          <option value="3">10 pc</option>
+          <option value="4">21.33 pc · 300 K</option>
+          <option value="5">30 pc</option>
+          <option value="6">100 pc</option>
+        </select>
+      </div>
+      <div>
+        <p>A nonbiological network needs memory, communication and a source of free energy. Consider two stationary devices at radii R and 2R outside a black hole. We use a luminosity of 10⁴⁰ W and a mass of 300 million solar masses, comparable to 3C 273.</p>
+        <dl class="quasar-output">
+          <div><dt>Light round trip</dt><dd id="delayQ"></dd></div>
+          <div><dt>Equilibrium temperature</dt><dd id="tempQ"></dd></div>
+        </dl>
+        <p class="fine">Light travels radially. Time refers to a distant stationary clock in the model. The inner device absorbs radiation on one unit of area and radiates as a blackbody over four. The numbers constrain a hypothetical network. There is no evidence here that a quasar has a mind.</p>
+        <p class="fine">A test could look for a predeclared encoded radio sequence, independently confirm its origin and exclude interference. Even a positive result would leave open whether the emitter and the quasar are one system.</p>
+        <details id="learning">
+          <summary>Can two devices learn together?</summary>
+          <p class="fine">One device observes random inputs, the other sees outputs from a simulator. The rule either copies or flips every input. Each example has a 10% chance of error. Separately, the devices can only guess the rule. Compare their joint error on a new clean example.</p>
+          <div class="pair"><label for="episodes">Training examples</label><output id="nLearn"></output></div>
+          <input id="episodes" type="range" min="1" max="51" step="2" value="11">
+          <dl class="quasar-output">
+            <div><dt>Independent errors</dt><dd id="errLearn"></dd></div>
+            <div><dt>One shared error</dt><dd>10%</dd></div>
+          </dl>
+          <p class="fine">This calculation assumes an ideal link and a fixed rule. Learning a rule alone does not establish consciousness.</p>
+        </details>
+        <div class="read"><a href="memory.html#feedback">Test for feedback ↗</a><a href="notes/quasar.md">Physical limits (RU) ↗</a><a href="notes/computation.md">Self-simulation (RU) ↗</a><a href="data/quasar.csv" download>Estimates · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="math">
+      <h2>Can a lineage last forever?</h2>
+      <div>
+        <p>Assume independent attempts at equal time intervals. The probability of reaching generation n follows</p>
+        <p class="eq">S₀ = 1 &nbsp; &nbsp; Sₙ₊₁ = 1 − (1 − pSₙ)ᵏ</p>
+        <p id="finding"></p>
+        <p class="fine">With finite available work and a positive temperature floor, a device can run only finitely many episodes if each requires the irreversible reset of an independent fair bit. Unlimited time alone does not supply unlimited energy.</p>
+        <p>For one path fixed in advance the probability is pⁿ = <strong id="single"></strong>. A surviving tree does not establish that the original mind survives.</p>
+        <p class="fine">The drawing shows up to five generations. Sizes and distances encode genealogy. Infinite survival is calculated from the equation. Physical transfer remains unverified.</p>
+        <div class="read"><a href="memory.html">Memory and quasar feedback ↗</a><a href="notes/multiverse.md">Derivation (RU) ↗</a><a href="bridge.html">Test of the physical channel ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

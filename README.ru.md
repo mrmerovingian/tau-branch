@@ -6,9 +6,59 @@
   <a href="https://mrmerovingian.github.io/tau-branch/index.ru.html"><img src="assets/open-study-ru.svg" alt="Открыть исследование" width="260" height="48"></a>
 </p>
 
-Исследовательская модель гипотезы о космологическом наследовании разума. Редакция 0.14, 13 декабря 2026 года.
+Исследовательская модель гипотезы о космологическом наследовании разума. Редакция 0.21, 14 декабря 2026 года.
 
-[Текст гипотезы](THEORY.md) · [Интерактивная модель](index.ru.html) · [Один бит после отскока](channel.ru.html) · [Предел передачи бита](proof.ru.html) · [Бит за горизонтом](weak.ru.html) · [Внутренний горизонт](nonlinear.ru.html) · [Проверки 0.10](evidence.ru.html) · [Поздний поток](tails.ru.html) · [Сквозной расчёт](transit.ru.html) · [Один бит через отскок](bit.ru.html) · [Устойчивость горизонта](stability.ru.html) · [Бит во встречном потоке](coupled.ru.html) · [Обзор работ и план проверки](review.ru.html)
+[Оглавление](index.ru.html#models) · [Текст гипотезы](THEORY.md) · [Коллапс](assembly.ru.html) · [Дерево вселенных](multiverse.ru.html) · [Обзор работ](review.ru.html)
+
+## Расширяющееся ядро и наблюдения · 0.21
+
+[Оглавление моделей](index.ru.html#models) · [Расширяющееся ядро](pocket.ru.html) · [Наблюдения 3C 273](memory.ru.html#observations)
+
+**Коллапс.** В [заданной геометрии](notes/pocket.md) путь от внешней станции до расширяющейся области существует. Для классического пробного поля [доказана различимость](notes/pocket-signal.md) двух знаков при равной энергии и ограниченной ошибке. Область растёт без предела, пространство остаётся связным. [Полнота](notes/neck.md) обеспечивается выбранной динамикой геометрии. Модель требует [нарушения нулевого условия энергии](notes/focus.md). Физическое вещество с таким законом не установлено.
+
+**Квазар.** В [220 парах измерений NEOWISE](notes/quasar-observed.md) у 3C 273 нет интервалов около 27,792 суток. [Анализ расписания](notes/cadence.md) показывает, почему два разных источника быстрых флуктуаций могут давать одинаковые данные. Результат по постоянству цвета чувствителен к качеству фотометрии. Свидетельств разума этот тест не даёт.
+
+## Коллапс единого разума · 0.20
+
+[3D-расчёт](assembly.ru.html) показывает приток вещества, сжатие и рост горизонта внутри шара. При радиусе 100 а.е. и заданном пределе центрального давления 1,6 % плотности энергии порог составляет 304,62 млн солнечных масс. Если согласованно убрать давление, коллапс пыли даёт 88,79 ч до сингулярного предела. После прихода в центр первого луча, испущенного поверхностью при пересечении горизонта, остаётся 257 с. [Вывод и ограничения](notes/assembly.md) · [108 расчётов](data/assembly.csv). Реализуемость сети и переход в новую область остаются гипотезами.
+
+## Две линии исследования · 0.20
+
+**Гравитация.** В [заряженной перемычке](charge.ru.html) знак доступен ближнему приёмнику. На всём проверенном диапазоне [пути записи](notes/charge.md) заканчиваются при нулевом радиусе и неограниченной кривизне. Этот вывод не распространяется на все модели заряженного коллапса.
+
+**Память и разум.** Интерактивная [проверка памяти и обратной связи](memory.ru.html) сопоставляет три наблюдения. При независимых ошибках и совместном доступе ко всему поколению получен [точный порог различимости](notes/memory.md). Один общий сбой на каждом шаге меняет вывод. В [модели квазара](notes/feedback.md) контур и пассивное эхо дают одинаковый отклик на произвольный общий вход.
+
+## Бит внутри чёрной дыры · 0.19
+
+В [решении с двумя полями](bridge.ru.html) ближний приёмник различает знак пакета после захвата. [Вдоль всех будущих путей сигнала](notes/bridge-flux.md) радиус стремится к нулю, кривизна расходится. До удалённых полярных областей запись не доходит. Обе области уже заданы на начальном срезе. [Полное доказательство и ограничения](notes/bridge.md).
+
+[Дерево вселенных в 3D](multiverse.ru.html) показывает авторскую гипотезу о жизни, вычислениях и возникновении единого разума. [Выживание линии](notes/multiverse.md) рассчитано для заданной вероятности перехода. [Оценки связи у квазара](notes/quasar.md) и [пределы самосимуляции](notes/computation.md) не устанавливают наличие сознания.
+
+## Сигнал через отскок · 0.18
+
+В [замкнутой космологии](sky.ru.html) с одним массивным полем [получено условие переноса конечной записи](notes/sky.md) через минимум объёма. Для каждого фиксированного числа бит нужны достаточно малая амплитуда и соответствующая точность приёмника. Все восемь трёхбитных слов восстановлены в численном опыте с общей ранней волной.
+
+После чтения [причинные будущие](notes/sky-future.md) места отправки и приёмника могут не пересекаться. В [нелинейном хвосте](notes/sky-tail.md) сохраняется знак, обратный прямому сигналу. Поле со временем стремится к нулю. Пространство связно. Чёрная дыра и дочерняя вселенная в этом решении не образуются.
+
+## Запись через отскок · 0.17
+
+В [новой модели](energy.ru.html) излучение поглощается при сжатии. При расширении приёмник по изменению геометрии восстанавливает один классический бит. [Оценка](notes/energy-window.md) допускает до 20 % примеси и абсолютную ошибку до 10⁻¹⁵. Выполняется доминирующее условие энергии. Предполагается отсутствие позднего потока. Для [приёмника конечного размера](notes/dec-receiver.md) рассчитана требуемая точность.
+
+В [прежнем семействе](notes/universal-nec.md) нулевое условие энергии исключает выбранное окно чтения. Для нового фона [баротропная жидкость](notes/barotropic.md) неустойчива, а [каноническое поле](notes/scalar-dec.md) нельзя непрерывно продолжить в выбранную статическую внешнюю область при указанных условиях. Физический механизм и передача в самостоятельную вселенную не доказаны.
+
+## Бит в кривизне пространства · 0.16
+
+[Самогравитирующий импульс](pulse.ru.html) проходит от внешней станции через сжатие и отскок. Два равных по энергии сообщения различимы по локальной кривизне в модели с избирательным поглощением. [Доказательство](notes/pulse.md) допускает 20 % примеси второго сорта и абсолютную ошибку 0,35 в единицах 10⁻⁹ / Rᵦ².
+
+На исходном плоском фоне в минимуме радиуса эффективная плотность у поверхности отрицательна. В [варианте с малой положительной кривизной](notes/positive.md) плотность положительна, а бит читается после калибровки. В обоих случаях нулевое условие энергии нарушено в центре при отскоке. Передача в самостоятельную вселенную остаётся гипотезой.
+
+## Окно чтения · 0.15
+
+[Два классических опыта](branch.ru.html) в модели с космологическим горизонтом в родительской области.
+
+- Пробное тело попадает в центр после отскока. Для двух фиксированных запусков [интервалы показаний](notes/branch.md#5-фиксированные-часы-передатчика-и-приёмника) разделены при ошибке запуска до 10⁻⁶ и ошибке приёма до 0,025 в единицах Rᵦ / c. Нужны точная удельная энергия и гарантированная регистрация.
+- В отдельном решении запись в начальном профиле вещества различима по разности темпов расширения при одинаковой внешней геометрии. Способ создания профиля внешним передатчиком неизвестен.
+- [Причинная граница](notes/causal-exit.md), [поток на предельном луче](notes/strip-limit.md) и [позднее чтение](notes/late-probe.md) ограничивают перенос вывода на другие модели. Рождение самостоятельной вселенной остаётся гипотезой.
 
 ## Один бит после отскока · 0.14
 
@@ -123,6 +173,39 @@ python3 analysis/codes.py
 python3 analysis/receiver.py
 python3 analysis/radial.py
 python3 analysis/local_probe.py
+python3 analysis/branch.py
+python3 analysis/certify_branch.py
+python3 analysis/fixed_clock.py
+python3 analysis/station.py
+python3 analysis/certify_pulse.py
+python3 analysis/pulse.py
+python3 analysis/positive.py
+python3 analysis/nec_window.py
+python3 analysis/universal_nec.py
+python3 analysis/certify_dec.py
+python3 analysis/dec.py
+python3 analysis/scalar_dec.py
+python3 analysis/dec_receiver.py
+python3 analysis/sky_constraints.py
+python3 analysis/sky.py
+python3 analysis/sky_tail.py
+python3 analysis/sky_late.py
+python3 analysis/bridge_constraints.py
+python3 analysis/bridge.py
+python3 analysis/collar.py
+python3 analysis/quasar.py
+python3 analysis/charge_constraints.py
+python3 analysis/charge_bounds.py
+python3 analysis/charge.py
+python3 analysis/memory.py
+node analysis/assembly.js
+python3 analysis/pocket.py
+python3 analysis/quasar_observed.py
+python3 analysis/cadence.py
+python3 analysis/feedback.py
+python3 analysis/causal_exit.py
+python3 analysis/strip_limit.py
+python3 analysis/late_probe.py
 python3 tests/check_bit.py
 python3 tests/check_stability.py
 python3 tests/check_coupled.py
@@ -145,14 +228,101 @@ python3 tests/check_codes.py
 python3 tests/check_receiver.py
 python3 tests/check_radial.py
 python3 tests/check_local_probe.py
+python3 tests/check_branch.py
+python3 tests/check_fixed_clock.py
+python3 tests/check_station.py
+python3 tests/check_pulse.py
+python3 tests/check_positive.py
+python3 tests/check_nec_window.py
+python3 tests/check_universal_nec.py
+python3 tests/check_dec.py
+python3 tests/check_scalar_dec.py
+python3 tests/check_dec_receiver.py
+python3 tests/check_sky_constraints.py
+python3 tests/check_sky.py
+python3 tests/check_sky_tail.py
+python3 tests/check_bridge_constraints.py
+python3 tests/check_bridge.py
+python3 tests/check_bridge_flux.py
+python3 tests/check_multiverse.py
+python3 tests/check_quasar.py
+python3 tests/check_charge_constraints.py
+python3 tests/check_charge.py
+python3 tests/check_charge_future.py
+python3 tests/check_memory.py
+python3 tests/check_assembly.py
+python3 tests/check_pocket.py
+python3 tests/check_neck.py
+python3 tests/check_cadence.py
+python3 tests/check_feedback.py
+python3 tests/check_causal_exit.py
+python3 tests/check_strip_limit.py
+python3 tests/check_late_probe.py
 python3 analysis/package.py
-node --test tests/model.test.js tests/horizon.test.js tests/coupled.test.js tests/transit.test.js tests/tails.test.js tests/evidence.test.js tests/nonlinear.test.js tests/weak.test.js tests/proof.test.js tests/channel.test.js
+node --test tests/model.test.js tests/horizon.test.js tests/coupled.test.js tests/transit.test.js tests/tails.test.js tests/evidence.test.js tests/nonlinear.test.js tests/weak.test.js tests/proof.test.js tests/channel.test.js tests/branch.test.js tests/pulse.test.js tests/energy.test.js tests/sky.test.js tests/learning.test.js tests/assembly.test.js
 ```
 
 Первые две проверки на Python используют рациональную арифметику для границ времени и амплитуды. Вторая также проверяет порог усиления и сравнивает расчёты на нескольких сетках. Третья проверка контролирует сходимость, общий интервал чтения и запускает восемь дополнительных пар с иной длительностью потока. Четвёртая проверяет прохождение сигнала через центр, калибровку потока, невязки и чтение обоих знаков при 100 сдвигах выборки. Пятая проверяет асимптотику, независимую калибровку по двум временным координатам, границы по энергии и девять пар записей при неограниченной длительности излучения. Отдельная проверка двумерного решения контролирует обе связи, баланс массы, знаки, кривизну и три шага сетки. Для слабого продолжения проверяются ряды входной связи, независимая геодезическая, сходимость, сглаживание границы и чтение после сброса. Ещё четыре проверки охватывают волновой хвост, семейство давлений, распределения показаний и синтетические источники. Тесты на Node.js 18+ сравнивают вычисления браузера с таблицами Python. На сайте Node.js не требуется. Сборщик переносит профили в `assets/channel-data.js`, `assets/proof-data.js`, `assets/weak-data.js`, `assets/nonlinear-data.js`, `assets/evidence-data.js`, `assets/tails-data.js`, `assets/transit-data.js`, `assets/coupled-data.js` и `assets/trace.js`, обновляет `materials.zip` и проверяет внутренние ссылки. В копии сайта внутри архива кнопка скачивания ведёт к тексту гипотезы, чтобы не вкладывать архив в самого себя.
 
 | Файл | Содержание |
 |---|---|
+| [pocket.csv](data/pocket.csv) | 92 луча и сдвиги частоты |
+| [pocket-paths.csv](data/pocket-paths.csv) | Точки 16 траекторий на графике |
+| [quasar-observed.csv](data/quasar-observed.csv) | 220 пар измерений 3C 273, NASA/IPAC IRSA |
+| [visits.csv](data/visits.csv) | Медианы визитов для трёх отборов |
+| [cadence.csv](data/cadence.csv) | Пересечения окон, цвет и границы различимости |
+| [assembly.csv](data/assembly.csv) | 108 сценариев сборки |
+| [charge-constraints.csv](data/charge-constraints.csv) | Заряд и масса для 16 наборов данных |
+| [charge-bounds.csv](data/charge-bounds.csv) | Границы полей |
+| [charge-band.csv](data/charge-band.csv) | Диапазон начальных скоростей |
+| [charge.csv](data/charge.csv) | Восемь расчётов с зарядом и без него |
+| [charge-history.csv](data/charge-history.csv) | Чтение при трёх значениях заряда |
+| [memory.csv](data/memory.csv) | Точные расстояния для конечных деревьев |
+| [feedback.csv](data/feedback.csv) | Отклики двух моделей на два входа |
+| [bridge-constraints.csv](data/bridge-constraints.csv) | Геометрия вакуумной перемычки |
+| [bridge.csv](data/bridge.csv) | Сшивка и коллапс |
+| [bridge-core.csv](data/bridge-core.csv) | Однородная эволюция |
+| [bridge-layer.csv](data/bridge-layer.csv) | Переход к вакууму |
+| [collar.csv](data/collar.csv) | Два поля на четырёх сетках |
+| [collar-history.csv](data/collar-history.csv) | Ближний приёмник |
+| [collar-profile.csv](data/collar-profile.csv) | Сигнал в перемычке |
+| [quasar.csv](data/quasar.csv) | Время связи и температура |
+| [sky-constraints.csv](data/sky-constraints.csv) | Начальная геометрия и масса |
+| [sky-runs.csv](data/sky-runs.csv) | 42 расчёта и 66 показаний |
+| [sky-history.csv](data/sky-history.csv) | Поле в центре и объём |
+| [sky-packet.csv](data/sky-packet.csv) | Радиальные профили двух опытов |
+| [sky-archive.csv](data/sky-archive.csv) | Все восемь трёхбитных записей |
+| [sky-tail.csv](data/sky-tail.csv) | Границы кубического отклика |
+| [sky-late.csv](data/sky-late.csv) | Поздний сигнал на трёх сетках |
+| [dec-pulse.csv](data/dec-pulse.csv) | Двенадцать расчётов импульса |
+| [dec-profile.csv](data/dec-profile.csv) | Два радиальных профиля |
+| [dec-bounds.csv](data/dec-bounds.csv) | Оценки импульса и времени чтения |
+| [dec-background.csv](data/dec-background.csv) | Однородное решение и условия энергии |
+| [dec-events.csv](data/dec-events.csv) | Времена и радиусы на фоне |
+| [dec-receiver.csv](data/dec-receiver.csv) | Оценки для конечного участка |
+| [dec-field.csv](data/dec-field.csv) | Скалярное поле и скорость звука |
+| [nec-window.csv](data/nec-window.csv) | Время при фиксированных параметрах |
+| [universal-nec.csv](data/universal-nec.csv) | Оценки для семейства с тремя корнями |
+| [positive.csv](data/positive.csv) | Начальная кривизна и калибровка |
+| [positive-bounds.csv](data/positive-bounds.csv) | Оценки на искривлённом фоне |
+| [station.csv](data/station.csv) | Станция и поверхность |
+| [pulse.csv](data/pulse.csv) | Сетки и контрольные опыты |
+| [pulse-profile.csv](data/pulse-profile.csv) | Поглощение и кривизна |
+| [pulse-meter.csv](data/pulse-meter.csv) | Область регистрации |
+| [pulse-history.csv](data/pulse-history.csv) | Эволюция трёх слоёв |
+| [pulse-density.csv](data/pulse-density.csv) | Плотность у поверхности изнутри |
+| [pulse-bounds.csv](data/pulse-bounds.csv) | Рациональные оценки |
+| [branch.csv](data/branch.csv) | Причинные окна |
+| [flight.csv](data/flight.csv) | Опорные запуски |
+| [flight-scan.csv](data/flight-scan.csv) | 201 радиус входа |
+| [flight-path.csv](data/flight-path.csv) | Внутренние траектории |
+| [fixed-clock.csv](data/fixed-clock.csv) | Границы собственного времени |
+| [branch-bounds.csv](data/branch-bounds.csv) | Рациональные оценки |
+| [shell.csv](data/shell.csv) | Эволюция двух профилей |
+| [shell-profile.csv](data/shell-profile.csv) | Радиальные профили |
+| [causal-exit.csv](data/causal-exit.csv) | Условия потери связи |
+| [strip-limit.csv](data/strip-limit.csv) | Критерий потока |
+| [late-probe.csv](data/late-probe.csv) | Позднее чтение |
 | [central.csv](data/central.csv) | 26 совместных расчётов, балансы массы, время выхода, показания |
 | [central-path.csv](data/central-path.csv) · [central-wave.csv](data/central-wave.csv) | Главный луч и волна на поверхности |
 | [central-limit.csv](data/central-limit.csv) | Аналитическая оценка позднего потока на фиксированном фоне |
@@ -210,4 +380,4 @@ node --test tests/model.test.js tests/horizon.test.js tests/coupled.test.js test
 | [correlation.csv](data/correlation.csv) | Сравнение с ошибкой общего чтения, симуляции и стандартные ошибки |
 | [planning.csv](data/planning.csv) | Проект наблюдательного теста на тепловой компонент |
 
-В таблице thermal.csv приведена опубликованная фотометрия [Borowski и соавторов, таблица 1](https://arxiv.org/pdf/2506.20536#page=4). Остальные таблицы расчётные. Вероятности ошибок и распределение потомства заданы для численного опыта.
+В таблице thermal.csv приведена опубликованная фотометрия [Borowski и соавторов, таблица 1](https://arxiv.org/pdf/2506.20536#page=4). Фотометрия 3C 273 взята из [архива NEOWISE](https://doi.org/10.26131/IRSA144). Вероятности ошибок и распределение потомства заданы для численного опыта.

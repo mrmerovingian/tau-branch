@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Memory across generations — Branch τ</title>
+  <meta name="description" content="Survival of a lineage and recovery of its original message obey different thresholds. The same quasar light curves can arise with or without feedback.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <script defer src="assets/memory-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/reconstruction.js"></script>
+  <script defer src="assets/memory.js"></script>
+  <link rel="alternate" hreflang="ru" href="memory.ru.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="memory.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="index.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Branching and information &nbsp; / &nbsp; 0.21</p>
+      <h1>Memory across generations</h1>
+      <p class="lead">A lineage can continue indefinitely and lose the original message. Whether its descendants can recover a bit depends on which records they can compare.</p>
+      <div class="jump"><a href="#tree">Threshold</a><a href="#feedback">Quasar</a><a href="#observations">3C 273 data</a><a href="multiverse.html">3D model ↗</a><a href="charge.html">Physical channel ↗</a></div>
+    </section>
+    <section id="tree" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; One bit</p>
+        <h2>Who can read it?</h2>
+        <label class="pick" for="arity">Attempts per node k</label>
+        <select id="arity"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+        <div class="field"><label for="open">Success per attempt p</label><output id="chance"></output></div>
+        <input type="range" min="0" max="100" value="80" id="open">
+        <div class="field"><label for="noise">Bit flip e</label><output id="err"></output></div>
+        <input type="range" min="0" max="50" value="10" id="noise">
+        <div class="field"><label for="generation">Generation n</label><output id="n"></output></div>
+        <input type="range" min="1" max="100" value="20" id="generation">
+        <div class="measure"><span>λ = kp(1 − 2e)²</span><output id="lambda"></output></div>
+        <div class="measure secondary"><span>Limit of joint accuracy</span><output id="limit"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Correct decoding · %</span><span class="key"><i class="mint"></i>All records<i class="pink"></i>One record</span></div>
+          <canvas id="accuracy" role="img" aria-label="Bounds on joint accuracy and exact accuracy from one available record over 100 generations."></canvas>
+          <figcaption>The band gives proven bounds with independent errors. Dots show exact calculations where available. With a shared flip in each generation even a joint decoder follows the pink curve.</figcaption>
+        </figure>
+        <dl class="numbers" style="margin-top:22px"><div><dt>Lineage reaches n</dt><dd id="survive"></dd></div><div><dt>Joint accuracy</dt><dd id="all"></dd></div><div><dt>Single record</dt><dd id="one"></dd></div></dl>
+        <p class="fine">The root bit is fair. An empty generation gives 50% accuracy. For k &gt; 1, a lasting advantage requires and is guaranteed by λ &gt; 1 with independent flips. One perfect, guaranteed line also works. A joint decoder needs access to the entire generation.</p>
+        <p class="fine" id="required"></p>
+        <div class="work-links"><a href="notes/memory.md">Derivation (RU)</a><a href="data/memory.csv" download>Exact values · CSV ↓</a><a href="analysis/memory.py">Python</a></div>
+      </div>
+    </section>
+    <section id="feedback" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Quasar</p>
+        <h2>Does light reveal feedback?</h2>
+        <label class="pick" for="drive">Input</label>
+        <select id="drive"><option value="source">Shared flash</option><option value="probe">Local pulse in X</option></select>
+        <label class="pick" for="band">Readout</label><select id="band"><option>Y</option><option>X</option></select>
+        <div class="measure"><span>Largest difference</span><output id="gap"></output></div>
+        <div class="measure secondary"><span>First difference, days</span><output id="day"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Response per day</span><span class="key"><i class="mint"></i>Feedback<i class="violet"></i>Echo</span></div>
+          <canvas id="echo" role="img" aria-label="A common flash gives identical responses. Only the network responds in Y to a local input in X."></canvas>
+          <figcaption id="explain"></figcaption>
+        </figure>
+        <p class="fine">This synthetic example uses a 24-day round trip. A controlled pulse at a remote quasar is beyond our reach. A second independent pattern in real data could rule out a single fixed linear driver. Feedback and intelligence each need additional evidence.</p>
+        <div class="work-links"><a href="notes/feedback.md">Derivation (RU)</a><a href="data/feedback.csv" download>193 days · CSV ↓</a><a href="multiverse.html#quasar">Physical limits</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="observations">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; NEOWISE · 3C 273</p>
+        <h2>What could the survey see?</h2>
+        <label class="pick" for="quality">Fit quality · both bands</label>
+        <select id="quality"><option value="0">Baseline sample</option><option value="5">χ² &lt; 5</option><option value="3">χ² &lt; 3</option></select>
+        <div class="field"><label for="cycles">Last echo included · j</label><output id="cycle"></output></div>
+        <input type="range" min="0" max="8" value="5" id="cycles">
+        <div class="measure"><span>Overlapping window pairs</span><output id="overlap"></output></div>
+        <div class="measure secondary"><span>Closest source times · days</span><output id="minimum"></output></div>
+        <p class="fine">The light curves are real. The 24-day cycle and one-day source windows are test assumptions.</p>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Relative brightness · mag</span><span class="key"><i class="mint"></i>W1<i class="violet"></i>W2</span></div>
+          <canvas id="photometry" role="img" aria-label="Infrared brightness of 3C 273 at 22 NEOWISE visits, plotted without interpolation."></canvas>
+          <figcaption>Points show visit medians relative to each band’s first visit. Higher means brighter. Time runs from the first exposure in observer days.</figcaption>
+        </figure>
+        <dl class="numbers" style="margin-top:24px"><div><dt>Paired exposures</dt><dd id="countObs"></dd></div><div><dt>Visits</dt><dd id="visits"></dd></div><div><dt>Pairs at 27.792 ± 1 d</dt><dd>0</dd></div></dl>
+        <p class="fine" id="sampling"></p>
+        <p class="fine" id="colour"></p>
+        <p class="fine">With independent one-day fluctuations and catalogued Gaussian errors, the best classifier for the two specified drivers is bounded by 50.009% on the baseline schedule. This is a model bound. The observations do not identify intelligence.</p>
+        <div class="work-links"><a href="https://doi.org/10.26131/IRSA144">NASA/IPAC IRSA ↗</a><a href="notes/quasar-observed.md">Selection (RU)</a><a href="notes/cadence.md">Proof (RU)</a><a href="data/quasar-observed.csv" download>3C 273 · CSV ↓</a><a href="analysis/cadence.py">Python</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

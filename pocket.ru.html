@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Расширяющееся ядро — Ветвь τ</title>
+  <meta name="description" content="Регулярная сферическая геометрия и сигнал через коллапс. Необходимый источник нарушает нулевое условие энергии.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/pocket.css">
+  <script defer src="assets/pocket-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/pocket.js"></script>
+  <link rel="alternate" hreflang="en" href="pocket.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="pocket.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="index.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Геометрия и информация &nbsp; / &nbsp; 0.21</p>
+      <h1>Расширяющееся ядро</h1>
+      <p class="lead">Сигнал с внешней станции достигает приёмника после отскока. Геометрия задана заранее. Требуемое вещество нарушает нулевое условие энергии.</p>
+      <div class="jump"><a href="#shape">Профиль в 3D</a><a href="#route">Путь сигнала</a><a href="#bit">Чтение бита</a><a href="#cost">Условие энергии</a><a href="assembly.ru.html">Коллапс пыли ↗</a></div>
+    </section>
+    <section class="paper-row" id="shape">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; После образования горизонта</p>
+        <h2>Внутри чёрной дыры</h2>
+        <label class="pick" for="expansion">Поздний темп расширения H</label>
+        <select id="expansion"><option>18</option><option selected>24</option><option>32</option><option>40</option></select>
+        <div class="field"><label for="age">Время t</label><output id="stamp"></output></div>
+        <input type="range" id="age" min="0" max="180" value="145">
+        <div class="ticks"><button data-age="0">Пыль</button><button data-age="20">Минимум</button><button data-age="50">Приём</button><button data-age="180">Рост</button></div>
+        <div class="play-pocket"><button class="primary" id="playPocket">Запустить</button><button id="homePocket">Сбросить ракурс</button></div>
+        <div class="measure"><span>Объём элемента в центре / минимум</span><output id="vol"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Радиус по площади R(x)</span><span class="key"><i class="mint"></i>Ядро<i class="violet"></i>Горизонт</span></div>
+          <canvas id="profile" tabindex="0" role="img" aria-label="Трёхмерный график радиусов сфер. Вращайте мышью или стрелками."></canvas>
+          <figcaption id="phasePocket"></figcaption>
+        </figure>
+        <p class="fine">Кольца обозначают сферы. Шкала радиуса логарифмическая. Горизонтальная координата растянута у центра, расстояния на рисунке условны. Вращайте график мышью.</p>
+        <div class="work-links"><a href="notes/pocket.md">Построение</a><a href="notes/neck.md">Доказательство полноты</a><a href="analysis/pocket.py">Python</a></div>
+      </div>
+    </section>
+    <section id="route" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Радиальные лучи</p>
+        <h2>Когда отправлять</h2>
+        <label class="pick" for="clockPocket">Время приёма</label>
+        <select id="clockPocket"><option value="0.04">0,04</option><option value="0.05" selected>0,05</option><option value="0.06">0,06</option><option value="limit">Предел при t → ∞</option></select>
+        <label class="pick" for="detail">Участок</label><select id="detail"><option value="core">Ядро</option><option value="full">От внешней станции</option></select>
+        <div class="measure"><span>Время отправки t</span><output id="emitted"></output></div>
+        <div class="measure secondary"><span>Частота на приёме / при отправке</span><output id="ratio"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Радиус R · в радиусах Шварцшильда</span><span class="key"><i class="mint"></i>Свет<i class="pink"></i>Приёмник</span></div>
+          <canvas id="trackPocket" role="img" aria-label="Радиус выбранного входящего луча как функция времени."></canvas>
+          <figcaption id="readPocket"></figcaption>
+        </figure>
+        <p class="fine">Сферическая станция передаёт с x = 4. После минимума приёмник находится на x = 0,006. Единица времени равна rₛ/c. У события приёма и нового события на станции после t = 0,02 нет общего причинного будущего. Пространство остаётся связным.</p>
+        <div class="work-links"><a href="data/pocket.csv" download>92 маршрута · CSV ↓</a><a href="tests/check_pocket.py">Независимое интегрирование</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="bit">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Пробное поле</p>
+        <h2>Прочесть бит</h2>
+        <label class="pick" for="signPocket">Знак при равной энергии</label>
+        <select id="signPocket"><option value="1">Бит 1 · плюс</option><option value="-1">Бит 0 · минус</option></select>
+        <div class="field"><label for="errorPocket">Предел ошибки прибора</label><output id="errorLabel"></output></div>
+        <input id="errorPocket" type="range" min="0" max="65" value="40">
+        <div class="measure"><span>Гарантированный запас до нуля</span><output id="margin"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Rφ / A</span><span class="key"><i class="mint"></i>Вход<i class="violet"></i>Границы на приёме</span></div>
+          <canvas id="marginPlot" role="img" aria-label="Границы после рассеяния волны и ошибки прибора в средней трети пакета."></canvas>
+          <figcaption id="marginNote"></figcaption>
+        </figure>
+        <p class="fine">Середина импульса приходит при t = 0,05. Чувствительный к знаку прибор усредняет среднюю треть. Полоса показывает аналитическую границу с учётом рассеяния в обоих направлениях. Гравитация самого сигнала в эту оценку не входит.</p>
+        <div class="work-links"><a href="notes/pocket-signal.md">Волновая оценка</a><a href="tests/check_neck.py">Проверка оценок</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="cost">
+      <div><p class="kicker">04 &nbsp; / &nbsp; Источник</p><h2>Какого вещества не хватает?</h2></div>
+      <div class="scope">
+        <p>При регулярном центре, изначально сходящемся входящем свете и T(k,k) ≥ 0 вдоль радиальных лучей область, где оба световых фронта расширяются, в развитии Коши возникнуть не может.</p>
+        <p class="equation" id="need"></p>
+        <p class="fine">При x = 0,2 световой вектор k направлен по касательной к сфере и нормирован на единичную энергию в системе нормали к срезу. Нарушение сохраняется сколь угодно поздно. Источник восстановлен по заданной метрике. Устойчивый закон вещества для него пока неизвестен.</p>
+        <p class="fine">При массе 304,62 млн солнечных эта компонента T(k,k) равна −<span id="tension"></span> × 10²¹ Дж/м³. Это свёртка тензора с указанным световым вектором.</p>
+        <div class="work-links"><a href="notes/focus.md">Теорема о фокусировке</a><a href="charge.ru.html">Заряженная модель</a><a href="memory.ru.html#observations">3C 273 ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

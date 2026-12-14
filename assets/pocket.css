@@ -1,0 +1,10 @@
+#shape .scope {align-self:center}
+#shape #profile {height:clamp(300px,27vw,460px);cursor:grab;touch-action:none}
+#shape #profile:active {cursor:grabbing}
+.play-pocket {display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.play-pocket button {flex:auto;padding-inline:10px;font-size:14px}
+#route .field,#bit .field,#shape .field {margin-top:20px}
+#shape .measure output {overflow-wrap:anywhere}
+#shape .ticks button {padding-block:5px}
+#cost .equation {margin-top:20px}
+@media(max-width:800px){#shape #profile{height:clamp(210px,55vw,350px)}.play-pocket button{min-height:42px}#shape .scope,#route .scope,#bit .scope {width:100%}}

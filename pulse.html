@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A bit recorded in curvature — Branch τ</title>
+  <meta name="description" content="Signal backreaction, local readout and the sign of the effective density at the bounce.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <script defer src="assets/pulse-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/pulse.js"></script>
+  <link rel="alternate" hreflang="ru" href="pulse.ru.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="pulse.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="index.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Research results &nbsp; / &nbsp; 0.16</p>
+      <h1>A bit recorded in curvature</h1>
+      <p class="lead">Two equal-energy pulses leave distinguishable geometric traces after the bounce. With small positive initial curvature the density stays positive. The null energy condition is violated at the centre during the bounce.</p>
+      <div class="jump"><a href="#path">Absorption</a><a href="#meter">Readout</a><a href="#density">Energy condition</a><a href="#curvature">Curvature</a><a href="#conclusions">Scope</a></div>
+    </section>
+    <noscript>The charts require JavaScript. <a href="notes/pulse.md">Derivation (RU)</a></noscript>
+    <section class="paper-row" id="path">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Self-gravity</p>
+        <h2>Where the light is absorbed</h2>
+        <div class="field"><label for="layer">Comoving radius a</label><output id="where" for="layer"></output></div>
+        <input type="range" id="layer" min="0" max="248" value="128">
+        <div class="ticks"><span>0.019</span><span>0.050</span></div>
+        <div class="measure"><span>Bit 0 &nbsp; · &nbsp; 10⁹ 𝒦</span><output id="curve0" for="layer"></output></div>
+        <div class="measure secondary"><span>Bit 1 &nbsp; · &nbsp; 10⁹ 𝒦</span><output id="curve1" for="layer"></output></div>
+        <p class="fine">Spatial curvature at t = 3.77. The signal changes the geometry as it travels. Both runs start with the same sphere, clock and total energy.</p>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Transmission at the trailing edge, %</span><span class="key"><i class="mint"></i>0<i class="violet"></i>1</span></div>
+          <canvas id="absorption" role="img" aria-label="Light comes from the right. Between the two absorption bands one type of light passes and the other has been absorbed."></canvas>
+          <figcaption>Light travels from right to left. A spherical station outside the collapsing surface sends one of two types of radiation. After the central bounce, each is absorbed in a different layer. The shaded strip is the receiver.</figcaption>
+        </figure>
+        <p class="fine">The two absorption bands are properties of the assumed medium. The clocks and emitters are synchronised in advance. The change in the mass parameter is 10⁻¹². The pulse lasts 10⁻³ in advanced time.</p>
+        <div class="work-links"><a href="notes/station.md">Station (RU)</a><a href="notes/beam.md">Evolution equations (RU)</a><a href="data/pulse-profile.csv" download>Profiles · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="meter">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Local measurement</p>
+        <h2>Can the receiver tell them apart?</h2>
+        <div class="field"><label for="mixture">Opposite component</label><output for="mixture" id="noise"></output></div>
+        <input type="range" id="mixture" min="0" max="50" value="20">
+        <div class="ticks"><span>0%</span><span>50%</span></div>
+        <div class="field"><label for="uncertainty">Maximum error ±</label><output id="precision" for="uncertainty"></output></div>
+        <input type="range" id="uncertainty" min="0" max="50" value="35">
+        <div class="ticks"><span>0</span><span>0.50</span></div>
+        <div class="measure"><span>Threshold &nbsp; · &nbsp; 0.95</span><output id="result" for="mixture uncertainty"></output></div>
+      </div>
+      <div class="scope">
+        <dl class="numbers">
+          <div><dt>Lower bound for 0</dt><dd id="bound0"></dd></div>
+          <div><dt>Upper bound for 1</dt><dd id="bound1"></dd></div>
+          <div><dt>At equal mixture</dt><dd>TV = 0</dd></div>
+        </dl>
+        <figure>
+          <div class="fig-head"><span>Possible readings &nbsp; · &nbsp; 10⁹ 𝒦</span><span class="key">Shading includes error</span></div>
+          <canvas id="readout" role="img" aria-label="At twenty per cent admixture the two bounds remain on opposite sides of the readout threshold for an error of 0.35."></canvas>
+          <figcaption>Above the threshold the receiver reports 0, otherwise 1. At a 50% mixture the inputs coincide. Overlapping bounds at other settings leave the outcome open.</figcaption>
+        </figure>
+        <p class="fine">Bounds apply throughout 0.034 ≤ a ≤ 0.036 and 3.74 ≤ t ≤ 3.81. The instrument must measure tangential sectional curvature with a specified absolute error. Its physical feasibility is unknown.</p>
+        <div class="work-links"><a href="notes/pulse.md">Proof (RU)</a><a href="data/pulse-bounds.csv" download>Bounds · CSV ↓</a><a href="data/pulse-meter.csv" download>Readings · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="density">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Flat background</p>
+        <h2>Negative density</h2>
+        <label class="pick" for="dose">Change in mass parameter</label>
+        <select id="dose"><option value="0">No signal</option><option value="1">5 × 10⁻¹³</option><option value="2" selected>10⁻¹²</option></select>
+        <div class="field"><label for="pulseTime">Time &nbsp; · &nbsp; 10⁷ t</label><output id="instant" for="pulseTime"></output></div>
+        <input type="range" id="pulseTime" min="0" max="200" value="100">
+        <div class="ticks"><span>−4</span><span>0</span><span>4</span></div>
+        <div class="measure"><span>Effective density &nbsp; · &nbsp; 10¹² ρ</span><output for="pulseTime dose" id="rho"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Just inside the surface</span><span class="key"><i class="pink"></i>ρ &lt; 0</span></div>
+          <canvas id="matter" role="img" aria-label="The density dips below zero at minimum radius for a nonzero pulse. Without a pulse it reaches zero."></canvas>
+          <figcaption>The dashed curve is the unperturbed solution. The density at the minimum radius is negative for every nonzero pulse in the family, including arbitrarily weak pulses. This sign follows from the equations independently of the grid.</figcaption>
+        </figure>
+        <p class="fine">The effective medium violates the weak energy condition. The emission layer and the radiation separately satisfy the dominant energy condition. The physical density unit is c⁴ / (8πG Rᵦ²).</p>
+        <div class="work-links"><a href="notes/beam-future.md">Future evolution (RU)</a><a href="data/pulse-density.csv" download>Density · CSV ↓</a><a href="data/pulse.csv" download>12 runs · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="curvature">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Control</p>
+        <h2>What changes with curvature?</h2>
+        <label for="initial" class="pick">Initial geometry</label>
+        <select id="initial"><option value="pulse">Flat · h = 0</option><option value="positive" selected>Positive curvature · h = 2 × 10⁻⁵</option></select>
+        <div class="measure"><span id="signLabel"></span><output id="sign" for="initial"></output></div>
+        <p class="fine">The second calculation uses a different initial geometry and recalibrated absorbers. The energy, duration and two radiation types are unchanged.</p>
+      </div>
+      <div class="scope">
+        <dl class="numbers"><div><dt>Bit 0 · 10⁹ Δ𝒦</dt><dd id="sample0"></dd></div><div><dt>Bit 1 · 10⁹ Δ𝒦</dt><dd id="sample1"></dd></div><div><dt>Admixture</dt><dd>0%</dd></div></dl>
+        <figure>
+          <div class="fig-head"><span>Curvature after calibration</span><span class="key">a = 0.035 &nbsp; · &nbsp; t = 3.77</span></div>
+          <canvas id="comparison" role="img" aria-label="Subtracting the initial curvature contribution preserves the separation between the two signals."></canvas>
+          <figcaption>The receiver subtracts h / A² from the local curvature. With positive initial curvature the density stays positive and the two records remain distinguishable. The error budget must also cover this subtraction.</figcaption>
+        </figure>
+        <p class="fine">In both cases ρ + p is negative at the central bounce. The null energy condition is violated. A microscopic source of this pressure has yet to be established.</p>
+        <div class="work-links"><a href="notes/positive.md">Proof (RU)</a><a href="notes/positive-future.md">Density bound (RU)</a><a href="data/positive.csv" download>12 runs · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="conclusions">
+      <div><p class="kicker">05 &nbsp; / &nbsp; Interpretation</p><h2>What has been proved?</h2></div>
+      <div>
+        <p>One classical bit is recoverable in the specified model. The reading precedes the limiting ingoing ray. The assumed future expansion prevents a new message from the surface from reaching the receiver. Earlier messages could still arrive.</p>
+        <p>Transmission across a Cauchy horizon and the formation of a separate universe remain open. The next test is to derive the pressure and the detector response from a physical model of matter.</p>
+        <div class="work-links"><a href="analysis/certify_pulse.py">Rational bounds</a><a href="analysis/pulse.cpp">Solver · C++</a><a href="tests/check_pulse.py">Checks</a><a href="energy.html">Next stage</a><a href="branch.html">Previous stage</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

@@ -32,12 +32,10 @@
     <div class="wrap header-in">
       <a class="brand" href="#model"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
       <nav id="nav" aria-label="Sections">
-        <a href="#model" aria-current="location">Model</a>
+        <a href="#model" aria-current="location">Bounce</a>
+        <a href="#models">Overview</a>
         <a href="#idea">Hypothesis</a>
         <a href="#lab">Calculations</a>
-        <a href="evidence.html">Tests</a>
-        <a href="channel.html">Results</a>
-        <a href="review.html">Review</a>
         <a href="#sources">Sources</a>
       </nav>
       <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="index.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="materials.zip" download="branch-materials.zip" title="Text, calculations, tables and source code · ZIP"><svg><use href="#down"/></svg>Download<span> materials</span></a></div>
@@ -53,6 +51,10 @@
           <div class="actions">
             <button class="primary" id="launch"><svg><use href="#play"/></svg><span>Run</span></button>
             <button id="settings"><svg><use href="#adjust"/></svg>Settings</button>
+          </div>
+          <div class="worlds">
+            <a class="text-link" href="pocket.html">Expanding core <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="text-link" href="#models">All models <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
           </div>
           <dl class="metrics">
             <div><dt>Scale <i>A</i></dt><dd id="A">—</dd></div>
@@ -97,6 +99,39 @@
       <p>The radius of each cross section scales with A. The time axis uses arsinh(τ / τ<sub>∗</sub>). Rotating the camera changes only the projection.</p>
       <div class="dialog-foot"><button id="defaults">Reset</button><button class="primary" id="done">Done</button></div>
     </dialog>
+    <section class="wrap part" id="models" aria-labelledby="models-title">
+      <p class="kicker">Overview</p>
+      <div class="model-heading">
+        <h2 id="models-title">Choose a model</h2>
+        <button type="button" class="model-all" hidden>All models by topic <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg></button>
+      </div>
+      <div class="model-cards">
+        <a class="model-card" href="pocket.html">
+          <svg class="model-mark" viewBox="0 0 70 40" aria-hidden="true"><path d="M3 5C39 5 30 35 67 35M3 35C39 35 30 5 67 5M3 20H67"/><ellipse cx="22" cy="20" rx="4" ry="10"/><ellipse cx="49" cy="20" rx="4" ry="11"/><circle cx="35" cy="20" r="2" fill="currentColor"/></svg>
+          <svg class="model-arrow" aria-hidden="true"><use href="#external"/></svg>
+          <h3>Expanding core</h3>
+          <p>Follow one bit through collapse and into the expanding core of the model.</p>
+        </a>
+        <a class="model-card" href="assembly.html">
+          <svg class="model-mark" viewBox="0 0 70 40" aria-hidden="true"><circle cx="35" cy="20" r="18"/><circle cx="35" cy="20" r="11"/><circle cx="35" cy="20" r="4"/><path d="M1 20H20L16 16M20 20L16 24M69 20H50L54 16M50 20L54 24"/></svg>
+          <svg class="model-arrow" aria-hidden="true"><use href="#external"/></svg>
+          <h3>Collapse threshold</h3>
+          <p>Set the radius and pressure to estimate the critical mass and collapse time.</p>
+        </a>
+        <a class="model-card" href="multiverse.html">
+          <svg class="model-mark" viewBox="0 0 70 40" aria-hidden="true"><path d="M7 20C17 20 16 10 28 10M7 20C17 20 16 30 28 30M28 10C41 10 39 3 52 3H62M28 10C41 10 39 17 52 17H62M28 30C41 30 39 36 52 36H62"/><g fill="currentColor"><circle cx="7" cy="20" r="2"/><circle cx="28" cy="10" r="2"/><circle cx="28" cy="30" r="2"/><circle cx="62" cy="3" r="2"/><circle cx="62" cy="17" r="2"/><circle cx="62" cy="36" r="2"/></g></svg>
+          <svg class="model-arrow" aria-hidden="true"><use href="#external"/></svg>
+          <h3>Tree of universes</h3>
+          <p>Vary the number of branches and the chance of each transition. Which lines survive?</p>
+        </a>
+        <a class="model-card" href="memory.html#observations">
+          <svg class="model-mark" viewBox="0 0 70 40" aria-hidden="true"><path d="M2 16H12L16 10L20 14L26 2L33 13L41 11L45 16H68M2 36H25L29 30L33 34L39 22L46 33L54 31L58 36H68"/><path d="M26 2V36M39 2V36" stroke-dasharray="2 4" opacity=".55"/></svg>
+          <svg class="model-arrow" aria-hidden="true"><use href="#external"/></svg>
+          <h3>3C 273 observations</h3>
+          <p>Check which delays between two bands the observing schedule can resolve.</p>
+        </a>
+      </div>
+    </section>
     <section class="wrap part" id="idea">
       <p class="kicker">Hypothesis</p>
       <h2>Cosmological inheritance of intelligence</h2>
@@ -106,28 +141,17 @@
           <p>A civilization combines biological and artificial intelligence. The strong version assumes that a unified consciousness emerges. A shared archive alone cannot establish this.</p></article>
         <article><svg id="collapse" viewBox="0 0 320 136" role="img" aria-label="A spherical system contracts at constant mass"></svg>
           <h3>02 &nbsp; Collapse</h3>
-          <p>The system concentrates matter. At fixed mass, a smaller radius increases gravitational compactness. Why a civilization would choose this strategy remains unclear.</p></article>
+          <p>A collective mind gathers matter to build a nonbiological network. When pressure support fails, the system contracts at constant mass.</p></article>
         <article><svg id="tree" viewBox="0 0 320 136" role="img" aria-label="Daughter regions with exact copies form a continuous lineage"></svg>
           <h3>03 &nbsp; A new lineage</h3>
           <p>The hypothesis proposes that an expanding region forms inside a black hole. If the archive remains accessible, descendants could recover the knowledge and repeat the process.</p></article>
       </div>
       <div class="verdict">
         <h3>Limits of the model</h3>
-        <p>The equations describe one spatially flat region contracting and expanding. At the bounce its geometric mass vanishes. Matching to a positive-mass Schwarzschild vacuum therefore requires a surface layer, even for a moving spherical timelike boundary. An origin of our universe through this process remains hypothetical.</p>
+        <p>The original equations describe one spatially flat region contracting and expanding. At the bounce its geometric mass vanishes. Matching to a positive-mass Schwarzschild vacuum therefore requires a surface layer, even for a moving spherical timelike boundary. An origin of our universe through this process remains hypothetical.</p>
         <div class="work-links">
-          <a class="text-link" href="channel.html">One bit after the bounce <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="proof.html">Limits on bit transmission <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="weak.html">A bit beyond the horizon <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="nonlinear.html">The inner horizon <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="evidence.html">Testing the hypothesis <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="tails.html">Late radiation <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="transit.html">End-to-end calculation <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="bit.html">One bit through the bounce <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="stability.html">Horizon stability <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="coupled.html">A bit in an incoming flux <svg><use href="#external"/></svg></a>
           <a class="text-link" href="notes/matching-check.md" download>Matching conditions · MD (RU) <svg><use href="#down"/></svg></a>
           <a class="text-link" href="THEORY.md" download>Full text · MD (RU) <svg><use href="#down"/></svg></a>
-          <a class="text-link" href="review.html">Originality and research plan <svg><use href="#external"/></svg></a>
         </div>
       </div>
     </section>
@@ -185,40 +209,7 @@
           <figcaption id="conclusion"></figcaption>
         </figure>
       </div>
-      <details open><summary>Can a bit be read after the bounce?</summary>
-        <p>In the free field model a central detector acquires some information after the bounce. In a classical calculation with a prescribed extension, the sign of the wave can be recovered at the surface. For a direct quantum signal with energy up to Mc² and localized mean flux, accuracy stays below 84.32% at every admissible mass. Transmission to an independent universe remains unproven.</p>
-        <a class="text-link" href="channel.html">Signal path and energy cost <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Does the bit survive at the inner horizon?</summary>
-        <p>On the segment studied, the integrated flux diverges for a nonzero outward signal under the model assumptions. A separate case with faster decay admits a weak extension. The signs of the field remain distinct beyond the boundary, but detector errors approach 50% at the assumed noise level.</p>
-        <p><a class="text-link" href="weak.html">Extension and detector <svg><use href="#external"/></svg></a></p>
-        <a class="text-link" href="nonlinear.html">Scattering map and curvature <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>What happens when the signal scatters back?</summary>
-        <p>In the chosen geometry, a nonzero outward signal generates a slowly decaying tail at the outer horizon. If the power law persists on the limiting ray, smoothness fails. Successful readout under these conditions remains unconfirmed.</p>
-        <a class="text-link" href="evidence.html">Scattering, detector and JWST data <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>What changes if the radiation tail persists indefinitely?</summary>
-        <p>Radiation density diverges for power-law decay. In this model the calculation then stops short of the detector. With fast exponential decay and the prescribed extension, the detector recovered both signs in nine trials.</p>
-        <a class="text-link" href="tails.html">Compare 27 cases <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>How does a bit travel from source to detector?</summary>
-        <p>The signal enters the collapsing sphere at its surface before trapping. Field and geometry evolve through the center and the bounce. A threshold detector in a second exterior region distinguishes both signs for ten finite fluxes and a zero-flux control. The extension into that region is an assumption.</p>
-        <a class="text-link" href="transit.html">Follow the signal <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Can even one bit get through?</summary>
-        <p>On a fixed background with the chosen extension into a second exterior region, an ideal classical detector distinguishes the sign of the field. Quantum accuracy and the existence of an extension require separate tests.</p>
-        <a class="text-link" href="bit.html">Compare two signals <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Does the signal change the geometry?</summary>
-        <p>In the averaged model an amplitude of 10⁻⁶ reduces the inner horizon radius by 2.11 × 10⁻⁹ R<sub>b</sub>. The shift is the same for both signs. For a power-law external flux the density diverges at the horizon. Bit transmission in this case remains uncertain.</p>
-        <a class="text-link" href="stability.html">Adjust flux and amplitude <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Does the bit survive an incoming flux?</summary>
-        <p>In a coupled calculation of field, matter and geometry, a single readout time after the bounce worked for all 66 nonzero fluxes in the main series. Earlier measurements could have returned the wrong sign in three trials due to detector error.</p>
-        <a class="text-link" href="coupled.html">Test the readout time <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>How were the calculations checked?</summary>
+      <details open><summary>How were the calculations checked?</summary>
         <p>Runge–Kutta integration of the bounce equations for w = 0, 1/3 and 1 differs from the exact solution by less than 4.5 × 10⁻¹² at a step of 0.0025. Doubling the quadrature resolution checked the age estimate.</p>
         <p>For 1,024 bits with p = 0.1% and μ = 2, the probability that at least one lineage survives with exact copies through generation six is 6.31%. In 200,000 simulations it was 6.27%. This checks the probability model. It provides no evidence for the transfer of consciousness.</p>
       </details>

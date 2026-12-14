@@ -1,0 +1,15 @@
+quantity,lower,upper
+bit0_launch,0.0001270,0.0001290
+bit0_entry,2.1653191,2.1733855
+bit0_momentum,0.6428089,0.6457065
+bit0_distance_before,0.9930640,0.9986667
+bit0_distance_after,1.0009630,1.0066281
+bit0_arrival,1.6513359,1.7082443
+bit0_proper,3.4306121,3.6851630
+bit1_launch,0.0002130,0.0002150
+bit1_entry,2.1421986,2.1553631
+bit1_momentum,0.6359452,0.6403521
+bit1_distance_before,0.9910228,0.9993148
+bit1_distance_after,1.0013649,1.0097661
+bit1_arrival,1.7206691,1.8034234
+bit1_proper,3.7427372,4.1529262

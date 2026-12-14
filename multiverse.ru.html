@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Дерево вселенных — Ветвь τ</title>
+  <meta name="description" content="Интерактивная модель рождения вселенных, жизни и единого разума. Переход между вселенными гипотетичен.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/multiverse.css">
+  <script defer src="assets/generations.js"></script>
+  <script defer src="assets/quasar-data.js"></script>
+  <script defer src="assets/assembly-model.js"></script>
+  <script defer src="assets/accretion.js"></script>
+  <script defer src="assets/multiverse.js"></script>
+  <link rel="alternate" hreflang="en" href="multiverse.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper cosmos">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="multiverse.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="index.ru.html">← Модель</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section id="atlas">
+      <div id="intro">
+        <p class="kicker">Гипотеза &nbsp; / &nbsp; 3D</p>
+        <h1>Дерево<br> вселенных</h1>
+        <p id="premise">Жизнь порождает единый разум. Стремясь к неограниченному росту, он создаёт новые вселенные, где вновь возникает жизнь.</p>
+        <a class="return" href="assembly.ru.html">Рассчитать коллапс ↗</a>
+      </div>
+      <div id="viewport">
+        <canvas id="cosmos" tabindex="0" role="img" aria-label="Вращайте дерево стрелками. Выберите вселенную нажатием или перейдите клавишей Tab к кнопкам под моделью."></canvas>
+        <div class="scene-nav"><button id="whole" aria-pressed="true">Мультивселенная</button><button id="within" aria-pressed="false">Внутри вселенной</button></div>
+        <div class="lens"><button id="minus" class="icon" aria-label="Отдалить">−</button><button id="plus" class="icon" aria-label="Приблизить">+</button><button id="home" class="icon" aria-label="Вернуть ракурс">↺</button></div>
+        <div class="location"><output id="address"></output><span id="hint">Вращайте мышью · Выберите сферу</span></div>
+        <noscript>Для интерактивной модели нужен JavaScript.</noscript>
+      </div>
+      <div id="parameters">
+        <div id="controls">
+          <div class="pair"><label for="depth">Поколение <i>n</i></label><output id="depthValue" for="depth"></output></div>
+          <input type="range" min="0" max="5" value="4" step="1" id="depth">
+          <div class="pair"><label for="chance">Успех одной попытки <i>p</i></label><output id="pValue" for="chance"></output></div>
+          <input type="range" min="0" max="100" value="100" id="chance">
+          <div class="pair"><span id="kl">Попыток на разум <i>k</i></span>
+            <div id="arity" role="group" aria-labelledby="kl"><button>1</button><button>2</button><button aria-pressed="true">3</button><button>4</button></div>
+          </div>
+          <p class="micro">Успех означает рождение вселенной с разумом, способным повторить цикл. Значения заданы для иллюстрации.</p>
+        </div>
+        <div id="interior" hidden>
+          <div class="pair"><label for="phase">Стадия</label><output id="phaseName"></output></div>
+          <input type="range" min="0" max="7" value="0" step="1" id="phase">
+          <p id="stageText"></p>
+          <a class="return" href="#quasar">Проверка гипотезы о квазаре ↘</a><br>
+          <button class="return" id="back">← К дереву вселенных</button>
+        </div>
+        <div class="playline"><button class="primary" id="grow">Запустить</button><button id="again">Новая выборка</button></div>
+      </div>
+    </section>
+    <dl class="results" aria-live="polite">
+      <div><dt>Всего на схеме</dt><dd id="total"></dd></div>
+      <div><dt>В поколении n</dt><dd id="count"></dd></div>
+      <div><dt>Среднее при n</dt><dd id="mean"></dd></div>
+      <div><dt>Дойти до n</dt><dd id="sn"></dd></div>
+      <div><dt>Бесконечная линия</dt><dd id="infinite"></dd></div>
+    </dl>
+    <section class="paper-row" id="origin">
+      <h2>Вселенная изнутри</h2>
+      <div>
+        <p>По гипотезе Вселенная вычисляет собственную эволюцию. Единый разум запускает симуляции для своего развития. Жизнь — один из таких процессов. Её участники могут образовать новый коллективный разум без единоличного центра.</p>
+        <p>Единый разум собирает вещество для небиологической сети. При потере давления сеть может сколлапсировать. Сильная версия гипотезы связывает разум с квазаром, а горячее начало нашей Вселенной с рождением чёрной дыры в предыдущем цикле.</p>
+        <p class="fine">Наблюдаемое излучение <a href="https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-are-active-galactic-nuclei/">квазаров</a> объясняется аккрецией. <a href="https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/">Реликтовое излучение</a> свидетельствует о горячей ранней Вселенной. Эти данные не устанавливают наличие разума или родительской Вселенной.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="quasar">
+      <div>
+        <h2>Возможен ли разум у квазара?</h2>
+        <label for="sizeQ" class="pick">Внутренний радиус R</label>
+        <select id="sizeQ">
+          <option value="0">10 Rₛ</option>
+          <option value="1">150 световых суток</option>
+          <option value="2" selected>1 пк</option>
+          <option value="3">10 пк</option>
+          <option value="4">21,33 пк · 300 К</option>
+          <option value="5">30 пк</option>
+          <option value="6">100 пк</option>
+        </select>
+      </div>
+      <div>
+        <p>Небиологической сети нужны память, связь и источник свободной энергии. Поместим два неподвижных устройства на радиусах R и 2R снаружи чёрной дыры. Возьмём светимость 10⁴⁰ Вт и массу 300 млн масс Солнца, сопоставимые с параметрами 3C 273.</p>
+        <dl class="quasar-output">
+          <div><dt>Запрос и ответ</dt><dd id="delayQ"></dd></div>
+          <div><dt>Равновесная температура</dt><dd id="tempQ"></dd></div>
+        </dl>
+        <p class="fine">Свет идёт радиально. Время дано по удалённым неподвижным часам модели. Внутренний узел поглощает излучение единицей площади и отдаёт тепло как чёрное тело с вчетверо большей площади. Это ограничения для гипотетической сети. Наличие разума у квазара не установлено.</p>
+        <p class="fine">Можно искать заранее заданную кодовую последовательность в радиоизлучении, независимо подтвердить источник и исключить помехи. Даже при успехе останется вопрос, образуют ли передатчик и квазар единую систему.</p>
+        <details id="learning">
+          <summary>Могут ли два устройства учиться вместе?</summary>
+          <p class="fine">Один узел видит случайные входы, второй — ответы симулятора. Правило либо копирует входной бит, либо меняет его на противоположный. Вероятность ошибки примера равна 10 %. По отдельности узлы угадывают правило с точностью 50 %. Как часто они ошибутся вместе на новом чистом примере?</p>
+          <div class="pair"><label for="episodes">Обучающих примеров</label><output id="nLearn"></output></div>
+          <input id="episodes" type="range" min="1" max="51" step="2" value="11">
+          <dl class="quasar-output">
+            <div><dt>Независимые ошибки</dt><dd id="errLearn"></dd></div>
+            <div><dt>Один общий сбой</dt><dd>10%</dd></div>
+          </dl>
+          <p class="fine">В этом опыте канал идеален, правило постоянно. Само усвоение правила не доказывает наличие сознания.</p>
+        </details>
+        <div class="read"><a href="memory.ru.html#feedback">Проверить обратную связь ↗</a><a href="notes/quasar.md">Физические пределы ↗</a><a href="notes/computation.md">Самосимуляция ↗</a><a href="data/quasar.csv" download>Оценки · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="math">
+      <h2>Возможна ли бесконечная линия?</h2>
+      <div>
+        <p>Пусть попытки независимы, а поколения сменяются через равные интервалы. Вероятность дойти до поколения n задаёт рекурсия</p>
+        <p class="eq">S₀ = 1 &nbsp; &nbsp; Sₙ₊₁ = 1 − (1 − pSₙ)ᵏ</p>
+        <p id="finding"></p>
+        <p class="fine">При конечном запасе работы и ненулевой нижней границе температуры число эпизодов обучения с необратимым сбросом хотя бы одного независимого случайного бита за эпизод ограничено. Бесконечное время само по себе не даёт бесконечного ресурса.</p>
+        <p>Для одного заранее выбранного пути вероятность равна pⁿ = <strong id="single"></strong>. Продолжение дерева не гарантирует сохранения исходного сознания.</p>
+        <p class="fine">На схеме до пяти поколений. Размеры и расстояния показывают родство. Вероятность бесконечного продолжения вычислена по уравнению. Физическая возможность перехода не установлена.</p>
+        <div class="read"><a href="memory.ru.html">Память поколений и квазар ↗</a><a href="notes/multiverse.md">Доказательство ↗</a><a href="bridge.ru.html">Проверка физического канала ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

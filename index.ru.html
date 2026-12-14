@@ -32,12 +32,10 @@
     <div class="wrap header-in">
       <a class="brand" href="#model"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
       <nav id="nav" aria-label="Разделы">
-        <a href="#model" aria-current="location">Модель</a>
+        <a href="#model" aria-current="location">Отскок</a>
+        <a href="#models">Обзор</a>
         <a href="#idea">Гипотеза</a>
         <a href="#lab">Расчёты</a>
-        <a href="evidence.ru.html">Проверка</a>
-        <a href="channel.ru.html">Итоги</a>
-        <a href="review.ru.html">Обзор</a>
         <a href="#sources">Источники</a>
       </nav>
       <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="index.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="materials.zip" download="Ветвь-материалы.zip" title="Текст, расчёты, таблицы и исходный код · ZIP"><svg><use href="#down"/></svg>Скачать<span> материалы</span></a></div>
@@ -53,6 +51,10 @@
           <div class="actions">
             <button class="primary" id="launch"><svg><use href="#play"/></svg><span>Запустить</span></button>
             <button id="settings"><svg><use href="#adjust"/></svg>Параметры</button>
+          </div>
+          <div class="worlds">
+            <a class="text-link" href="pocket.ru.html">Расширяющееся ядро <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="text-link" href="#models">Все модели <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
           </div>
           <dl class="metrics">
             <div><dt>Масштаб <i>A</i></dt><dd id="A">—</dd></div>
@@ -97,6 +99,39 @@
       <p>Радиус сечения пропорционален масштабу A. Время вдоль оси сжато по закону arsinh(τ / τ<sub>∗</sub>). Движение камеры меняет только проекцию.</p>
       <div class="dialog-foot"><button id="defaults">Сбросить</button><button class="primary" id="done">Готово</button></div>
     </dialog>
+    <section class="wrap part" id="models" aria-labelledby="models-title">
+      <p class="kicker">Обзор</p>
+      <div class="model-heading">
+        <h2 id="models-title">Выберите модель</h2>
+        <button type="button" class="model-all" hidden>Все модели по темам <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg></button>
+      </div>
+      <div class="model-cards">
+        <a class="model-card" href="pocket.ru.html">
+          <svg class="model-mark" viewBox="0 0 70 40" aria-hidden="true"><path d="M3 5C39 5 30 35 67 35M3 35C39 35 30 5 67 5M3 20H67"/><ellipse cx="22" cy="20" rx="4" ry="10"/><ellipse cx="49" cy="20" rx="4" ry="11"/><circle cx="35" cy="20" r="2" fill="currentColor"/></svg>
+          <svg class="model-arrow" aria-hidden="true"><use href="#external"/></svg>
+          <h3>Расширяющееся ядро</h3>
+          <p>Проследите путь одного бита от коллапса до расширения ядра в модели.</p>
+        </a>
+        <a class="model-card" href="assembly.ru.html">
+          <svg class="model-mark" viewBox="0 0 70 40" aria-hidden="true"><circle cx="35" cy="20" r="18"/><circle cx="35" cy="20" r="11"/><circle cx="35" cy="20" r="4"/><path d="M1 20H20L16 16M20 20L16 24M69 20H50L54 16M50 20L54 24"/></svg>
+          <svg class="model-arrow" aria-hidden="true"><use href="#external"/></svg>
+          <h3>Порог коллапса</h3>
+          <p>Задайте радиус и давление. Рассчитайте критическую массу и время коллапса.</p>
+        </a>
+        <a class="model-card" href="multiverse.ru.html">
+          <svg class="model-mark" viewBox="0 0 70 40" aria-hidden="true"><path d="M7 20C17 20 16 10 28 10M7 20C17 20 16 30 28 30M28 10C41 10 39 3 52 3H62M28 10C41 10 39 17 52 17H62M28 30C41 30 39 36 52 36H62"/><g fill="currentColor"><circle cx="7" cy="20" r="2"/><circle cx="28" cy="10" r="2"/><circle cx="28" cy="30" r="2"/><circle cx="62" cy="3" r="2"/><circle cx="62" cy="17" r="2"/><circle cx="62" cy="36" r="2"/></g></svg>
+          <svg class="model-arrow" aria-hidden="true"><use href="#external"/></svg>
+          <h3>Дерево вселенных</h3>
+          <p>Измените число ветвей и вероятность перехода. Сколько линий сохранится?</p>
+        </a>
+        <a class="model-card" href="memory.ru.html#observations">
+          <svg class="model-mark" viewBox="0 0 70 40" aria-hidden="true"><path d="M2 16H12L16 10L20 14L26 2L33 13L41 11L45 16H68M2 36H25L29 30L33 34L39 22L46 33L54 31L58 36H68"/><path d="M26 2V36M39 2V36" stroke-dasharray="2 4" opacity=".55"/></svg>
+          <svg class="model-arrow" aria-hidden="true"><use href="#external"/></svg>
+          <h3>Наблюдения 3C 273</h3>
+          <p>Проверьте, какие задержки между двумя полосами света можно различить по расписанию наблюдений.</p>
+        </a>
+      </div>
+    </section>
     <section class="wrap part" id="idea">
       <p class="kicker">Гипотеза</p>
       <h2>Космологическое наследование разума</h2>
@@ -106,28 +141,17 @@
           <p>Цивилизация объединяет биологический и созданный ею разум. В сильной версии возникает единое сознание. Общий архив сам по себе этого не гарантирует.</p></article>
         <article><svg id="collapse" viewBox="0 0 320 136" role="img" aria-label="Сферическая система сжимается при постоянной массе"></svg>
           <h3>02 &nbsp; Коллапс</h3>
-          <p>Система концентрирует вещество. При постоянной массе уменьшение радиуса повышает гравитационную компактность. Причины выбора такой стратегии пока неизвестны.</p></article>
+          <p>Единый разум собирает вещество и строит из него небиологическую сеть. Когда давление перестаёт удерживать систему, она сжимается при постоянной массе.</p></article>
         <article><svg id="tree" viewBox="0 0 320 136" role="img" aria-label="Дочерние области с точными копиями образуют непрерывную линию"></svg>
           <h3>03 &nbsp; Новая линия</h3>
           <p>По гипотезе внутри чёрной дыры возникает расширяющаяся область. Если архив доступен, потомки могут восстановить знания и повторить переход.</p></article>
       </div>
       <div class="verdict">
         <h3>Где проходит граница модели</h3>
-        <p>Уравнения описывают сжатие и расширение одной пространственно плоской области. В момент отскока её геометрическая масса равна нулю. Поэтому сшивка с вакуумом Шварцшильда положительной массы без поверхностного слоя невозможна даже на движущейся сферической времениподобной границе. Происхождение нашей Вселенной по этому сценарию остаётся гипотезой.</p>
+        <p>В исходной модели уравнения описывают сжатие и расширение одной пространственно плоской области. В момент отскока её геометрическая масса равна нулю. Поэтому сшивка с вакуумом Шварцшильда положительной массы без поверхностного слоя невозможна даже на движущейся сферической времениподобной границе. Происхождение нашей Вселенной по этому сценарию остаётся гипотезой.</p>
         <div class="work-links">
-          <a class="text-link" href="channel.ru.html">Один бит после отскока <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="proof.ru.html">Предел передачи бита <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="weak.ru.html">Бит за горизонтом <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="nonlinear.ru.html">Внутренний горизонт <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="evidence.ru.html">Проверка гипотезы <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="tails.ru.html">Позднее излучение <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="transit.ru.html">Сквозной расчёт <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="bit.ru.html">Один бит через отскок <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="stability.ru.html">Устойчивость горизонта <svg><use href="#external"/></svg></a>
-          <a class="text-link" href="coupled.ru.html">Бит во встречном потоке <svg><use href="#external"/></svg></a>
           <a class="text-link" href="notes/matching-check.md" download>Проверка сшивки · MD <svg><use href="#down"/></svg></a>
           <a class="text-link" href="THEORY.md" download>Полный текст · MD <svg><use href="#down"/></svg></a>
-          <a class="text-link" href="review.ru.html">Новизна и план проверки <svg><use href="#external"/></svg></a>
         </div>
       </div>
     </section>
@@ -185,40 +209,7 @@
           <figcaption id="conclusion"></figcaption>
         </figure>
       </div>
-      <details open><summary>Можно ли прочитать бит после отскока?</summary>
-        <p>В модели свободного поля один датчик в центре получает часть информации после отскока. В классическом расчёте знак волны восстановлен на поверхности при заданном продолжении. Для прямого квантового сигнала при энергии до Mc² и локализованном среднем потоке точность ниже 84,32 % при любой допустимой массе. Передача в самостоятельную вселенную не установлена.</p>
-        <a class="text-link" href="channel.ru.html">Путь сигнала и цена записи <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Выживает ли бит у внутреннего горизонта?</summary>
-        <p>На исследованном участке при ненулевой наружной записи и условиях модели расходится накопленный поток. Только в отдельном опыте с ускоренным затуханием построено слабое продолжение. За границей знаки поля различаются, но при заданном шуме ошибка прибора близка к 50 %.</p>
-        <p><a class="text-link" href="weak.ru.html">Продолжение и приёмник <svg><use href="#external"/></svg></a></p>
-        <a class="text-link" href="nonlinear.ru.html">Карта рассеяния и кривизна <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Что происходит при обратном рассеянии сигнала?</summary>
-        <p>При ненулевом наружном сигнале в выбранной геометрии у внешнего горизонта возникает медленно затухающий хвост. При сохранении степенного спада на предельном луче нарушается гладкость продолжения. Успешное чтение бита в этом случае не подтверждено.</p>
-        <a class="text-link" href="evidence.ru.html">Рассеяние, приёмник и данные JWST <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Что меняет бесконечный хвост излучения?</summary>
-        <p>Для степенного затухания плотность излучения расходится. Продолжить расчёт до приёмника в этой модели нельзя. При быстром экспоненциальном затухании оба знака прочитаны в девяти опытах с выбранным продолжением геометрии.</p>
-        <a class="text-link" href="tails.ru.html">Сравнить 27 режимов <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Как проходит бит от записи до приёма?</summary>
-        <p>Запись вносится на поверхности сжимающегося шара до её захвата. Через центр и отскок вычисляются поле и геометрия. Пороговый детектор во второй внешней области различает оба знака при десяти конечных потоках и в опыте без потока. Продолжение во вторую область принято как условие.</p>
-        <a class="text-link" href="transit.ru.html">Проследить сигнал <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Можно ли передать хотя бы один бит?</summary>
-        <p>На фиксированном фоне при выбранном продолжении во вторую внешнюю область идеальный классический детектор различает знак поля. Квантовая точность и само существование продолжения требуют отдельных проверок.</p>
-        <a class="text-link" href="bit.ru.html">Сравнить два сигнала <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Меняет ли сигнал геометрию?</summary>
-        <p>В усреднённой модели при амплитуде 10⁻⁶ радиус внутреннего горизонта уменьшается на 2,11 × 10⁻⁹ R<sub>b</sub>. Сдвиг одинаков для двух знаков. При степенном затухании внешнего потока плотность у горизонта расходится. Для такого случая передача бита остаётся под вопросом.</p>
-        <a class="text-link" href="stability.ru.html">Изменить поток и амплитуду <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Выживает ли бит во встречном потоке?</summary>
-        <p>В совместном расчёте поля, вещества и геометрии после отскока один и тот же момент чтения подошёл для всех 66 ненулевых потоков основной серии. При более раннем измерении в трёх опытах знак мог измениться из-за ошибки прибора.</p>
-        <a class="text-link" href="coupled.ru.html">Проверить время чтения <svg><use href="#external"/></svg></a>
-      </details>
-      <details><summary>Как проверены вычисления</summary>
+      <details open><summary>Как проверены вычисления</summary>
         <p>Численное интегрирование системы отскока методом Рунге — Кутты при w = 0, 1/3 и 1 даёт максимальное отклонение от точного решения менее 4,5 × 10⁻¹² при шаге 0,0025. Возраст проверен удвоением сетки интегрирования.</p>
         <p>Для 1 024 бит при p = 0,1 % и μ = 2 вероятность сохранить хотя бы одну линию точных копий до шестого поколения равна 6,31 %. В 200 000 симуляций получено 6,27 %. Это проверка условной вероятностной модели. Свидетельств переноса сознания она не даёт.</p>
       </details>

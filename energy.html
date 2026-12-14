@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A record through the bounce — Branch τ</title>
+  <meta name="description" content="A pulse writes one classical bit into the geometry of a contracting sphere. An ideal receiver can read it during expansion. The calculation assumes selective absorption and no further radiation.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <script defer src="assets/energy-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/energy.js"></script>
+  <link rel="alternate" hreflang="ru" href="energy.ru.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="energy.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="index.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Research results &nbsp; / &nbsp; 0.17</p>
+      <h1>A record through the bounce</h1>
+      <p class="lead">A pulse writes one classical bit into the geometry of a contracting sphere. An ideal receiver can read it during expansion. The calculation assumes selective absorption and no further radiation.</p>
+      <div class="jump"><a href="#path">Record</a><a href="#meter">Readout</a><a href="#matter">Energy</a><a href="#field">Stability</a><a href="#limits">Previous model</a><a href="#conclusions">Scope</a></div>
+    </section>
+    <noscript>Charts require JavaScript. <a href="notes/energy-window.md">Derivation (RU)</a></noscript>
+    <section class="paper-row" id="path">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Collapse</p>
+        <h2>What survives the bounce?</h2>
+        <div class="field"><label for="layer">Comoving radius a</label><output id="where" for="layer"></output></div>
+        <input type="range" id="layer" min="0" max="216" value="128">
+        <div class="ticks"><span>0.019</span><span>0.046</span></div>
+        <div class="measure"><span>Bit 0 &nbsp; · &nbsp; 10¹⁵ d</span><output id="record0" for="layer"></output></div>
+        <div class="measure secondary"><span>Bit 1 &nbsp; · &nbsp; 10¹⁵ d</span><output id="record1" for="layer"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Change in radial gradient &nbsp; · &nbsp; 10¹⁵ d</span><span class="key"><i class="mint"></i>0<i class="violet"></i>1</span></div>
+          <canvas id="record" role="img" aria-label="Two equal-energy inputs give different readings between the two absorbing layers."></canvas>
+          <figcaption>Light travels from right to left. Each radiation type is absorbed in a different layer before the bounce. Shading marks the receiver. After the pulse, the change d in the radial derivative of the areal radius stays constant on each layer.</figcaption>
+        </figure>
+        <p class="fine">The same station emits either pulse. Both change the exterior mass parameter by 10⁻¹⁶. The calculation includes the gravity of the radiation and the momentum transferred to matter.</p>
+        <div class="work-links"><a href="notes/dec-station.md">Station (RU)</a><a href="notes/dec-arrival.md">Arrival time (RU)</a><a href="data/dec-profile.csv" download>Profiles · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="meter">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Expansion</p>
+        <h2>One threshold for both messages</h2>
+        <div class="field"><label for="mixture">Opposite component</label><output for="mixture" id="noise"></output></div>
+        <input type="range" id="mixture" min="0" max="50" value="20">
+        <div class="ticks"><span>0%</span><span>50%</span></div>
+        <div class="field"><label for="uncertainty">Maximum error ±</label><output id="precision" for="uncertainty"></output></div>
+        <input type="range" id="uncertainty" min="0" max="20" value="10">
+        <div class="ticks"><span>0</span><span>2</span></div>
+        <div class="measure"><span>Threshold &nbsp; · &nbsp; 3</span><output id="result" for="mixture uncertainty"></output></div>
+      </div>
+      <div class="scope">
+        <dl class="numbers">
+          <div><dt>Lower bound for 0</dt><dd id="lower"></dd></div>
+          <div><dt>Upper bound for 1</dt><dd id="upper"></dd></div>
+          <div><dt>Equal mixture</dt><dd>TV = 0</dd></div>
+        </dl>
+        <figure>
+          <div class="fig-head"><span>Reading Y &nbsp; · &nbsp; 10¹⁵ d plus error</span><span class="key">Shading includes error</span></div>
+          <canvas id="threshold" role="img" aria-label="At 20% admixture and unit error the two bands are separated by the threshold at 3."></canvas>
+          <figcaption>Above 3 the receiver reports 0, otherwise 1. The bounds include calibration error on the same layer. If a bound touches the threshold, the guarantee is lost. At a 50% mixture the inputs coincide.</figcaption>
+        </figure>
+        <p class="fine">The guarantee holds throughout 0.034 ≤ a ≤ 0.036 and 2.31 ≤ η ≤ 2.35. No new light signal can travel between the surface and receiver at this stage of the assumed expansion. Earlier signals could still arrive. For a comoving width of 2 × 10⁻⁹, errors of up to 3.5 × 10⁻¹⁶ of the proper length in each distance measurement are sufficient with the stated calibration.</p>
+        <div class="work-links"><a href="notes/energy-window.md">Proof (RU)</a><a href="notes/dec-receiver.md">Finite receiver (RU)</a><a href="data/dec-bounds.csv" download>Bounds · CSV ↓</a><a href="data/dec-pulse.csv" download>12 runs · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="matter">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Energy conditions</p>
+        <h2>Density and pressure</h2>
+        <div class="field"><label for="epoch">Conformal time η</label><output for="epoch" id="eta"></output></div>
+        <input id="epoch" type="range" min="0" max="360" value="120">
+        <div class="ticks"><span>Collapse</span><span>Expansion</span></div>
+        <div class="measure"><span>Scale factor A</span><output id="radius" for="epoch"></output></div>
+        <div class="measure"><span>ρ + p</span><output id="weak" for="epoch"></output></div>
+        <div class="measure"><span>ρ + 3p</span><output id="strong" for="epoch"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Homogeneous background</span><span class="key"><i class="mint"></i>ρ + p<i class="pink"></i>ρ + 3p</span></div>
+          <canvas id="stress" role="img" aria-label="At the bounce, density plus pressure is positive while density plus three times pressure is negative."></canvas>
+          <figcaption>The bounce occurs at η = 0. The blue strip marks the readout interval. Negative pressure violates the strong energy condition near the bounce. The dominant energy condition holds, including during absorption.</figcaption>
+        </figure>
+        <p class="fine">The graph shows the unperturbed solution. Separate bounds cover the pulse and the subsequent motion of the layers. The density unit is c⁴ / (8πG R₀²).</p>
+        <div class="work-links"><a href="notes/dec-future.md">Layer evolution (RU)</a><a href="data/dec-background.csv" download>Background · CSV ↓</a><a href="data/dec-events.csv" download>Events · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="field">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Matter model</p>
+        <h2>Which source could produce this bounce?</h2>
+        <div class="field"><label for="phase">Conformal time η</label><output for="phase" id="clock"></output></div>
+        <input id="phase" type="range" min="0" max="240" value="120">
+        <div class="ticks"><span>−1.282</span><span>1.282</span></div>
+        <div class="measure"><span>Fluid &nbsp; · &nbsp; cₛ²</span><output id="sound" for="phase" style="color:var(--pink)"></output></div>
+        <div class="measure"><span>Field potential U(φ)</span><output id="potential" for="phase"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Squared sound speed &nbsp; · &nbsp; c = 1</span><span class="key"><i class="mint"></i>Field<i class="pink"></i>Fluid</span></div>
+          <canvas id="speeds" role="img" aria-label="The ideal barotropic fluid has negative squared sound speed. The canonical scalar has unit propagation speed."></canvas>
+          <figcaption>Both sources reproduce the same interior background. A barotropic fluid develops a short-wavelength instability. A canonical scalar field propagates at light speed, but its value changes along the surface.</figcaption>
+        </figure>
+        <p class="fine">Before emission the chosen static exterior forces that field to be constant along the surface if the other sources obey the null energy condition. A continuous match fails.</p>
+        <div class="work-links"><a href="notes/barotropic.md">Fluid and elasticity (RU)</a><a href="notes/scalar-dec.md">Field matching (RU)</a><a href="data/dec-field.csv" download>Field · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="limits">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Previous model</p>
+        <h2>Why change the pressure law?</h2>
+        <div class="field"><label for="sample">Initial curvature h</label><output for="sample" id="curvature"></output></div>
+        <input id="sample" type="range" min="0" max="12" value="10">
+        <div class="ticks"><span>0</span><span>0.9</span></div>
+        <div class="measure"><span>D − 2χₛ</span><output for="sample" id="delta"></output></div>
+        <p class="fine">Select one of 13 computed points. A window requires a negative difference.</p>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Time difference</span><span class="key"><i class="violet"></i>Window<i class="mint"></i>Null energy condition</span></div>
+          <canvas id="windowPlot" role="img" aria-label="The window closes before the null energy condition can be met."></canvas>
+          <figcaption>D is the remaining conformal time after the surface crosses the inner root on expansion. Light needs 2χₛ for a round trip to the centre. For the parameters shown the window closes at h ≈ 0.5771. The null energy condition requires h ≥ 0.796576…</figcaption>
+        </figure>
+        <p class="fine">For the entire earlier family V = κ/A − C/A⁴ + λA² with three simple roots, the null energy condition implies D − 2χₛ &gt; 0.03899263 on the branch crossing the inner root. This excludes the proposed timing criterion in that family.</p>
+        <div class="work-links"><a href="notes/nec-window.md">Fixed parameters (RU)</a><a href="notes/universal-nec.md">General bound (RU)</a><a href="data/universal-nec.csv" download>37 cells · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="conclusions">
+      <div><p class="kicker">06 &nbsp; / &nbsp; Scope</p><h2>What remains open?</h2></div>
+      <div>
+        <p>One bit is recoverable before the limiting ingoing ray in this effective model. A physical detector with absolute error below 10⁻¹⁵, transmission through a Cauchy horizon and the formation of an independent universe remain unproven.</p>
+        <p>The next test needs a dynamical exterior, a physical interaction between matter and radiation, and a new calculation with a late incoming flux.</p>
+        <div class="work-links"><a href="analysis/certify_dec.py">Rational bounds</a><a href="analysis/dec.py">Solver · Python</a><a href="tests/check_dec.py">Checks</a><a href="sky.html">Next stage</a><a href="pulse.html">Previous stage</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Collapse of a collective mind — Branch τ</title>
+  <meta name="description" content="An accretion budget and a relativistic collapse calculation. The proposed passage beyond the singularity is a separate hypothesis.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/assembly.css">
+  <script defer src="assets/assembly-model.js"></script>
+  <script defer src="assets/accretion.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/assembly.js"></script>
+  <link rel="alternate" hreflang="ru" href="assembly.ru.html">
+  <script src="assets/language.js" defer></script>
+</head>
+<body class="paper signal evidence nonlinear proof formation">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="assembly.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="multiverse.html">← Tree</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section id="sim">
+      <div class="assembly-title">
+        <p class="kicker">Mass and gravity &nbsp; / &nbsp; 3D</p>
+        <h1>Collapse of a collective mind</h1>
+        <p class="intro">A collective mind gathers matter and builds a nonbiological network. What happens if it can no longer support its own weight?</p>
+      </div>
+      <div id="stageView">
+        <canvas id="accretion" tabindex="0" aria-label="Rotate by dragging or with arrow keys. A sphere absorbs material, contracts and crosses the horizon."></canvas>
+        <div id="key"><span>Matter</span><span>Event horizon</span></div>
+        <div class="clockbox"><strong id="timeValue"></strong><span id="timeUnits"></span></div>
+        <div class="lens"><button id="smaller" class="icon" aria-label="Zoom out">−</button><button id="larger" class="icon" aria-label="Zoom in">+</button><button id="resetView" class="icon" aria-label="Reset">↺</button></div>
+      </div>
+      <div class="assembly-controls">
+        <p class="kicker" id="phaseName"></p>
+        <p id="story"></p>
+        <div class="readouts"><div><span>Mass · M☉</span><output id="mass"></output></div><div><span>Radius · AU</span><output id="r"></output></div><div><span>2GM / (rc²)</span><output id="compact"></output></div></div>
+        <div class="playline"><button class="primary" id="play">Play</button><a class="button" href="#parameters">Parameters ↓</a></div>
+      </div>
+      <div class="assembly-slider">
+        <input aria-label="Evolution phase" type="range" id="epoch" min="0" max="100" value="33" step="0.1">
+        <div id="phases"><button data-f="0">Growth</button><button data-f="40">Critical mass</button><button data-f="66">Horizon at centre</button><button data-f="82">Surface</button><button data-f="100">Singularity</button></div>
+        <div class="caption"><span>Cutaway with automatic zoom. The time scale changes between phases.</span><button id="void">Hypothesis · Into the void ↗</button></div>
+      </div>
+    </section>
+    <section class="paper-row" id="parameters">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Mass budget</p>
+        <h2>Critical mass</h2>
+        <div class="field"><label for="R">Initial radius R</label><output id="Rval"></output></div>
+        <input type="range" id="R" min="50" max="500" value="100" step="5">
+        <div class="field"><label for="w">Pressure limit p / ρc²</label><output id="wval"></output></div>
+        <input type="range" id="w" min="5" max="100" value="16">
+        <div class="field"><label for="lambda">Eddington ratio</label><output id="lval"></output></div>
+        <input type="range" id="lambda" min="1" max="1000" value="300">
+        <label for="power" class="pick">Energy model</label>
+        <select id="power"><option value="constant">Fixed efficiency</option><option value="fall">Infall only</option></select>
+        <div class="field"><label for="eta">Radiated fraction η</label><output id="eval"></output></div>
+        <input type="range" min="1" max="30" value="10" id="eta">
+        <button id="defaults">Reset</button>
+      </div>
+      <div class="scope">
+        <dl class="numbers"><div><dt>Threshold · M☉</dt><dd id="critical"></dd></div><div><dt>Schwarzschild radius</dt><dd id="rs"></dd></div><div><dt>Assembly time</dt><dd id="duration"></dd></div></dl>
+        <figure>
+          <div class="fig-head"><span>Growth · M / M<sub>∗</sub></span><span class="key"><i class="mint"></i>Retained<i class="violet"></i>Radiated</span></div>
+          <canvas id="growthChart" role="img" aria-label="Mass growth and energy radiated in mass units."></canvas>
+          <figcaption id="budget"></figcaption>
+        </figure>
+        <p class="fine" id="heating"></p>
+        <p class="fine" id="caveat"></p>
+        <p class="fine" id="restMass"></p>
+        <div class="work-links"><a href="notes/assembly-energy.md">Energy balance (RU)</a><a href="data/assembly.csv" download>108 scenarios · CSV ↓</a><a href="#sim">View model ↑</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="horizon">
+      <div>
+        <p class="kicker">02 &nbsp; / &nbsp; Dust collapse</p>
+        <h2>When does contact end?</h2>
+        <p class="fine">The times refer to clocks falling with the matter, starting when pressure support is switched off.</p>
+      </div>
+      <div class="scope">
+        <dl class="durations">
+          <div><dt>Surface query with a reply escaping to infinity before</dt><dd id="roundtrip"></dd></div>
+          <div><dt>Horizon starts at the centre</dt><dd id="birth"></dd></div>
+          <div><dt>Surface crosses the horizon</dt><dd id="cross"></dd></div>
+          <div><dt>Last inward signal must leave before</dt><dd id="deadline"></dd></div>
+          <div><dt>Singular limit</dt><dd id="end"></dd></div>
+        </dl>
+        <p id="interval"></p>
+        <p class="fine">The pressure cap is an assumption. The switch to pressureless matter must be programmed in advance. Light can still travel inward after the surface crosses the horizon. A reply cannot reach the exterior.</p>
+        <div class="field processing"><label for="latency">Processing time after reception</label><output id="latencyVal"></output></div>
+        <input type="range" id="latency" min="0" max="600" value="60">
+        <p id="windowText"></p>
+        <p class="fine">This is a timing bound for a test light pulse. Receiver operation and record survival remain open questions.</p>
+        <div class="work-links"><a href="notes/assembly-collapse.md">Derivation (RU)</a><a href="tests/check_assembly.py">Numerical check</a><a href="assets/assembly-model.js">JavaScript</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="beyond">
+      <div><p class="kicker">03 &nbsp; / &nbsp; Hypothesis</p><h2>Beyond the singularity</h2></div>
+      <div>
+        <p>The hypothesis proposes that the mind enters an unbounded region and begins to grow again. Classical collapse ends at divergent curvature. It supplies no equation for the new region or for the survival of a memory.</p>
+        <div class="work-links"><a href="pocket.html">Expanding core ↗</a><a href="notes/assembly.md">Assumptions and limits (RU)</a><a href="charge.html">Transmission test</a><a href="multiverse.html">Tree of universes</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>
