@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Images of 3C 273 — Branch τ</title>
+  <meta name="description" content="No stable daily signal is established in TESS images. Test the recovery of injected signals and transfer a phase between sectors.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/pixels-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/pixels.js"></script>
+  <link rel="alternate" hreflang="ru" href="pixels.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="pixels.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Observations · TESS &nbsp; / &nbsp; 0.30</p>
+      <h1>Images of 3C 273</h1>
+      <p class="lead">We checked 10,088 exposures. The sharpest brightness changes in sector 91 cluster at high background levels. A stable daily signal remains unconfirmed.</p>
+      <div class="jump"><a href="#image">Images</a><a href="#inject">Injections</a><a href="#transfer">Phase transfer</a><a href="sectors.html">Catalogue data ↗</a><a href="controls.html">Neighbours of 3C 273 ↗</a></div>
+    </section>
+    <section class="paper-row" id="image">
+      <div class="inputs">
+        <p class="kicker">01 · Calibrated pixels</p>
+        <h2>What the aperture includes</h2>
+        <label class="pick" for="sector">TESS sector</label>
+        <select id="sector"><option value="46">46</option><option value="91" selected>91</option></select><label class="pick" for="radius">Aperture radius, px</label>
+        <select id="radius"><option value="1.5">1.5</option><option value="2" selected>2</option><option value="2.5">2.5</option></select><div class="measure"><span>Conditional contrast limit</span><output id="contrast"></output></div><p class="fine">The radius affects all results on this page. The limit applies to combined aperture flux, assuming a 1% tolerance in 75% of comparisons per sector.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Median of 11 × 11 pixels · NASA / MAST</span></div>
+          <canvas id="cutout" role="img" aria-label="Median of 11 × 11 pixels · NASA / MAST"></canvas>
+          <figcaption>Green marks the aperture. The violet rings bound the background region. Brightness uses a nonlinear scale.</figcaption></figure><dl class="numbers"><div><dt>Flag-free exposures</dt><dd id="frames"></dd></div><div><dt>Cadence</dt><dd id="cadence"></dd></div><div><dt>Peak, e⁻/s</dt><dd id="peak"></dd></div></dl><p class="fine">Of the 69 largest changes in sector 91, 64 coincide with the highest 10% of backgrounds. Ranking by error-normalised changes reduces that count to 16. The evidence for a flare is insufficient.</p><div class="work-links"><a href="notes/tess-pixels.md">Image sources · RU</a><a href="notes/tess-outliers.md">Outliers · RU</a><a href="data/aperture-image.csv" download>CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="inject">
+      <div class="inputs">
+        <p class="kicker">02 · 8,237 flag-free exposures</p>
+        <h2>Inject a known signal</h2>
+        <label class="pick" for="fwhm">Full width at half maximum, px</label>
+        <select id="fwhm"><option value="1.4">1.4</option><option value="2" selected>2</option><option value="2.6">2.6</option></select><div class="field"><label for="amount">Added flux</label><output id="amountOut"></output></div>
+        <input type="range" id="amount" min="0" max="4" step="1" value="0"><div class="measure"><span>Recovered phases</span><output id="hits"></output></div><p class="fine">One day per cycle, 12 hours on. The added flux is relative to the median in a two-pixel radius. The profile and source position are known.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Recovered phases out of 288</span></div>
+          <canvas id="recovery" role="img" aria-label="Recovered phases out of 288"></canvas>
+          <figcaption>Added flux in percent on a log scale. The dot marks the selected trial. Only phase cell centres are tested.</figcaption></figure><dl class="numbers"><div><dt>R · px</dt><dd id="size"></dd></div><div><dt>Gain 46</dt><dd id="g46"></dd></div><div><dt>Gain 91</dt><dd id="g91"></dd></div></dl><p class="fine">The peak must exceed the original maximum. Allowed errors are 600 s in phase and 20% in amplitude. These tests begin with calibrated images. The false alarm rate is unknown.</p><div class="work-links"><a href="notes/aperture.md">Method · RU</a><a href="data/aperture-test.csv" download>CSV ↓</a><a href="data/aperture.csv" download>Contrast ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="transfer">
+      <div class="inputs">
+        <p class="kicker">03 · Original measurements</p>
+        <h2>Does the phase transfer?</h2>
+        <label class="pick" for="direction">Select → test</label>
+        <select id="direction"><option value="46" selected>46 → 91</option><option value="91">91 → 46</option></select><label class="pick" for="degree">Remove within each day</label>
+        <select id="degree"><option value="0" selected>Mean</option><option value="1">Mean and slope</option></select><div class="field"><label for="hour">Day boundary offset</label><output id="hourOut"></output></div>
+        <input type="range" id="hour" min="0" max="23" step="1" value="0"><div class="measure"><span>Test amplitude</span><output id="held"></output></div><p class="fine">Select a phase in one sector and measure the response at that phase in the other. A negative value indicates a brightness change in the opposite direction.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Amplitude in both sectors, %</span></div>
+          <canvas id="phaseChart" role="img" aria-label="Amplitude in both sectors, %"></canvas>
+          <figcaption>Violet is the selection sector and green the test sector. The horizontal axis shifts daily boundaries in hours. Profile width is fixed at 2 pixels.</figcaption></figure><dl class="numbers"><div><dt>R · px</dt><dd id="radiusUsed"></dd></div><div><dt>Initial fit</dt><dd id="first"></dd></div><div><dt>Both positive¹</dt><dd id="positive"></dd></div></dl><p class="fine">¹ Number of offsets yielding positive estimates in both transfer directions. The offsets reuse the same data. The result depends on detrending.</p><div class="work-links"><a href="#image">Change radius ↑</a><a href="data/aperture-phase.csv" download>CSV ↓</a><a href="kinetic.html">Signal energy ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

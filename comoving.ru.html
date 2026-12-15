@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Свободные датчики — Ветвь τ</title>
+  <meta name="description" content="При одинаковой записи исход измерения зависит от пути датчиков. Если задать радиусы только при запуске и отпустить оба датчика, знак разности их показаний сохраняет бит.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/comoving-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/comoving.js"></script>
+  <link rel="alternate" hreflang="en" href="comoving.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="comoving.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Чтение после отскока &nbsp; / &nbsp; 0.42</p>
+      <h1>Свободные датчики</h1>
+      <p class="lead">При одинаковой записи исход измерения зависит от пути датчиков. Если задать радиусы только при запуске и отпустить оба датчика, знак разности их показаний сохраняет бит.</p>
+      <div class="jump"><a href="#motion42">Скорость</a><a href="#bound42">Отклик</a><a href="#meet42">Доставка</a><a href="raycone.ru.html#speed41">Сравнение с фоном ↗</a><a href="difference.ru.html">Измерение ↗</a><a href="margin.ru.html">Цена чтения бита ↗</a></div>
+    </section>
+    <section class="paper-row" id="motion42">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Запуск</p>
+        <h2>Как быстро может двигаться датчик</h2>
+        <p class="fine">Скорость измеряется относительно местного вещества. Чем больше ошибка радиуса при запуске, тем меньше запас до выхода из полосы чтения.</p>
+        <div class="field"><label for="dr42">Ошибка радиуса в долях L</label><output id="dr42Out" for="dr42"></output></div>
+        <input type="range" min="0" max="201" value="1" id="dr42">
+        <div class="measure"><span>Допустимая скорость</span><output id="motion42Value"></output></div>
+        <p class="fine">L — минимальный масштаб фона. Направление скорости произвольно. Превышение границы снимает гарантию.</p>
+        <div class="work-links"><a href="notes/comoving-speed.md">Вывод</a><a href="data/comoving-speed.csv" download>CSV</a><a href="notes/readout-speed.md">Расширение</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Скорость при запуске, % от c</span></div>
+          <canvas id="motion42Plot" role="img" aria-label="Скорость при запуске, % от c"></canvas>
+          <figcaption>По горизонтали — ошибка радиуса в процентах от L. Под кривой датчик остаётся в полосе до конца измерения.</figcaption></figure>
+        <dl class="numbers"><div><dt>В долях c</dt><dd id="motion42N0"></dd></div><div><dt>км/с</dt><dd id="motion42N1"></dd></div><div><dt>Полуширина по x</dt><dd id="motion42N2"></dd></div></dl>
+        <p class="fine" id="motion42Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="bound42">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Два канала</p>
+        <h2>Знак отличает два входа</h2>
+        <p class="fine">Каждый датчик измеряет разность энергий двух каналов J. Из показания сигнального датчика вычитаем контрольное. При правильном знаке результат с учётом входа больше m.</p>
+        <div class="field"><label for="pos42">Центр сигнальной полосы X</label><output id="pos42Out" for="pos42"></output></div>
+        <input type="range" min="96" max="232" value="232" id="pos42">
+        <div class="measure"><span>Коэффициент N</span><output id="bound42Value"></output></div>
+        <p class="fine">m = N × 10⁻¹² A b μ³. Для каждого из четырёх отсчётов энергии достаточно абсолютной ошибки до m/4.</p>
+        <div class="work-links"><a href="notes/comoving-bound.md">Доказательство</a><a href="data/comoving-bound.csv" download>CSV</a><a href="notes/readout-front.md">Сравнение</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Нижняя оценка · N в тысячах</span></div>
+          <canvas id="bound42Plot" role="img" aria-label="Нижняя оценка · N в тысячах"></canvas>
+          <figcaption>По горизонтали — метка X. Вычислены 137 оценок. Условия общие для обоих входов и всего окна измерения.</figcaption></figure>
+        <dl class="numbers"><div><dt>Окно s</dt><dd id="bound42N0"></dd></div><div><dt>Контроль</dt><dd id="bound42N1"></dd></div><div><dt>Без шума · TV</dt><dd id="bound42N2"></dd></div></dl>
+        <p class="fine" id="bound42Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="meet42">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Причинная связь</p>
+        <h2>Встреча двух посылок</h2>
+        <p class="fine">Оба показания должны попасть в одно событие. Проверим, достаточно ли времени после конца измерения при продолжающемся расширении.</p>
+        <div class="field"><label for="dt42">Время после измерения μΔτ</label><output id="dt42Out" for="dt42"></output></div>
+        <input type="range" min="1" max="120" value="80" id="dt42">
+        <div class="field"><label for="angle42">Угловой допуск от оси</label></div>
+        <select id="angle42"><option value="0">0</option><option value="0.125">h/8</option><option value="0.25">h/4</option><option value="0.375">3h/8</option><option value="0.5" selected>h/2</option></select>
+        <div class="measure"><span>Старт свободной посылки</span><output id="meet42Value"></output></div>
+        <p class="fine">h = 1/512, μ — предельное значение H фона. В свободном полёте импульс убывает. Поддержание постоянной местной скорости требует тяги.</p>
+        <div class="work-links"><a href="notes/comoving.md">Доказательство</a><a href="data/comoving.csv" download>CSV</a><a href="analysis/comoving.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Сопутствующее расстояние в единицах h</span></div>
+          <canvas id="meet42Plot" role="img" aria-label="Сопутствующее расстояние в единицах h"></canvas>
+          <figcaption>Зелёная линия показывает гарантированный путь света. Пунктир — верхняя оценка пути до общей точки. По горизонтали μΔτ.</figcaption></figure>
+        <dl class="numbers"><div><dt>Путь света</dt><dd id="meet42N0"></dd></div><div><dt>Требуется</dt><dd id="meet42N1"></dd></div><div><dt>С тягой</dt><dd id="meet42N2"></dd></div></dl>
+        <p class="fine" id="meet42Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

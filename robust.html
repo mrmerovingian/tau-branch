@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3C 273. A sign test — Branch τ</title>
+  <meta name="description" content="How strong a daily signal could TESS have missed? We consider one of 16 repeating codewords at any start time. We bound the chance of a negative error without assuming a Gaussian noise distribution.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <link rel="alternate" hreflang="ru" href="robust.ru.html">
+  <script defer src="assets/robust-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/robust.js"></script>
+  <script defer src="assets/language.js"></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="robust.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Quasar · Sectors 46 and 91 &nbsp; / &nbsp; 0.36</p>
+      <h1>3C 273. A sign test</h1>
+      <p class="lead">How strong a daily signal could TESS have missed? We consider one of 16 repeating codewords at any start time. We bound the chance of a negative error without assuming a Gaussian noise distribution.</p>
+      <div class="jump"><a href="#bound36">Limit</a><a href="#controls36">Comparison stars</a><a href="continuous.html">Gaussian noise ↗</a><a href="codeword.html#decode34">Codeword ↗</a></div>
+    </section>
+    <section class="paper-row" id="bound36">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Conditional 95% coverage</p>
+        <h2>Limit for any phase</h2>
+        <label for="bias36" class="pick">Maximum chance of a negative error</label>
+        <select id="bias36"><option value="50" selected>50 %</option><option value="55">55 %</option><option value="60">60 %</option><option value="65">65 %</option></select>
+        <label for="fault36" class="pick">Corrupted blocks</label>
+        <select id="fault36"><option value="0">None</option><option value="1" selected>Up to one</option></select>
+        <label for="clock36" class="pick">Timing error in the trend</label>
+        <select id="clock36"><option value="0">0 s</option><option value="60">60 s</option><option value="120" selected>120 s</option><option value="-1">Full window · 420 / 220 s</option></select>
+        <div class="measure"><span>Any start time</span><output id="global36" for="bias36 fault36 clock36" aria-live="polite">0.84696%</output></div>
+        <div class="measure secondary"><span>Fixed at 73,650 s into the HJD day</span><output id="fixed36" for="bias36 fault36 clock36">0.52253%</output></div>
+        <p class="fine">The sign condition must hold in every two-day block given its past. The fixed start was chosen earlier using sector 46. It uses a separate frame selection.</p>
+        <div class="work-links"><a href="notes/robust-time.md">Derivation (RU) ↗</a><a href="data/robust-time.csv" download>Phases · CSV</a><a href="data/robust-time-fixed.csv" download>Fixed · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Aperture contrast limit, %</span><span class="key"><i class="mint"></i>No corruption<i class="violet"></i>One block</span></div>
+          <canvas id="phasePlot36" role="img" aria-label="Aperture contrast limit, %" aria-describedby="caption36"></canvas>
+          <figcaption id="caption36">Time runs in hours from the start of the HJD day. Each step covers five minutes. An unknown start requires the maximum over all intervals.</figcaption>
+        </figure>
+        <div class="field"><label for="cell36">Interval <span id="cell36Out">146</span></label><output id="range36" for="cell36">12:10–12:15</output></div>
+        <input type="range" id="cell36" min="0" max="287" step="1" value="146">
+        <div class="ticks"><button id="peak36" type="button">Maximum</button><button id="old36" type="button">Interval 245</button></div>
+        <dl class="numbers">
+          <div><dt>Interval limit</dt><dd id="cellLimit36"></dd></div>
+          <div><dt>Blocks 46 / 91</dt><dd id="blocks36"></dd></div>
+          <div><dt>Rank from top</dt><dd id="rank36"></dd></div>
+        </dl>
+        <p class="fine" id="detail36"></p>
+        <p class="fine">We assess four data bits and eleven check bits separately. The frame-edge margin is always 120 s. We account for the timing of a trend separately, assuming an absolute log-flux slope of at most 0.5 per day.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="controls36">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Checking the assumptions</p>
+        <h2>Comparison stars</h2>
+        <label class="pick" for="source36">Source in comparison field</label>
+        <select id="source36"><option>2</option><option selected>3</option><option>4</option><option>6</option><option>8</option></select>
+        <div class="measure"><span>E-statistic across five stars</span><output id="evidence36" for="bias36 fault36 clock36"></output></div>
+        <p class="fine">We check the incidence and recurrence of negative deviations. For a single prespecified setting the 5% rejection threshold is 20. A lower value does not establish the noise model.</p>
+        <div class="work-links"><a href="data/robust-time-check.csv" download>Signs · CSV</a><a href="data/robust-time-exposure.csv" download>Frames · CSV</a><a href="analysis/robust_time.py">Python</a><a href="tests/check_robust_time.py">Checks ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Share of slopes above threshold, %</span><span class="key"><i class="mint"></i>46<i class="violet"></i>91</span></div>
+          <canvas id="exposurePlot36" role="img" aria-label="Share of slopes above threshold, %" aria-describedby="slopes36"></canvas>
+          <figcaption id="slopes36">Across five comparison stars, 173 of 2,060 absolute slope estimates exceed 0.5 per day. The horizontal axis gives the source number. This check uses interval 245.</figcaption>
+        </figure>
+        <dl class="numbers">
+          <div><dt>Exceedances · 46</dt><dd id="above4636"></dd></div>
+          <div><dt>Exceedances · 91</dt><dd id="above9136"></dd></div>
+          <div><dt>Max. BJD difference</dt><dd id="bjd36"></dd></div>
+        </dl>
+        <p class="fine">The estimated slope includes measurement noise. The bound on the smooth trend remains an assumption. The BJD difference on the same frame depends on source direction and does not measure clock error.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

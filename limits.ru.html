@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Пределы моделей роста — Ветвь τ</title>
+  <meta name="description" content="Может ли сжимающийся пузырь начать расширяться за горлом чёрной дыры? Проверим условия разворота, затем рассмотрим отдельно устойчивость гладкой стенки и возможный след роста массы в звёздной орбите.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/limits.js"></script>
+  <link rel="alternate" hreflang="en" href="limits.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="limits.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Геометрия и наблюдения &nbsp; / &nbsp; 0.47</p>
+      <h1>Пределы моделей роста</h1>
+      <p class="lead">Может ли сжимающийся пузырь начать расширяться за горлом чёрной дыры? Проверим условия разворота, затем рассмотрим отдельно устойчивость гладкой стенки и возможный след роста массы в звёздной орбите.</p>
+      <div class="jump"><a data-phases href="papers/conformal-phases.ru.pdf">Разделение фаз · PDF</a><a href="#shell47">Радиус пузыря</a><a href="#modes47">Отрицательные моды</a><a href="#orbit47">Gaia BH3</a><a href="futures.ru.html">Два будущих ↗</a><a href="notes/cosmic-boundary.md">Обзор вопросов ↗</a></div>
+    </section>
+    <section class="paper-row" id="shell47">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Тонкая стенка</p>
+        <h2>Где возможен разворот</h2>
+        <p class="fine">Внутри пузыря пространство де Ситтера, снаружи — Шварцшильда. Если стенка сжимается в обычной внешней области, она не перейдёт к неограниченному росту. Для такого разворота горло должно уже существовать.</p>
+        <div class="field"><label for="mass47">Параметр массы μ = 2GMH</label></div>
+        <select id="mass47">
+          <option value="low">0,50 · обычная область</option>
+          <option value="horizon">0,707107 · покой на горизонте</option>
+          <option value="split">0,74 · смена знака</option>
+          <option value="critical">0,769800 · критическая масса</option>
+          <option value="high">0,85 · сквозной рост</option>
+        </select>
+        <div class="field"><label for="radius47">Радиус x = HR</label><output id="radius47Out" for="radius47"></output></div>
+        <input type="range" min="0.45" max="1.35" step="0.0001" value="0.525" id="radius47">
+        <div class="ticks"><button type="button" id="horizon47">Горизонт</button><button type="button" id="sign47">β₊ = 0</button><button type="button" id="stop47" aria-label="Перейти к следующему нулю скорости">v = 0</button></div>
+        <div class="measure"><span>Модуль скорости |v|</span><output id="speed47" for="mass47 radius47"></output></div>
+        <p class="fine">H задаёт темп расширения внутри, R — площадной радиус. Приняты c = 1 и постоянное натяжение 4πGσ/H = 1. Внешняя космологическая постоянная равна нулю.</p>
+        <div class="work-links"><a href="notes/bubble-branch.md">Доказательство</a><a href="analysis/bubble_branch.py">Расчёт</a><a href="tests/check_bubble_branch.py">Проверка</a><a href="data/bubble-branch.csv">Пороги</a><a href="data/bubble-branch-paths.csv">Траектории</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Скорость стенки v по собственному времени</span><span class="key"><i class="mint"></i>Рост<i class="violet"></i>Сжатие</span></div>
+          <canvas id="shell47Plot" role="img" aria-label="Радиальная скорость от радиуса. Доступные ветви и положение горизонта."></canvas>
+          <figcaption>По горизонтали — радиус x. Розовый пунктир отмечает горизонт Шварцшильда, серый — ноль β₊. В зазоре между ветвями нет допустимых скоростей.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Внешняя нормаль β₊</dt><dd id="beta47"></dd></div><div><dt>x при β₊ = 0</dt><dd id="zero47"></dd></div><div><dt>x при v = 0</dt><dd id="roots47"></dd></div></dl>
+        <p class="fine" id="region47" aria-live="polite"></p>
+        <p class="fine" id="outcome47"></p>
+        <p class="fine">При положительной внешней космологической постоянной возможен разворот с выходом за космологический горизонт. У гладкого решения с теми же энергиями вакуумов кривизна Вейля равна нулю.</p>
+        <div class="work-links"><a href="notes/phase-match.md">Сравнение двух стенок</a></div>
+        <p class="fine">Знак β₊ показывает, растёт или убывает радиус по внешней нормали. При положительной внешней космологической постоянной возможен иной разворот с выходом за космологический горизонт. Условия приведены в § 4 доказательства.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="modes47">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Евклидово действие</p>
+        <h2>Сколько направлений понижают действие</h2>
+        <p class="fine">Здесь рассматривается <a href="futures.ru.html#vacua46">гладкая стенка</a> в модели скалярного поля. Считаем независимые возмущения, при которых вторая вариация действия отрицательна.</p>
+        <div class="work-links"><a href="notes/wall-modes.md">Вывод</a><a href="data/wall-modes.csv">Профили</a><a href="analysis/wall_modes.py">Расчёт</a><a href="tests/check_wall_modes.py">SymPy</a></div>
+      </div>
+      <div class="scope">
+        <dl class="numbers"><div><dt>Стенка, KLT</dt><dd>1</dd></div><div><dt>Хокинг — Мосс</dt><dd>6</dd></div><div><dt>Стенка, Ли — Вайнберг</dt><dd>∞</dd></div></dl>
+        <p class="fine">После исключения связей методом Хведелидзе, Лаврелашвили и Танаки (KLT) у стенки одна отрицательная мода с −3 &lt; λ₀ &lt; −2,7. У однородного поля на вершине того же барьера таких скалярных мод шесть.</p>
+        <p class="fine">В вещественной форме Ли и Вайнберга коэффициент при производной меняет знак. Отрицательных направлений у той же стенки бесконечно много. <strong>Скорость распада вакуума не определена.</strong> Для квантового расчёта ещё нужен выбор контура интегрирования.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="orbit47">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Gaia BH3</p>
+        <h2>Если масса растёт вместе со Вселенной</h2>
+        <p class="fine">Проверяем отдельную гипотезу M ∝ a³, где a — масштабный фактор Вселенной. Орбитальный период может остаться постоянным. Одновременное измерение периода и физической полуоси звезды даёт более строгую проверку.</p>
+        <div class="work-links"><a href="notes/orbit-coupling.md">Вывод</a><a href="notes/coupling-check.md">Бюджет масс</a><a href="data/orbit-coupling.csv">Орбиты</a><a href="data/orbit-coupling-span.csv">Точность</a><a href="tests/check_orbit_coupling.py">Проверка</a></div>
+      </div>
+      <div class="scope">
+        <p class="equation">max(|A|, |D|) ≥ 4,34 × 10⁻¹¹ год⁻¹</p>
+        <p class="fine">A и D — относительные скорости изменения полуоси и периода. Граница следует из закона Кеплера для медленно меняющейся орбиты при постоянных G и массе звезды. Взяты центральные оценки <a href="https://arxiv.org/pdf/2612.04279#page=7">Gaia DR4</a> и H₀ = 67,4 км/с/Мпк.</p>
+        <dl class="numbers"><div><dt>Масса чёрной дыры</dt><dd>31,11 M☉</dd></div><div><dt>Масса звезды</dt><dd>0,81 M☉</dd></div><div><dt>Период</dt><dd>4 399,63 суток</dd></div></dl>
+        <p class="fine">При постоянном полном орбитальном моменте модель даёт изменение периода на −0,159 с в год. Одно только поперечное движение даёт кажущееся изменение около +0,423 с в год. <strong>Это оценка нужной точности.</strong> Дрейф массы по данным Gaia здесь не измерен.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

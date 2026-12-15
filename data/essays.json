@@ -1,0 +1,786 @@
+{
+  "affine": [
+    "Насколько большой может быть захваченная сфера, если известна доля аффинной длины входящего луча до начального среза? В сферической модели с положительной космологической постоянной вогнутость радиуса вдоль луча даёт строгую границу, к которой можно подойти сколь угодно близко с помощью гладких импульсов. Примеры с доступом к расширяющемуся будущему уже содержат в прошлом сингулярность белой дыры.",
+    "How large can a trapped sphere be at a given fraction of the incoming ray’s affine length before the initial slice? In spherical symmetry with a positive cosmological constant, concavity of the radius yields a strict bound that smooth pulses can approach arbitrarily closely. The examples allowing access to an expanding future already have a white hole singularity in their past.",
+    "b√Λ < √[3/(1+x+x²)]",
+    "b — радиус сферы, x — доля аффинной длины до начального среза, Λ — космологическая постоянная.",
+    "b is the sphere’s radius, x the fraction of affine length before the initial slice, and Λ the cosmological constant."
+  ],
+  "assembly": [
+    "Когда вычислительная сеть, собравшая достаточно вещества для собственного коллапса, потеряет возможность отвечать внешнему наблюдателю? После заранее согласованного прекращения поддержки давлением движение однородного шара описывает решение для свободно падающей пыли. Свет с поверхности ещё может достигнуть центра после пересечения горизонта, но ответ уже не выйдет наружу, а судьба записи у сингулярности остаётся неизвестной.",
+    "When would a computing network that gathers enough matter to collapse lose the ability to reply to a distant observer? A homogeneous sphere of freely falling dust models the network after a coordinated shutdown of pressure support. Light sent inward after the surface crosses the horizon can still reach the centre, but no reply escapes and the fate of the record at the singularity remains unknown.",
+    "C = 2GM/(Rc²)",
+    "Компактность C связывает массу M и радиус R шара перед отключением поддержки.",
+    "Compactness C relates the mass M and radius R of the sphere before pressure support ends."
+  ],
+  "balance": [
+    "Какой энергетический вклад нужен, чтобы луч прошёл из сжимающейся пыли в расширяющееся ядро? Для полной световой линии, проходящей в стороне от центра, интегрирование уравнения Райчаудхури связывает этот вклад с изменением площади сфер. В модели с компенсацией энергии достаточно слабого сигнала интеграл строго отрицателен, но для запуска с увеличением массы доказательство охватывает лишь будущее начального среза.",
+    "What energy contribution lets a light ray pass from contracting dust into an expanding core? Integrating the Raychaudhuri equation along a complete null line that avoids the centre relates this contribution to changes in the area of spheres. The integral is strictly negative for a sufficiently weak pulse with compensated energy, while the proof for added mass covers only the future of the initial slice.",
+    "B = −∫(R′/R)² dλ",
+    "B — нормированный интеграл нулевой энергии, R — площадной радиус, штрих означает производную по аффинному параметру λ.",
+    "B is the normalised null energy integral, R the areal radius and the prime a derivative with respect to affine parameter λ."
+  ],
+  "barrier": [
+    "Можно ли воспроизвести заданный отскок скалярным полем, которое взаимодействует с кривизной? При положительном коэффициенте этой связи и неотрицательных вкладах кинетической энергии и остальной материи световое уравнение запрещает два последовательных нуля вспомогательной функции. На пути сигнала оба нуля возникают до считывания, хотя более общие законы кинетики требуют отдельной проверки.",
+    "Can a scalar field coupled to curvature reproduce the prescribed bounce? With a positive coupling coefficient and nonnegative contributions from kinetic energy and other matter along the ray, the null equation forbids two consecutive zeros of an auxiliary function. Both occur before the signal is read, leaving theories with more general kinetic terms to be tested separately.",
+    "F > 0",
+    "F — коэффициент при кривизне. Нули проверочной функции не означают исчезновения сигнала.",
+    "F multiplies the curvature term. Zeros of the test function do not imply that the signal vanishes."
+  ],
+  "bending": [
+    "Что ограничивает изменение безмассового поля между двумя радиусами при сферическом коллапсе? Оценки вдоль падающего наблюдателя и построение согласованных начальных данных показывают, что при фиксированной массе на бесконечности достаточно ограничить внешнюю кривизну среза. Даже произвольно сильные поздние приливы тогда не дают бесконечной вариации, хотя точный множитель оценки неизвестен.",
+    "What limits the variation of a massless field between two radii during spherical collapse? Estimates along an infalling observer and a construction of matching initial data show that at fixed mass at infinity, bounding the initial extrinsic curvature suffices. Even arbitrarily strong later tides then leave the variation finite, although the exact prefactor is unknown.",
+    "E³K → ∞, E² ln b → ∞",
+    "При ограниченной энергии E оба условия характеризуют неограниченный рост максимума. K и b ограничивают кривизну среза и приливы.",
+    "With bounded energy E, both limits characterise unbounded growth of the maximum. K and b bound extrinsic curvature and tides."
+  ],
+  "bit": [
+    "Сохраняется ли бит, записанный знаком скалярного импульса, при прохождении через отскок? Волновое уравнение на заданной геометрии показывает, что в момент исчезновения поля знак остаётся в его производной, а затем восстанавливается на детекторе в другой внешней области. Измерение квадрата поля стирает различие, и расчёт не учитывает гравитацию импульса.",
+    "Can a scalar pulse carry a bit encoded in its sign across a bounce? Solving the wave equation on the prescribed geometry shows that the time derivative retains the sign when the field vanishes and a detector in another exterior can recover it later. Measuring only the squared field loses the distinction, and the calculation neglects the pulse’s gravity.",
+    "−0.009678 < Y − s < 0.009678",
+    "Y — нормированный сигнал при чтении, s — входной знак. Оценка получена для κ = 2,13 и δ = 0,04.",
+    "Y is the normalised readout and s the input sign. The bound holds for κ = 2.13 and δ = 0.04."
+  ],
+  "blends": [
+    "Могло ли переменное излучение соседей создать видимость роста яркости активного ядра? По 318 кадрам NEOWISE построены разности ранних и поздних карт, на которых одновременно оценены вклады центра, ближайших источников и фона. У J0209 избыток сосредоточен около оптической позиции, а у 25819 оценка в полосе W2 зависит от фона, что ограничивает интерпретацию.",
+    "Could changes in nearby sources mimic the brightening of an active nucleus? Difference maps from 318 NEOWISE frames allow a simultaneous fit of the central source, its neighbours and the background. The excess at J0209 lies near the optical position, while the W2 estimate for 25819 depends on the background, limiting what can be inferred about its origin.",
+    "ΔI = I₂ − I₁",
+    "Из поздней карты поверхностной яркости I₂ вычитается ранняя карта I₁ после совмещения изображений.",
+    "The early surface brightness map I₁ is subtracted from the late map I₂ after image registration."
+  ],
+  "bounce": [
+    "Модель проверяет, можно ли связать сжатие вещества и последующее расширение одной области без сингулярности. В эффективном уравнении для пространственно плоского однородного фона скорость расширения меняет знак при критической плотности. В этот момент геометрическая масса сферы равна нулю, поэтому соединение с внешним вакуумом Шварцшильда положительной массы требует поверхностного слоя.",
+    "The model asks whether one region can contract and then expand without encountering a singularity. An effective equation for a spatially flat homogeneous background reverses the sign of the expansion rate at a critical density. The sphere’s geometric mass then vanishes, so joining it to a positive mass Schwarzschild exterior requires a surface layer.",
+    "3(1 + w) ln A = ln(1 + x²)",
+    "A — масштаб в единицах минимума, x — безразмерное время, w — параметр уравнения состояния.",
+    "A is the scale relative to its minimum, x is dimensionless time and w is the equation of state parameter."
+  ],
+  "braiding": [
+    "Можно ли включить датчик только после отскока и всё же прочитать знак слабого импульса? Интегрирование изменения поля различает две записи даже с учётом обратного влияния сигнала на геометрию, одинаковую для обоих знаков. Позже кривизна расходится, причём к этому моменту масштаб успевает вырасти лишь на 4,51 %.",
+    "Can a detector switched on only after a bounce recover the sign of a weak pulse? Integrating the field change distinguishes the two records in identical geometries, including the gravitational response to the signal. Curvature subsequently diverges after the scale factor has grown by only 4.51%.",
+    "σI > 3εℓ",
+    "σ задаёт знак импульса, I — отклик датчика, ε — достаточно малая амплитуда, ℓ = 10⁻⁴ — ширина оболочки.",
+    "σ is the pulse sign, I the detector response, ε a sufficiently small amplitude and ℓ = 10⁻⁴ the shell width."
+  ],
+  "branch": [
+    "Время запуска пробного тела может служить записью одного бита для наблюдателя в центре сжимающегося шара. Интервальные оценки двух траекторий показывают, что после отскока достаточно сравнить время встречи с одним порогом даже при заданных ошибках часов. В расчёте предполагаются ускоренное расширение и гарантированное обнаружение тела, собственной гравитацией которого пренебрегают.",
+    "The launch time of a test body can encode a bit for an observer at the centre of a collapsing sphere. Interval bounds on two trajectories show that a single arrival time threshold after the bounce suffices despite the stated clock errors. The calculation assumes accelerated expansion and guaranteed detection, and neglects the body’s gravity.",
+    "t < 3.715 ⇒ 0",
+    "t — время встречи по часам в центре от момента отскока, в единицах минимального радиуса, делённого на скорость света.",
+    "t is the meeting time on the central clock since the bounce, in units of the minimum radius divided by the speed of light."
+  ],
+  "bridge": [
+    "Сигнал в перемычке между двумя расширяющимися областями доступен ближнему приёмнику уже после захвата. Оценка убывания площадного радиуса с учётом гравитации поля показывает, что все будущие причинные пути из пакета заканчиваются при расходящейся кривизне. Поэтому ни один ретранслятор не доставит этот бит к удалённым полюсам, которые присутствовали в начальных данных.",
+    "A nearby receiver can read a signal after trapping in a neck between two expanding regions. A bound on the decrease of areal radius, including the field’s gravity, shows that every future causal path from the pulse ends at diverging curvature. No relay can therefore deliver this bit to the distant poles already present in the initial data.",
+    "Δτ < 1.65 R₀/c",
+    "От начального пакета на любой будущей времениподобной траектории остаётся меньше указанного собственного времени.",
+    "This bounds the proper time remaining on any future timelike trajectory from the initial pulse. R₀ is the initial neck radius."
+  ],
+  "budget": [
+    "Хватит ли энергии классической волны для надёжного квантового чтения после отскока? Для двух противоположных сдвигов состояния поля необходимую начальную амплитуду сравнивают с диапазоном, в котором доказано прохождение волны к датчику. При выбранной подготовке во всём этом диапазоне точность ниже 95 %, а более сильные записи требуют отдельного расчёта.",
+    "Does a classical wave carry enough energy for reliable quantum readout after the bounce? For opposite displacements of a field state, the required initial amplitude is compared with the range in which the wave is guaranteed to reach the detector. The chosen preparation falls short of 95% accuracy throughout that range, leaving stronger records unresolved.",
+    "P < 0.95",
+    "P — вероятность верного чтения при выбранной подготовке в доказанном диапазоне амплитуд.",
+    "P is the probability of a correct readout for the chosen preparation in the proven amplitude range."
+  ],
+  "calibration": [
+    "Изменчивость формы спектра квазара 3C 273 может отчасти отражать различия между сериями наблюдений. Для смеси двух фиксированных спектров на 294 экспозициях нужен допуск около 2,52 %, тогда как при новом подборе пары для каждой серии достаточно 0,413 %. Архивная поляризация стандартных звёзд не определяет погрешность спектральной калибровки потока.",
+    "Differences between observing runs could account for some changes in the spectral shape of quasar 3C 273. Mixing two fixed spectra across 294 exposures requires a tolerance of about 2.52%, whereas refitting the pair for each run needs only 0.413%. Archived polarisation measurements of standard stars cannot establish the accuracy of the spectral flux calibration.",
+    "294 = 298 − 3 − 1",
+    "Исключены три спектра за ночи с дымом и один после изменения оптики.",
+    "Three spectra from nights affected by smoke and one taken after an optical change were excluded."
+  ],
+  "channel": [
+    "Какую часть сообщения может получить наблюдатель после отскока за одну попытку? Для двух равновероятных входов энергетическое ограничение прямого сигнала даёт верхнюю границу доступной информации, а отдельная модель центрального двухуровневого датчика допускает результат лучше угадывания. Достижимость самой границы и работа реального прибора вблизи отскока остаются открытыми вопросами.",
+    "How much of a message could an observer recover in a single attempt after a bounce? For two equally likely inputs, an energy constraint bounds the information in the direct signal, while a separate model of a central two-level detector allows better than chance discrimination. Whether a physical instrument could operate near the bounce or attain the bound remains open.",
+    "I < 0.374",
+    "Верхняя граница взаимной информации в битах за одно измерение прямого сигнала при заданной подготовке.",
+    "Upper bound in bits on mutual information from one measurement of the direct signal under the stated preparation."
+  ],
+  "charge": [
+    "Может ли слабый электрический заряд открыть путь из захваченной перемычки к другой области? Совместная эволюция метрики, электрического поля и двух скалярных полей позволяет ближайшему приёмнику прочитать знак импульса, но затем радиус на всех путях сигнала стремится к нулю. Отсутствие горизонта Коши при положительном радиусе доказано лишь для исследованного семейства данных.",
+    "Could a weak electric charge open a path from a trapped neck to another region? Evolving gravity, an electric field and two scalar fields together allows a nearby receiver to read the pulse sign, but the radius eventually tends to zero along every signal path. The exclusion of a Cauchy horizon at positive radius applies only to the initial data studied here.",
+    "0 ≤ Q/R₀ ≤ 0.01",
+    "Отношение заряда Q к начальному радиусу перемычки R₀ задаёт исследованный диапазон в геометрических единицах.",
+    "The charge Q divided by the initial neck radius R₀ sets the range studied in geometric units."
+  ],
+  "chromatic": [
+    "Если поляризация в каждой полосе меняется монотонно с долей одного источника, наблюдения должны допускать общий порядок. Для 387 пар спектров квазара 3C 273 этот порядок проверен по пяти полосам с разными допусками. При ошибке 0,10 процентного пункта приходится убрать минимум 73 наблюдения для каждой компоненты, тогда как более широкий допуск на основе разброса пикселей снимает противоречие.",
+    "If polarisation in each band varies monotonically with one source’s contribution, the observations must admit a common ordering. The test compares five wavelength bands in 387 pairs of spectra of 3C 273 under different error allowances. A tolerance of 0.10 percentage points requires removing at least 73 observations per component, whereas a wider allowance based on pixel scatter removes the conflict.",
+    "q = Q/I, u = U/I",
+    "Нормированные параметры Стокса проверяются отдельно. Разброс пикселей включает структуру самого спектра.",
+    "The normalised Stokes parameters are tested separately. Pixel scatter includes structure in the spectrum itself."
+  ],
+  "clocks": [
+    "Два сообщения могут выглядеть одинаково для внешнего наблюдателя, даже если он ждёт бесконечно долго. В сферической модели с положительной космологической постоянной два свободно падающих приёмника отслеживают поле по собственным часам, но скрытый знак достигает лишь внутреннего прибора. Если окно измерения охватывает весь достаточно слабый источник, совпадение показаний уже требует совпадения начальных профилей.",
+    "Two messages can look identical to an exterior observer even after an unlimited wait. In a spherical model with a positive cosmological constant, two freely falling receivers track the field against their own clocks, but only the inner detector receives the hidden sign. When the measurement window covers the entire sufficiently weak source, identical readings instead require identical initial profiles.",
+    "A ≈ 0.10342429",
+    "Порог причинной тени внешнего приёмника для одного импульса. Он зависит от формы записи и направления старта.",
+    "Threshold for the exterior receiver to remain in causal shadow for one prescribed pulse. It depends on the profile and launch direction."
+  ],
+  "clockwork": [
+    "Есть ли у ядер J1028 и J1053 синусоидальная модуляция блеска с одинаковой фазой и амплитудой в четырёх полосах? Для каждого объекта поиск по 1 181 частоте повторён на 8 191 реализации шума, а добавление известных сигналов проверяет чувствительность на реальных датах. Устойчивой модуляции не найдено, но чувствительность зависит от периода и модели шума.",
+    "The search tests the active nuclei J1028 and J1053 for sinusoidal brightness variations sharing one phase and amplitude across four bands. For each object the full scan of 1,181 frequencies was repeated on 8,191 noise simulations, with artificial signals added to test sensitivity at the actual observing times. No robust modulation emerged, although sensitivity depends on period and the noise model.",
+    "10 ≤ P ≤ 600",
+    "P — период в сутках. Общий сигнал ищут в звёздных величинах g, r, W1 и W2.",
+    "P is the period in days. The shared signal is sought in g, r, W1 and W2 magnitudes."
+  ],
+  "codeword": [
+    "Можно ли прочитать одно и то же суточное сообщение в двух сериях наблюдений квазара телескопом TESS? Сравнение с шестнадцатью словами, каждое из которых содержит четыре информационных и одиннадцать проверочных битов, выявило минимум одиннадцать расхождений из тридцати знаков при выбранной фазе. Проверка ограничена этим набором кодов, а точное совпадение могло бы возникнуть и при плавной периодической переменности.",
+    "Could two TESS observing runs recover the same daily message from a quasar? At the chosen phase, a comparison with sixteen words containing four message bits and eleven check bits yielded at least eleven mismatches. The test covers only this code family, and even a perfect match could also arise from smooth periodic variability.",
+    "11 / 30",
+    "Число несовпадающих знаков у ближайшего слова в двух секторах TESS при исходной фазе.",
+    "Mismatched signs for the closest word across both TESS sectors at the original phase."
+  ],
+  "coefficient": [
+    "Даже при фиксированных массе и энергии падающий наблюдатель может измерить разную суммарную вариацию поля. Для семейства с нулевым начальным полем оптимизация профиля его скорости даёт коэффициент роста при ослаблении ограничения на приливы. Этот результат задаёт нижнюю оценку для более широкого класса данных, а конечная погрешность асимптотической формулы неизвестна.",
+    "An infalling observer can measure different total field variations at the same mass and energy. For a family with zero initial field, optimising the initial velocity profile gives a growth coefficient as the tidal limit is relaxed. This provides a lower bound for a broader class of data, with no error estimate at finite tidal limits.",
+    "√E · (ln b)^(1/4)",
+    "Масштаб роста вариации при фиксированной энергии E и увеличении предельной величины приливов b.",
+    "Growth scale for the field variation at fixed energy E as the tidal bound b increases."
+  ],
+  "colours": [
+    "Достаточно ли двух неизменных спектров для описания квазара 3C 273, если цветовая калибровка меняется от кадра к кадру? В выборке из 159 спектров после сдвига границ полос и удаления ярких линий и атмосферного поглощения даже свободный наклон по центрам полос оставляет ненулевую ошибку. Без независимой калибровки приписать её самому квазару нельзя.",
+    "Can two fixed spectra explain 3C 273 if colour calibration varies between exposures? In a sample of 159 spectra, shifting band edges and masking strong lines and atmospheric absorption leaves a nonzero residual even with a free calibration slope at the band centres. Independent calibration is needed to establish whether the quasar itself causes the discrepancy.",
+    "d > 0.349751%",
+    "Нижняя граница допустимой относительной ошибки интеграла по полосе при двух масках, сдвинутых окнах и свободном наклоне.",
+    "Lower bound on the relative error allowance per band integral with both masks, shifted windows and a free slope."
+  ],
+  "comoving": [
+    "Можно ли прочитать бит после отскока, если датчики свободно движутся и их радиусы заданы только при запуске? Для сигнального и контрольного приборов рассчитываются допустимые скорости и погрешности начального положения, а затем сравниваются разности энергий двух каналов. В допустимом диапазоне знак разности показаний сохраняет запись, но для сравнения оба результата ещё нужно доставить в одну точку.",
+    "Can detectors read a bit after a bounce if their radii are set only at launch and they then move freely? Bounds on launch speeds and position errors allow the energy differences between two channels to be compared across a signal and a reference detector. The sign of the difference between readings preserves the bit within those bounds, provided both readings can reach a common event.",
+    "ε ≤ m/4",
+    "При запасе m такой абсолютной точности ε достаточно для каждого из четырёх измерений энергии.",
+    "For a margin m, this absolute error allowance ε suffices for each of the four energy readings."
+  ],
+  "conformal-phases/index": [
+    "Могут ли области с разными предельными значениями скалярного поля иметь общую регулярную границу будущего? В четырёх измерениях оценка производных конформной метрики исключает две открытые фазы по разные стороны разделяющей полосы при заданных условиях на поле и кривизну. Усреднённый предел почти всюду ещё не гарантирует сходимости вдоль каждого пути к границе.",
+    "Can regions with different limiting scalar field values share a regular future boundary? In four dimensions, an estimate on derivatives of the conformal metric rules out two open phases on opposite sides of a separating band under the stated field and curvature conditions. Convergence in the mean almost everywhere still leaves room for exceptional paths to the boundary.",
+    "I₂ = ln(1/ε)",
+    "В точном примере интеграл квадрата производных без углового множителя расходится логарифмически при ε → 0.",
+    "In the exact example, the integral of squared derivatives diverges logarithmically as ε tends to zero. The angular factor is omitted."
+  ],
+  "continuous": [
+    "Как ограничить суточную модуляцию блеска 3C 273, если момент начала повторяемого сообщения неизвестен? Для каждого пятиминутного интервала оставляют только экспозиции TESS, которые при любом допустимом сдвиге целиком попадают в одну половину бита. Полученная граница охватывает любое начало суток при постоянном контрасте одного из шестнадцати слов и принятой модели гауссова шума.",
+    "How tightly can TESS constrain daily brightness modulation in 3C 273 if the start time of a repeating message is unknown? Each five-minute interval retains only exposures lying entirely within one half of a bit for every allowed shift. The bound covers any start time for one of sixteen words with constant contrast under the assumed Gaussian noise model.",
+    "α ≤ 0.40725%",
+    "Верхний 95%-й предел контраста для одного постоянного слова при запасе 120 с на каждом краю кадра.",
+    "Upper 95% contrast limit for a single fixed word with a margin of 120 seconds at each exposure boundary."
+  ],
+  "controls": [
+    "На 8 237 общих снимках TESS суточный отклик квазара 3C 273 сравнивается с откликами пяти соседних источников. При изменении границы суток квазар перемещается с последнего места на первое, а внесение известного сигнала выявляет разницу между точностью восстановления фазы и амплитуды. Повторное использование одного ряда не позволяет оценить частоту ложных тревог.",
+    "The daily response of quasar 3C 273 is compared with five nearby sources in 8,237 shared TESS images. Moving the boundary between days takes the quasar from last to first place, while adding a known signal reveals a gap between phase and amplitude recovery. Reusing the same observations cannot establish a false alarm rate for this search.",
+    "158 / 288",
+    "При добавке 1 % совместная регрессия восстановила амплитуду с ошибкой до 20 % в 158 фазах из 288 при исходных настройках.",
+    "For a 1% injection, joint regression recovered the amplitude to within 20% at 158 of 288 phases under the original settings."
+  ],
+  "cosmic": [
+    "Может ли одна волна создать захваченную сферу и оставить неоднородный след на регулярной границе расширяющейся области? Сопоставление эволюции импульса с уравнениями у границы показывает, что для существования такого решения с одним каноническим полем необходим и достаточен положительный плоский участок потенциала. Наблюдаемый след приходит от внешнего края волны, поэтому выхода из захваченной области опыт не показывает.",
+    "Can one wave form a trapped sphere and leave a nonuniform trace on the regular boundary of an expanding region? Combining pulse evolution with the boundary equations shows that a positive plateau in the potential is necessary and sufficient for such a solution with one canonical field. The observable trace originates at the outer edge of the wave, so this does not demonstrate escape from the trapped region.",
+    "V(φ) = V₀ > 0, V′(φ) = 0",
+    "Условие должно выполняться на открытом интервале значений поля. Оно не гарантирует нужный исход для каждой волны.",
+    "The condition must hold on an open interval of field values. It does not guarantee this outcome for every wave."
+  ],
+  "coupled": [
+    "Сильное встречное излучение может отложить момент, когда приёмник уверенно различит знак импульса. В совместном расчёте поля, вещества и метрики три сильных потока лишили раннее чтение гарантии, а при более позднем измерении знак различался во всей основной серии. Импульс задан уже после отскока, поэтому прохождение самого минимума этот опыт не проверяет.",
+    "Strong incoming radiation can delay the moment when a receiver reliably distinguishes the sign of a pulse. In a coupled calculation of the field, matter and geometry, three strong flows removed the early readout margin, while a later reading distinguished the sign in every main trial. The pulse starts after the bounce, leaving passage through the minimum untested.",
+    "T = 0.05",
+    "Время успешного чтения основной серии от прихода переднего фронта в единицах Rᵦ/c.",
+    "Successful readout time in the main series, measured from the arrival of the leading edge in units of Rᵦ/c."
+  ],
+  "critical": [
+    "При каких условиях дальнейшее увеличение допустимых приливов перестаёт влиять на максимальную вариацию поля? В сферическом коллапсе совместный предел определяется произведением запаса до начального захвата на логарифм предельной величины приливов. Выше порога ведущий коэффициент постоянен и известно распределение начальной энергии, но ошибка приближения при конечных приливах пока не оценена.",
+    "When does allowing stronger tides cease to affect the maximum field variation? In spherical collapse the joint limit depends on the product of the initial margin against trapping and the logarithm of the tidal bound. Above a threshold the leading coefficient stays constant and the initial energy profile is known, but the error at finite tidal bounds remains unquantified.",
+    "λ∗ = max{ln(1/ρ), ln(2M)}",
+    "Порог для λ = κ ln b при массе M и конечном радиусе ρ. Начальный радиус наблюдателя равен единице.",
+    "Threshold for λ = κ ln b at mass M and final radius ρ. The observer starts at unit radius."
+  ],
+  "dawn": [
+    "Сколько времени было у ранних чёрных дыр, чтобы набрать наблюдаемую массу? Для 31 объекта Euclid яркость ограничивает необходимый пик отношения светимости к эддингтоновской при росте без слияний, а две широкие линии в спектре J1504+6252 позволяют оценить и среднее отношение. Пересчёт воспроизводит все табличные светимости в эргах в секунду, но один спектр не восстанавливает историю роста.",
+    "How much time did early black holes have to grow? Luminosities for 31 Euclid sources constrain the peak Eddington ratio required without mergers, while two broad lines in J1504+6252 also constrain its historical average. Recalculation reproduces all the tabulated luminosities in ergs per second, but a single spectrum cannot reconstruct the accretion history.",
+    "λ = L/L(Edd)",
+    "Отношение светимости к эддингтоновской. Расчёт начинается при красном смещении z = 20.",
+    "Luminosity relative to the Eddington limit. The growth calculation starts at redshift z = 20."
+  ],
+  "difference": [
+    "Неизвестное начальное смещение мешает определить знак волны по одному показанию прибора. В классической модели один датчик измеряет разность плотностей энергии после прихода фронта, а второй даёт контрольное значение до его прихода. Вычитание позволяет восстановить бит при общем смещении и согласованных часах, но с уменьшением амплитуды допустимая абсолютная ошибка стремится к нулю.",
+    "An unknown initial offset makes the sign of a wave ambiguous in a single reading. In the classical model one sensor measures a difference in energy densities after the front arrives, while another provides a reference ahead of it. Subtraction recovers the bit for a shared offset and synchronised clocks, but the absolute error allowance vanishes with the amplitude.",
+    "ΔJ = J₁ − J₂",
+    "J₁ — разность плотностей потенциальной энергии в точке приёма, J₂ — та же величина впереди фронта.",
+    "J₁ is the potential energy density difference at reception and J₂ the same quantity ahead of the front."
+  ],
+  "dual": [
+    "Как распределяется начальная энергия при почти максимальном изменении скалярного поля внутри захваченной области? Для падения от единичного радиуса до его половины при единичной массе интервальная проверка оптимума показывает, что около 18,37 % энергии сосредоточивается в узкой оболочке. Скачок возникает только в предельном распределении, тогда как каждый гладкий профиль остаётся непрерывным.",
+    "How is the initial energy distributed when scalar field variation inside a trapped region approaches its maximum? For unit mass and a fall from unit radius to half that value, interval verification of the optimum places about 18.37% of the energy in a narrow shell. The jump appears only in the limiting distribution, while each smooth profile remains continuous.",
+    "κ ln b → 0",
+    "Полный коэффициент роста сохраняется, когда произведение начального запаса κ на логарифм предела приливов b стремится к нулю.",
+    "The full growth coefficient is retained precisely when the initial margin κ times the logarithm of the tidal cap b tends to zero."
+  ],
+  "dust": [
+    "Может ли один проход пылевого облака объяснить последовательность изменений блеска двух активных ядер? При выбранных погрешностях ночные цвета обоих источников совместимы с переменным поглощением, но единственный максимум поглощения требует исключить как минимум 41 измерение J1028 и 31 измерение J1053. Этот тест не определяет ни положение пыли, ни вероятность её присутствия.",
+    "Could a single passing dust cloud explain the brightness histories of two active nuclei? At the chosen error allowances both sources have nightly colours compatible with variable extinction, but a single extinction peak requires excluding at least 41 measurements of J1028 and 31 of J1053. The test determines neither the dust location nor the probability of its presence.",
+    "ε = 2σ + 0.05 mag",
+    "Для каждого измерения к удвоенной табличной ошибке σ добавлен допуск 0,05 звёздной величины.",
+    "Each measurement allows twice its tabulated uncertainty σ plus 0.05 magnitudes."
+  ],
+  "echoatlas": [
+    "Позже ли приходит инфракрасный отклик на оптическую вспышку при большей длине волны? Из 478 активных ядер для 373 доступны полные оценки задержек, и у 237 из них все три способа анализа дают более поздний отклик в W2. При требовании неперекрывающихся интервалов остаётся 12 объектов, а отбор по наличию эха ограничивает перенос результата на другие квазары.",
+    "Does the infrared response to an optical flare arrive later at longer wavelengths? Of 478 active nuclei, 373 have complete lag estimates and all three methods place W2 later for 237 of them. Requiring nonoverlapping intervals leaves 12 objects, and selection for detectable echoes limits how far this result can be generalised to other quasars.",
+    "τ(W2) > τ(W1)",
+    "Задержки отсчитываются от оптического сигнала. Центральные длины волн W2 и W1 равны 4,6 и 3,4 мкм.",
+    "Both lags are measured relative to the optical signal. W2 and W1 are centred at 4.6 and 3.4 μm."
+  ],
+  "endpoints": [
+    "Что остаётся от массы и записи, когда само скалярное поле стремится к нулю? В одном точном решении первая поправка к предельному полю позволяет восстановить массу, а в отдельном волновом расчёте коэффициент при обратном радиусе сохраняет знак импульса. Оба приёмника второго опыта получают сигнал из общего внешнего источника, поэтому выход из чёрной дыры здесь не показан.",
+    "What survives of mass and a record when the scalar field itself tends to zero? In one exact solution the first correction to the limiting field reveals the mass, while in a separate wave calculation the inverse radius coefficient retains the pulse sign. Both receivers in the latter experiment share an exterior source, so the result does not demonstrate escape from a black hole.",
+    "φ → 0, rφ → C",
+    "В волновом расчёте знак ненулевого коэффициента C различает два импульса с одинаковой энергией.",
+    "In the wave calculation the sign of the nonzero coefficient C distinguishes two pulses of equal energy."
+  ],
+  "energy": [
+    "Оставят ли два импульса с одинаковым вкладом в массу разные следы в геометрии сжимающегося шара? Если вещество избирательно поглощает излучение на разной глубине, изменение радиуса между соседними слоями позволяет идеальному приёмнику различить биты после отскока. Модель учитывает гравитацию сигнала, но предполагает отсутствие нового излучения и не устанавливает достижимость требуемой точности измерений.",
+    "Can two pulses adding equal mass leave different records in the geometry of a collapsing sphere? If matter selectively absorbs the radiation at different depths, the radial change between adjacent layers lets an ideal receiver distinguish the bits after the bounce. The model includes the signal’s gravity but assumes no further radiation and leaves the required measurement precision unverified.",
+    "ΔM = 10⁻¹⁶",
+    "Оба импульса одинаково меняют внешний параметр массы в единицах модели. Различается глубина поглощения.",
+    "Both pulses change the exterior mass parameter by the same amount in model units. They differ in absorption depth."
+  ],
+  "epochs": [
+    "Что можно узнать о ядрах J1028 и J1053 с повторными изменениями спектра до получения новых спектроскопических данных? По наблюдениям ZTF с поправкой на соседние источники медианный поток в обеих оптических полосах за три года снизился у каждого ядра. В последнем окне осталось лишь семь и три полные пары, поэтому исчезновение широкой линии Hβ требует прямой спектральной проверки.",
+    "What can photometry reveal about the nuclei J1028 and J1053 with repeated spectral changes before fresh spectra are available? ZTF measurements corrected using nearby sources show that median flux declined in both optical bands over three years for each nucleus. Only seven and three complete pairs remain in the final window, so disappearance of broad Hβ still needs direct spectroscopic testing.",
+    "F(r) = aF(g) + b, a > 0",
+    "При одинаковом ослаблении в двух полосах и постоянном фоне потоки должны лежать на одной прямой.",
+    "With the same attenuation in both bands and a constant background, the fluxes must lie on a single straight line."
+  ],
+  "evidence": [
+    "Может ли рассеяние самого сигнала помешать передаче бита через внутренний горизонт? Расчёт волны на заданной внешней метрике выявляет медленно затухающий хвост, а учёт его гравитации на одном световом луче показывает сильную фокусировку. Даже когда приёмник различает записи в опытах с заданным потоком, сохранность канала при собственном рассеянии остаётся недоказанной.",
+    "Could scattering of the signal itself prevent a bit from crossing an inner horizon? A wave calculation on a fixed exterior metric reveals a slowly decaying tail, and including its gravity along one light ray shows strong focusing. Even when the detector distinguishes records under prescribed illumination, successful transmission in the presence of the signal’s own scattered radiation remains unproven.",
+    "Pₑ = (1 − TV)/2",
+    "При равновероятных входах минимальная ошибка Pₑ определяется расстоянием TV между распределениями показаний.",
+    "For equally likely inputs the minimum error Pₑ depends on the total variation distance TV between readout distributions."
+  ],
+  "exchange": [
+    "Как отличить две записи, если обе порождают одну и ту же геометрию коллапса? В системе трёх связанных скалярных полей мы передаём знак из Z в первоначально нулевое Y, сохраняя суммарный тензор энергии-импульса. На внешнем участке приёмник с известным нулём различит знаки по уровню Y, но этот след оставляет передний край волны ещё до захвата.",
+    "Can two records be distinguished when they produce identical collapse geometries? We couple three scalar fields so that Z transfers its sign to an initially vanishing Y while preserving the combined stress tensor. An exterior observer can read the sign from the calibrated value of Y, but the leading edge of the wave leaves this trace before trapping.",
+    "Y ≠ 0, dY/dτ = 0",
+    "На участке постоянного сигнала измерение одной лишь скорости изменения Y даёт ноль для обоих знаков.",
+    "On the plateau a measurement of the rate of change of Y alone gives zero for either sign."
+  ],
+  "expansion": [
+    "Может ли приёмник сохранить бит после отскока и позднее потерять связь с отправителем? В расширяющемся ядре мы сравниваем остаточный путь света с расстоянием между станциями и прослеживаем движение приёмника после однократного разгона. При достаточно слабом сигнале отклик сохраняется, а будущие конусы станций расходятся даже при связной границе пространства, но порог амплитуды и влияние шума неизвестны.",
+    "Can a receiver retain a bit after a bounce and later lose contact with its sender? We compare the remaining distance light can travel with the station separation and follow a receiver after one acceleration. For sufficiently weak signals the response persists while the stations lose any common future despite a connected boundary, with the amplitude threshold and noise tolerance still unknown.",
+    "H → 1",
+    "В поздней фазе скорость расширения H стремится к единице в выбранных единицах.",
+    "The late expansion rate H tends to one in the chosen units."
+  ],
+  "exterior": [
+    "Где проходит горизонт событий, если снаружи на расширяющееся ядро падает ещё одна волна? Мы прослеживаем исходящий луч от внутренней границы известного внешнего решения и сравниваем его радиус с гравитационным радиусом после притока. Выше найденного порога обе станции уже находятся за горизонтом на начальном срезе, хотя захваченных сфер там нет, а промежуточный слой рассчитан лишь на короткое время.",
+    "Where does the event horizon lie when another wave falls towards the expanding core? We follow a ray from the inner edge of the known exterior and compare its radius with the final gravitational radius. Above the threshold both stations start inside the horizon despite the absence of trapped round spheres, with the intervening layer controlled only briefly.",
+    "3.0074 < B* < 3.0075",
+    "Порог для B = 2M/L относится к заданному профилю притока и достаточному условию определения горизонта.",
+    "This threshold for B = 2M/L applies to the chosen influx profile and a sufficient criterion for locating the horizon."
+  ],
+  "feeding": [
+    "Мог ли квазар J1007+2115 набрать всю свою массу за яркую фазу, след которой виден в межгалактическом газе? Мы ограничили прирост по длительности свечения, средней светимости и минимальной эффективности излучения. Без слияний за этот эпизод масса могла увеличиться менее чем на 4,45 миллиона солнечных масс при наблюдаемой оценке около полутора миллиардов, но более ранний скрытый рост остаётся возможным.",
+    "Could J1007+2115 have gained its entire mass during the bright episode traced by intergalactic gas? We bound the gain using the episode duration, mean luminosity and minimum radiative efficiency. Without mergers the episode could add less than 4.45 million solar masses against an estimated total of about 1.5 billion, leaving room for earlier obscured growth.",
+    "ΔM < 4.45 × 10⁶ M☉",
+    "Оценка предполагает до 76 тысяч лет свечения, среднюю светимость до 2 × 10⁴⁷ эрг/с и эффективность от 5,7%.",
+    "The bound assumes up to 76,000 years, mean luminosity at most 2 × 10⁴⁷ erg/s and efficiency of at least 5.7%."
+  ],
+  "finite": [
+    "Ограничивают ли масса чёрной дыры и начальная энергия вещества суммарное изменение скалярного поля при падении? Мы построили семейство наклонных начальных срезов и сопоставили его с верхней оценкой при заданном потолке приливных сил. При фиксированных массе и положительной энергии предел растёт как корень четвёртой степени из логарифма этого потолка, причём внешняя кривизна срезов остаётся неограниченной.",
+    "Do black hole mass and initial matter energy bound the total scalar field variation during infall? We constructed a family of tilted initial slices and compared it with an upper estimate under a tidal limit. At fixed mass and positive energy the supremum grows as the fourth root of the logarithm of that limit, with unbounded extrinsic curvature in the examples.",
+    "sup ℒ ≍ (ln b)¹⁄⁴",
+    "При большом пределе приливов b порядок роста вариации ℒ установлен с точностью до постоянных множителей.",
+    "For large tidal limits b the growth rate of total variation ℒ is fixed up to constant factors."
+  ],
+  "forecast": [
+    "Какой суточный контраст в суммарном потоке от 3C 273 ещё совместим с данными TESS? Зафиксировав фазу и период, мы вычитали пробный сигнал из данных и отдельно добавляли его к ним, учитывая корреляцию шума между сутками. Отклик второй серии оказался отрицательным, поэтому верхний предел контраста отличается от порога обнаружения, а его значение зависит от принятой модели шума.",
+    "How large a daily contrast in the aperture flux of 3C 273 is compatible with TESS observations? We fixed the phase and period, compared subtraction and injection of trial signals and accounted for noise correlations across days. The negative response in the second series separates the upper limit from the detection threshold, and both depend on the noise assumptions.",
+    "P = 86 400 s",
+    "Проверялся фиксированный суточный период с повышенным потоком в течение половины цикла.",
+    "The test fixes a one-day period with enhanced flux during half of each cycle."
+  ],
+  "formation": [
+    "Как форма падающей волны влияет на излучение при образовании чёрной дыры? При одинаковой массе мы меняли ширину оболочки и доли двух импульсов, решая совместные уравнения поля и геометрии. Настройка первого импульса подавляет ведущую часть рассеяния и затрудняет чтение знака снаружи, хотя доля излучённой начальной массы стремится к нулю для обоих профилей.",
+    "How does the shape of an infalling wave affect radiation as a black hole forms? At fixed mass we varied the shell width and the relative weights of two pulses in a coupled evolution of matter and geometry. Tuning the first pulse suppresses leading scattering and makes the sign harder to read, although both profiles radiate a vanishing fraction of the initial mass.",
+    "w³⁄² → w⁵⁄²",
+    "Порядок преимущества над угадыванием после прохода волны ширины w, при фиксированных шуме и интервале измерений.",
+    "Scaling of the advantage over guessing after passage of a wave of width w, with fixed noise and sampling interval."
+  ],
+  "freeze": [
+    "Остаётся ли знак поля доступным после того, как импульс прошёл через центр? Для расширяющегося ядра мы оценили остаток с учётом рассеяния и влияния сигнала на метрику. Первоначальный приёмник сохраняет доступ к знаку слабого сигнала, но новому датчику без раннего отсчёта требуется растущая чувствительность, а у выбранной среды одна мода имеет отрицательную энергию.",
+    "Can the field sign still be read after a pulse crosses the centre? We bounded the residual field in an expanding core, including scattering and gravitational backreaction. The original receiver retains the sign for sufficiently weak input, but a new detector without an early reference needs increasing sensitivity, and the chosen medium contains a negative energy mode.",
+    "H = 40",
+    "Постоянная скорость позднего расширения ядра в единицах модели, для которой доказана оценка поля.",
+    "The constant late expansion rate of the core in model units used to establish the field bound."
+  ],
+  "futures": [
+    "Могут ли наблюдатели с общим прошлым потерять возможность передать ответы даже третьей станции? В точном решении со скалярным полем мы проследили встречные световые лучи на фоне двух разных режимов расширения. Оба наблюдателя живут бесконечно долго, но с некоторого момента возможная встреча лучей оказывается за пределами пространства-времени, что само по себе не означает разделения пространства.",
+    "Can two observers with a common past lose the ability to send replies to any shared station? We traced opposing light rays through two expansion regimes in an exact scalar field solution. Both observers have infinite proper time, yet their projected meeting eventually falls outside spacetime, a loss of contact that does not establish a spatial split.",
+    "λ = 0.80",
+    "При этом положении событий расчётное пересечение лучей попадает точно на границу пространства-времени.",
+    "At this position along the paths the projected intersection lies exactly on the spacetime boundary."
+  ],
+  "holdout": [
+    "Повторился ли суточный скачок яркости 3C 273 в фазе, выбранной по первой серии TESS? Мы сравнили соседние кадры с пятью контрольными источниками и перебрали все смены знаков десяти блоков второй серии. Отклик оказался противоположным ожидаемому и чувствительным к изменению периода на долю секунды, причём обе серии уже изучались до проверки.",
+    "Did the daily brightness step in 3C 273 recur at the phase selected in the first TESS series? We differenced adjacent frames, accounted for five control sources and enumerated all sign flips of ten blocks in the second series. The response had the opposite sign and changed with a tiny period adjustment, and both series had already been examined.",
+    "2¹⁰ = 1024",
+    "Перебор всех знаков блоков даёт ранговую проверку при предположении симметрии ошибок в каждом блоке.",
+    "Enumerating all block signs gives a rank test under the assumption of blockwise sign symmetry."
+  ],
+  "infrared": [
+    "Можно ли объяснить изменения блеска двух активных ядер одним процессом во всех четырёх полосах? Мы скорректировали фотометрию NEOWISE по соседним источникам и проверили, допускают ли интервалы яркости единый порядок визитов в оптике и инфракрасном диапазоне. Оба ядра потускнели за два года, но согласие отдельных визитов зависит от ошибок измерения и возможной задержки излучения пыли.",
+    "Could a single process account for brightness changes across four bands in two active nuclei? We corrected NEOWISE photometry using nearby sources and checked whether optical and infrared brightness intervals allowed a common ordering of visits. Both nuclei faded over two years, but individual visits remain sensitive to measurement errors and a possible delayed dust response.",
+    "Δt = 2 yr",
+    "Двухлетний интервал разделяет опорный и повторный визиты, по которым оценивалось падение блеска.",
+    "The reference and follow-up visits used to measure the decline are two years apart."
+  ],
+  "interior": [
+    "Какой импульс позволит наблюдателю увидеть наибольшее изменение поля до достижения заданного предела угловой кривизны? Внутри захваченной сферы мы сравнили решения при разных начальных скоростях поля и нашли точную границу для рассматриваемого класса. Усиление импульса сверх оптимума способно уменьшить сигнал, причём расчёт заканчивается при положительном радиусе и ничего не говорит о выживании прибора в сингулярности.",
+    "Which pulse produces the largest observable field change before angular curvature reaches a prescribed limit? We compared different initial field rates inside a trapped sphere and found a sharp bound for the class considered. Increasing the pulse beyond the optimum can reduce the signal, and the calculation ends at positive radius without addressing detector survival at the singularity.",
+    "t = ln(r₀/r)",
+    "Внутри ловушки параметр t растёт по мере уменьшения площадного радиуса r от начального r₀.",
+    "Inside the trapped region this parameter increases as the areal radius r falls from its initial value r₀."
+  ],
+  "kinetic": [
+    "Совместим ли путь сигнала через коллапс и дальнейшее расширение с усреднённым нулевым условием энергии? Для каждой фазы импульса мы оценили интеграл энергии вдоль полного светового луча по изменению обратного радиуса. При достаточно слабом сигнале интеграл остаётся строго отрицательным даже с учётом его гравитации, а устойчивого описания вещества на всём пути пока нет.",
+    "Can the signal path through collapse and expansion satisfy the averaged null energy condition? For every pulse phase we used changes in inverse radius to bound the energy integral along a complete light ray. The integral remains strictly negative for sufficiently weak signals including their gravitational effects, and a stable matter model for the full path remains open.",
+    "4π ∫ Tₖₖ dλ < −35.7",
+    "Граница дана в единицах модели при аффинной нормировке dR/dλ = −1 на входе.",
+    "The bound uses model units and the affine normalisation dR/dλ = −1 at entry."
+  ],
+  "kottler": [
+    "Как положительная космологическая постоянная меняет предел вариации поля при падении в чёрную дыру? Мы сравнили расчёты при фиксированной массе и фиксированном радиусе, а затем приблизили вакуумные горизонты Коттлера друг к другу. Порог насыщения зависит от выбора фиксированной величины, но у слияния обе оценки нормированного результата сходятся к одному числу, а сам двойной горизонт остаётся вне доказательства.",
+    "How does a positive cosmological constant affect field variation during a fall into a black hole? We compared fixed mass and fixed radius calculations as the two vacuum Kottler horizons approached each other. The saturation threshold shifts differently in each case, but both bounds on the normalised result converge to a common value, excluding the double horizon itself.",
+    "J → 4/√3",
+    "Сначала вычисляется предельное J = (ρP)², затем космологическая постоянная приближается к значению слияния горизонтов.",
+    "First take the limit defining J = (ρP)², then approach the cosmological constant at which the horizons coincide."
+  ],
+  "lag": [
+    "Как быстро изменения блеска 3C 273 переходят между оптическими полосами и связаны ли они с рентгеновским излучением? Мы сопоставили данные ZTF и Swift/BAT, меняя модель шума и интервалы отбора совместных наблюдений. Оптические полосы меняются согласованно, но задержка остаётся неопределённой, а предполагаемая антикорреляция с рентгеном исчезает при общем выборе дат.",
+    "How quickly do brightness changes in 3C 273 pass between optical bands, and do they track X-rays? We compared ZTF and Swift/BAT observations under different noise models and sampling windows. The optical bands vary together, but the lag remains uncertain and the apparent X-ray anticorrelation disappears when both bands use the same dates.",
+    "−0.279 → +0.023",
+    "Так меняется корреляция полосы g с рентгеновским потоком при переходе от раздельных окон наблюдений к общим.",
+    "The correlation between the g band and X-rays changes when separate observation windows are replaced by shared ones."
+  ],
+  "limits": [
+    "При каких условиях сжимающийся пузырь может развернуться и расти без ограничения? Мы сопоставили допустимые скорости тонкой стенки между внутренней областью де Ситтера и внешней геометрией Шварцшильда, а для гладкой стенки отдельно подсчитали неустойчивые направления действия. В первом случае разворот требует уже существующей горловины, во втором результат зависит от выбора переменных и не определяет скорость распада вакуума.",
+    "When can a contracting bubble turn around and expand indefinitely? We studied the allowed velocities of a thin wall between a de Sitter interior and Schwarzschild exterior, then counted negative directions of the action for a separate smooth wall. The bounce requires an existing throat in the first case, while the second calculation depends on the variables chosen and leaves vacuum decay unresolved.",
+    "−3 < λ₀ < −2.7",
+    "В редукции KLT у гладкой стенки одна отрицательная мода с собственным значением в этом интервале.",
+    "In the KLT reduction the smooth wall has one negative mode with its eigenvalue in this interval."
+  ],
+  "loaded": [
+    "Сохранится ли различие между двумя знаками волны, если её собственная энергия меняет геометрию? Мы решили начальные связи с добавленной массой и проследили слабый импульс до приёмника в модели четырёх полей. Усреднение поля различает знаки при одинаковой метрике, однако одна кинетическая мода имеет отрицательную энергию, и физическая пригодность среды остаётся открытым вопросом.",
+    "Can the two signs of a wave still be distinguished when its own energy changes the geometry? We solved the initial constraints with the added mass and followed a weak pulse to a receiver in a four-field model. Averaging the field distinguishes the signs in identical metrics, although one negative kinetic direction leaves the physical viability of the medium unresolved.",
+    "ΔM ≈ 311 555 A²",
+    "При малой амплитуде A добавочная масса импульса растёт квадратично с указанным приближённым коэффициентом.",
+    "For small amplitudes A the pulse adds mass in proportion to A² with the indicated approximate coefficient."
+  ],
+  "logarithm": [
+    "Почему при сближении горизонтов меняется максимум поля, доступный падающему наблюдателю? Мы разделили поправки от смещения радиуса и переноса потока из внешних слоёв, сопоставив общую границу с примером свободного падения. В критическом режиме перенос даёт большую потерю с логарифмическим множителем, причём обе оценки совпадают в ведущем порядке, а следующий коэффициент пока неизвестен.",
+    "Why does the maximum field variation available to a falling observer change as two horizons approach? We separated the effects of shifting radius and transporting flux from outer layers, comparing a general bound with an example of free fall. In the critical regime transport produces the larger logarithmic correction, with matching leading coefficients but an unknown next term.",
+    "(A−J)/(√κ ln(1/κ)) → 4.4868906…",
+    "Для выбранного примера при ε ∼ 3κ эта величина измеряет потерю относительно предела A = 4 − 2 ln 2.",
+    "For the selected example with ε ∼ 3κ this measures the scaled loss from the limiting value A = 4 − 2 ln 2."
+  ],
+  "margin": [
+    "Сколько отсчётов нужно, чтобы различить малую разность энергий двух каналов после отскока? Мы оценили контраст и отдельно рассчитали число повторов для подсчёта меток и передачи по одной линии с независимым гауссовым шумом. При ограниченной амплитуде для n поколений во второй модели нужно порядка n ln n отсчётов, но вывод о реальном чтении требует проверки геометрии, часов и калибровки.",
+    "How many samples can resolve a small difference between two channel energies after a bounce? We bounded the contrast and separately evaluated repeated channel counts and transmission along one lineage with independent Gaussian noise. In the latter model the sampling budget for bounded amplitudes grows as n ln n over n generations, subject to assumptions about geometry, timing and calibration.",
+    "z = ∣E₊ − E₋∣ / (E₊ + E₋)",
+    "Контраст z показывает, какую долю суммарной энергии составляет разность показаний каналов.",
+    "Contrast z gives the magnitude of the channel difference as a fraction of their total energy."
+  ],
+  "memory": [
+    "Достаточно ли выживания одной линии потомков для сохранения исходного бита? Мы сравнили чтение одной копии с совместной обработкой всех записей поколения и проверили, как меняется результат при общих ошибках. В ветвящейся модели с независимыми сбоями длительное преимущество над угадыванием имеет точный порог, а для совместного решения потомкам нужен доступ к записям друг друга.",
+    "Does the survival of one lineage guarantee memory of the original bit? We compared reading a single copy with decoding an entire generation and examined how shared errors change the outcome. Independent copying errors give a sharp threshold for a lasting advantage over guessing in the branching model, provided all the records can be brought together.",
+    "k > 1, λ > 1",
+    "Для ветвления с независимыми ошибками порог λ определяет сохранение преимущества при совместном чтении.",
+    "For independent errors in a branching process the threshold in λ governs a lasting advantage under joint decoding."
+  ],
+  "meter": [
+    "Может ли свободный датчик встретить волну после отскока и различить знак по разности энергий? Мы проследили движение прибора от запуска и учли ошибки геометрии на всём пути от начального среза. Для сферического сигнала получена явная достаточная граница амплитуды, однако она чрезвычайно мала, а шум и энергия самого измерения требуют отдельной проверки.",
+    "Can a freely moving sensor meet the wave after a bounce and infer its sign from an energy difference? We tracked the sensor from release and bounded geometric errors throughout the evolution from the initial slice. The spherical calculation gives an explicit but extremely small sufficient amplitude range, while noise and the energy cost of measurement require separate tests.",
+    "v₀ ≤ 0.0581 c",
+    "Для этого предела скорости запуска относительно местной среды ошибка начального радиуса не должна превышать 0,00003 L.",
+    "The launch speed bound relative to the local medium assumes an initial radius error no greater than 0.00003 L."
+  ],
+  "multiverse": [
+    "Что потребуется для повторения цикла, в котором жизнь создаёт коллективный разум, способный породить новую вселенную? Мы задали вероятность успеха каждой попытки и сравнили выживание всего дерева с судьбой одной заранее выбранной ветви. Даже продолжающееся ветвление не гарантирует сохранения исходного разума, а наблюдения квазаров пока не подтверждают ни этот механизм, ни саму гипотезу.",
+    "What would it take to repeat a cycle in which life produces a collective mind capable of creating another universe? We assigned each attempt a probability of success and compared survival of the entire tree with that of one preselected path. Continued branching cannot guarantee survival of the original mind, and quasar observations offer no evidence for the proposed mechanism.",
+    "P = pⁿ",
+    "При независимых попытках с вероятностью успеха p это шанс пройти n поколений по одной заранее выбранной линии.",
+    "With independent attempts of success probability p, this is the chance of following one preselected path for n generations."
+  ],
+  "nariai": [
+    "Насколько близко можно подойти к минимальной начальной энергии и всё же получить большое изменение поля при сжатии? Мы рассмотрели длинный почти цилиндрический участок рядом с решением Нариаи и оценили его вклад в энергию среза с регулярным центром. Плотность убывает быстрее, чем растёт длина участка, поэтому энергия приближается к нижней грани, но вместе с вариацией поля растут приливы.",
+    "How close can the initial energy come to its minimum while still allowing large field changes during contraction? We estimated the energy of a long, nearly cylindrical region close to the Nariai solution on a slice with a regular centre. Density falls faster than the region length grows, bringing energy towards its lower bound at the cost of increasing tidal forces.",
+    "E > π/4",
+    "Строгая граница в единицах модели относится к собственной энергии вещества без вклада космологической постоянной.",
+    "The strict bound in model units concerns proper matter energy and excludes the cosmological constant."
+  ],
+  "neck": [
+    "Может ли горловина возникнуть там, где площадь сфер изначально растёт от центра до бесконечности? Мы проследили два семейства световых лучей и построили космологический пример, в котором радиус позднее приобретает локальный минимум. В этом примере уже в начале есть область роста площади в обоих световых направлениях, а один из лучей неполон в прошлое, что ограничивает применимость к звёздному коллапсу.",
+    "Can a throat develop where sphere areas initially increase all the way from the centre to infinity? We traced two families of light rays and constructed a cosmological example in which the radius later acquires a local minimum. An initial region of expansion in both light directions and a ray of finite past affine length limit the relevance of this example to stellar collapse.",
+    "b√Λ < √(3/(1 + x + x²))",
+    "На луче без пересечения центра x = P/(P + L) задаёт долю известного прошлого пути, а b — радиус захваченной сферы.",
+    "On a ray avoiding the centre, x = P/(P + L) is the known past fraction of the affine interval and b is the trapped radius."
+  ],
+  "nonlinear": [
+    "Что остаётся от знака волны при приближении к внутреннему горизонту? Мы совместно решали уравнения Эйнштейна и скалярного поля между горизонтами, меняли шаг сетки и следили за кривизной. В конце расчёта при одинаковой геометрии знак поля различает две записи, но кривизна резко растёт, а последний узел сетки ещё не достигает границы, за которой требуется проверить чтение.",
+    "What remains of a wave’s sign near the inner horizon? We evolved the Einstein and scalar field equations together between horizons, refined the grid and tracked curvature. The final field values distinguish two records with identical geometry, but curvature rises sharply and the last grid point falls short of the boundary beyond which readout remains unresolved.",
+    "v = 2800",
+    "Последняя расчётная точка при конечном v предшествует предполагаемому внутреннему горизонту при v → ∞.",
+    "The last grid point at finite v precedes the proposed inner horizon at v → ∞."
+  ],
+  "origin": [
+    "Насколько сильно может измениться поле между двумя радиусами, если ограничить приливы вдоль пути наблюдателя? Мы сопоставили общую оценку с однородными сжимающимися решениями и приблизили их данными с регулярным центром. При росте допустимых приливов максимальная вариация растёт как квадратный корень из логарифма предела, но это ещё не определяет число доступных для чтения битов.",
+    "How much can a field change between two radii under a tidal limit along the observer’s path? We compared a general bound with homogeneous contracting solutions and approximated them using data with a regular centre. Maximum variation grows as the square root of the logarithm of the tidal limit, leaving the number of readable bits undetermined.",
+    "sup ℒ / √(ln b) → √(2 ln(r₀/r₁))",
+    "Предельный коэффициент при большом безразмерном потолке приливов b зависит от отношения начального и конечного радиусов.",
+    "At large dimensionless tidal limit b the limiting coefficient depends on the ratio of the initial and final radii."
+  ],
+  "oscillations": [
+    "Как начальная геометрия влияет на изменение скалярного поля у падающего наблюдателя? Мы ограничили рост площадного радиуса на единицу собственной длины и вычислили, сколько энергии при этом требуется для заданной массы. При фиксированном запасе энергии ограничение снижает предельную вариацию поля, а приближение к полному максимуму без него требует многократных изменений нормальной скорости радиуса.",
+    "How does the initial geometry affect scalar field variation for an infalling observer? We limited the increase in areal radius per unit of proper distance and calculated the energy needed to produce a given mass. At fixed energy this restriction lowers the limiting variation, while approaching the unrestricted maximum requires repeated excursions of the normal rate of change of radius.",
+    "2GE > M",
+    "Необходимое условие существования данных при энергии E и массе M, где G ограничивает производную радиуса по длине.",
+    "A necessary condition for data of energy E and mass M when G bounds the radius derivative with respect to proper distance."
+  ],
+  "palette": [
+    "Могла ли регулярная смена двух уровней яркости 3C 273 ускользнуть от наблюдений ZTF? Мы проверили 632 пары измерений в двух фильтрах, учитывая длительность экспозиций и возможный сдвиг фазы. При часовом периоде контраст ограничен величиной 3,05 процента в рамках выбранных допусков, а при суточном периоде вся яркая половина цикла может попасть в пропуск.",
+    "Could a regular switch between two brightness levels in 3C 273 escape detection by ZTF? We tested 632 measurement pairs in two filters, accounting for exposure durations and shifting the phase. Under the chosen tolerances an hourly cycle permits at most 3.05 percent contrast, while a daily cycle can hide its entire bright half in an observing gap.",
+    "P = 1 h ⇒ C ≤ 3.05%",
+    "Часовой предел контраста C охватывает все фазы при заданных ошибках фотометрии и ограничении на цвет.",
+    "The hourly contrast bound covers every phase under the specified photometric errors and colour constraint."
+  ],
+  "parent": [
+    "Может ли входящая волна перестать сжиматься вслед за разворотом масштаба Вселенной? Мы проследили лучи от одинаковых начальных данных для обычных скаляров и модели с изменяемым взаимодействием полей. У обычных полей фронт продолжает сжиматься, а выход по исследуемому лучу требует отрицательного вклада энергии, поэтому чтение через центр проверено отдельно на данных с уже существующей горловиной.",
+    "Does an incoming wave stop contracting when the cosmic scale factor turns around? We followed light rays from identical initial data for canonical scalars and for fields whose interaction changes later. The canonical front keeps contracting, and exit along the selected ray requires a negative energy contribution, so passage through the centre is tested separately with an existing throat.",
+    "2m/R < 1",
+    "На исходном срезе основного примера это условие выполнено в шаре и переходном слое, но оно не определяет горизонт событий.",
+    "The condition holds throughout the initial ball and its transition layer in the main example. It cannot locate an event horizon."
+  ],
+  "peers": [
+    "Насколько необычным был рост инфракрасной яркости активного ядра J0209 среди похожих объектов? Мы подобрали ядра по красному смещению, светимости и оптическому потоку, а затем сравнили меньший из двух приростов в полосах NEOWISE. В основной выборке J0209 занял первое место в сравнении с 28 похожими ядрами, однако при допуске более шумных измерений четыре ядра обошли его.",
+    "How unusual was the infrared brightening of the active nucleus J0209 among similar objects? We matched nuclei by redshift, luminosity and optical flux, then ranked the smaller of the two increases in the NEOWISE bands. J0209 ranked first in the main comparison with 28 similar nuclei, but admitting noisier measurements put four nuclei ahead of it.",
+    "G = min(G₁, G₂)",
+    "Из двух отношений поздней медианы потока к ранней в полосах W1 и W2 выбираем меньшее.",
+    "The ranking uses the smaller of the late to early median flux ratios in W1 and W2."
+  ],
+  "pixels": [
+    "Связаны ли резкие скачки блеска 3C 273 на снимках TESS с поведением самого квазара? Мы проверили 10 088 кадров, меняли радиус апертуры и сопоставляли изменения потока с яркостью фона. В секторе 91 большинство крупнейших скачков совпало с высоким фоном, а после учёта ошибок их доля резко сократилась, поэтому оснований утверждать вспышку недостаточно.",
+    "Do the sharp jumps in brightness seen in TESS images of 3C 273 originate in the quasar? We examined 10,088 frames, varied the aperture radius and compared flux changes with background brightness. In sector 91 most of the largest jumps coincided with high backgrounds, but accounting for measurement errors sharply reduced that fraction and left the flare unconfirmed.",
+    "64/69 → 16/69",
+    "Число скачков на самом ярком фоне среди 69 крупнейших до и после нормировки изменений на ошибку.",
+    "Among the 69 largest changes, these counts fall in the highest background decile before and after scaling by error."
+  ],
+  "pocket": [
+    "Дойдёт ли сигнал внешней станции до приёмника внутри расширяющегося ядра после отскока? В заданной геометрии мы проследили импульс и оценили среднее поле в его средней трети с учётом рассеяния в обоих направлениях. Приём возможен, но сама волна в расчёте не влияет на гравитацию, а необходимое для перехода вещество нарушает нулевое условие энергии.",
+    "Can a signal from an exterior station reach a receiver in an expanding core after a bounce? We followed a pulse through a prescribed geometry and bounded the field averaged over its middle third, including scattering in both directions. Reception is possible, but the wave’s gravity is omitted and the required matter violates the null energy condition.",
+    "t = 0.05 rₛ/c",
+    "Время прихода середины импульса к приёмнику в единицах, заданных гравитационным радиусом и скоростью света.",
+    "Arrival time of the pulse midpoint at the receiver, expressed using the gravitational radius and the speed of light."
+  ],
+  "precursor": [
+    "Можно ли по показаниям приёмника восстановить прошлое центра сжимающегося шара? Мы изменили потенциал за пределами начального диапазона поля и получили два закона с одинаковыми начальными данными и одинаковой записью в будущем. У одного закона однородному продолжению в прошлое мешает расходимость кривизны, у другого она исчезает, но данных конечного шара недостаточно для восстановления всей предыстории.",
+    "Can the receiver reconstruct the past of the centre of a collapsing ball? Changing the potential outside the initial range of the field gives two laws with identical initial data and the same future record. Curvature diverges in the homogeneous past for one law and remains regular for the other, but the finite ball determines only part of that history.",
+    "β ≈ 0.516553",
+    "При этом значении параметра потенциала минимум функции f в однородном продолжении достигает нуля.",
+    "At this value of the potential parameter the minimum of f in the homogeneous continuation reaches zero."
+  ],
+  "predictive": [
+    "Могут ли пропуски в каталоге исказить картину изменения блеска квазара J0209? За семь сезонов мы заново измерили поток на всех снимках ZTF в фиксированной позиции двумя способами, суммируя свет в круге и подбирая профиль соседней звезды. Оба способа выявили подъём в 2019 году, но длительный рост оптического потока не подтвердился, а систематические ошибки остались вне оценки разброса.",
+    "Could missing catalogue entries distort the optical history of quasar J0209? We measured flux at a fixed position on every ZTF image from seven seasons, both by summing light inside a circle and by fitting the profile of a nearby star. Both methods found a rise in 2019 without confirming sustained growth, and the uncertainty estimates exclude systematic errors.",
+    "41 / 140 ≈ 29.3%",
+    "Доля снимков, для которых в выбранных рядах каталога нет записи о цели.",
+    "Fraction of images without an entry for the target in the selected catalogue series."
+  ],
+  "proof": [
+    "Можно ли повысить надёжность передачи бита через отскок, увеличив массу шара? Для двух равновероятных когерентных записей мы сопоставили рост доступной энергии с сокращением времени, за которое весь пакет может пройти прямым путём. При заданной плотности отскока и среднем бюджете до Mc² точность одной попытки остаётся ниже 80,25 % для любой сверхкритической массы, а при достаточно большой массе путь закрывается.",
+    "Could a more massive ball carry a bit through the bounce more reliably? For two equally likely coherent states we compared the growing energy budget with the shrinking window for the entire packet to take the direct route. At the specified bounce density and mean energy budget of at most Mc², accuracy stays below 80.25% for every supercritical mass and the route eventually closes.",
+    "P < 80.25%",
+    "Верхняя граница вероятности правильного чтения в одной попытке без дополнительной копии.",
+    "Upper bound on the probability of a correct reading in one attempt without an extra copy."
+  ],
+  "pulse": [
+    "Если два световых импульса несут одинаковую энергию, можно ли различить их по геометрии после отскока? В расчёте с собственной гравитацией импульсов среда поглощает их в разных слоях, и приёмник различает записи по местной кривизне. Небольшая положительная начальная кривизна позволяет сохранить положительную плотность, хотя давление в центре при отскоке по-прежнему нарушает нулевое условие энергии.",
+    "Can geometry after the bounce distinguish two light pulses that carry equal energy? We included the gravity of the pulses and let the medium absorb each in a different layer, producing distinguishable readings of local curvature. A small positive initial curvature keeps the density positive, although the pressure at the centre still violates the null energy condition at the bounce.",
+    "ρ + p < 0",
+    "В центре при отскоке сумма плотности энергии и давления отрицательна в обоих вариантах начальной геометрии.",
+    "Energy density plus pressure is negative at the centre at the bounce for both initial geometries."
+  ],
+  "quantum": [
+    "Может ли свободное электромагнитное поле обеспечить переход от сжатия к расширению при астрофизической массе шара? Мы усреднили энергию в центре за два интервала до прихода сигнала и подобрали веса, устраняющие неизвестную местную поправку кривизны. Если остальная материя удовлетворяет нулевому условию энергии, одного поля Максвелла недостаточно, а полученная нижняя граница числа полей ещё не гарантирует существования подходящего состояния.",
+    "Can a free electromagnetic field drive a transition from contraction to expansion in a ball of astrophysical mass? We averaged the energy at the centre over two intervals before the signal arrived, choosing weights that cancel an unknown local curvature correction. If all other matter obeys the null energy condition, one Maxwell field falls short, and meeting the field count bound alone cannot guarantee a suitable state.",
+    "T₁ ∈ [0, 0.044], T₂ ∈ [0.01, 0.044]",
+    "Окна усреднения в единицах L/c, где L обозначает начальный радиус Шварцшильда.",
+    "Averaging intervals in units of L/c, where L denotes the initial Schwarzschild radius."
+  ],
+  "quasar": [
+    "При разделении света диска и струи квазара 3C 273 важна зависимость задержки от длины волны. Снимки в трёх диапазонах показывают строение струи, а интервалы задержек в четырёх фильтрах позволяют проверить единый степенной закон для отклика диска. При обработке PyROA такой закон исключён, при JAVELIN допустим, поэтому вывод о форме отклика зависит от метода.",
+    "Separating disc and jet light in 3C 273 calls for a closer look at how delay varies with wavelength. Images in three bands trace the jet, while delay intervals in four filters test whether a single power law describes the disc response. PyROA rules out that fit and JAVELIN permits it, so the inferred shape depends on the analysis method.",
+    "R′ ≲ cδΔt/(1+z)",
+    "Время изменения блеска Δt ограничивает размер одной зоны струи с доплеровским фактором δ и красным смещением z.",
+    "The variability time Δt bounds the size of one jet region for Doppler factor δ and redshift z."
+  ],
+  "radar": [
+    "Насколько сильно может измениться поле, пока весь приёмник остаётся внутри захваченной области? Размер области определяют по времени хода света до края и обратно, а приливы ограничивают вдоль траектории свободного падения. При доступном двойном корне изменение поля может расти без предела, но ограничение растяжения пары частиц исключает этот случай и само по себе не гарантирует сохранность прибора.",
+    "How far can a field change while the entire detector remains trapped? A round trip of light measures the detector’s width, and the calculation bounds tidal forces along the freely falling observer’s path. An accessible double root permits unbounded field change, although a cap on the separation of two particles removes this possibility without guaranteeing that an instrument survives.",
+    "F(r) = Λr² + Q²/r² − 1",
+    "Кратность доступных корней функции F зависит от заряда Q и космологической постоянной Λ.",
+    "The charge Q and cosmological constant Λ determine the multiplicity of accessible roots of F."
+  ],
+  "rapid": [
+    "За 83 секунды поток от 3C 273 на снимках упал на 8,6 %, и важно понять, менялся ли сам квазар. На тех же кадрах потускнели все двенадцать соседних источников, и их среднее изменение послужило поправкой для квазара. Остаток согласуется с постоянным блеском, хотя общие кадры и связанные ошибки ограничивают точность оценки.",
+    "The measured flux of 3C 273 fell by 8.6% in 83 seconds, raising the question of an intrinsic change. All twelve nearby comparison sources dimmed in the same exposures, so the analysis subtracts their mean change from the quasar measurement. The residual is consistent with constant brightness, although shared exposures and correlated errors limit the statistical interpretation.",
+    "4.67σ → 0.66σ",
+    "Так меняется отклонение после поправки по соседям при использовании каталожных ошибок.",
+    "The deviation drops after subtraction of the comparison mean, using catalogue uncertainties."
+  ],
+  "raycone": [
+    "Даже если волна пережила отскок, попадёт ли она в окно измерения? Расчёт учитывает затраты энергии на запуск часов и сравнивает положение обоих датчиков с границей области, до которой сигнал ещё не дошёл. В установленном диапазоне настроек оба отсчёта на внутренней ветви не зависят от знака записи, а перенос самой волны исследован отдельно при других начальных данных.",
+    "Even if a wave survives the bounce, will it reach the measurement window? The calculation includes the energy needed to start the clock and compares both sampling locations with the advancing wavefront. Across a specified range of settings, neither reading on the inner branch depends on the recorded sign, while a separate calculation follows the wave under different initial conditions.",
+    "TV = 0",
+    "Распределения отсчётов для двух знаков совпадают во всём проверенном окне при указанных настройках.",
+    "Both signs give identical distributions of the readings throughout the tested window at the stated settings."
+  ],
+  "reach": [
+    "Может ли один наблюдатель собрать сообщения со всей сферы, которая сжимается в обоих световых направлениях? Сравнение доступного угла поворота и собственного времени даёт в пределе короткого импульса верхнюю границу меньше 83 % площади. Она ограничивает охват отправителей, а вероятность прочесть отдельное сообщение зависит ещё от свойств сигнала и приёмника.",
+    "Can one observer collect messages from an entire sphere that contracts in both future light directions? Comparing the available angular travel with elapsed proper time puts less than 83% of the surface within reach in the short pulse limit. This bounds the accessible area, while the chance of reading an individual message also depends on the signal and detector.",
+    "Aᵣ / A < 0.83",
+    "Aᵣ обозначает площадь, с которой свет может попасть к одному приёмнику в данной модели короткого импульса.",
+    "Aᵣ is the area from which light can reach one receiver in the specified short pulse model."
+  ],
+  "reactivation": [
+    "Можно ли по одной критической светимости предсказать появление широкой линии водорода Hβ у разных активных ядер? Для каждого ядра по трём спектрам определён интервал порогов, разделяющих слабые и яркие состояния. Без поправок лучший общий порог подходит лишь восьми из восемнадцати ядер, а допуски на ошибки показывают чувствительность результата к исходным оценкам.",
+    "Can a single luminosity threshold predict the appearance of the broad hydrogen line Hβ in different active nuclei? Three spectra per nucleus define the range of thresholds separating faint and bright states. Using the reported values directly, the best common threshold fits only eight of eighteen nuclei, and varying the error allowances tests the sensitivity of that count.",
+    "L / Lᴇᴅᴅ = 1% → 6/18",
+    "При фиксированном пороге в один процент эддингтоновской светимости согласуются шесть исходных троек спектров.",
+    "A threshold of one per cent of the Eddington luminosity fits six of the original spectral triplets."
+  ],
+  "readout": [
+    "Одинаковое изменение площади горизонта оставляет открытым вопрос, насколько легко прочитать знак поля. В первом профиле поле дважды меняется в одном направлении, во втором изменения компенсируют друг друга, а поток на горизонте совпадает в каждый момент. Первый профиль легче различить при независимом гауссовом шуме, но для каждого конечного источника при достаточно позднем старте точность стремится к половине.",
+    "Identical changes in horizon area leave open how easily a detector can read the field’s sign. Each interval contains either two steps in the same direction or two cancelling steps, with identical instantaneous flux at the horizon. Independent Gaussian noise makes the first profile easier to identify, although accuracy approaches chance for each finite source as the start time recedes.",
+    "P = Φ(√S / σ)",
+    "S есть сумма квадратов отсчётов без шума, σ задаёт разброс ошибки, Φ обозначает функцию распределения стандартной нормали.",
+    "S sums the squared noiseless readings, σ is the noise standard deviation and Φ is the standard normal cumulative distribution."
+  ],
+  "receiver": [
+    "Каким способом приёмник может прочитать знак после отключения связи с сигналом? Во время записи волна действует на два поля в противоположных направлениях, а позже оба поля получают одинаковую массу. В коротком окне знак разности их потенциальных энергий воспроизводит бит при достаточно малой ошибке, но это показание исчезает после выключения массы.",
+    "How can a detector read the sign once it has stopped interacting with the incoming signal? The wave drives two fields in opposite directions during recording, and both fields later acquire the same mass. The difference in their potential energies reveals the bit within a short window for sufficiently small errors, but this reading vanishes when the mass switches off.",
+    "J* = 9 × 10⁻¹² A b H∞³",
+    "В выделенной полосе абсолютная ошибка ниже J* сохраняет знак при достаточно малом параметре ε.",
+    "Inside the specified band, an absolute error below J* preserves the sign for sufficiently small ε."
+  ],
+  "relay": [
+    "Можно ли запустить сигнал из ещё видимой снаружи области и прочитать его за горизонтом после отскока? Расчёт прослеживает входящую волну, изменение массы и путь приёмника после разгона к центру. При достаточно малой амплитуде знак сохраняется в проверенном диапазоне импульсов, однако для отскока понадобилась специально подобранная среда с отрицательной кинетической энергией.",
+    "Can a signal leave a region still visible from outside and be read beyond the horizon after a bounce? The calculation follows the incoming wave, the mass change and the detector’s trajectory after an inward boost. A sufficiently weak signal retains its sign over the tested momentum range, although the bounce requires a specially chosen medium with negative kinetic energy.",
+    "1250 ≤ p ≤ 1600",
+    "Для таких импульсов p доказано сохранение знака слабой записи при суммарной ошибке меньше 0,005 A.",
+    "For these momenta p, the sign of a weak record survives a total error below 0.005 A."
+  ],
+  "response": [
+    "Качество прогноза инфракрасного эха J0209 можно оценить по наблюдениям, отложенным для проверки. По тринадцати ранним эпохам и оптическим данным построен совместный прогноз на девять следующих визитов в двух полосах. Все восемнадцать измерений оказались выше прогноза, и рост виден относительно соседей, но его значимость зависит от ошибок и связи между оптическим светом и нагревом пыли.",
+    "Observations set aside for testing reveal how well an infrared echo model predicts later brightness in J0209. Thirteen early epochs and optical measurements provide a joint forecast for nine later visits in two bands. All eighteen measurements exceed the forecast and the rise persists relative to neighbouring sources, but its significance depends on the errors and on how closely dust heating follows optical light.",
+    "9 × 2 = 18",
+    "Прогноз проверен по девяти визитам в двух полосах с учётом зависимости между измерениями.",
+    "The forecast covers nine visits in two bands and accounts for correlations among the measurements."
+  ],
+  "reverb": [
+    "Достаточно ли тринадцати инфракрасных визитов к каждому из ядер J1028 и J1053, чтобы измерить запаздывание относительно оптики? На реальном расписании проверены сдвинутый отклик и его смесь с прямым светом, а искусственные сигналы позволяют оценить промахи между сезонами. Обе модели допускают нулевую задержку, причём вывод зависит от принятых параметров случайной переменности.",
+    "Are thirteen infrared visits per nucleus enough to measure a delay relative to optical light in the active nuclei J1028 and J1053? The actual observing schedule tests a delayed response alone and mixed with direct light, while injected signals reveal seasonal ambiguities. Both models remain compatible with zero lag under the assumed parameters for random variability.",
+    "0.05 / 16 = 0.003125",
+    "Порог для шестнадцати сочетаний моделей и полос применяется после учёта поиска по 121 задержке.",
+    "The threshold for sixteen band and model combinations applies after accounting for the search over 121 lags."
+  ],
+  "review": [
+    "От чего зависит продолжение цепочки записей, если среднее число точных копий на родителя одинаково? Обзор связывает ранние работы о передаче знаний с расчётом двух схем, где потомки читают независимо или получают один общий образ. В рассмотренном примере независимое чтение повышает шанс дожить до шестого поколения, но возможность физического перехода между поколениями требует отдельного доказательства.",
+    "What determines whether a chain of records survives when each parent produces the same average number of accurate copies? The review connects earlier work on transmitting knowledge with a comparison of independent readings and copies of one shared reading. Independent readings improve survival to generation six in this example, while a physical route between generations still requires separate evidence.",
+    "6.31% > 3.05%",
+    "Шансы дойти до шестого поколения при независимом и общем чтении для среднего 0,718 точной копии на родителя.",
+    "Survival to generation six for independent and shared readings at a mean of 0.718 accurate copies per parent."
+  ],
+  "robust": [
+    "Какой повторяющийся суточный сигнал мог остаться незамеченным в измерениях 3C 273 телескопом TESS? Для шестнадцати кодовых слов проверены все фазы суток по знакам отклонений в двухсуточных блоках без предположения о нормальном распределении шума. Полученный предел зависит от условной вероятности ошибки и ограничения на наклон фона, которое ещё предстоит подтвердить независимо.",
+    "How strong a repeating daily signal could TESS have missed in 3C 273? The test covers sixteen codewords and every start time by examining error signs in successive two-day blocks without assuming Gaussian noise. The resulting bound depends on conditional error probabilities and a limit on the background slope that still needs independent verification.",
+    "173 / 2060 ≈ 8.4%",
+    "У пяти соседей столько оценок модуля наклона выше 0,5 в сутки, включая влияние шума.",
+    "Across five comparison sources, this fraction of noisy slope estimates exceeds 0.5 per day in absolute value."
+  ],
+  "scales": [
+    "В последние мгновения падения сферы ещё заметно сжимаются, но какую часть изменения поля успеет зарегистрировать датчик? Сравнение двух интегралов для одного светового направления показывает, что на достаточно позднем участке сохраняется конечная доля убыли площади, а вклад поля стремится к нулю. Этот вывод относится к почти максимальной полной вариации и требует отдельной проверки различимости знака.",
+    "How much of the field change occurs in the last moments of a fall while the spheres still contract appreciably? Comparing two integrals along one light direction shows that a sufficiently late segment retains a finite share of the area decrease while its field contribution vanishes. This result assumes nearly maximal total variation and leaves sign discrimination to a separate test.",
+    "ξ > ½ ⇒ F → 0",
+    "При поздней метке ξ вклад модуля изменения поля исчезает, хотя доля убыли площади стремится к 1 − ξ.",
+    "For a late label ξ the absolute field contribution vanishes while the share of area decrease tends to 1 − ξ."
+  ],
+  "sectors": [
+    "Мог ли суточный ритм блеска 3C 273 скрыться в промежутках между наблюдениями? Два сектора TESS вместе покрывают все фазы, поэтому яркий и тусклый уровни двух равных половин суток можно сопоставить при любом начале цикла. При допуске 1 % на прочую переменность как минимум в трёх четвертях сравнений каждого сектора контраст ограничен сверху величиной 0,97 %, а нулевой контраст остаётся допустимым.",
+    "Could a daily rhythm in the brightness of 3C 273 hide in gaps between observations? Two TESS sectors cover all phases, allowing a comparison of bright and faint half-days for every possible start time. With a 1% tolerance for other variability in three quarters of the comparisons per sector, contrast is bounded by 0.97% and zero remains possible.",
+    "C ≤ 0.97%",
+    "Условный предел относится к суммарному потоку в апертуре TESS при допуске 1 % в каждом секторе.",
+    "This conditional limit applies to total flux in the TESS aperture with a 1% tolerance in each sector."
+  ],
+  "selection": [
+    "Оценка редкости инфракрасного подъёма J0209 зависит от того, остаются ли в выборке слабые состояния. Повторное измерение потока по известным оптическим позициям выявило ещё одно ядро, у которого все восемнадцать поздних измерений превышают ранние медианы своих полос. Прежний фильтр оставил у него лишь две ранние эпохи, поэтому ранжирование в такой выборке чувствительно к отбору.",
+    "The apparent rarity of the infrared brightening in J0209 depends on whether the sample retains faint states. Measuring flux at known optical positions reveals another nucleus whose eighteen late measurements all exceed the early medians of their respective bands. The previous filter retained only two early visits for that nucleus, making rankings sensitive to selection.",
+    "204 / 859 ≈ 23.7%",
+    "Прежний фильтр исключил такую долю пар потоков DR11 у контрольных ядер.",
+    "The earlier filter excluded this fraction of DR11 flux pairs for the comparison nuclei."
+  ],
+  "sensing": [
+    "Если два знака поля создают одинаковую геометрию, успеет ли падающий датчик различить их? Сравнение двух радиальных интегралов выделяет режимы устойчивого знака и возможной компенсации показаний в начале и конце окна. При почти максимальной вариации поля последнее окно сокращается так быстро, что точность прибора с фиксированной скоростью взаимодействия стремится к половине даже без шума.",
+    "Can a falling detector distinguish opposite field signs that produce identical geometry? Comparing two radial integrals identifies regimes where the difference between readings at the ends of a window retains its sign or can cancel. Near maximal field variation the final window shrinks so quickly that a detector with a fixed interaction rate approaches chance accuracy even without noise.",
+    "L₋ > G",
+    "В этом режиме знак разности двух отсчётов устойчив в пределе для рассматриваемой модели падения.",
+    "In this regime the sign of the difference between two readings is stable in the limit for this infall model."
+  ],
+  "sharing": [
+    "Сколько долей записи должен получить адресат, чтобы восстановить бит и почти ничего не сообщить наблюдателю на втором выходе? Расчёт распределяет доли между выходами и сравнивает независимые потери шести квантов с потерей всего блока. При одинаковом среднем пропускании совместная потеря может лишить адресата гарантии чтения, а пропускание реального горизонта пока неизвестно.",
+    "How many shares does a recipient need to recover a bit while revealing little to a second observer? The calculation distributes shares between two outputs and compares independent losses of six quanta with loss of the entire block. At equal mean transmission, losing all six together can remove the reading guarantee, and the transmission of a physical horizon remains unknown.",
+    "P₁ ≥ 95%, P₂ ≤ 51%",
+    "Так заданы требования к точности получателя и наблюдателя, которому достаются потерянные доли.",
+    "These are the target accuracies for the recipient and the observer who receives the lost shares."
+  ],
+  "sharp": [
+    "Как распределить начальную энергию, чтобы падающий наблюдатель зарегистрировал почти наибольшее возможное изменение поля? В сферическом расчёте само поле вначале равно нулю, а энергия заключена в его производной по нормали к срезу. Совпадение ведущих оценок определяет предельный профиль энергии у почти оптимальных решений, но величина ошибки при конечном ограничении приливов пока неизвестна.",
+    "How should the initial energy be distributed for a falling observer to register almost the largest possible field variation? The spherical calculation starts with a vanishing field and stores energy in its derivative normal to the initial slice. Matching leading bounds determine the limiting energy profile near the optimum, although the error for a finite tidal limit remains unknown.",
+    "ln m(ρ) / ln b → 1",
+    "При приближении к максимуму местная масса в конце падения растёт с пределом приливов b, а масса на бесконечности фиксирована.",
+    "Near the optimum the final local mass grows with the tidal bound b while the mass at infinity stays fixed."
+  ],
+  "shear": [
+    "Сохраняется ли возможность распространения волн после того, как сжатие сменилось расширением? В четырёх однородных расчётах меняются начальная анизотропия и скорость свободного поля, а устойчивость проверяется по квадрату скорости скалярных возмущений. Все решения проходят минимум объёма, но в двух случаях волновой режим затем теряется, и продолжение однородного решения не доказывает устойчивость к возмущениям.",
+    "Can waves still propagate after contraction gives way to expansion? Four homogeneous calculations vary the initial anisotropy and the velocity of a free field, then track the squared speed of scalar disturbances. All four solutions pass through a volume minimum, but two subsequently lose wave propagation, so continuing their homogeneous evolution cannot establish stability against perturbations.",
+    "cₛ² < 0",
+    "Отрицательный квадрат скорости указывает на потерю волнового режима для соответствующих возмущений.",
+    "A negative squared speed signals loss of wave propagation for the corresponding disturbances."
+  ],
+  "signs": [
+    "У двух импульсов с одинаковой начальной плотностью энергии различимость зависит от места и времени измерения. После смены знака половины импульса ранние внешние показания совпадают, внутренние различаются, а полный внешний профиль раскрывает запись. Оба приёмника получают сигнал от общего внешнего источника, поэтому обмен через горизонт изнутри здесь не показан.",
+    "Can two pulses with identical initial energy density look alike outside a trapped region yet differ inside it? Reversing the sign of one half produces exactly this contrast in early readings, although the complete exterior profile reveals the record. Both detectors receive signals from a common external source, so these readings do not demonstrate communication from the interior to the outside.",
+    "Δτ < 2.28 L/c",
+    "После внутреннего измерения остаётся меньше указанного собственного времени, где L есть исходный радиус чёрной дыры.",
+    "After the interior reading, less than this much proper time remains, with L the initial black hole radius."
+  ],
+  "silent": [
+    "Что может прочитать прибор у чёрной дыры после прекращения притока энергии издалека? При равном числе измерений один датчик пересекает уходящий импульс, а другой улавливает слабое эхо, рассеянное обратно к центру. При удвоении начального масштаба пакета к выбранному сроку возвращается примерно вчетверо меньше энергии, но окончательное поглощение горизонтом остаётся неизвестным.",
+    "What can a detector near a black hole read once energy stops arriving from far away? With equal numbers of readings, one detector crosses the outgoing pulse while another samples the faint echo scattered inwards. Doubling the initial packet scale reduces the energy returning by the chosen deadline roughly fourfold, although eventual absorption by the horizon remains unknown.",
+    "N² Δm → 0.002520",
+    "Δm измеряет массу, вернувшуюся через внутреннюю границу пакета к моменту v = 5N, в единицах модели.",
+    "Δm measures the mass that crosses the inner edge of the packet on its return by v = 5N in model units."
+  ],
+  "simultaneous": [
+    "Как близко к захвату можно подготовить шар, если чёрнодырный и космологический горизонты почти совпадают? Сравнение заданного зазора с вакуумной функцией Коттлера даёт строгий порог существования гладкой границы шара при малых параметрах. Равенства на пороге недостаточно, а расчёт касается выбора начальных данных и оставляет открытой последующую динамику горизонтов при коллапсе.",
+    "How close to trapping can a sphere be prepared when the black hole and cosmological horizons nearly coincide? Comparing the required gap with the Kottler vacuum function yields a strict threshold for a smooth boundary at small parameter values. Equality is insufficient, and this initial data criterion leaves the subsequent motion of the horizons during collapse unresolved.",
+    "ε > 1 − (1 − κ)³",
+    "При малых параметрах ε = 1 − 9M²Λ должно превышать порог, заданный минимальным зазором κ до захвата.",
+    "For small parameters, ε = 1 − 9M²Λ must exceed the threshold set by the minimum gap κ to trapping."
+  ],
+  "six": [
+    "Во всех шести активных ядрах вторая инфракрасная полоса запаздывает сильнее первой, но удаётся ли обнаружить изменение цвета? При постоянном цвете переменной части пары потоков должны ложиться на прямую даже при наличии постоянного фона. После вычитания света диска ни одно ядро не даёт значимого отклонения при общей поправке, а чувствительность теста зависит от ошибок.",
+    "In six active nuclei the second infrared band consistently lags the first, but can a change in colour be detected? A variable component of constant colour puts paired fluxes on a straight line even with a steady background. After disc subtraction no nucleus shows a significant departure under the common correction, and sensitivity depends on the assumed errors.",
+    "F₂ = a F₁ + b",
+    "F₁ и F₂ обозначают потоки W1 и W2, а свободное смещение b учитывает постоянный фон.",
+    "F₁ and F₂ denote W1 and W2 fluxes, and the free intercept b accounts for a constant background."
+  ],
+  "sky": [
+    "Может ли волна передать запись через минимум объёма Вселенной, если затем отправитель и получатель потеряют связь? Совместный расчёт поля и геометрии на замкнутой сфере восстановил на сетке все восемь трёхбитных слов. В отдельном опыте после чтения будущие области сторон не пересекаются из-за расширения, хотя пространство остаётся связным и чёрной дыры в нём нет.",
+    "Can a wave carry a record through a minimum of cosmic volume if sender and receiver later lose contact? Evolving the field and geometry together on a closed sphere recovers all eight three-bit words on the numerical grid. In a separate example expansion leaves the parties with disjoint futures after readout, although space remains connected and contains no black hole.",
+    "2³ = 8",
+    "Три отсчёта в центре восстановили каждую из восьми записей на сетке из 5 120 интервалов.",
+    "Three central readings recovered each of the eight records on a grid of 5,120 intervals."
+  ],
+  "stability": [
+    "Для оценки сохранности записи важно знать, как усилится внешнее излучение даже при малом сдвиге внутреннего горизонта. Расчёт сопоставляет затухание падающего потока с его усилением у горизонта и отдельно оценивает локальную плотность и интеграл вдоль световой координаты. Для степенного хвоста оба ограничения нарушаются, поэтому оценки чтения по средней энергии импульса недостаточно для вывода о сохранности записи.",
+    "Assessing the survival of a record requires tracking external radiation even when the inner horizon shifts only slightly. The calculation compares the decay of incoming flux with amplification near the horizon, testing local density and its integral along a null coordinate separately. A power law tail violates both bounds, so the pulse’s mean energy alone cannot establish that the record survives.",
+    "σ ≥ 2g₋",
+    "Для экспоненциального потока затухание с показателем σ не ниже этого порога сохраняет ограниченную локальную плотность.",
+    "An exponential flux with decay rate σ at or above this threshold keeps the local density bounded."
+  ],
+  "stokes": [
+    "Достаточно ли менять соотношение света диска и струи, чтобы объяснить поляризацию 3C 273? При двух постоянных векторах поляризации все измерения должны лежать на прямой, что можно проверить по 389 спектрам. При допуске 0,05 процентного пункта как минимум 108 точек отклоняются от любой такой прямой, но причина отклонений пока не установлена.",
+    "Can varying the relative contributions of disc and jet light explain the polarisation of 3C 273? Two fixed polarisation vectors predict a straight line, a geometric condition tested on 389 spectra. With an allowance of 0.05 percentage points, at least 108 measurements fall outside the tolerance for any line, although the cause remains unclear.",
+    "N ≥ 57",
+    "Столько отклонений остаётся даже при отдельной прямой на каждый цикл и повороте до 2° при допуске 0,05 процентного пункта.",
+    "At least this many deviations remain with a line per cycle, rotations up to 2° and a tolerance of 0.05 percentage points."
+  ],
+  "strata": [
+    "Если поле почти всюду стремится к одному значению, где ещё можно обнаружить отличие? В трёх точных решениях уравнений Эйнштейна отклонение сохраняется возле точки, прямой или плоскости даже при усреднении по уменьшающимся областям. Размер множества исключений связан с интегрируемостью первых производных конформной метрики, поэтому для единого предела нужны дополнительные условия на геометрию.",
+    "If a field approaches one value almost everywhere, where can a difference still be detected? Three exact solutions of Einstein’s equations preserve a deviation on a point, a line or a plane even when readings are averaged over shrinking regions. The size of this exceptional set depends on the integrability of metric derivatives, so a uniform limit requires further geometric conditions.",
+    "R = s/8",
+    "Для проверки сохранения отличия поле усредняют по четырёхмерному шару радиуса R при уменьшении масштаба s.",
+    "Averages over a four-dimensional ball of radius R test whether the deviation persists as the scale s shrinks."
+  ],
+  "tails": [
+    "Почему конечная энергия длительного излучения не предохраняет внутренний горизонт от сильного усиления потока? В метрике с меняющейся массой скорость затухания светимости сопоставляют с поверхностной гравитацией и находят разные пороги для скачка массы и локальной плотности. Приёмник различил записи в девяти расчётах с быстрым затуханием, где за предельным лучом дополнительное излучение было выключено.",
+    "Why can radiation of finite total energy still undergo strong amplification at an inner horizon? Comparing the luminosity decay rate with surface gravity in a metric of varying mass gives different thresholds for the mass jump and local density. The detector distinguished both records in nine rapidly decaying examples that imposed zero extra radiation beyond the limiting ray.",
+    "1 < k < 2",
+    "При таком отношении k скорости затухания к поверхностной гравитации скачок массы ограничен, а плотность расходится.",
+    "For this ratio k of exponential decay rate to surface gravity, the mass jump stays finite while local density diverges."
+  ],
+  "tension": [
+    "Может ли станция в центре различить два знака записи, если перед отскоком вся разница между ними находится в захваченной области? В тонком сферическом слое меняют знак скорости второго поля и после отскока измеряют это поле по собственным часам станции. Слабую запись удаётся прочитать, однако горловина существовала заранее и обе станции с самого начала находились внутри.",
+    "Can a central station distinguish two records if every difference between them lies in a trapped region before the bounce? The source reverses the velocity of a second field in a thin spherical layer, and the station samples that field after the bounce using its own clock. A weak record remains readable, although both stations start inside an existing neck.",
+    "0 ≤ m² ≤ 6",
+    "Для раннего запуска в этом диапазоне квадрата массы второго поля проверена достаточная точность чтения.",
+    "For an early launch, the calculation gives a sufficient reading precision over this range of squared masses for the second field."
+  ],
+  "transit": [
+    "Передатчик включается один раз до захвата поверхности шара, а запись предстоит прочитать во второй внешней области. После отскока приёмник проверяет знак поля через равные интервалы собственного времени, а расчёт повторяют для ста сдвигов расписания. Оба знака различимы во всех десяти режимах конечного облучения и без него при принятом регулярном продолжении и отсутствии позднего потока.",
+    "A transmitter sends one record before the sphere’s surface becomes trapped, with the intended receiver in a second exterior region. After the bounce the detector samples the field at equal proper time intervals, with a hundred timing offsets tested. Both signs are distinguishable in ten finite irradiation scenarios and without irradiation, assuming a regular continuation and no late flux.",
+    "Y = 4φ/α",
+    "При амплитуде α = 10⁻⁶ и ошибке поля до 10⁻⁷ величина модуля Y выше 0,9 гарантирует верное чтение по интерполяции.",
+    "For α = 10⁻⁶ and field error at most 10⁻⁷, an absolute Y above 0.9 guarantees correct reading of the interpolated profile."
+  ],
+  "transition": [
+    "Сможет ли один прибор различить знак слабой волны после отскока с учётом её влияния на геометрию? Две узкие оболочки несут запись с нулевым суммарным зарядом, а датчик начинает накапливать изменение поля до прихода волны. Для позднего чтения можно стартовать из покоя в рассчитанной полосе, однако замкнутый фон и свойства вещества заданы заранее.",
+    "Can one detector distinguish the sign of a weak wave after a bounce when the wave also affects the geometry? Two narrow shells carry a record with zero total charge, and the detector starts accumulating field changes before the wave arrives. A late reading is possible from rest within a calculated starting band, assuming a prescribed closed background and matter model.",
+    "η = 1.20",
+    "В этот момент конформного времени включают поздний приёмник, который начинает свободное движение из покоя.",
+    "At this conformal time the late detector switches on and begins to move freely from rest."
+  ],
+  "vacuum": [
+    "Могут ли одни конформные квантовые поля поддерживать заданный отскок? В четырёх событиях на центральной линии подбирают постоянные коэффициенты, сводя к минимуму наибольшую невязку следа уравнения Эйнштейна. Даже после учёта космологической постоянной и поправок от квадрата кривизны невязка остаётся положительной по модулю хотя бы в одной точке, а другие профили отскока требуют отдельной проверки.",
+    "Can conformal quantum fields alone sustain the prescribed bounce? At four events on the central worldline, constant coefficients are chosen to minimise the largest absolute residual in the trace of Einstein’s equation. Even with a cosmological constant and curvature squared corrections, a nonzero residual survives at one or more events, leaving other bounce profiles open to investigation.",
+    "Nᴍ + ⅔ Nᴅ > 0.003 (L/ℓₚ)²",
+    "При условии на остальную материю это необходимая нижняя граница для числа свободных полей Максвелла и Дирака.",
+    "Under the stated condition on other matter, this is a necessary lower bound on the weighted count of free Maxwell and Dirac fields."
+  ],
+  "visibility": [
+    "Если оба семейства световых лучей сходятся, можно ли по этому признаку решить судьбу сигнала? В замкнутой космологии расчёт центрального поля показывает, что знак различим после отскока, а в модели коллапса геометрия вакуумной области исключает путь от строго захваченной поверхности к выбранной внешней границе. Поэтому внешняя запись сама по себе не доказывает выход сигнала из захвата.",
+    "Can convergence of both families of light rays settle the fate of a signal? A central field measurement in a closed cosmology distinguishes the sign after a bounce, whereas the vacuum geometry in a collapse model excludes a path from a strictly trapped surface to the selected exterior boundary. An exterior record alone therefore cannot establish escape from trapping.",
+    "ΔY(ε/2) ≈ ΔY(ε)/4",
+    "В замкнутой модели при уменьшении слабой амплитуды вдвое разность показаний уменьшается примерно вчетверо.",
+    "In the closed model, halving a small amplitude reduces the difference between readings by approximately a factor of four."
+  ],
+  "wall": [
+    "Мог ли весь сжимающийся шар иметь регулярное прошлое, если на начальном срезе все сферы выглядят обычными? Расчёт прослеживает в переходном слое радиусы двух световых фронтов и проверяет, как на них влияет толщина слоя. Вблизи предельной толщины существуют данные с антизахваченной сферой в прошлом и захваченной в будущем, но ширина этого диапазона неизвестна.",
+    "Could a contracting ball have a regular past if all spheres look ordinary on the initial slice? The calculation follows the radii of two light fronts and tests how they depend on the thickness of the transition layer. Near a limiting thickness, some data give a past anti-trapped sphere and a future trapped sphere, though the width of this range remains unknown.",
+    "w* = CΔ² + O(Δ⁴)",
+    "Для выбранного профиля слоя коэффициент C в оценке предельной толщины при малом Δ примерно равен 1,60862.",
+    "For the chosen layer profile, the leading coefficient C of the limiting thickness at small Δ is approximately 1.60862."
+  ],
+  "weak": [
+    "Сможет ли падающий прибор прочитать знак поля после пересечения внутреннего горизонта? При исходном степенном затухании поток расходится, поэтому в численных опытах за границей использован изменённый хвост с более быстрым спадом. Поле сохраняет знак, однако при принятом шуме ни одна из 324 настроек не дала точности 95 %, а физическая работоспособность прибора остаётся открытым вопросом.",
+    "Can a falling detector read the field’s sign after crossing an inner horizon? The original power law decay gives a divergent flux, so numerical trials beyond the boundary use a modified tail that fades faster. The sign survives, yet none of the 324 settings reaches 95% accuracy at the chosen noise level, and physical detector operation remains unverified.",
+    "β > ½",
+    "При ускоренном экспоненциальном затухании выше этого порога суммарный поток конечен.",
+    "With the modified exponential decay above this threshold, the integrated flux is finite."
+  ],
+  "writer": [
+    "Можно ли отправить запись в расширяющееся ядро из точки, откуда свет ещё достигает внешней бесконечности? Из одной точки прослежены два луча, из которых наружный уходит к бесконечности, а входящий пересекает горизонт событий. После отскока пробный датчик различает слабые записи при достаточной чувствительности, но выбранное вещество нарушает нулевое условие энергии.",
+    "Can a record reach an expanding core from a point where light can still escape to the exterior infinity? Two rays leave the same event, and the inward ray crosses the event horizon while the outward ray escapes. After the bounce a sufficiently sensitive test detector distinguishes weak records, but the chosen matter violates the null energy condition.",
+    "R = 1.065",
+    "Внешний поток выбран так, чтобы горизонт событий на фоне пересёк срез Σ при указанном радиусе.",
+    "The exterior flux is chosen so that the background event horizon intersects the slice Σ at this radius."
+  ],
+  "threshold": [
+    "Можно ли ограничить начальную массу и сохранить путь к неограниченному расширению из захваченной сферы? В сферической модели с одним свободным безмассовым полем и положительной Λ безразмерная масса где-то на начальном срезе должна превысить треть. Превышение порога необходимо, но само по себе не гарантирует такой путь.",
+    "Can the initial mass be capped while preserving a path from a trapped sphere to unbounded expansion? In spherical symmetry with a free massless field and positive Λ, the dimensionless mass must exceed one third somewhere on the initial slice. Crossing this threshold is necessary but does not by itself ensure such a path.",
+    "supΣ (m√Λ) > 1/3",
+    "Необходимое условие при (A1)–(A2). Из геометрической массы m вычтен вклад космологической постоянной.",
+    "Necessary condition under (A1)–(A2). The geometric mass m excludes the cosmological constant term."
+  ]
+}

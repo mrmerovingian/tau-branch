@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Поиск общего периода — Ветвь τ</title>
+  <meta name="description" content="В четырёх полосах двух активных ядер не найдено устойчивой синусоиды с общей фазой и амплитудой. Чувствительность сильно зависит от периода.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/clockwork-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/clockwork.js"></script>
+  <link rel="alternate" hreflang="en" href="clockwork.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="clockwork.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">ZTF и NEOWISE · 2 211 измерений &nbsp; / &nbsp; 0.40</p>
+      <h1>Поиск общего периода</h1>
+      <p class="lead">В четырёх полосах двух активных ядер не найдено устойчивой синусоиды с общей фазой и амплитудой. Чувствительность сильно зависит от периода.</p>
+      <div class="jump"><a href="#tone40">Частоты</a><a href="#noise40">Шум</a><a href="#detect40">Чувствительность</a><a href="echoatlas.ru.html">Атлас эха ↗</a></div>
+    </section>
+    <section class="paper-row" id="tone40">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Проверка на реальных датах</p>
+        <h2>Цена перебора</h2>
+        <p class="fine">Ищем общую модуляцию g, r, W1 и W2 в звёздных величинах. Проверено 1 181 значение частоты на объект. Периоды от 10 до 600 суток.</p>
+        <div class="field"><label for="toneName40">Активное ядро</label></div>
+        <select id="toneName40"><option value="J1028+2351" selected>J1028+2351</option><option value="J1053+3024">J1053+3024</option></select>
+        <div class="field"><label for="freq40">Пробный период, сутки</label><output id="freq40Out" for="freq40"></output></div>
+        <input type="range" min="20" max="1200" value="720" id="freq40">
+        <div class="measure"><span>p для максимума с поправками</span><output id="tone40Value"></output></div>
+        <p class="fine">Для каждого ядра смоделирован 8 191 шумовой ряд. В каждом повторён весь поиск, затем учтены два объекта.</p>
+        <div class="work-links"><a href="notes/clock-search.md">Методика</a><a href="data/clock-search.csv" download>CSV</a><a href="analysis/clock_search.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Статистика T по частоте, циклов за 1 000 суток</span></div>
+          <canvas id="tone40Plot" role="img" aria-label="Статистика T по частоте, циклов за 1 000 суток"></canvas>
+          <figcaption>Кольцо отмечает максимум. Пунктир — консервативный порог 5 % для обоих ядер. Подвижная точка — выбранная частота.</figcaption></figure>
+        <dl class="numbers"><div><dt>Пик, сутки</dt><dd id="tone40N0"></dd></div><div><dt>T в точке</dt><dd id="tone40N1"></dd></div><div><dt>Амплитуда, mag</dt><dd id="tone40N2"></dd></div></dl>
+        <p class="fine" id="tone40Note"></p>
+        <p class="fine">Периодичность сама по себе не определяет происхождение сигнала.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="noise40">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Устойчивость результата</p>
+        <h2>Влияние шума</h2>
+        <p class="fine">Сравните время корреляции шума 100, 300 и 900 суток. Последний вариант на графике исключает длительную корреляцию.</p>
+        <div class="field"><label for="noiseName40">Активное ядро</label></div>
+        <select id="noiseName40"><option value="J1028+2351" selected>J1028+2351</option><option value="J1053+3024">J1053+3024</option></select>
+        <div class="field"><label for="law40">Время корреляции</label></div>
+        <select id="law40"><option value="fast">100 суток</option><option value="base" selected>300 суток · основная модель</option><option value="slow">900 суток</option><option value="white">Без красного шума</option></select>
+        <div class="measure"><span>Период максимума, сутки</span><output id="noise40Value"></output></div>
+        <p class="fine">Прогнозируем ИК-изменения по одной оптике. Малое p прогноза означало бы согласованность фаз при выбранном законе шума.</p>
+        <div class="work-links"><a href="data/clock-search-checks.csv" download>Модели · CSV</a><a href="data/clock-search-robust.csv" download>Проверки · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Максимум T при четырёх моделях шума</span></div>
+          <canvas id="noise40Plot" role="img" aria-label="Максимум T при четырёх моделях шума"></canvas>
+          <figcaption>Превышение порога в отдельной модели требует независимой проверки. Поправка за частоты не учитывает выбор модели шума.</figcaption></figure>
+        <dl class="numbers"><div><dt>Максимум T</dt><dd id="noise40N0"></dd></div><div><dt>Оптика, сутки</dt><dd id="noise40N1"></dd></div><div><dt>p прогноза</dt><dd id="noise40N2"></dd></div></dl>
+        <p class="fine" id="noise40Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="detect40">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Искусственные сигналы</p>
+        <h2>Что можно заметить?</h2>
+        <p class="fine">Добавляем синусоиду со случайной фазой к имитациям исходной модели шума на реальных датах. Для каждой точки выполнено 4 096 опытов.</p>
+        <div class="field"><label for="detectName40">Активное ядро</label></div>
+        <select id="detectName40"><option value="J1028+2351" selected>J1028+2351</option><option value="J1053+3024">J1053+3024</option></select>
+        <div class="field"><label for="period40">Период, сутки</label></div>
+        <select id="period40"><option value="10">10</option><option value="30">30</option><option value="42.5">42,5</option><option value="100" selected>100</option><option value="180">180</option><option value="260">260</option><option value="365.25">365,25</option><option value="500">500</option><option value="600">600</option></select>
+        <div class="field"><label for="amplitude40">Полуамплитуда, mag</label><output id="amplitude40Out" for="amplitude40"></output></div>
+        <input type="range" min="0" max="8" value="4" id="amplitude40">
+        <div class="measure"><span>Порог превышен</span><output id="detect40Value"></output></div>
+        <p class="fine">Для восстановления частоты требуем ещё, чтобы ошибка не превышала единицу, делённую на длительность наблюдений.</p>
+        <div class="work-links"><a href="data/clock-search-power.csv" download>CSV</a><a href="tests/check_clock_search.py">Проверка</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Доля успешных опытов по полуамплитуде, %</span></div>
+          <canvas id="detect40Plot" role="img" aria-label="Доля успешных опытов по полуамплитуде, %"></canvas>
+          <figcaption>Зелёный — превышение порога на любой частоте. Фиолетовый — восстановление частоты. На коротких периодах линии почти совпадают.</figcaption></figure>
+        <dl class="numbers"><div><dt>Восстановлено</dt><dd id="detect40N0"></dd></div><div><dt>При нуле</dt><dd id="detect40N1"></dd></div><div><dt>Опытов</dt><dd id="detect40N2"></dd></div></dl>
+        <p class="fine" id="detect40Note"></p>
+        <p class="fine">Частоты обнаружения условны на принятую модель шума и расписание. Для J1053 общий масштаб шума плохо описывает данные.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

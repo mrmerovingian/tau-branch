@@ -447,3 +447,15 @@ html:has(#model-picker[open]) { overflow:hidden }
   .header-in:has(#nav) { gap:4px }
   .model-switch { padding:0 6px; font-size:12px }
 }
+.latest-study { display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;margin:24px 0 0 }
+.latest-study span { font:12px var(--mono);color:#aaaab3 }
+.latest-study a { color:#eaeaf0;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#64646b;font-size:15px }
+.latest-study a:hover { text-decoration-color:#eee }
+@media(max-width:600px) { .latest-study {display:grid;gap:14px} }
+
+#model-picker [hidden]{display:none!important}
+.picker-filter{display:flex;gap:14px;align-items:center;padding:14px var(--pad) 0}
+.picker-filter input{font:16px system-ui;min-width:0;flex:1;border:1px solid #3a3e3d;border-radius:4px;background:#121516;color:#fff;padding:10px 13px}
+.picker-filter output{color:#98e9ca;font:12px ui-monospace,monospace}
+#model-picker .picker-home{border-block:0 1px solid var(--line);gap:0 19px}
+#model-picker .picker-home a:first-child{color:#9ce8cb}

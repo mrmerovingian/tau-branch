@@ -1,0 +1,99 @@
+{
+  "mode": "pilot",
+  "start": "2026-12-15T02:08:58+00:00",
+  "arch": "arm64",
+  "system": "Darwin",
+  "cores": 10,
+  "python": "3.9.6",
+  "flags": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-ffp-contract=off",
+    "sim/evolve.cpp"
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "sources": {
+    "sim/evolve.cpp": "acfa49d9b003a025ea27dc6b169dd0554a94e87f894454a930715d1f072f6ea1",
+    "sim/run.py": "d44df10a11f4d3203aa5b107e9fdf91f3614c67980d0432d0ae9982e809c4f5b",
+    "sim/controls.txt": "043bc3c93877c9398b489e2462e4658b0f3e74eccf2a8599acaab46c42efa17f",
+    "protocol.md": "28a75848a2deab063a84b145a0b1ee55e757edb36c650f4c4679ebcb2af983a7"
+  },
+  "runs": [
+    {
+      "name": "control32",
+      "N": 32,
+      "threads": 1,
+      "seed": 41,
+      "inputs": "@sim/controls.txt",
+      "seconds": 0.52862,
+      "cpu_seconds": 0.0062,
+      "file": "control32.csv",
+      "sha256": "40a782207ef0b895ce38fab4d3ec4cc9534bddbfadb3819ea2e26ee8537ae2a7",
+      "csv_sha256": "40a782207ef0b895ce38fab4d3ec4cc9534bddbfadb3819ea2e26ee8537ae2a7"
+    },
+    {
+      "name": "control64",
+      "N": 64,
+      "threads": 1,
+      "seed": 41,
+      "inputs": "@sim/controls.txt",
+      "seconds": 0.00658,
+      "cpu_seconds": 0.0044,
+      "file": "control64.csv",
+      "sha256": "2ac83605d7bbd849bead796670ea4b88e7a90c716e01e64aa44fa50bb374dfdf",
+      "csv_sha256": "2ac83605d7bbd849bead796670ea4b88e7a90c716e01e64aa44fa50bb374dfdf"
+    },
+    {
+      "name": "control128",
+      "N": 128,
+      "threads": 1,
+      "seed": 41,
+      "inputs": "@sim/controls.txt",
+      "seconds": 0.00657,
+      "cpu_seconds": 0.0046,
+      "file": "control128.csv",
+      "sha256": "818faa9bec8699b4ba44bb5b188e53f0f85c09bf9243a409147435e319205ba1",
+      "csv_sha256": "818faa9bec8699b4ba44bb5b188e53f0f85c09bf9243a409147435e319205ba1"
+    },
+    {
+      "name": "control256",
+      "N": 256,
+      "threads": 1,
+      "seed": 41,
+      "inputs": "@sim/controls.txt",
+      "seconds": 0.0098,
+      "cpu_seconds": 0.0079,
+      "file": "control256.csv",
+      "sha256": "78b4887d56e21812de3b8bb3e56889dcacbf903ed2b1f850a534cbd15a231c39",
+      "csv_sha256": "78b4887d56e21812de3b8bb3e56889dcacbf903ed2b1f850a534cbd15a231c39"
+    },
+    {
+      "name": "pilot64",
+      "N": 64,
+      "threads": 1,
+      "seed": 20261214,
+      "inputs": 512,
+      "seconds": 0.05397,
+      "cpu_seconds": 0.0523,
+      "file": "pilot64.csv.gz",
+      "sha256": "17fcbed3c0e006bc393bf56d8b205f01834a5e1b1c49c637b13cae258c01e7a4",
+      "csv_sha256": "9ad580a05af5de35eb2a70aa2420c057da50643479bba7717196e6aacc4ba83f"
+    },
+    {
+      "name": "pilot128",
+      "N": 128,
+      "threads": 1,
+      "seed": 20261214,
+      "inputs": 512,
+      "seconds": 0.17643,
+      "cpu_seconds": 0.175,
+      "file": "pilot128.csv.gz",
+      "sha256": "f00895146c13279fca663d905e3909ac253a700f85d791b3b828f3306eaa91c8",
+      "csv_sha256": "9d71af96ee6ca1c53815124afa07cc2661d84dd9121e6cc2318e544b0c263552"
+    }
+  ],
+  "end": "2026-12-15T02:08:59+00:00"
+}

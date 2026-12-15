@@ -1,0 +1,16 @@
+{
+  "gates": [
+    30,
+    30,
+    30,
+    30
+  ],
+  "minimum_gap": 0.0037505192599318615,
+  "min_record": 4,
+  "worst_balance": 6.04651639868337e-09,
+  "worst_cu": 3.05731039396851e-05,
+  "worst_cv": 0.000609139587668363,
+  "original_worst_cv": 0.210376009711341,
+  "original_pass_cv": 6,
+  "max_change_b": 1.3011813848606835e-13
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A bounce behind the horizon — Branch τ</title>
+  <meta name="description" content="In a model with incoming radiation a weak bit survives the bounce. Both endpoints are already inside the event horizon.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/exterior-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/exterior.js"></script>
+  <link rel="alternate" hreflang="ru" href="exterior.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="exterior.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Gravity · One asymptotically flat end &nbsp; / &nbsp; 0.28</p>
+      <h1>A bounce behind the horizon</h1>
+      <p class="lead">In a model with incoming radiation a weak bit survives the bounce. Both endpoints are already inside the event horizon.</p>
+      <div class="jump"><a href="relay.html">Across the horizon ↗</a><a href="#rays">Rays</a><a href="#threshold">Threshold</a><a href="#record">Record</a><a href="expansion.html">Core dynamics ↗</a><a href="parent.html">The ball and its exterior ↗</a><a href="precursor.html">Past of the ball ↗</a></div>
+    </section>
+    <section class="paper-row" id="rays">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Infall</p>
+        <h2>Locating the horizon</h2>
+        <label class="pick" for="scenario">Final mass M / m</label>
+        <select id="scenario"><option value="3">× 30</option><option value="3.1">× 31</option><option value="3.5">× 35</option><option value="4" selected>× 40</option><option value="4.5">× 45</option></select><div class="field"><label for="tick">Advanced time ν</label><output id="tickOut"></output></div>
+        <input type="range" id="tick" min="100" max="550" step="1" value="525"><div class="measure"><span>Horizon radius x</span><output id="horizonX"></output></div><dl class="numbers"><div><dt>Mass 2M / L</dt><dd id="massX"></dd></div><div><dt>Ray b</dt><dd id="rayX"></dd></div></dl><p class="fine">Radius x = R / L, with L = 20m. Here m is the mass before the pulse.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Radius x against time ν</span></div>
+          <canvas id="rayPlot" role="img" aria-label="Radius x against time ν"></canvas>
+          <figcaption>Green marks the event horizon. Purple traces the outgoing ray from the inner edge of the known exterior. Pink tracks 2M / L. The dashed line is the initial slice.</figcaption></figure><p id="rayNote" class="fine" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="threshold">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Sufficient condition</p>
+        <h2>Can the ray escape?</h2>
+        <div class="field"><label for="massStep">Final mass M / m</label><output id="massStepOut"></output></div>
+        <input type="range" id="massStep" min="0" max="46" step="1" value="30"><div class="measure"><span>Initial horizon x</span><output id="hitX"></output></div><dl class="numbers"><div><dt>B</dt><dd id="endB"></dd></div><div><dt>b − B</dt><dd id="gapB"></dd></div></dl><p class="fine">B = 2M / L after the pulse. If the ray is below B by then, the exterior solution determines the horizon.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Ray radius minus B at the end of the pulse</span></div>
+          <canvas id="limitPlot" role="img" aria-label="Ray radius minus B at the end of the pulse"></canvas>
+          <figcaption>For this profile the threshold in B lies between 3.0074 and 3.0075. Above it the proof applies. Below it the question remains open.</figcaption></figure><p class="fine">The incoming radiation is prescribed independently. An event horizon can cross the initial slice even when it has no trapped round spheres.</p><div class="work-links"><a href="notes/exterior.md">Derivation · RU</a><a href="data/exterior.csv" download>Threshold · CSV</a><a href="data/exterior-rays.csv" download>Rays · CSV</a><a href="https://arxiv.org/abs/gr-qc/9803038">Vaidya solutions ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="record">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Zero charge</p>
+        <h2>Two shells, one bit</h2>
+        <label class="pick" for="sign">Select a record</label>
+        <select id="sign"><option value="1">Bit 1 · positive</option><option value="-1">Bit 0 · negative</option></select><div class="measure"><span>Readout sign</span><output id="readSign"></output></div><dl class="numbers"><div><dt>Net charge</dt><dd id="net"></dd></div><div><dt>Error below</dt><dd id="tolerance"></dd></div></dl><p class="fine">Error is in units of εℓ with ℓ = 10⁻⁴. The estimate assumes sufficiently small amplitude ε and a detector with a stored reference.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Contribution of each shell to the field charge</span></div>
+          <canvas id="chargePlot" role="img" aria-label="Contribution of each shell to the field charge"></canvas>
+          <figcaption>Bars are shell integrals in units of the first charge magnitude. The green region covers possible sources for the detector. Here r is the initial core radius.</figcaption></figure><p class="fine">The second shell cancels the charge. Its wave cannot reach the detector. One partial solution contains both the future core and the exterior. The intervening layer is controlled only for a short time.</p><div class="work-links"><a href="notes/neutral-record.md">Neutral record · RU</a><a href="notes/cone-layer.md">Layer · RU</a><a href="notes/cone-gauge.md">Gauge · RU</a><a href="expansion.html#device">Detector ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

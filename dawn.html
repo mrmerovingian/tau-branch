@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How early quasars grew — Branch τ</title>
+  <meta name="description" content="How much time does a black hole need to grow? We use luminosities for 31 Euclid sources and broad lines from JWST for one more quasar.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/dawn-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/dawn.js"></script>
+  <link rel="alternate" hreflang="ru" href="dawn.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="dawn.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Euclid · JWST &nbsp; / &nbsp; 2026 &nbsp; / &nbsp; 0.36</p>
+      <h1>How early quasars grew</h1>
+      <p class="lead">How much time does a black hole need to grow? We use luminosities for 31 Euclid sources and broad lines from JWST for one more quasar.</p>
+      <div class="jump"><a href="feeding.html">Before the visible episode ↗</a><a href="#sample36">31 sources</a><a href="#lines36">J1504+6252</a><a href="#audit36">Units</a><a href="reactivation.html">Recurring activity ↗</a></div>
+    </section>
+    <section class="paper-row" id="sample36">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; From luminosity</p>
+        <h2>Was there enough time?</h2>
+        <p class="fine">Growth begins at z = 20 without mergers. The ratio λ is luminosity divided by the Eddington limit. We find the lowest possible peak λ consistent with the observed brightness.</p>
+        <div class="field"><label for="seed36">Seed mass</label></div>
+        <select id="seed36"><option value="100" selected>100 M☉</option><option value="100000">100 000 M☉</option></select>
+        <div class="field"><label for="eff36">Radiative efficiency</label></div>
+        <select id="eff36"><option value="0.057">5.7%</option><option value="0.1" selected>10%</option><option value="0.2">20%</option></select>
+        <div class="field"><label for="object36">Euclid source</label></div>
+        <select id="object36"><option value="0" selected>J172902.75+641018.1</option><option value="1">J125308.55+705432.3</option><option value="2">J101255.87+663058.0</option><option value="3">J052209.82−512709.2</option><option value="4">J135534.55+700055.5</option><option value="5">J144545.82+714342.3</option><option value="6">J141841.29+694930.6</option><option value="7">J163141.37+625920.6</option><option value="8">J041250.73−563949.7</option><option value="9">J134031.51+674715.0</option><option value="10">J172258.31+574133.5</option><option value="11">J161430.31+452847.1</option><option value="12">J093330.60+742730.0</option><option value="13">J155552.09+515258.7</option><option value="14">J050240.93−384906.1</option><option value="15">J052645.38−460902.7</option><option value="16">J025029.93−531706.7</option><option value="17">J170707.89+650252.7</option><option value="18">J154359.34+471810.4</option><option value="19">J025210.37−412533.8</option><option value="20">J143448.06+685733.2</option><option value="21">J150537.32+773441.0</option><option value="22">J153722.76+582927.2</option><option value="23">J044326.27−533214.9</option><option value="24">J045148.19−342622.2</option><option value="25">J115522.89+704612.3</option><option value="26">J044657.86−570046.6</option><option value="27">J091639.93+683652.9</option><option value="28">J181159.50+614554.2</option><option value="29">J173243.48+601612.6</option><option value="30">J031547.94−684405.6</option></select>
+        <div class="measure"><span>Require λ > 1</span><output id="require36" aria-live="polite"></output></div>
+        <div class="work-links"><a href="https://arxiv.org/html/2607.03432v1">Yang et al. ↗</a><a href="data/dawn-source.csv" download>Inputs · CSV</a><a href="data/dawn.csv" download>Results · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Minimum peak λ by redshift z</span></div>
+          <canvas id="samplePlot36" role="img" aria-label="Minimum peak λ by redshift z"></canvas>
+          <figcaption>The dashed line marks the Eddington limit. Above it, faster growth, a heavier seed or a change in other assumptions is required. Select a point to inspect it.</figcaption></figure>
+        <dl class="numbers"><div><dt>z</dt><dd id="z36"></dd></div><div><dt>M₁₄₅₀ · AB</dt><dd id="mag36"></dd></div><div><dt>Min. peak λ</dt><dd id="cap36"></dd></div></dl>
+        <p class="fine" id="one36Dawn"></p>
+        <p class="fine" id="soft36"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="lines36">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; z = 8.129</p>
+        <h2>J1504+6252</h2>
+        <p class="fine">Five mass estimates for one black hole from two lines. Compare the current luminosity with the growth rate over its lifetime. Seed mass and efficiency follow the settings above.</p>
+        <div class="field"><label for="start36">Growth starts at z</label></div>
+        <select id="start36"><option value="15">15</option><option value="20" selected>20</option><option value="30">30</option></select>
+        <div class="field"><label for="line36">Line and calibration</label></div>
+        <select id="line36"><option value="0" selected>Hβ · VP06</option><option value="1">Hβ · W26</option><option value="2">Hβ · DB20</option><option value="3">Mg II · W26</option><option value="4">Mg II · VO09</option></select>
+        <div class="measure"><span>Required mean λ</span><output id="mean36"></output></div>
+        <div class="work-links"><a href="https://arxiv.org/html/2611.31385v1">Wolf et al. ↗</a><a href="data/dawn-lines.csv" download>Lines · CSV</a><a href="data/dawn-growth.csv" download>Scenarios · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Lifetime mean λ and observed λ</span></div>
+          <canvas id="growthPlot36" role="img" aria-label="Lifetime mean λ and observed λ"></canvas>
+          <figcaption>Violet points show the required mean for each calibration in list order. Bars vary mass and redshift to their quoted error endpoints. Green points show λ at observation.</figcaption></figure>
+        <dl class="numbers"><div><dt>Growth · Myr</dt><dd id="elapsed36"></dd></div><div><dt>log₁₀(M / M☉)</dt><dd id="mass36"></dd></div><div><dt>λ observed</dt><dd id="now36"></dd></div></dl>
+        <p class="fine" id="crit36"></p>
+        <p class="fine">A spectrum cannot recover the accretion history. We include matter and a cosmological constant. Adding radiation shortens the interval from z = 20 by about 0.85 Myr.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="audit36">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Cross-check</p>
+        <h2>From light to mass</h2>
+        <p class="fine">Starting from the reported M₁₄₅₀, the corrected Runnoe relation recovers all 31 luminosities in erg/s within rounding. The source table header lists solar units.</p>
+        <div class="work-links"><a href="notes/dawn.md">Derivation (RU) ↗</a><a href="notes/dawn-lines.md">J0320−3521 ↗</a><a href="analysis/dawn.py">Python</a><a href="tests/check_dawn.py">Test ↗</a></div>
+      </div>
+      <div class="scope">
+        <p class="proof35"><strong>Two different quantities</strong>The 31 luminosities bound the possible peak λ. A mass estimate for J1504+6252 also constrains the mean λ over the entire history, including quiet periods.</p>
+        <p class="proof35"><strong>Scope</strong>Five classifications need further study. This analysis uses published tables. A massive black hole at early times constrains growth histories. These data establish no signature of computation or the birth of another universe.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

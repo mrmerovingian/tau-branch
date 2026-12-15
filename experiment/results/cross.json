@@ -1,0 +1,126 @@
+{
+  "threads": 10,
+  "seed": 20261215,
+  "flags": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off"
+  ],
+  "hashes": {
+    "cross.py": "4079d5a036bcc1271d3daec7f6bc4f52f851c983e84575f68927a577bf4d1b42",
+    "cross.cpp": "0147d3687bc145cbb3d1e144c91ab7ce6f6cfa346e12719ebb925a50b0273627",
+    "evolve.cpp": "acfa49d9b003a025ea27dc6b169dd0554a94e87f894454a930715d1f072f6ea1",
+    "differences.hpp": "3a303195a6309676e3c0cf12ee21cf4ca2e092d814057ee9d42fb23c284ba5dc",
+    "score.py": "7bfe9c7587a8d97f81a98da016c416316bcd5b6779ab76c29ede70bd371255db",
+    "target.cpp": "ba9e8c9602ba0bbe641588f716af8bc860ba60f4181d4fc4623d640bd33992a7"
+  },
+  "runs": [
+    {
+      "N": 512,
+      "initial_u": 1.0,
+      "wall_seconds": 73.9119867500267,
+      "cpu_seconds": 692.4213410000001,
+      "csv_hash": "d373dbfcae182ac31c55cca549665c87a48ed9e1018a3f0239ed2674255ed612",
+      "total": 100000,
+      "stopped": 2737,
+      "rejected": {
+        "initial": 19891,
+        "transverse": 27690,
+        "incoming": 13644
+      },
+      "signs": 36038,
+      "gap_nonpositive": 0,
+      "min_gap": 0.029110541363054354,
+      "strong_nonpositive": 0,
+      "min_strong": 0.0014228539102681403,
+      "shared_signs": 36038,
+      "different_signs": 5,
+      "changed_stop": 3,
+      "x_range": [
+        0.2110019965769,
+        0.4993526009168
+      ],
+      "closest_id": 92415,
+      "changes": {
+        "b": [
+          1.7341799996017926e-08,
+          0.00033425323300007026
+        ],
+        "G": [
+          0.0001372411209996649,
+          1.1659712097500012
+        ],
+        "x": [
+          6.795849996632519e-08,
+          0.00018097930620000757
+        ],
+        "gap": [
+          3.580061733399198e-06,
+          0.0009300428658851612
+        ]
+      },
+      "sign_disagreements": [
+        42542,
+        44230,
+        51497,
+        72209,
+        94985
+      ]
+    },
+    {
+      "N": 256,
+      "initial_u": 0.5,
+      "wall_seconds": 18.813840084010735,
+      "cpu_seconds": 175.40220699999986,
+      "csv_hash": "e858c5d894c42cac333d6a53a8725c2f175eaf4192da3d882b8540e68ad95662",
+      "total": 100000,
+      "stopped": 2734,
+      "rejected": {
+        "initial": 1132,
+        "transverse": 31085,
+        "incoming": 17776
+      },
+      "signs": 47273,
+      "gap_nonpositive": 0,
+      "min_gap": 0.057103139629939736,
+      "strong_nonpositive": 0,
+      "min_strong": 0.0049106292586012235,
+      "shared_signs": 36043,
+      "different_signs": 11230,
+      "changed_stop": 0,
+      "x_range": [
+        0.05593156982197,
+        0.2492439474956
+      ],
+      "closest_id": 52888
+    },
+    {
+      "N": 256,
+      "initial_u": 1.5,
+      "wall_seconds": 18.38134662498487,
+      "cpu_seconds": 174.43292000000008,
+      "csv_hash": "452d82c8ea3d2b072059f86af850f2e25fc5feffbb39d02f7d67c65bf1d0e2e7",
+      "total": 100000,
+      "stopped": 2734,
+      "rejected": {
+        "initial": 63817,
+        "transverse": 24444,
+        "incoming": 1554
+      },
+      "signs": 7451,
+      "gap_nonpositive": 0,
+      "min_gap": 0.025542205345796765,
+      "strong_nonpositive": 0,
+      "min_strong": 0.0003840915134482037,
+      "shared_signs": 7336,
+      "different_signs": 28822,
+      "changed_stop": 0,
+      "x_range": [
+        0.5585128554367,
+        0.7494624492026
+      ],
+      "closest_id": 4908
+    }
+  ]
+}

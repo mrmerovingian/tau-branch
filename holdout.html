@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Testing the phase — Branch τ</title>
+  <meta name="description" content="For 3C 273, the time of a daily step selected from the first TESS epoch gives the opposite sign in the second. Both epochs have been examined before.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/holdout-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/holdout.js"></script>
+  <link rel="alternate" hreflang="ru" href="holdout.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="holdout.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Quasar · Two-epoch check &nbsp; / &nbsp; 0.32</p>
+      <h1>Testing the phase</h1>
+      <p class="lead">For 3C 273, the time of a daily step selected from the first TESS epoch gives the opposite sign in the second. Both epochs have been examined before.</p>
+      <div class="jump"><a href="#train">Phase</a><a href="#drift">Timing</a><a href="#power">Sensitivity</a><a href="controls.html">Neighbours ↗</a><a href="forecast.html">Modulation limits for 3C 273 ↗</a></div>
+    </section>
+    <section class="paper-row" id="train">
+      <div class="inputs">
+        <p class="kicker">01   /   3C 273</p>
+        <h2>How the peak was selected</h2>
+        <label class="pick" for="choice32">Testing rule</label>
+        <select id="choice32"><option value="0">Choose phase in 46 alone</option><option value="1">Ignore the phase search</option><option value="2">Repeat search in every trial</option></select><div class="measure"><span>Fraction at least as extreme</span><output id="p32"></output></div><p class="fine">We difference adjacent images and account for five control sources. We enumerate all 1,024 sign flips of ten sector 91 blocks. The rank assumes blockwise sign symmetry.</p><div class="work-links"><a href="notes/holdout.md">Method ↗</a><a href="data/holdout-selection.csv" download>Rules · CSV</a><a href="data/holdout-blocks.csv" download>Blocks · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Response by onset phase, 100b</span></div>
+          <canvas id="trainPlot" role="img" aria-label="Response by onset phase, 100b"></canvas>
+          <figcaption>Green marks sector 46 and pink sector 91. Horizontal values are hours from HJD 2458000. The vertical axis shows 100 times the log-flux coefficient.</figcaption></figure><dl class="numbers"><div><dt>Onset</dt><dd id="time32"></dd></div><div><dt>100b₄₆</dt><dd id="b46"></dd></div><div><dt>100b₉₁</dt><dd id="b91"></dd></div></dl><p id="rule32" aria-live="polite"></p><p class="fine">A value of 0.033 arises from using both epochs to choose a phase and then treating it as fixed in advance. Repeating the entire selection raises it to 0.744.</p><div class="work-links"><a href="data/holdout-phase.csv" download>288 phases · CSV</a><a href="data/holdout.csv" download>29 settings · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="drift">
+      <div class="inputs">
+        <p class="kicker">02   /   Phase transfer</p>
+        <h2>Fractions of a second</h2>
+        <p class="fine">Fix one transition near the middle of the first epoch. Vary the period around 86,400 seconds. An increase of just 0.086 s reverses the sign in the second epoch.</p><div class="field"><label for="delta32">Period shift, s</label><output id="delta32Out"></output></div>
+        <input type="range" id="delta32" min="-500" max="500" step="1" value="0"><div class="measure"><span>Slip over 1,222 cycles</span><output id="acc32"></output></div><div class="work-links"><a href="notes/ephemeris.md">Derivation ↗</a><a href="data/holdout-drift.csv" download>Coefficients · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Response to a period shift, 100b</span></div>
+          <canvas id="driftPlot" role="img" aria-label="Response to a period shift, 100b"></canvas>
+          <figcaption>Colours as above. The reference transition stays fixed as the trial period changes.</figcaption></figure><dl class="numbers"><div><dt>100b₄₆</dt><dd id="d46"></dd></div><div><dt>100b₉₁</dt><dd id="d91"></dd></div><div><dt>Second epoch sign</dt><dd id="direction32"></dd></div></dl><figure><div class="fig-head"><span>Maximum across the period range</span></div>
+          <canvas id="orbit32" role="img" aria-label="Maximum across the period range"></canvas>
+          <figcaption>The distribution of the maximum Z across 1,024 sign patterns. The white line is the measured maximum. 590 patterns reached or exceeded it.</figcaption></figure><p class="fine">The calculation includes the full continuous search over ±0.5 s. This sensitivity check does not estimate the quasar’s period.</p><div class="work-links"><a href="data/holdout-orbit.csv" download>Maxima · CSV</a><a href="analysis/ephemeris.py">Python</a><a href="tests/check_ephemeris.py">Verification ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="power">
+      <div class="inputs">
+        <p class="kicker">03   /   Control</p>
+        <h2>Signal injection</h2>
+        <div class="field"><label for="amp32">Flux increase</label><output id="amp32Out"></output></div>
+        <input type="range" id="amp32" min="0" max="5" step="1" value="2"><div class="measure"><span>All criteria</span><output id="hits32"></output></div><p class="fine">Inject a signal in both epochs at exactly 24 h. Select the phase in sector 46. Require p ≤ 0.05 in the second epoch, timing within 10 minutes and amplitude within 20%.</p><div class="work-links"><a href="data/holdout-injections.csv" download>Injections · CSV</a><a href="data/holdout-null.csv" download>Noise · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Recovery across 288 phases</span></div>
+          <canvas id="power32" role="img" aria-label="Recovery across 288 phases"></canvas>
+          <figcaption>Purple shows the p threshold alone. Green also requires both tolerances. The horizontal axis is injected flux in percent.</figcaption></figure><dl class="numbers"><div><dt>p threshold</dt><dd id="reject32"></dd></div><div><dt>Timing</dt><dd id="timed32"></dd></div><div><dt>Amplitude</dt><dd id="accurate32"></dd></div></dl><p class="fine">These are different phases of one data set. The original images show no confirmed signal of this form. A repeating period alone would not establish an artificial origin.</p><div class="work-links"><a href="analysis/holdout.py">Python</a><a href="tests/check_holdout.py">Verification ↗</a><a href="quasar.html">Observations ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

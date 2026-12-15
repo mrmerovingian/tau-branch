@@ -1,0 +1,63 @@
+{
+  "mode": "main",
+  "start": "2026-12-15T02:09:10+00:00",
+  "arch": "arm64",
+  "system": "Darwin",
+  "cores": 10,
+  "python": "3.9.6",
+  "flags": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-ffp-contract=off",
+    "sim/evolve.cpp"
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "sources": {
+    "sim/evolve.cpp": "acfa49d9b003a025ea27dc6b169dd0554a94e87f894454a930715d1f072f6ea1",
+    "sim/run.py": "d44df10a11f4d3203aa5b107e9fdf91f3614c67980d0432d0ae9982e809c4f5b",
+    "sim/controls.txt": "043bc3c93877c9398b489e2462e4658b0f3e74eccf2a8599acaab46c42efa17f",
+    "protocol.md": "28a75848a2deab063a84b145a0b1ee55e757edb36c650f4c4679ebcb2af983a7"
+  },
+  "runs": [
+    {
+      "name": "main64",
+      "N": 64,
+      "threads": 10,
+      "seed": 20261215,
+      "inputs": 100000,
+      "seconds": 2.03046,
+      "cpu_seconds": 12.0102,
+      "file": "main64.csv.gz",
+      "sha256": "2eb621e4251f89174adc367b74312eeab60f3b7a373c49f599968c17983223d3",
+      "csv_sha256": "f54d806775d8c308d307af32fa1fa6431cdd690a5829ece2802168ea79e795d7"
+    },
+    {
+      "name": "main128",
+      "N": 128,
+      "threads": 10,
+      "seed": 20261215,
+      "inputs": 100000,
+      "seconds": 5.28637,
+      "cpu_seconds": 45.581,
+      "file": "main128.csv.gz",
+      "sha256": "6895214894d3c47c918c73ec2c6727c1939b21342c6eed0d6977e0bd33ef67a1",
+      "csv_sha256": "2dddb042e554a0a29c44d25d7b9d5546697993ad1d1c3fd2cae37466886ec17f"
+    },
+    {
+      "name": "main256",
+      "N": 256,
+      "threads": 10,
+      "seed": 20261215,
+      "inputs": 100000,
+      "seconds": 19.49629,
+      "cpu_seconds": 177.9374,
+      "file": "main256.csv.gz",
+      "sha256": "101fdb8441e269ff6758635d979fc8185c4ea3540c34c62694f8b3d0b8d1552c",
+      "csv_sha256": "bb6e76dc2a05a9fea28553075325ffe4ecd8b2acd290f9e17cc78e9cf37e6ebd"
+    }
+  ],
+  "end": "2026-12-15T02:09:39+00:00"
+}

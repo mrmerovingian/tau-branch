@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3C 273 by observing run — Branch τ</title>
+  <meta name="description" content="Two fixed spectral shapes need a tolerance of about 2.52% across 294 observations. Refitting the shapes for each run brings that below 0.413%. How much can calibration explain?">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/calibration-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/calibration.js"></script>
+  <link rel="alternate" hreflang="ru" href="calibration.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="calibration.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Quasars · 2008–2018 &nbsp; / &nbsp; 0.26</p>
+      <h1>3C 273 by observing run</h1>
+      <p class="lead">Two fixed spectral shapes need a tolerance of about 2.52% across 294 observations. Refitting the shapes for each run brings that below 0.413%. How much can calibration explain?</p>
+      <div class="jump"><a href="palette.html">Signal limits for 3C 273 ↗</a><a href="rapid.html">83 seconds at 3C 273 ↗</a><a href="#compare">Comparison</a><a href="#series">50 groups</a><a href="#stars">Standards</a><a href="quasar.html">Atlas ↗</a></div>
+    </section>
+    <section class="paper-row" id="compare">
+      <div class="inputs">
+        <p class="kicker">01 · Five bands</p>
+        <h2>Two spectral shapes</h2>
+        <label class="pick" for="windows">Spectral windows for both tests</label>
+        <select id="windows"><option value="raw">Full wavelength range</option><option value="both">Line and atmosphere masks</option><option value="shift_both">Both masks, shifted edges</option></select><label class="pick" for="pool">Sample</label>
+        <select id="pool"><option value="clean">All 294 spectra</option><option value="slit">Wide slit · 157</option><option value="Bok">Bok · 135</option><option value="Kuiper">Kuiper · 159</option></select><div class="measure"><span>Minimum tolerance in sample</span><output id="fixed"></output></div><div class="measure secondary"><span>Separate fits in all 50 groups</span><output id="perGroup"></output></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Maximum flux correction · %</span></div>
+          <canvas id="fitPlot" role="img" aria-label="Maximum flux correction · %"></canvas>
+          <figcaption>Green shows a proven lower bound. Pink marks a feasible fit. The last row allows a different pair of shapes for each group.</figcaption></figure><p class="fine">Of 298 spectra, three were taken on nights with smoke warnings and one with a different optical setup. We excluded all four, including spectrum 287 used in an earlier test. Each exposure has free mixture weights.</p><div class="work-links"><a href="notes/standards.md">Logs and flags · RU</a><a href="data/standards.csv" download>Observations · CSV</a><a href="colours.html">Original sample ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="series">
+      <div class="inputs">
+        <p class="kicker">02 · Same telescope and slit</p>
+        <h2>Colour response</h2>
+        <label class="pick" for="run">Campaign, telescope, slit</label>
+        <select id="run"></select><label class="pick" for="drift">Allowed tilt from 5000 to 7000 Å</label>
+        <select id="drift"><option value="5">5 %</option><option value="10">10 %</option><option value="20" selected>20 %</option></select><div class="measure"><span>Error lower bound in group</span><output id="bound"></output></div><p class="fine">Each exposure gets its own exponential tilt. The calculation uses the measured flux distribution inside each band. A blank means this test gives no positive bound.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Residual error by group · %</span></div>
+          <canvas id="groupsPlot" role="img" aria-label="Residual error by group · %"></canvas>
+          <figcaption>Each group has at least three observations. Groups are ordered by first observation. The selected group is highlighted.</figcaption></figure><dl class="numbers"><div><dt>Spectra</dt><dd id="exposures"></dd></div><div><dt>First date</dt><dd id="firstDate"></dd></div><div><dt>With a bound</dt><dd id="count"></dd></div></dl><p class="fine"><span id="weather"></span></p><div class="work-links"><a href="notes/calibration.md">Derivation · RU</a><a href="data/calibration.csv" download>Fits · CSV</a><a href="data/moments.csv" download>Tilt · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="stars">
+      <div class="inputs">
+        <p class="kicker">03 · Standard stars</p>
+        <h2>Independent measurements</h2>
+        <label class="pick" for="star">Standard star</label>
+        <select id="star"><option value="BD+284211">BD+28 4211</option><option value="G191B2B">G191B2B</option></select><div class="measure"><span>Pairs of q, u measurements</span><output id="nstar"></output></div><div class="measure secondary"><span>Stellar flux spectra identified</span><output id="nflux"></output></div><p class="fine">The combined archives contain 12,313 flux spectra. Only polarisation data were identified for the two selected standards.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Polarisation · cycle medians, %</span></div>
+          <canvas id="starsPlot" role="img" aria-label="Polarisation · cycle medians, %"></canvas>
+          <figcaption>Green shows q and purple shows u for observing cycles 2–9.</figcaption></figure><p class="fine">Polarisation cannot establish the accuracy of spectral flux calibration. The residual cannot yet be attributed to the quasar. This test provides no evidence of artificial activity.</p><div class="work-links"><a href="data/standards-control.csv" download>Stars · CSV</a><a href="https://james.as.arizona.edu/~psmith/Fermi/DATA/specdata.html">Steward Observatory ↗</a><a href="chromatic.html">3C 273 polarisation ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

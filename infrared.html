@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Four bands of light — Branch τ</title>
+  <meta name="description" content="Both nuclei faded in optical and infrared light over two years. Agreement at individual visits depends on timing and measurement errors.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/infrared-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/infrared.js"></script>
+  <link rel="alternate" hreflang="ru" href="infrared.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="infrared.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Active nuclei · NEOWISE and ZTF &nbsp; / &nbsp; 0.38</p>
+      <h1>Four bands of light</h1>
+      <p class="lead">Both nuclei faded in optical and infrared light over two years. Agreement at individual visits depends on timing and measurement errors.</p>
+      <div class="jump"><a href="#visits38">Visits</a><a href="#compare38">Two years</a><a href="#order38">Ordering</a><a href="dust.html">Dust test ↗</a><a href="reverb.html">An infrared echo ↗</a></div>
+    </section>
+    <section class="paper-row" id="visits38">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Infrared light</p>
+        <h2>A decade of observations</h2>
+        <p class="fine">Each point is the median of one NEOWISE visit. The brightness correction uses nearby sources in the same exposures.</p>
+        <div class="field"><label for="irName38">Active nucleus</label></div>
+        <select id="irName38"><option value="J1028+2351" selected>J1028+2351</option><option value="J1053+3024">J1053+3024</option></select>
+        <div class="field"><label for="irBand38">Band</label></div>
+        <select id="irBand38"><option value="1">W1 · 3.4 μm</option><option value="2">W2 · 4.6 μm</option></select>
+        <div class="field"><label for="irEpoch38">Visit number</label><output id="irEpoch38Out" for="irEpoch38"></output></div>
+        <input type="range" min="1" max="21" value="17" id="irEpoch38">
+        <div class="measure"><span>Flux relative to reference visit</span><output id="visits38Value"></output></div>
+        <p class="fine">100% refers to the visit closest to the start date in Dong et al.</p>
+        <div class="work-links"><a href="notes/infrared.md">Method ↗</a><a href="data/infrared.csv" download>Visits · CSV</a><a href="https://doi.org/10.26131/IRSA144">NEOWISE ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Magnitude change · brighter upwards</span></div>
+          <canvas id="visits38Plot" role="img" aria-label="Magnitude change · brighter upwards"></canvas>
+          <figcaption>White rings mark the reference visit and the visit two years later. Bars allow for missing samples and one omitted comparison source at fixed reference magnitude.</figcaption></figure>
+        <dl class="numbers"><div><dt>MJD</dt><dd id="visits38N0"></dd></div><div><dt>Frames</dt><dd id="visits38N1"></dd></div><div><dt>Median, mag</dt><dd id="visits38N2"></dd></div></dl>
+        <p class="fine" id="visits38Note"></p>
+        <p class="fine">The denominator counts exposures with at least three eligible comparison sources. Bars do not cover all photometric errors.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="compare38">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Optical and infrared</p>
+        <h2>Two years of fading</h2>
+        <p class="fine">Compare two states. If the variable component faded by the same fraction in all bands, different observed declines require steady light.</p>
+        <div class="field"><label for="levelName38">Active nucleus</label></div>
+        <select id="levelName38"><option value="J1028+2351">J1028+2351</option><option value="J1053+3024" selected>J1053+3024</option></select>
+        <div class="field"><label for="width38">Optical window</label></div>
+        <select id="width38"><option value="20">±20 days around each visit</option><option value="100">±100 days around nominal date</option></select>
+        <div class="field"><label for="err38">Allowance per median, mag</label><output id="err38Out" for="err38"></output></div>
+        <input type="range" min="0" max="10" value="2" id="err38">
+        <div class="measure"><span>Minimum steady fraction in initial r</span><output id="compare38Value"></output></div>
+        <p class="fine">This uses the smallest W1 decline and largest r decline within the allowance.</p>
+        <div class="work-links"><a href="data/infrared-change.csv" download>WISE · CSV</a><a href="data/infrared-match.csv" download>ZTF · CSV</a><a href="epochs.html">Optical ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Flux decline from the first state, %</span></div>
+          <canvas id="compare38Plot" role="img" aria-label="Flux decline from the first state, %"></canvas>
+          <figcaption>Green shows optical light and violet shows infrared. Bars allow for missing measurements on the selected frames and the extra tolerance.</figcaption></figure>
+        <dl class="numbers"><div><dt>g</dt><dd id="compare38N0"></dd></div><div><dt>r</dt><dd id="compare38N1"></dd></div><div><dt>W1</dt><dd id="compare38N2"></dd></div></dl>
+        <p class="fine" id="compare38Note"></p>
+        <p class="fine">This assumes two stable states without a lag. A new spectrum is needed to confirm the disappearance of broad Hβ.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="order38">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Common driver</p>
+        <h2>Do the visits agree?</h2>
+        <p class="fine">If all bands respond monotonically to one state without delay, the visits can be ordered from bright to faint in all bands at once.</p>
+        <div class="field"><label for="rankName38">Active nucleus</label></div>
+        <select id="rankName38"><option value="J1028+2351" selected>J1028+2351</option><option value="J1053+3024">J1053+3024</option></select>
+        <div class="field"><label for="rankMode38">Data</label></div>
+        <select id="rankMode38"><option value="all">All four bands</option><option value="optical">g + r</option><option value="ir">W1 + W2</option><option value="g1">g + W1</option></select>
+        <div class="field"><label for="rankErr38">ZTF allowance before taking medians</label></div>
+        <select id="rankErr38"><option value="0">Missing samples only</option><option value="1" selected>± magerr</option><option value="2">± 2 magerr</option></select>
+        <div class="field"><label for="rankWidth38">Optical window, days</label></div>
+        <select id="rankWidth38"><option value="5">±5</option><option value="10">±10</option><option value="20" selected>±20</option><option value="35">±35</option><option value="60">±60</option></select>
+        <div class="measure"><span>Extra allowance per median, mag</span><output id="order38Value"></output></div>
+        
+        <div class="work-links"><a href="notes/ordering.md">Proof ↗</a><a href="data/ordering.csv" download>Bounds · CSV</a><a href="notes/order-control.md">Checks ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Minimum allowance by window half-width, mag</span></div>
+          <canvas id="order38Plot" role="img" aria-label="Minimum allowance by window half-width, mag"></canvas>
+          <figcaption>Grey ignores optical measurement errors. Green uses the selected allowance. The dashed line marks 0.05 mag. Each point uses its own sample.</figcaption></figure>
+        <dl class="numbers"><div><dt>Visits</dt><dd id="order38N0"></dd></div><div><dt>Omit at 0.05</dt><dd id="order38N1"></dd></div><div><dt>Raw threshold</dt><dd id="order38N2"></dd></div></dl>
+        <p class="fine" id="order38Note"></p>
+        <p class="fine">This checks interval compatibility. A delayed dust response can scramble the order even with one source.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Код в свете 3C 273 — Ветвь τ</title>
+  <meta name="description" content="Можно ли из двух серий наблюдений независимо прочитать одно сообщение? Мы проверили 16 последовательностей с контрольными битами. Ни одна не прошла проверку.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/codeword-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/codeword.js"></script>
+  <link rel="alternate" hreflang="en" href="codeword.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="codeword.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Квазар · Повторяемая запись &nbsp; / &nbsp; 0.34</p>
+      <h1>Код в свете 3C 273</h1>
+      <p class="lead">Можно ли из двух серий наблюдений независимо прочитать одно сообщение? Мы проверили 16 последовательностей с контрольными битами. Ни одна не прошла проверку.</p>
+      <div class="jump"><a href="continuous.ru.html">Далее · 0.35 ↗</a><a href="#decode34">Сообщение</a><a href="#injection34">Добавка</a><a href="#limits34">Границы</a><a href="#phase34">Все фазы</a><a href="forecast.ru.html">Проверка фазы ↗</a></div>
+    </section>
+    <section class="paper-row" id="decode34">
+      <div class="inputs">
+        <p class="kicker">01   /   Секторы 46 и 91</p>
+        <h2>Проверка четырёх битов</h2>
+        <div class="field"><label for="word34">Номер сообщения</label><output id="word34Out" for="word34"></output></div>
+        <input type="range" id="word34" min="0" max="15" step="1" value="3"><div class="measure"><span>Расхождения за две эпохи</span><output id="errors34" aria-live="polite"></output></div><p class="fine">Первые четыре бита задают сообщение, остальные одиннадцать проверяют его. Код повторяется каждые сутки. Нулевой знак означает более яркую первую половину интервала, единица — вторую.</p><p class="fine">Фазу взяли из предыдущего исследования. Обе серии уже изучались. Нет физических оснований ожидать именно такой код.</p><div class="work-links"><a href="notes/codeword.md">Метод ↗</a><a href="data/codeword.csv" download>Слова · CSV</a><a href="data/codeword-bits.csv" download>Биты · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Четыре бита и одиннадцать проверок</span></div><div class="wordgrid" id="wordGrid34" role="table" aria-label="Сравнение битов"></div><figcaption>Сверху — заданное слово, затем данные телескопа TESS. Зелёный означает совпадение, розовый — расхождение. Младший бит слева.</figcaption></figure><dl class="numbers"><div><dt>Сообщение</dt><dd id="letter34"></dd></div><div><dt>Ошибки в 46</dt><dd id="miss4634"></dd></div><div><dt>Ошибки в 91</dt><dd id="miss9134"></dd></div></dl><figure><div class="fig-head"><span>Логарифмический контраст по позициям, × 100</span></div>
+          <canvas id="bitPlot34" role="img" aria-label="Логарифмический контраст по позициям, × 100"></canvas>
+          <figcaption>По горизонтали — номер бита. Зелёный — сектор 46, фиолетовый — сектор 91. Значения выше нуля соответствуют знаку 0.</figcaption></figure><p class="fine">У ближайшего слова № 3 расхождений 11 из 30. У пяти соседних объектов минимум от 7 до 10 ошибок. Сигнал квазара не выделяется по этому признаку.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="injection34">
+      <div class="inputs">
+        <p class="kicker">02   /   Контроль чувствительности</p>
+        <h2>Обнаружили бы мы сигнал?</h2>
+        <label class="pick" for="simulation34">Исходный ряд</label>
+        <select id="simulation34"><option value="observed" selected>Измерения TESS</option><option value="white">Белый шум</option><option value="ou24">Корреляция · 24 ч</option></select><div class="field"><label for="alpha34">Добавка к потоку</label><output id="alpha34Out" for="alpha34"></output></div>
+        <input type="range" id="alpha34" min="0" max="13" step="1" value="7"><div class="measure"><span>Прошли все проверки</span><output id="hits34" aria-live="polite"></output></div><p class="fine">Добавляем по одному известному слову в обе эпохи. Для реальной серии проверяем все 16 слов. При нулевой добавке есть только одна исходная серия. Шум в имитациях настроен по этим же данным.</p><div class="work-links"><a href="data/codeword-power.csv" download>Частоты · CSV</a><a href="data/codeword-injections.csv" download>Добавки · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Доля успешных испытаний, %</span></div>
+          <canvas id="hitPlot34" role="img" aria-label="Доля успешных испытаний, %"></canvas>
+          <figcaption>Фиолетовый — все знаки прочитаны. Зелёный — также пройдены статистические проверки. Горизонтальная шкала показывает добавку к потоку в процентах. Расстояние между делениями меняется.</figcaption></figure><dl class="numbers"><div><dt>Испытания</dt><dd id="attempts34"></dd></div><div><dt>Все знаки</dt><dd id="decoded34"></dd></div><div><dt>Подтверждено</dt><dd id="accepted34"></dd></div></dl><p class="fine">Даже безошибочное совпадение не доказывает намеренную передачу. Можно построить гладкую периодическую кривую, которая на всех выбранных экспозициях даёт те же измерения.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="limits34">
+      <div class="inputs">
+        <p class="kicker">03   /   Условный результат</p>
+        <h2>Предел контраста</h2>
+        <label class="pick" for="boundMode34">Проверка шума</label>
+        <select id="boundMode34"><option value="sign91" selected>91 · симметрия блоков</option><option value="gauss91">91 · гауссов шум</option><option value="scan288">Фаза 245 · поправка ×288</option><option value="fixed0">Фаза задана · ρ = 0</option><option value="fixed1">Фаза задана · ρ = 1</option><option value="fixed3">Фаза задана · ρ = 3</option></select><div class="measure"><span>Верхний предел при 95 %</span><output id="limit34" aria-live="polite"></output></div><p class="fine">Допускаем неизвестное, но постоянное слово из выбранных 16. Контраст относится ко всему свету в апертуре. Предел зависит от закона шума, часов наблюдения и формы сообщения.</p><div class="work-links"><a href="data/codeword-selection.csv" download>Фаза · CSV</a><a href="data/codeword-limit.csv" download>Пределы · CSV</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine" id="lawNote34"></p><p class="fine">Для независимого подтверждения нужны новые данные с известными границами экспозиций. Если начало кадра смещено, часть знаков может измениться. Минимальный зазор в секторе 91 всего 0,031 с.</p><div class="work-links"><a href="analysis/codeword.py">Python</a><a href="tests/check_codeword.py">Проверка ↗</a><a href="controls.ru.html">Соседи ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="phase34">
+      <div class="inputs">
+        <p class="kicker">04   /   Период 24 часа</p>
+        <h2>Если начало неизвестно</h2>
+        <p class="fine">Проверили 288 вариантов с шагом пять минут. Для каждого заново выбрали полные серии кадров в обоих секторах и рассчитали предел для 16 возможных сообщений.</p>
+        <div class="field"><label for="phaseIndex34">Номер фазы</label><output id="phaseIndexOut34" for="phaseIndex34"></output></div>
+        <input type="range" id="phaseIndex34" min="0" max="287" step="1" value="245">
+        <div class="measure"><span>Начало в сутках HJD</span><output id="phaseClock34"></output></div>
+        <p class="fine">В гауссовой модели при ρ = 0 верхний 95%-й предел для одного неизвестного сочетания фазы и слова равен максимуму зелёной кривой. Он охватывает только узлы этой сетки.</p>
+        <div class="work-links"><a href="notes/codephase.md">Вывод ↗</a><a href="data/codephase.csv" download>CSV</a><a href="analysis/codephase.py">Python</a><a href="tests/check_codephase.py">Проверка ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Верхний предел контраста, %</span></div>
+          <canvas id="phasePlot34" role="img" aria-label="Пределы контраста на 288 фазах"></canvas>
+          <figcaption>По горизонтали указан номер фазы. Зелёный показывает предел для заданной фазы. Фиолетовый учитывает поправку за выбор из 288 фаз.</figcaption></figure>
+        <dl class="numbers"><div><dt>Заданная фаза</dt><dd id="phaseFixed34"></dd></div><div><dt>С поправкой</dt><dd id="phaseAdj34"></dd></div><div><dt>Блоки 46 / 91</dt><dd id="phaseBlocks34"></dd></div></dl>
+        <p class="fine">Если источник повторяет одно слово с постоянной фазой, максимум по сетке даёт <strong>0,24833 %</strong> с округлением вверх. Наибольшее значение с дополнительной поправкой составляет 0,78384 %. Пределы не охватывают дрейф периода и ошибки времени кадров.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

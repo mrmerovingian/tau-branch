@@ -1,0 +1,160 @@
+{
+  "first_record_utc": "2026-12-13T19:06:55Z",
+  "scope": "Cumulative main-thread usage only. Last recorded sample at or before each UTC cut, starting with the first event. Cached input is part of input. Follow-ups count distinct calls to the three reused subagents. No transcript, cost, all-agent total or live updates. Goal counters cover separate active intervals and overlap chat usage.",
+  "spawn_agent_calls": 3,
+  "points": [
+    {
+      "utc": "2026-12-13T21:06:55Z",
+      "input_tokens": 43715114,
+      "cached_input_tokens": 43314560,
+      "output_tokens": 191340,
+      "total_tokens": 43906454,
+      "followup_task_calls": 18
+    },
+    {
+      "utc": "2026-12-13T23:06:55Z",
+      "input_tokens": 110074952,
+      "cached_input_tokens": 109196160,
+      "output_tokens": 411302,
+      "total_tokens": 110486254,
+      "followup_task_calls": 41
+    },
+    {
+      "utc": "2026-12-14T01:06:55Z",
+      "input_tokens": 190189353,
+      "cached_input_tokens": 188774656,
+      "output_tokens": 669424,
+      "total_tokens": 190858777,
+      "followup_task_calls": 80
+    },
+    {
+      "utc": "2026-12-14T03:06:55Z",
+      "input_tokens": 259541030,
+      "cached_input_tokens": 257303168,
+      "output_tokens": 909161,
+      "total_tokens": 260450191,
+      "followup_task_calls": 111
+    },
+    {
+      "utc": "2026-12-14T05:06:55Z",
+      "input_tokens": 336131741,
+      "cached_input_tokens": 333392384,
+      "output_tokens": 1163838,
+      "total_tokens": 337295579,
+      "followup_task_calls": 156
+    },
+    {
+      "utc": "2026-12-14T07:06:55Z",
+      "input_tokens": 414565540,
+      "cached_input_tokens": 410919936,
+      "output_tokens": 1407273,
+      "total_tokens": 415972813,
+      "followup_task_calls": 215
+    },
+    {
+      "utc": "2026-12-14T09:06:55Z",
+      "input_tokens": 475239926,
+      "cached_input_tokens": 470364416,
+      "output_tokens": 1619543,
+      "total_tokens": 476859469,
+      "followup_task_calls": 252
+    },
+    {
+      "utc": "2026-12-14T11:06:55Z",
+      "input_tokens": 538895063,
+      "cached_input_tokens": 533465344,
+      "output_tokens": 1834738,
+      "total_tokens": 540729801,
+      "followup_task_calls": 276
+    },
+    {
+      "utc": "2026-12-14T13:06:55Z",
+      "input_tokens": 611384114,
+      "cached_input_tokens": 605440896,
+      "output_tokens": 2083249,
+      "total_tokens": 613467363,
+      "followup_task_calls": 302
+    },
+    {
+      "utc": "2026-12-14T15:06:55Z",
+      "input_tokens": 681564022,
+      "cached_input_tokens": 674819328,
+      "output_tokens": 2349321,
+      "total_tokens": 683913343,
+      "followup_task_calls": 364
+    },
+    {
+      "utc": "2026-12-14T17:06:55Z",
+      "input_tokens": 751379208,
+      "cached_input_tokens": 744094848,
+      "output_tokens": 2617001,
+      "total_tokens": 753996209,
+      "followup_task_calls": 443
+    },
+    {
+      "utc": "2026-12-14T19:06:55Z",
+      "input_tokens": 831501552,
+      "cached_input_tokens": 823502208,
+      "output_tokens": 2877005,
+      "total_tokens": 834378557,
+      "followup_task_calls": 501
+    },
+    {
+      "utc": "2026-12-14T21:06:55Z",
+      "input_tokens": 894806231,
+      "cached_input_tokens": 886350688,
+      "output_tokens": 3021349,
+      "total_tokens": 897827580,
+      "followup_task_calls": 533
+    },
+    {
+      "utc": "2026-12-14T23:06:55Z",
+      "input_tokens": 970355036,
+      "cached_input_tokens": 960932831,
+      "output_tokens": 3276720,
+      "total_tokens": 973631756,
+      "followup_task_calls": 578
+    },
+    {
+      "utc": "2026-12-15T01:06:55Z",
+      "input_tokens": 1039139986,
+      "cached_input_tokens": 1028900449,
+      "output_tokens": 3532331,
+      "total_tokens": 1042672317,
+      "followup_task_calls": 608
+    },
+    {
+      "utc": "2026-12-15T03:06:55Z",
+      "input_tokens": 1101255617,
+      "cached_input_tokens": 1090369263,
+      "output_tokens": 3733923,
+      "total_tokens": 1104989540,
+      "followup_task_calls": 630
+    },
+    {
+      "utc": "2026-12-15T03:14:25Z",
+      "input_tokens": 1105416360,
+      "cached_input_tokens": 1094457016,
+      "output_tokens": 3741461,
+      "total_tokens": 1109157821,
+      "followup_task_calls": 630
+    }
+  ],
+  "goals": [
+    {
+      "stage": "0.78",
+      "active_seconds": 89811,
+      "tokens_used": 33372680
+    },
+    {
+      "stage": "0.79",
+      "active_seconds": 1175,
+      "tokens_used": 741713
+    },
+    {
+      "stage": "0.80",
+      "active_seconds": 712,
+      "tokens_used": 106048
+    }
+  ]
+}

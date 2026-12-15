@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Where did the light increase? — Branch τ</title>
+  <meta name="description" content="In 318 NEOWISE frames, the rise at J0209 is concentrated near the optical position. For 25819 the W2 estimate is sensitive to the background. The cause of the variability remains open.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/blends-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/blends.js"></script>
+  <link rel="alternate" hreflang="ru" href="blends.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="blends.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Infrared observations &nbsp; / &nbsp; 0.46</p>
+      <h1>Where did the light increase?</h1>
+      <p class="lead">In 318 NEOWISE frames, the rise at J0209 is concentrated near the optical position. For 25819 the W2 estimate is sensitive to the background. The cause of the variability remains open.</p>
+      <div class="jump"><a href="#image46">Images</a><a href="#visits46">Visits</a><a href="#inject46">Injection</a><a href="#mix46">Neighbours</a><a href="#error46">Errors</a><a href="selection.html">41 nuclei ↗</a><a href="predictive.html">Optical ↗</a></div>
+    </section>
+    <section class="paper-row" id="image46">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Imaging</p>
+        <h2>Position of the change</h2>
+        <p class="fine">Compare early and late maps. On the difference map we fit the central source, neighbours within 6″ and a sloping background together.</p>
+        <div class="field"><label for="object46">Active nucleus</label></div>
+        <select id="object46"><option value="1716222" selected>J0209</option><option value="25819">25819</option></select>
+        <div class="field"><label for="filter46">Band</label></div>
+        <select id="filter46"><option value="W1" selected>W1</option><option value="W2">W2</option></select>
+        <div class="field"><label for="map46">Map</label></div>
+        <select id="map46"><option value="diff" selected>Late − early</option><option value="before">Early</option><option value="after">Late</option></select>
+        <div class="measure"><span>Central increase</span><output id="image46Value"></output></div>
+        <p class="fine">The cross marks the optical position, circles mark neighbours. The diamond marks the best single-source position for the difference.</p>
+        <div class="work-links"><a href="notes/peers-image.md">Method</a><a href="data/peers-image-grid.csv" download>Maps</a><a href="data/peers-image-frames.csv" download>Frames</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Surface brightness, µJy/arcsec²</span></div>
+          <canvas id="image46Plot" role="img" aria-label="Surface brightness, µJy/arcsec²"></canvas>
+          <figcaption>North is up and east to the left. The field is 25″ wide. Green indicates excess light, pink a deficit. Figures below refer to the difference.</figcaption></figure>
+        <dl class="numbers"><div><dt>Offset</dt><dd id="image46N0"></dd></div><div><dt>10″ aperture</dt><dd id="image46N1"></dd></div><div><dt>Frames / visits</dt><dd id="image46N2"></dd></div></dl>
+        <p class="fine" id="image46Note"></p>
+        <p class="fine">This reuses the same WISE observations. The source may include host light. The 1″ grid spacing does not equal the telescope resolution.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="visits46">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Stability</p>
+        <h2>Leaving out one visit</h2>
+        <p class="fine">Drop all frames from one visit at a time. Compare two estimates of the central rise. Target and band follow the map above.</p>
+        <div class="field"><label for="omit46">Visit number</label><output id="omit46Out" for="omit46"></output></div>
+        <input type="range" min="0" max="20" value="0" id="omit46">
+        <div class="measure"><span>Central increase</span><output id="visits46Value"></output></div>
+        <p class="fine">The spread measures sensitivity to individual visits. A confidence interval would require an error model.</p>
+        <div class="work-links"><a href="notes/peers-image.md">Method</a><a href="data/peers-image-omit.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Flux change after dropping a visit, µJy</span></div>
+          <canvas id="visits46Plot" role="img" aria-label="Flux change after dropping a visit, µJy"></canvas>
+          <figcaption>Horizontal axis follows visit order. Green uses one profile, violet fits early and late profiles separately. Dashes show the common-profile fit to all visits.</figcaption></figure>
+        <dl class="numbers"><div><dt>Minimum</dt><dd id="visits46N0"></dd></div><div><dt>Maximum</dt><dd id="visits46N1"></dd></div><div><dt>Separate</dt><dd id="visits46N2"></dd></div></dl>
+        <p class="fine" id="visits46Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="inject46">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Blending test</p>
+        <h2>Inject a source</h2>
+        <p class="fine">Add a known flux at the centre or at a neighbour on the combined map. Refit to see how much of the added light appears at the centre.</p>
+        <div class="field"><label for="where46">Position</label></div>
+        <select id="where46"><option value="neighbor" selected>Neighbour</option><option value="center">Centre</option></select>
+        <div class="field"><label for="psf46">Stellar profile</label></div>
+        <select id="psf46"><option value="late" selected>Late</option><option value="same">Same as fit</option></select>
+        <div class="field"><label for="extra46">Added flux, µJy</label><output id="extra46Out" for="extra46"></output></div>
+        <input type="range" min="0" max="6" value="6" id="extra46">
+        <div class="measure"><span>Change at centre</span><output id="inject46Value"></output></div>
+        <p class="fine">Matching profiles test the fit algebra. Different profiles test one modelling error. This does not measure detection completeness.</p>
+        <div class="work-links"><a href="notes/peers-image.md">Method</a><a href="data/peers-image-inject.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Central response, µJy</span></div>
+          <canvas id="inject46Plot" role="img" aria-label="Central response, µJy"></canvas>
+          <figcaption>Horizontal axis shows injected flux in µJy. Green shows the change recovered at the centre. The scale depends on the selected position.</figcaption></figure>
+        <dl class="numbers"><div><dt>Distance</dt><dd id="inject46N0"></dd></div><div><dt>Neighbour</dt><dd id="inject46N1"></dd></div><div><dt>Central fraction</dt><dd id="inject46N2"></dd></div></dl>
+        <p class="fine" id="inject46Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="mix46">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; DR11 catalogue</p>
+        <h2>Neighbour weights</h2>
+        <p class="fine">Add between zero and 100% of each neighbour’s fitted flux within 6″. Limit the range of each weight across dates. Find the worst case in each band and season.</p>
+        <div class="field"><label for="mixObj46">Active nucleus</label></div>
+        <select id="mixObj46"><option value="1716222" selected>J0209</option><option value="25819">25819</option></select>
+        <div class="field"><label for="drift46">Weight range</label><output id="drift46Out" for="drift46"></output></div>
+        <input type="range" min="0" max="40" value="0" id="drift46">
+        <div class="measure"><span>Smallest margin</span><output id="mix46Value"></output></div>
+        <p class="fine">Margin is the lowest late point minus the early median. A positive margin guarantees a rise for the selected family of sums.</p>
+        <div class="work-links"><a href="notes/peers-mix.md">Derivation</a><a href="data/peers-mix.csv" download>All targets</a><a href="data/peers-mix-curves.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Worst margin over two seasons, µJy</span></div>
+          <canvas id="mix46Plot" role="img" aria-label="Worst margin over two seasons, µJy"></canvas>
+          <figcaption>Horizontal axis shows allowed weight range in percentage points. Green is W1, violet W2. The smaller of two seasonal margins is shown.</figcaption></figure>
+        <dl class="numbers"><div><dt>W1</dt><dd id="mix46N0"></dd></div><div><dt>W2</dt><dd id="mix46N1"></dd></div><div><dt>Neighbours</dt><dd id="mix46N2"></dd></div></dl>
+        <p class="fine" id="mix46Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="error46">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Catalogue errors</p>
+        <h2>When the margin vanishes</h2>
+        <p class="fine">Keep each neighbour weight fixed within a season. Permit each flux to move in either direction by up to k catalogue errors. The target follows the previous chart.</p>
+        <div class="field"><label for="sigma46">Multiplier k</label><output id="sigma46Out" for="sigma46"></output></div>
+        <input type="range" min="0" max="60" value="20" id="sigma46">
+        <div class="measure"><span>Smallest margin</span><output id="error46Value"></output></div>
+        <p class="fine">The critical k bounds allowed errors. A false alarm probability would require a joint error model and selection effects.</p>
+        <div class="work-links"><a href="notes/peers-mix.md">Derivation</a><a href="data/peers-mix-limits.csv" download>Thresholds</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Margin at fixed weights, µJy</span></div>
+          <canvas id="error46Plot" role="img" aria-label="Margin at fixed weights, µJy"></canvas>
+          <figcaption>Green is W1 and violet W2. Horizontal dashes mark zero. The vertical marker indicates the selected k.</figcaption></figure>
+        <dl class="numbers"><div><dt>W1</dt><dd id="error46N0"></dd></div><div><dt>W2</dt><dd id="error46N1"></dd></div><div><dt>First critical k</dt><dd id="error46N2"></dd></div></dl>
+        <p class="fine" id="error46Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

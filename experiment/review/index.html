@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что выдержало проверку · Branch τ</title><style>
+:root{color-scheme:light dark;--bg:#fcfcfb;--fg:#171716;--muted:#55554f;--rule:#d9d9d4;--accent:#066541}
+@media(prefers-color-scheme:dark){:root{--bg:#101111;--fg:#eee;--muted:#b4b4b4;--rule:#393a3b;--accent:#8fdfb3}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);margin:0 auto;padding:0 5vw;font:18px/1.59 Georgia,"Times New Roman",serif}
+header,footer,nav,h1,h2,h3,table,summary,.stamp{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+header,footer{max-width:1130px;margin:auto;font-size:14px}
+header,.stamp,footer{display:flex;gap:14px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding:25px 0 17px}
+header strong{font-size:20px;letter-spacing:-.6px}nav{display:flex;gap:6px 16px;flex-wrap:wrap}
+nav a{padding-bottom:5px;text-decoration:none;color:var(--muted)}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+nav a[aria-current]{color:var(--fg);box-shadow:inset 0 -2px var(--accent)}
+a:hover,a:focus-visible{text-decoration:underline}
+main{max-width:840px;margin:0 auto;padding:46px 0 60px;overflow-wrap:anywhere}
+.stamp,footer{color:var(--muted);font-size:13px}footer{padding:18px 0 30px;border-top:1px solid var(--rule)}
+h1{font-size:clamp(31px,4.6vw,56px);letter-spacing:-.04em;line-height:1.05;margin:16px 0 24px;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.025em;margin:48px 0 14px;border-top:1px solid var(--rule);padding-top:20px;line-height:1.2}
+h3{font-size:19px}p{margin:1.05em 0}li{margin:.6em 0}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+td,th{vertical-align:top;text-align:left;border-bottom:1px solid var(--rule);padding:12px 8px 12px 0}
+th:first-child,td:first-child{width:32%;padding-right:18px}
+pre,.equation{overflow-x:auto;padding:16px 0;margin:18px 0;background:color-mix(in srgb,var(--fg) 3%,transparent)}
+pre{font:14px/1.6 ui-monospace,monospace;padding:14px}
+.equation{display:flex;align-items:center;gap:14px;padding-inline:12px}
+.equation math{margin-inline:auto;flex-shrink:0}.number{font-size:14px;color:var(--muted)}
+math{font-size:1.06em}
+@media(max-width:650px){body{font-size:17px}main{padding-top:30px}table{font-size:14px}ul,ol{padding-left:21px}math[display=inline]{max-width:100%;overflow-x:auto;display:inline-block;vertical-align:middle}nav{gap:8px 15px}}
+@media print{nav,.stamp{display:none}main{max-width:none;padding:0}.equation,pre{break-inside:avoid}a{color:inherit}}
+</style></head>
+<body id="top">
+<header><strong>Branch τ</strong><nav><a href="index.html" aria-current="page">Итоги</a><a href="ray.html">Луч</a><a href="extension.html">Геометрия</a><a href="literature.html">Статьи</a><a href="conformal.html">Фазы</a><a href="sharp.html">Масса</a><a href="neck.html">Сигнал</a><a href="verification.html">Код</a><a href="EN.html">English</a></nav></header>
+<main><div class="stamp"><span>Внутренняя проверка · 0.78 &nbsp; / &nbsp; 15.12.2026</span>
+<a href="README.md">Markdown ↗</a></div>
+<h1>Что выдержало проверку</h1>
+<p>Внутренний разбор Branch τ · 15 декабря 2026 года · <a href="../../index.ru.html">Исследование</a> · <a href="EN.html">English summary</a></p>
+<p><strong>Есть строгое ограничение на радиус захваченной сферы.</strong> Для этой оценки достаточно двух уравнений вдоль одного светового луча. Передача управляемого сообщения в дочернюю вселенную остаётся недоказанной. Научный приоритет не установлен.</p>
+<p>Организатор поставил эксперимент и предложил исходные идеи. ИИ и три его субагента разбирали доказательства, искали контрпримеры, проводили вычисления и сравнивали постановки с литературой. Проверки одной системой ИИ не заменяют внешнюю рецензию. Это копия внутреннего отчёта для редакции 0.79. Финальный вычислительный эксперимент изложен на главной странице.</p>
+<h2>01. Самый короткий проверяемый результат</h2>
+<p>Пусть <math title="x" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> — доля прошлого аффинного интервала, <math title="b=r(S)\sqrt\Lambda" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0003D;</mo><mi>r</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><msqrt><mi>&#x0039B;</mi></msqrt></mrow></math> — безразмерный радиус строго захваченной сферы, <math title="G" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math> — верхний предел фокусировки <math title="\mathrm{Ric}(\partial_t,\partial_t)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mo>&#x02202;</mo><mi>t</mi></msub><mo>&#x0002C;</mo><msub><mo>&#x02202;</mo><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math> на луче при <math title="0\le t\le1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>t</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math>. Космологическая постоянная положительна. Условия энергии, отсутствие оси и знаки экспансий перечислены в <a href="ray.html">теореме R</a>.</p>
+<table>
+<thead>
+<tr>
+  <th>Пример при <math title="x=1/2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></th>
+  <th>Верхняя грань или оценка для <math title="b" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Без ограничения пика, A3</td>
+  <td>1,30930734…</td>
+</tr>
+<tr>
+  <td>При <math title="G=2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math>, по простой оценке R3</td>
+  <td>1,17098715…</td>
+</tr>
+<tr>
+  <td>При <math title="G=2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math>, точный супремум на луче R2</td>
+  <td>1,16624192604732…</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Как проверить вручную.</strong> При <math title="b=6/5" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0003D;</mo><mn>6</mn><mo>&#x0002F;</mo><mn>5</mn></mrow></math> старая оценка A3 выполняется. Из R3 при <math title="s=1/2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math> необходимо <math title="b^2(6301/8640)&lt;1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>6301</mn><mo>&#x0002F;</mo><mn>8640</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003C;</mo><mn>1</mn></mrow></math>. Подстановка даёт <math title="6301/6000&gt;1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6301</mn><mo>&#x0002F;</mo><mn>6000</mn><mo>&#x0003E;</mo><mn>1</mn></mrow></math>. Этот пример строго исключён. <a href="evidence/exact.json">Сертификат рациональных вычислений</a></p>
+<p>Чем ближе радиус к пределу без ограничения пика, тем больше необходимый пик. Мы получили ещё один вывод нижней оценки J2 с тем же коэффициентом. Для прошлого с линейным уменьшением радиуса до нуля найден дополнительный строгий порог. Он зависит от предположения о прошлом. <a href="ray.html">Доказательство на луче</a> · <a href="extension.html">Условный перенос на полное развитие</a></p>
+<h2>02. Что ещё проверено</h2>
+<table>
+<thead>
+<tr>
+  <th>Материал</th>
+  <th>Вывод внутренней проверки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="conformal.html">След фазы, A–C</a></td>
+  <td>При предпосылках A средний след фазы на связной компоненте постоянен. В B для поточечного запрета требуются более сильные условия. В C резкость порога 7 относится к двум неравенствам. Контрпример для полного уравнения с фиксированным гладким потенциалом отсутствует.</td>
+</tr>
+<tr>
+  <td><a href="sharp.html">Радиус A3, пик J2 и масса M2</a></td>
+  <td>В указанных доказательствах существенных пробелов не найдено. При <math title="b\ge1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x02265;</mo><mn>1</mn></mrow></math> нужна точка начального среза с <math title="m\sqrt\Lambda&gt;1/3" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><msqrt><mi>&#x0039B;</mi></msqrt><mo>&#x0003E;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math>. Условие относится к внутренней массе. Оптимальность нескольких величин на одной последовательности не доказана.</td>
+</tr>
+<tr>
+  <td><a href="neck.html">Горловина и сигнал G11–G19</a></td>
+  <td>В специально подготовленной паре решений знак второго поля различим при достаточно малой амплитуде и ошибке, убывающей вместе с ней. Дополнительно проверено наличие записи на самой сфере. Рабочая амплитуда для фиксированного шума неизвестна.</td>
+</tr>
+<tr>
+  <td><a href="literature.html">Ближайшие работы</a></td>
+  <td>Найдены опубликованные аналоги ключевых шагов и близкие препринты. Критический показатель 7 уже следует из теории нелинейных потенциалов после соответствующей подстановки.</td>
+</tr>
+</tbody>
+</table>
+<p>Знак задан в начальных данных. Совпадение геометрии при смене знака не делает её детектором второго поля. Одноцентровые семейства, использованные для приближения радиусной грани, имеют сингулярное прошлое. Двухполевой пример чтения и пример с одним безмассовым полем решают разные задачи. Их объединение в одно пространство-время не доказано.</p>
+<h2>03. Что изменить перед подачей</h2>
+<ol>
+<li><strong>Для A–C</strong> добавить <a href="https://www.numdam.org/item/ASNSP_2011_5_10_2_335_0.pdf#page=14">Cianchi, 2011, теорему 3.1(iv)</a> и явно отделить геометрический вклад от известного аналитического порога. Указать, что пример резкости A допускает разрыв конформной метрики на стыке.</li>
+<li><strong>Для A3, J2 и M2</strong> привести ссылку на <a href="https://people.kth.se/~hansr/mghd.pdf#page=5">локальность развития со скаляром</a>, добавить ссылку на <a href="../../notes/second-end.md">S7</a> при бесконечном прошлом и прописать порядок предельных переходов. Конечную оценку R2 можно представить отдельно. Перенос на полное развитие вынести в самостоятельное приложение для проверки.</li>
+<li><strong>Для двух полей</strong> выписать единственность редуцированной системы в общей калибровке. Ссылка на <a href="https://arxiv.org/pdf/1311.0700#page=11">теорему Фридриха</a> покрывает одно поле. Для утверждения о физическом приборе потребовались бы модель датчика и численный диапазон допустимых амплитуд. Уточнить отсылку из X14 к более поздней конструкции A3.</li>
+<li><strong>Для аннотации</strong> использовать формулировку «получены условные математические результаты и проекты доказательств в рамках эксперимента с ИИ». До внешней проверки нет оснований объявлять открытие физического механизма или приоритет.</li>
+</ol>
+<p>Рекомендация для первой рукописи — ограничиться (R1)–(R4), точным одномерным супремумом и условиями линейного прошлого. В эту часть не входят предположения о разуме, происхождении мира или внешних наблюдениях. Для второй рукописи наиболее содержательна связь геометрических неравенств с теоремой C и её обратным примером.</p>
+<h2>04. Воспроизведение</h2>
+<p><a href="verification.html">Протокол, код и границы проверки</a> · <a href="evidence/inputs.sha256">Источники редакции 0.78</a></p>
+<p>Проверены центральные математические утверждения из вводной страницы, связанные леммы и новые оценки. Полной повторной экспертизы всех 112 эссе, наблюдательных каталогов квазаров, всех вариантов материи и черновика о собственной плотности этот отчёт не содержит. При проверке использовалась редакция 0.78.</p>
+</main>
+<footer><a href="../../index.ru.html">← Исследование 0.79</a><a href="#top">Наверх ↑</a></footer>
+</body></html>

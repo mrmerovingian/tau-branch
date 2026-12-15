@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A signal after the bounce · Branch τ</title>
+  <meta name="description" content="In this model all differences between two records lie in a trapped region on one time slice. After the bounce a central receiver distinguishes the field signs. The neck already exists. Both stations start on the inside.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/tension-data.js"></script>
+  <script defer src="assets/tension.js"></script>
+  <link rel="alternate" hreflang="ru" href="tension.ru.html">
+  
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .observatory .scope svg{height:auto;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .tension-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} .scope .legend75{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#ccc}.legend75 span:before{content:"";display:inline-block;height:2px;width:14px;margin:0 6px 4px 0;background:currentColor} .observatory .ticks button[aria-pressed=true]{color:var(--mint);border-color:currentColor}.observatory .scope svg{cursor:default}.observatory .scope dl.numbers.pair{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:600px){.observatory .scope dl.numbers.pair{grid-template-columns:1fr}.observatory .scope .numbers div{display:flex;align-items:center;justify-content:space-between}.observatory .scope .numbers dd{white-space:nowrap}} .observatory .ticks.modes{gap:10px 22px}.observatory .modes button{font-size:15px}.observatory .scope .numbers dd{font-size:clamp(15px,1.4vw,19px)} .observatory .paper-row .inputs .ticks{margin:0 0 22px} .observatory .scope .numbers+.numbers{border-top:1px solid #333}.observatory .scope .legend75{margin-bottom:21px}.observatory .inputs .fine+.field{margin-top:18px}.observatory .paper-row .inputs .ticks{margin-bottom:12px;gap:8px 16px}.observatory .scope .numbers dt{max-width:100%} .observatory .paper-row .inputs .ticks button{padding:5px 0}.observatory .scope .fine{max-width:66ch}</style>
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="tension.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="notes/tension.ru.html">Proofs · RU</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.75 &nbsp; / &nbsp; Gravity and fields</p>
+      <h1>A signal after the bounce</h1>
+      <p class="lead">In this model all differences between two records lie in a trapped region on one time slice. After the bounce a central receiver distinguishes the field signs. The neck already exists. Both stations start on the inside.</p>
+      <div class="jump"><a href="#signal75">Path</a><a href="#read75">Readout</a><a href="#cost75">Threshold</a><a href="#scope75">Scope</a><a href="notes/tension.ru.html">Proofs · RU ↗</a></div>
+    </section>
+    <section class="paper-row" id="signal75">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Two experiments</p>
+        <h2>Where does light travel?</h2>
+        <p class="fine">The sender reverses the velocity of the second field in a thin spherical layer. Compare launches before and during trapping. This choice also updates the readout below.</p>
+        <div class="field"><label for="launch75">Encoding</label><output id="launchOut75" for="launch75"></output></div><input id="launch75" type="range" min="0" max="1" step="1" value="0">
+        <div class="ticks"><button type="button" data-launch="0">Before trapping</button><button type="button" data-launch="1">While trapped</button></div>
+        <div class="field"><label for="moment75">Conformal time since launch</label><output id="momentOut75" for="moment75"></output></div><input id="moment75" type="range" min="0" max="882" step="1" value="65">
+        <div class="ticks"><button type="button" data-moment="0">0</button><button type="button" data-moment="65">0.065</button><button type="button" data-moment="300">0.3</button><button type="button" data-moment="600">0.6</button><button type="button" data-moment="882">0.882</button></div>
+        <div class="work-links"><a href="notes/tension.ru.html#pretrap-1">All paths · RU</a><a href="notes/tension.ru.html#pressure-path-4">Neck · RU</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Towards the centre</span><span id="stage75"></span></div>
+        <svg id="route75" role="img" viewBox="0 0 560 287" aria-label="Light path and evolving trapping boundary on the background"></svg></figure>
+        <div class="legend75"><span style="color:#8ce5bd">Central ray</span><span style="color:#ff8cbb">Trapping</span><span style="color:#bd9aff">Minimum scale</span></div>
+        <dl class="numbers pair"><div><dt>Ray radius</dt><dd id="ray75"></dd></div><div><dt>Scale factor a</dt><dd id="scale75"></dd></div></dl>
+        <p class="fine" id="state75" aria-live="polite"></p>
+        <p class="fine">Both future radial light directions decrease the sphere’s area in the pink region. The vertical axis is the comoving angle χ. The plot shows the inner part of the background solution.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="read75">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; β = 0.05</p>
+        <h2>What does the station measure?</h2>
+        <p class="fine">The central station measures ζ on its own clock. Both signs give the same local geometry. A detector sensitive to gravity alone cannot distinguish them.</p>
+        <div class="field"><label for="sample75">Sample time η − η₀</label><output id="sampleOut75" for="sample75"></output></div><input id="sample75" type="range" min="8700" max="8950" step="1" value="8820">
+        <div class="ticks"><button type="button" data-sample="8700">0.87</button><button type="button" data-sample="8750">0.875</button><button type="button" data-sample="8820">0.882</button><button type="button" data-sample="8850">0.885</button><button type="button" data-sample="8950">0.895</button></div>
+        <p class="fine">For a squared field mass between 0 and 6 in model units, the same early pulse tolerates a readout error of 0.36 A a₀². <a href="notes/tension.ru.html#narrow-3">(N4)</a></p>
+        <div class="work-links"><a href="notes/tension.ru.html#pretrap-eq-E5">Error bound · RU</a><a href="data/tension-trace.csv">CSV</a><a href="data/tension-signal.csv">Convergence</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>ζ / A &nbsp; · &nbsp; A → 0</span><span id="mode75"></span></div>
+         <svg id="pulse75" role="img" viewBox="0 0 560 252" aria-label="Linear response to the two opposite signs"></svg></figure>
+        <dl class="numbers pair"><div><dt>Positive sign</dt><dd id="plus75"></dd></div><div><dt>Negative sign</dt><dd id="minus75"></dd></div></dl>
+        <dl class="numbers pair"><div><dt>Proper time at η − η₀ = 0.882</dt><dd id="clock75"></dd></div><div><dt>Gain at readout</dt><dd id="gain75"></dd></div></dl>
+        <p class="fine" id="window75"></p>
+        <p class="fine">Curves show the first variation in the weak-signal limit. The sign at sufficiently small finite amplitude A follows analytically. The admissible upper amplitude and physical detector noise remain unknown.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="cost75">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Separate comparison</p>
+        <h2>When can trapping end?</h2>
+        <p class="fine">The first zero expansion requires an integrated matter term J of at least J∗. Limit the exterior mass μ in static solutions with a regular centre and radial pressure pᵣ = −ρ. The initial radius and trapping strength come from experiment 0.74.</p>
+        <div class="field"><label for="mass75">μ = 2 Δm / r₀</label><output id="massOut75" for="mass75"></output></div><input id="mass75" type="range" min="5" max="220" step="1" value="100">
+        <div class="ticks"><button type="button" data-mass="5">0.05</button><button type="button" data-mass="10">0.1</button><button type="button" data-mass="30">0.3</button><button type="button" data-mass="100">1</button><button type="button" data-mass="200">2</button><button type="button" data-mass="220">2.2</button></div>
+        <div class="work-links"><a href="notes/tension.ru.html#tension-eq-T4">General bound · RU</a><a href="notes/tension.ru.html#tension-mass-eq-R8">Mass · RU</a><a href="data/tension-mass.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>inf J &nbsp; · &nbsp; log scale</span><span>J∗ ≈ 0.851831</span></div>
+        <svg id="bound75" role="img" viewBox="0 0 560 252" aria-label="Lower bound for the integral at limited exterior mass"></svg></figure>
+        <dl class="numbers pair"><div><dt>inf J</dt><dd id="inf75"></dd></div><div><dt>Limiting radius r / r₀</dt><dd id="root75"></dd></div></dl>
+        <p class="fine" id="regime75"></p>
+        <p class="fine">J integrates the square of r²(ρ − pᵣ)/2 over decreasing r/r₀. It is dimensionless. The assumptions differ from the two-field model. Leaving the trapped region alone cannot guarantee access to expansion.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="scope75">
+      <div class="inputs"><p class="kicker">04 &nbsp; / &nbsp; Scope</p><h2>What follows?</h2>
+        <p class="fine">For the chosen matter and geometry a sufficiently weak classical record passes through trapping and can be read after a bounce. For different initial data with two centres and a vacuum region, access to a regular future boundary is excluded.</p></div>
+      <div class="scope"><p class="fine">Sending a record from the exterior through the neck, forming the neck in ordinary collapse and building a physical receiver all remain open. Vilenkin and Wall discuss a similar geometry. Priority of the readout result is unverified. Internal checks included AI assistance.</p>
+      <p class="fine" id="revision75"><a href="neck.html#scope76">0.76 · How a neck forms ↗</a></p>
+      <div class="work-links"><a href="reach.html">0.74</a><a href="notes/tension.ru.html#potential-bound-5">Potential · RU</a><a href="notes/tension.ru.html#matter-end-2">Exclusion · RU</a><a href="https://arxiv.org/abs/1312.3956">Vilenkin &amp; Wall</a></div></div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="tension.html">↑ Top</a><a href="notes/tension.ru.html#pretrap-3">Methods · RU</a></footer>
+</body>
+</html>

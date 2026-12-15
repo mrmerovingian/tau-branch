@@ -1,0 +1,78 @@
+{
+  "status": "model_only",
+  "x": 0.5,
+  "G": 2,
+  "initial_speed": 0.01,
+  "read_time": 2,
+  "critical_release": 0.6462070851533142,
+  "r2_delta": 0.6308127599584683,
+  "r2_limit": 1.166241926047327,
+  "bounds": {
+    "initial_y": 0.005,
+    "initial_speed": 0.002,
+    "relative_frequency": 0.003,
+    "max_drag": 0.005,
+    "release_bias": 0.003,
+    "release_jitter": 0.006,
+    "read_bias": 0.002,
+    "read_jitter": 0.003,
+    "max_acceleration_residual": 0.002,
+    "relative_gain": 0.01,
+    "zero_bias": 0.005
+  },
+  "modes": [
+    {
+      "release": 0.6,
+      "y_release": 0.8309820396436287,
+      "speed_release": -0.5563891172459385,
+      "y1": 0.6084263927452533,
+      "y2": 0.052037275499314806,
+      "free_zero": 2.0935267673043163,
+      "Q1": 0.026018637749657403,
+      "integral_y2": 0.745045379131041,
+      "ratio": 1.158533609204896,
+      "derivatives": {
+        "release": -1.16337485550108,
+        "read": -0.5563891172459385,
+        "initial_y": 0.03483615215662883,
+        "initial_speed": 1.7201123342685851,
+        "frequency": -1.828004271135211,
+        "drag": 1.6160377832699555
+      },
+      "damped_y2": 0.060071110891941504,
+      "signed_margin": 0.020468,
+      "uniform_error_for_ratio_below_limit": 0.003071453631221377
+    },
+    {
+      "release": 0.7,
+      "y_release": 0.7712843641568654,
+      "speed_release": -0.6365692653648461,
+      "y1": 0.5803135845474116,
+      "y2": -0.056255680817434595,
+      "free_zero": 1.9116267720132671,
+      "Q1": -0.028127840408717297,
+      "integral_y2": 0.7384459826266008,
+      "ratio": 1.1636989271499583,
+      "derivatives": {
+        "release": -1.002669673403925,
+        "read": -0.6365692653648461,
+        "initial_y": -0.07264080612450985,
+        "initial_speed": 1.6385125307075261,
+        "frequency": -1.9913924274195152,
+        "drag": 1.7510238923423955
+      },
+      "damped_y2": -0.04754973006116381,
+      "signed_margin": 0.016828,
+      "uniform_error_for_ratio_below_limit": 0.0010087849186444595
+    }
+  ],
+  "uniform_error_to_order_ratios": 0.0010292345949528931,
+  "readout": {
+    "independent_gaussian_sd": 0.02,
+    "runs_per_mode": 32,
+    "sufficient_runs_per_mode": 23,
+    "signed_mean_threshold": 0.0070710678118654745,
+    "max_sd_at_four_se": 0.023798385827614444,
+    "joint_pass_lower": 0.994214149421222
+  }
+}

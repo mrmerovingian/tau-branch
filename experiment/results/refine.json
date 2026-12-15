@@ -1,0 +1,77 @@
+{
+  "mode": "refine",
+  "start": "2026-12-15T02:10:36+00:00",
+  "arch": "arm64",
+  "system": "Darwin",
+  "cores": 10,
+  "python": "3.9.6",
+  "flags": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-ffp-contract=off",
+    "sim/evolve.cpp"
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "sources": {
+    "sim/evolve.cpp": "acfa49d9b003a025ea27dc6b169dd0554a94e87f894454a930715d1f072f6ea1",
+    "sim/run.py": "d44df10a11f4d3203aa5b107e9fdf91f3614c67980d0432d0ae9982e809c4f5b",
+    "sim/controls.txt": "043bc3c93877c9398b489e2462e4658b0f3e74eccf2a8599acaab46c42efa17f",
+    "protocol.md": "28a75848a2deab063a84b145a0b1ee55e757edb36c650f4c4679ebcb2af983a7"
+  },
+  "runs": [
+    {
+      "name": "refine512",
+      "N": 512,
+      "threads": 10,
+      "seed": 20261215,
+      "inputs": "@results/refine.ids",
+      "seconds": 0.35781,
+      "cpu_seconds": 2.1593,
+      "file": "refine512.csv.gz",
+      "sha256": "7d99c87285b2b812a29782032a6f81d21ff40ce5da89b7803df9a06ad1921e8d",
+      "csv_sha256": "6a2b652a89c094b7b415e981c5ab9883ce2b74b1216b188e9d8d8a40810ab0a4"
+    },
+    {
+      "name": "refine1024",
+      "N": 1024,
+      "threads": 10,
+      "seed": 20261215,
+      "inputs": "@results/refine.ids",
+      "seconds": 0.88725,
+      "cpu_seconds": 8.3765,
+      "file": "refine1024.csv.gz",
+      "sha256": "2a82e8cf261029d4bd0840d729ce0eef5ff798273c7b7d8b3033c02bdb91a1fc",
+      "csv_sha256": "524447ba542177cf1a5903538b88ece0d0202fb72e2758766ca72f3df64f646a"
+    },
+    {
+      "name": "refine2048",
+      "N": 2048,
+      "threads": 10,
+      "seed": 20261215,
+      "inputs": "@results/refine.ids",
+      "seconds": 3.55237,
+      "cpu_seconds": 33.4159,
+      "file": "refine2048.csv.gz",
+      "sha256": "a55a982f16e6d8ac31a01a679038035c39e1f479cc1936bf1bced6b9244d67d8",
+      "csv_sha256": "c6d9d4b9003a3e962870d0ebc317c0d954c271c7fee10b2d2a0eb797d1a6208b"
+    },
+    {
+      "name": "hero",
+      "N": 2048,
+      "threads": 1,
+      "seed": 20261215,
+      "inputs": "@results/hero.ids",
+      "seconds": 0.1029,
+      "cpu_seconds": 0.0992,
+      "file": "hero.csv",
+      "sha256": "ecd7f3b0c4d36d35d75b141514d9bac100153b379596813a5821d201cf95adf6",
+      "csv_sha256": "ecd7f3b0c4d36d35d75b141514d9bac100153b379596813a5821d201cf95adf6",
+      "trace": "probe.csv",
+      "trace_sha256": "a26543394f0bd01c55f2c5c562ded40092f7bada5fff945d49b6fcb6277fc457"
+    }
+  ],
+  "end": "2026-12-15T02:10:41+00:00"
+}

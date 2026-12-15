@@ -1,0 +1,91 @@
+{
+  "assumptions": "Flat LCDM for scale only. Synthetic static Kottler observers outside 3m for angle.",
+  "sources": [
+    "https://arxiv.org/pdf/1807.06209#page=16",
+    "https://arxiv.org/pdf/1804.04898#page=4"
+  ],
+  "H0_km_s_Mpc": 67.66,
+  "Omega_L": 0.6889,
+  "length_lightyears": 10052541274.745909,
+  "length_at_cap_x_half_G2_lightyears": 11723695097.92992,
+  "synthetic_angles": [
+    {
+      "lambda_m2": 1e-12,
+      "R_over_m": 4.0,
+      "rph_over_m": 3.000000020403341,
+      "angular_radius_deg": 66.71626827878396
+    },
+    {
+      "lambda_m2": 1e-12,
+      "R_over_m": 6.0,
+      "rph_over_m": 3.000000020403341,
+      "angular_radius_deg": 44.99999999974218
+    },
+    {
+      "lambda_m2": 1e-12,
+      "R_over_m": 10.0,
+      "rph_over_m": 3.000000020403341,
+      "angular_radius_deg": 27.694561450285562
+    },
+    {
+      "lambda_m2": 1e-12,
+      "R_over_m": 30.0,
+      "rph_over_m": 3.000000020403341,
+      "angular_radius_deg": 9.632732281178143
+    },
+    {
+      "lambda_m2": 0.001,
+      "R_over_m": 4.0,
+      "rph_over_m": 3.0000000195357326,
+      "angular_radius_deg": 66.60451391442271
+    },
+    {
+      "lambda_m2": 0.001,
+      "R_over_m": 6.0,
+      "rph_over_m": 3.0000000195357326,
+      "angular_radius_deg": 44.73982386259532
+    },
+    {
+      "lambda_m2": 0.001,
+      "R_over_m": 10.0,
+      "rph_over_m": 3.0000000195357326,
+      "angular_radius_deg": 27.195870798891033
+    },
+    {
+      "lambda_m2": 0.001,
+      "R_over_m": 30.0,
+      "rph_over_m": 3.0000000195357326,
+      "angular_radius_deg": 7.959031463505222
+    },
+    {
+      "lambda_m2": 0.01,
+      "R_over_m": 4.0,
+      "rph_over_m": 3.0000000183641005,
+      "angular_radius_deg": 65.52029059463074
+    },
+    {
+      "lambda_m2": 0.01,
+      "R_over_m": 6.0,
+      "rph_over_m": 3.0000000183641005,
+      "angular_radius_deg": 42.16205280597383
+    },
+    {
+      "lambda_m2": 0.01,
+      "R_over_m": 10.0,
+      "rph_over_m": 3.0000000183641005,
+      "angular_radius_deg": 21.845447639642476
+    },
+    {
+      "lambda_m2": 0.04,
+      "R_over_m": 4.0,
+      "rph_over_m": 3.0000000112031655,
+      "angular_radius_deg": 60.38919138916859
+    },
+    {
+      "lambda_m2": 0.04,
+      "R_over_m": 6.0,
+      "rph_over_m": 3.0000000112031655,
+      "angular_radius_deg": 27.88556683609372
+    }
+  ]
+}

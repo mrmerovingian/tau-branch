@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What remains after the source shuts off? · Branch τ</title>
+  <meta name="description" content="No further energy arrives from infinity. An outgoing wave already surrounds the black hole. One probe crosses the pulse. Another receives only a faint echo.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/silent-data.js"></script>
+  <script defer src="assets/silent.js"></script>
+  <link rel="alternate" hreflang="ru" href="silent.ru.html">
+  <script src="assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C53"] {color:var(--mint)} .pair dd[id$="A53"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,22px)} .observatory .scope .field {margin-top:8px} .observatory .scope #flightPlot53{touch-action:pan-x} .observatory .scope #returnA53{color:#ff85c6} .observatory .scope .fine+.numbers{margin-top:15px} .observatory .scope .fine+.work-links{margin-top:18px} </style>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="silent.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Black hole scattering &nbsp; / &nbsp; 0.53</p>
+      <h1>What remains after the source shuts off?</h1>
+      <p class="lead">No further energy arrives from infinity. An outgoing wave already surrounds the black hole. One probe crosses the pulse. Another receives only a faint echo.</p>
+      <div class="jump"><a href="#flight53">Wave</a><a href="#echo53">Echo</a><a href="#limit53">Accuracy</a><a href="#speed53">Speed</a><a href="notes/silent-exterior.ru.html">Proof · RU ↗</a></div>
+    </section>
+    <section class="paper-row" id="flight53">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Six solutions</p>
+        <h2>Crossing the wave</h2>
+        <div class="field"><label for="size53">Initial inner radius N</label><output id="sizeOut53" for="size53"></output></div><input id="size53" type="range" min="0" max="5" step="1" value="2">
+        <div class="ticks"><button type="button" data-size="0">32</button><button type="button" data-size="1">64</button><button type="button" data-size="2">128</button><button type="button" data-size="3">256</button><button type="button" data-size="4">512</button><button type="button" data-size="5">1024</button></div>
+        <div class="field"><label for="moment53">Time v / N</label><output id="momentOut53" for="moment53"></output></div><input id="moment53" type="range" min="0" max="5" step="0.03125" value="3">
+        <div class="ticks"><button type="button" data-moment="0">0</button><button type="button" data-moment="1">Entry</button><button type="button" data-moment="3">Centre</button><button type="button" data-moment="5">Exit</button></div>
+        <button class="relay-play" id="play53" type="button">Play</button>
+        <p class="fine">Initially the field occupies radii N to 2N. The wave overtakes a probe moving outwards. Once per unit of proper time the probe samples the field to infer the overall sign of the pulse.</p>
+        <div class="work-links"><a href="data/silent-slices.csv">Slices · CSV</a><a href="notes/silent-exterior.ru.html#silent-10">Method · RU</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Time ↑   Radius →</span><span class="key"><i class="mint"></i>Wave<i class="violet"></i>Probe<i class="pink"></i>Echo</span></div>
+          <svg role="img" aria-label="Probe path across the outgoing shell" id="flightPlot53" viewBox="0 0 560 303"></svg>
+          <figcaption>Light rays from the edges of the initial pulse bound the green band. Scattered radiation persists behind its inner edge. The advanced time v is normalized at infinity.</figcaption>
+        </figure>
+        <dl class="numbers pair"><div><dt>Radius r / N</dt><dd id="probe53"></dd></div><div><dt>Readings</dt><dd id="count53"></dd></div><div><dt>Success</dt><dd id="seenA53"></dd></div></dl>
+        <p class="fine">The two known signs are equally likely and produce the same geometry. Errors are independent and Gaussian with σ = 0.25. The probe is off until entry.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="echo53">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Backscatter</p>
+        <h2>How much energy comes back?</h2>
+        <p class="fine">Track the mass crossing the inner edge of the wave by v = 5N. Some energy returns to an initially empty part of the exterior.</p>
+        <p class="fine">Doubling N reduces the returned mass by roughly a factor of four. The amount ultimately absorbed by the horizon is unknown.</p>
+        <div class="work-links"><a href="notes/silent-exterior.ru.html#silent-eq-20">Equation 20 · RU</a><a href="data/silent-echo.csv">Echo · CSV</a><a href="data/silent-shell.csv">Grids · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>10³ N² Δm</span><span class="key"><i class="mint"></i>Calculated<i class="violet"></i>Limit</span></div>
+          <svg role="img" aria-label="Convergence of the scaled backscattered mass" id="echoPlot53" viewBox="0 0 560 222"></svg>
+          <figcaption>After multiplication by N² the results approach the analytic limit 0.002520. Select any point to inspect the run.</figcaption>
+        </figure>
+        <dl class="numbers pair"><div><dt>Size N</dt><dd id="n53"></dd></div><div><dt>Returned Δm</dt><dd id="returnedC53"></dd></div><div><dt>N² Δm</dt><dd id="asym53"></dd></div></dl>
+        <p class="fine">For a matched count at σ = 0.25 the first probe samples the centre of the pulse. The second stays at r = N and measures only the echo from v = N to 1.5N. The observation windows differ.</p>
+        <dl class="numbers pair"><div><dt>Samples each</dt><dd id="echoCount53"></dd></div><div><dt>Direct pulse</dt><dd id="directC53"></dd></div><div><dt>Echo only</dt><dd id="returnA53"></dd></div></dl>
+        <p class="fine">Incoming mass stays constant in time for each run. It differs slightly across these six runs. The proof also allows exactly equal mass across sizes.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="limit53">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Large N limit</p>
+        <h2>How much does the path matter?</h2>
+        <div class="field"><label for="theta53">Start θ = V / N</label><output id="thetaOut53" for="theta53"></output></div><input id="theta53" type="range" min="0" max="9" step="1" value="3">
+        <div class="ticks"><button type="button" data-theta="0">0</button><button type="button" data-theta="3">1</button><button type="button" data-theta="5">4</button><button type="button" data-theta="7">16</button><button type="button" data-theta="9">64</button></div>
+        <div class="field"><label for="noise53">Noise σ</label><output id="noiseOut53" for="noise53"></output></div><input id="noise53" type="range" min="0.1" max="0.5" step="0.01" value="0.25">
+        <p class="fine">Here N grows at fixed total mass. The probe may wait far from the black hole. Its clock step is one. Each start time compares a trial path with the best achievable result.</p>
+        <div class="work-links"><a href="notes/silent-exterior.ru.html#silent-9">Bounds · RU</a><a href="data/silent-bounds.csv">Intervals · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Success, %</span><span class="key"><i class="mint"></i>Optimal<i class="violet"></i>Trial</span></div>
+          <svg role="img" aria-label="Sign recovery at different start times" id="choicePlot53" viewBox="0 0 560 222"></svg>
+          <figcaption>Ten start ratios θ are shown. Optimal markers use the midpoint of the computed intervals. For θ = 1 the trial uses the path from the first experiment.</figcaption>
+        </figure>
+        <dl class="numbers pair"><div><dt>Lower bound</dt><dd id="loC53"></dd></div><div><dt>Upper bound</dt><dd id="hiC53"></dd></div><div><dt>Trial path</dt><dd id="trialA53"></dd></div></dl>
+        <p class="fine">Bounds are rounded outwards. They apply in the limit of an increasingly broad wave. A single fixed pulse behaves differently.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="speed53">
+      <div class="inputs"><p class="kicker">04 &nbsp; / &nbsp; One fixed pulse</p>
+        <h2>The cost of starting late</h2>
+        <div class="work-links"><a href="notes/silent-exterior.ru.html#silent-5">Speed constraint · RU</a><a href="readout.html">With inflow ↗</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine">Let V denote the start time. These powers give the late decay of the advantage over guessing. A more negative exponent means faster loss of distinguishability.</p>
+        <dl class="numbers"><div><dt>Unrestricted motion</dt><dd>V<sup>−3/4</sup></dd></div><div><dt>Speed capped</dt><dd>V<sup>−1</sup></dd></div><div><dt>Start near hole</dt><dd>O(V<sup>−5/2+ε</sup>)</dd></div></dl>
+        <p class="fine">The first rate requires access to Lorentz factors of order √V. The second caps the Lorentz factor throughout the path. The third is an upper bound for every small ε &gt; 0. Success tends to 50% in all cases.</p>
+        <p class="fine">The model assumes spherical symmetry, a massless field and a test probe. Transmission through an inner horizon and a bounce remains open. External review is pending.</p>
+        <div class="work-links"><a href="notes/silent-exterior.ru.html">Proof · RU</a><a href="notes/silent-exterior.md">Markdown · RU</a><a href="tests/check_silent.py">Python</a><a href="strata.html#memory51">Cosmology</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

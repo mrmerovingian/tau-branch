@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Два будущих одной истории — Ветвь τ</title>
+  <meta name="description" content="В одном точном решении два наблюдателя получают сигнал от общего источника. Позже уже ни одна станция не может собрать ответы обоих. Для этого достаточно расширения пространства и перехода между двумя состояниями поля.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/futures.js"></script>
+  <link rel="alternate" hreflang="en" href="futures.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="futures.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Геометрия и космология &nbsp; / &nbsp; 0.46</p>
+      <h1>Два будущих одной истории</h1>
+      <p class="lead">В одном точном решении два наблюдателя получают сигнал от общего источника. Позже уже ни одна станция не может собрать ответы обоих. Для этого достаточно расширения пространства и перехода между двумя состояниями поля.</p>
+      <div class="jump"><a data-phases href="papers/conformal-phases.ru.pdf">Разделение фаз · PDF</a><a href="limits.ru.html">Пределы роста ↗</a><a href="#causal46">Связь</a><a href="#vacua46">Два предела</a><a href="notes/cosmic-boundary.md">Обзор вопросов ↗</a><a href="sharing.ru.html">Кто прочтёт бит ↗</a><a href="blends.ru.html">Карты квазаров ↗</a></div>
+    </section>
+    <section class="paper-row" id="causal46">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Причинная диаграмма</p>
+        <h2>Где встретится свет</h2>
+        <p class="fine">Из точки O выходят два наблюдателя. В выбранных событиях P и Q они посылают свет друг другу. Передвиньте ползунок, чтобы проверить, смогут ли лучи встретиться.</p>
+        <div class="field"><label for="send46">Момент отправки λ</label><output id="send46Out" for="send46"></output></div>
+        <input type="range" min="10" max="100" value="100" id="send46">
+        <div class="measure"><span>Общий приём</span><output id="causal46Value"></output></div>
+        <p class="fine">λ задаёт положение на двух траекториях. При λ = 0,80 расчётная встреча уже на границе. Внутри пространства-времени она недоступна.</p>
+        <div class="work-links"><a href="notes/wall-futures.md">Точное решение</a><a href="notes/boundary-test.md">Теорема</a><a href="tests/check_cosmic_boundary.py">SymPy</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Время вверх, свет под углом 45°</span></div>
+          <canvas id="causal46Plot" role="img" aria-label="Время вверх, свет под углом 45°"></canvas>
+          <figcaption>Белая линия ограничивает пространство-время. Зелёный и фиолетовый — пути от общего источника. Пунктир за границей показывает продолжение лучей на чертеже.</figcaption></figure>
+        <dl class="numbers"><div><dt>Время встречи*</dt><dd id="causal46N0"></dd></div><div><dt>Координата x*</dt><dd id="causal46N1"></dd></div><div><dt>t* + x*</dt><dd id="causal46N2"></dd></div></dl>
+        <p class="fine" id="causal46Note"></p>
+        <p class="fine">Звёздочкой отмечены расчётные координаты пересечения. Отсутствие общего будущего не означает, что пространственный срез разорвался.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="vacua46">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Источник геометрии</p>
+        <h2>Один скаляр, два минимума</h2>
+        <p class="fine">Потенциал поля имеет два минимума. Справа на диаграмме выше расширение становится экспоненциальным, слева масштаб растёт почти пропорционально собственному времени. Оба будущих не ограничены во времени.</p>
+        <div class="field"><label for="angle46">Угол θ, градусы</label><output id="angle46Out" for="angle46"></output></div>
+        <input type="range" min="90" max="315" value="180" id="angle46">
+        <div class="measure"><span>Потенциал V</span><output id="vacua46Value"></output></div>
+        <p class="fine">θ — параметр направления на диаграмме, отсчитываемый от оси времени в сторону положительных x. График не описывает историю одного наблюдателя.</p>
+        <div class="work-links"><a href="notes/wall-futures.md">Формулы</a><a href="tests/check_wall_action.py">Проверка</a><a href="https://arxiv.org/pdf/1109.0011#page=12">Dong &amp; Harlow</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Потенциал в единицах модели</span></div>
+          <canvas id="vacua46Plot" role="img" aria-label="Потенциал в единицах модели"></canvas>
+          <figcaption>Фиолетовый — открытая область с пределом де Ситтера. Белый — переходная область. Зелёный — открытая область с пределом Милна. Ось показывает θ.</figcaption></figure>
+        <dl class="numbers"><div><dt>V₁</dt><dd id="vacua46N0"></dd></div><div><dt>V₂</dt><dd id="vacua46N1"></dd></div><div><dt>Вершина</dt><dd id="vacua46N2"></dd></div></dl>
+        <p class="fine" id="vacua46Note"></p>
+        <p class="fine">Световая граница в этом примере имеет плоские сечения. Модель не устанавливает рождение вселенной внутри астрофизической чёрной дыры.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

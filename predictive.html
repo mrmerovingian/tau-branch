@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>J0209 in the original frames — Branch τ</title>
+  <meta name="description" content="The target has no entry in the selected catalogue series on 41 of 140 frames. We measured all 140. Both methods show a rise in 2019. A sustained optical rise remains unconfirmed.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/predictive-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/predictive.js"></script>
+  <link rel="alternate" hreflang="ru" href="predictive.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="predictive.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Optical light and infrared echoes &nbsp; / &nbsp; 0.43</p>
+      <h1>J0209 in the original frames</h1>
+      <p class="lead">The target has no entry in the selected catalogue series on 41 of 140 frames. We measured all 140. Both methods show a rise in 2019. A sustained optical rise remains unconfirmed.</p>
+      <div class="jump"><a href="#frames43">Seasons</a><a href="#missing43">Missing data</a><a href="#mixture43">Uncertainty</a><a href="#heat43">Heating</a><a href="response.html">Original forecast ↗</a><a href="peers.html">J0209 and 40 nuclei ↗</a></div>
+    </section>
+    <section class="paper-row" id="frames43">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Fixed position</p>
+        <h2>Seven ZTF seasons</h2>
+        <p class="fine">Each filter has ten nights per year in July–December. Compare 2020–2024 with the first two seasons.</p>
+        <div class="field"><label for="optBand43">ZTF filter</label></div>
+        <select id="optBand43"><option value="g" selected>g</option><option value="r">r</option></select>
+        <div class="field"><label for="optMode43">Photometry</label></div>
+        <select id="optMode43"><option value="profile" selected>Stellar profile</option><option value="selection">Apertures</option></select>
+        <div class="measure"><span>Change in mean</span><output id="frames43Value"></output></div>
+        <p class="fine">The profile fit uses a nearby star as a template. Aperture photometry sums light in a circle. Both methods use the same frames.</p>
+        <div class="work-links"><a href="notes/j0209-selection.md">Apertures</a><a href="notes/j0209-profile.md">Profile</a><a href="data/j0209-profile-years.csv" download>Seasons</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Seasonal mean flux, μJy</span></div>
+          <canvas id="frames43Plot" role="img" aria-label="Seasonal mean flux, μJy"></canvas>
+          <figcaption>Green shows apertures, violet the stellar profile. Bars give the sample standard deviation divided by √10. Systematic errors are excluded.</figcaption></figure>
+        <dl class="numbers"><div><dt>2019 vs 2018</dt><dd id="frames43N0"></dd></div><div><dt>2018–19</dt><dd id="frames43N1"></dd></div><div><dt>2020–24</dt><dd id="frames43N2"></dd></div></dl>
+        <p class="fine" id="frames43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="missing43">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Detection bias</p>
+        <h2>Which frames are missing?</h2>
+        <p class="fine">Compare aperture flux on all exposures and on those with a target entry in the catalogue. Low signal measurements are retained.</p>
+        <div class="field"><label for="missBand43">ZTF filter</label></div>
+        <select id="missBand43"><option value="g" selected>g</option><option value="r">r</option></select>
+        <div class="field"><label for="year43">Season</label><output id="year43Out" for="year43"></output></div>
+        <input type="range" min="2018" max="2024" value="2024" id="year43">
+        <div class="measure"><span>Target present</span><output id="missing43Value"></output></div>
+        <p class="fine">An absent entry can reflect frame processing. Some exposures are missing for the target and both comparison sources.</p>
+        <div class="work-links"><a href="notes/j0209-selection.md">Selection</a><a href="data/j0209-selection.csv" download>CSV</a><a href="data/j0209-selection-log.csv" download>Log</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Flux, μJy · night in time order</span></div>
+          <canvas id="missing43Plot" role="img" aria-label="Flux, μJy · night in time order"></canvas>
+          <figcaption>Green dots have a catalogue entry, pink dots do not. The dashed line is the ten-frame mean.</figcaption></figure>
+        <dl class="numbers"><div><dt>All frames</dt><dd id="missing43N0"></dd></div><div><dt>With entry</dt><dd id="missing43N1"></dd></div><div><dt>No entry</dt><dd id="missing43N2"></dd></div></dl>
+        <p class="fine" id="missing43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="mixture43">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Original forecast</p>
+        <h2>Does the 5% threshold hold?</h2>
+        <p class="fine">Keep the original test on 18 late infrared fluxes. Allow several variability parameters weighted by early data.</p>
+        <div class="field"><label for="noise43">Additional error per epoch</label></div>
+        <select id="noise43"><option value="0">0 %</option><option value="1" selected>1 %</option><option value="2">2 %</option></select>
+        <div class="field"><label for="prior43">Prior weighting</label></div>
+        <select id="prior43"><option value="fixed">240 days · 7%</option><option value="nodes">72 equal weights</option><option value="log" selected>Uniform in logarithms</option><option value="linear">Uniform in parameters</option></select>
+        <div class="measure"><span>Probability Q ≥ Q observed</span><output id="mixture43Value"></output></div>
+        <p class="fine">This is a reanalysis of the same data. The extra ZTF frames are excluded here.</p>
+        <div class="work-links"><a href="notes/echo-mixture.md">Integral</a><a href="notes/echo-forecast.md">Protocol</a><a href="data/dust-radii-mixture.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Tail probability, %</span></div>
+          <canvas id="mixture43Plot" role="img" aria-label="Tail probability, %"></canvas>
+          <figcaption>From left to right, fixed model, 72 nodes, uniform in logarithms and uniform in parameters. The dashed line marks 5%.</figcaption></figure>
+        <dl class="numbers"><div><dt>Q</dt><dd id="mixture43N0"></dd></div><div><dt>Nodes</dt><dd id="mixture43N1"></dd></div><div><dt>Excess</dt><dd id="mixture43N2"></dd></div></dl>
+        <p class="fine" id="mixture43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="heat43">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Follow-up</p>
+        <h2>Can optical light explain the echo?</h2>
+        <p class="fine">Vary the link between optical light and dust heating. At r = 1 they track each other exactly. At r = 0 only disc light follows the optical driver.</p>
+        <div class="field"><label for="method43">Photometry</label></div>
+        <select id="method43"><option value="profile" selected>Stellar profile</option><option value="selection">Apertures</option></select>
+        <div class="field"><label for="dates43">Extra optical data</label></div>
+        <select id="dates43"><option value="before">22 before the test</option><option value="overlap" selected>102 through the final IR epoch</option></select>
+        <div class="field"><label for="r43">Correlation r</label><output id="r43Out" for="r43"></output></div>
+        <input type="range" min="0" max="10" value="10" id="r43">
+        <div class="measure"><span>Log score relative to r = 0</span><output id="heat43Value"></output></div>
+        <p class="fine">The comparison averages over 72 variability models. Late optical data are available only for retrospective analysis.</p>
+        <div class="work-links"><a href="notes/echo-frames.md">Method</a><a href="data/dust-radii-frames.csv" download>CSV</a><a href="data/dust-radii-frames-flux.csv" download>Fluxes</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Measurements and predictions in mJy · MJD</span></div>
+          <canvas id="heat43Plot" role="img" aria-label="Measurements and predictions in mJy · MJD"></canvas>
+          <figcaption>W1 is green, W2 violet. Dots show NEOWISE observations. Lines connect predictive means.</figcaption></figure>
+        <dl class="numbers"><div><dt>Above forecast</dt><dd id="heat43N0"></dd></div><div><dt>Q tail</dt><dd id="heat43N1"></dd></div><div><dt>Excess</dt><dd id="heat43N2"></dd></div></dl>
+        <p class="fine" id="heat43Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

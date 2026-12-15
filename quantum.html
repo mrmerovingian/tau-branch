@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quantum source — Branch τ</title>
+  <meta name="description" content="Can a quantum field replace the negative-energy medium? For this geometry a single Maxwell field cannot sustain the transition to expansion at astrophysical masses.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/quantum-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/quantum.js"></script>
+  <link rel="alternate" hreflang="ru" href="quantum.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="quantum.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Gravity · Before the signal &nbsp; / &nbsp; 0.25</p>
+      <h1>Quantum source</h1>
+      <p class="lead">Can a quantum field replace the negative-energy medium? For this geometry a single Maxwell field cannot sustain the transition to expansion at astrophysical masses.</p>
+      <div class="jump"><a href="braiding.html">Bounce dynamics ↗</a><a href="#fields">Field count</a><a href="#interval">Two windows</a><a href="#trace">Trace equation</a><a href="balance.html">Energy of expansion ↗</a></div>
+    </section>
+    <section class="paper-row" id="fields">
+      <div class="inputs">
+        <p class="kicker">01 · Electromagnetic field</p>
+        <h2>How many fields?</h2>
+        <label class="pick" for="sourceMass">Initial mass</label>
+        <select id="sourceMass"><option value="304622721.7843824">Assembly · 3.05 × 10⁸ M☉</option><option value="1">1 M☉</option><option value="10">10 M☉</option><option value="1000000">10⁶ M☉</option><option value="1000000000">10⁹ M☉</option><option value="10000000000">10¹⁰ M☉</option></select><div class="measure"><span>Necessary bound on N</span><output id="boundN"></output></div><div class="field"><label for="species">Field count N</label><output id="speciesOut"></output></div>
+        <input type="range" id="species" min="0" max="94" step="1" value="0"><div class="measure secondary"><span>Bound test</span><output id="checkN"></output></div><p class="fine">Each field may carry any number of photons. The inequality bounds the number of free fields, even if their states are correlated.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Required field count · log₁₀ N</span></div>
+          <canvas id="fieldsPlot" role="img" aria-label="Required field count · log₁₀ N"></canvas>
+          <figcaption>Green is the lower bound. Pink marks the selected field count. The horizontal axis is the base-ten logarithm of mass in solar units.</figcaption></figure><dl class="numbers"><div><dt>Schwarzschild radius</dt><dd id="radiusL"></dd></div><div><dt>In Planck lengths</dt><dd id="planckRatio"></dd></div></dl><p class="fine">All other matter must obey the null energy condition. Exceeding the bound guarantees neither a suitable state nor the validity of semiclassical gravity.</p><div class="work-links"><a href="notes/quantum.md">Proof · RU</a><a href="assembly.html">Mass model</a><a href="https://arxiv.org/abs/gr-qc/0303106">Fewster & Pfenning</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="interval">
+      <div class="inputs">
+        <p class="kicker">02 · Local test</p>
+        <h2>Two time windows</h2>
+        <div class="equation">N &gt; 1.8 × 10⁻⁵ (L / ℓₚ)²</div><p class="fine">L is the initial Schwarzschild radius and ℓₚ is the Planck length. Both measurements take place at the centre before the pulse arrives. The result persists for a weak self-gravitating record.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Sampling weight · g²</span></div>
+          <canvas id="windowPlot" role="img" aria-label="Sampling weight · g²"></canvas>
+          <figcaption>Window A starts at T = 0 and B at T = 0.01. Both end at T = 0.044. Time is in units of L/c.</figcaption></figure><dl class="numbers"><div><dt>A · P</dt><dd id="counterA"></dd></div><div><dt>B · P</dt><dd id="counterB"></dd></div><div><dt>Coefficient C</dt><dd id="jointC"></dd></div></dl><p class="fine">The local curvature correction has opposite signs in the two averages. A weighted sum eliminates its unknown coefficient. The intervals account for rounding.</p><div class="work-links"><a href="data/quantum.csv" download>Bounds · CSV</a><a href="analysis/quantum.py">Python</a><a href="tests/check_quantum.py">Checks</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="trace">
+      <div class="inputs">
+        <p class="kicker">03 · Conformal matter</p>
+        <h2>Four events</h2>
+        <div class="field"><label for="traceFraction">Fraction of optimal correction</label><output id="traceFractionOut"></output></div>
+        <input type="range" id="traceFraction" min="0" max="150" step="1" value="100"><div class="measure"><span>Largest residual</span><output id="traceGap"></output></div><p class="fine">This test keeps only conformal quantum matter, the original signal and local gravitational terms up to curvature squared. Their coefficients are constant.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Trace residual · %</span></div>
+          <canvas id="tracePlot" role="img" aria-label="Trace residual · %"></canvas>
+          <figcaption>The four times T run along the horizontal axis. Residuals are relative to the late core scalar curvature. Zero would mean the equation holds.</figcaption></figure><p class="fine">The optimal coefficients still leave 34.21% on these four slices. The rigorous lower bound exceeds one third. This is a mismatch in the equation for the specified geometry.</p><p class="fine">A separate large-mass obstruction applies to free minimally coupled scalars. Its numerical threshold remains unknown. Other bounce laws require separate analysis.</p><div class="work-links"><a href="notes/anomaly.md">Trace anomaly · RU</a><a href="notes/quantum-bounds.md">Scalar field · RU</a><a href="freeze.html">Late record ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

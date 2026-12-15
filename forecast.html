@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Modulation limits for 3C 273 — Branch τ</title>
+  <meta name="description" content="The daily phase from the first TESS series did not predict a rise in brightness in the second. What contrast is still consistent with the data if noise persists across days?">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/forecast-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/forecast.js"></script>
+  <link rel="alternate" hreflang="ru" href="forecast.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="forecast.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Quasar · Noise and sensitivity &nbsp; / &nbsp; 0.33</p>
+      <h1>Modulation limits for 3C 273</h1>
+      <p class="lead">The daily phase from the first TESS series did not predict a rise in brightness in the second. What contrast is still consistent with the data if noise persists across days?</p>
+      <div class="jump"><a href="#threshold33">Limits</a><a href="#noise33">False alarms</a><a href="#cadence33">Coverage</a><a href="holdout.html">Phase test ↗</a><a href="codeword.html">A code in the light of 3C 273 ↗</a></div>
+    </section>
+    <section class="paper-row" id="threshold33">
+      <div class="inputs">
+        <p class="kicker">01   /   Sector 91</p>
+        <h2>How much light could we miss?</h2>
+        <label class="pick" for="trials33">Number of tests</label>
+        <select id="trials33"><option value="1" selected>1 · fixed phase</option><option value="6">6 sources</option><option value="288">288 phases</option><option value="1728">6 sources × 288 phases</option></select><label class="pick" for="extra33">Extra variance ρ</label>
+        <select id="extra33"><option value="0" selected>0 · baseline mixture</option><option value="1">1 · up to twice the variance</option><option value="3">3 · up to four times</option></select><div class="measure"><span>95% upper limit</span><output id="upper33" aria-live="polite"></output></div><p class="fine">The contrast multiplies the total aperture flux during the bright half of the day. The 86,400 s period and phase are fixed. Both series were previously examined. The correction covers only the specified tests.</p><div class="work-links"><a href="notes/forecast.md">Derivation ↗</a><a href="data/forecast.csv" download>Bounds · CSV</a><a href="data/forecast-kernels.csv" download>Noise · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Response t to injected flux, %</span></div>
+          <canvas id="contrast33" role="img" aria-label="Response t to injected flux, %"></canvas>
+          <figcaption>Green shows the response to an artificial signal. Pink marks the detection threshold. The white dot shows the injection that reaches it.</figcaption></figure><dl class="numbers"><div><dt>Observed t</dt><dd id="actual33"></dd></div><div><dt>Threshold</dt><dd id="critical33"></dd></div><div><dt>Injection</dt><dd id="needed33"></dd></div></dl><p class="fine"><strong>Why are the percentages different?</strong> The upper limit comes from subtracting a trial signal. The detection threshold is reached by adding a signal. The original response is negative.</p><p class="fine">This bound assumes centred Gaussian noise with a covariance drawn from a mixture of six models, fixed control measurements and bounded extra variance along the template. The data do not determine ρ.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="noise33">
+      <div class="inputs">
+        <p class="kicker">02   /   Simulations</p>
+        <h2>When noise looks like a signal</h2>
+        <label class="pick" for="kernel33">Noise model</label>
+        <select id="kernel33"><option value="white0">White noise</option><option value="ou1">Exponential · 1 h</option><option value="ou24" selected>Exponential · 24 h</option><option value="ou96">Exponential · 96 h</option><option value="smooth24">Matérn · 24 h</option><option value="smooth96">Matérn · 96 h</option></select><label class="pick" for="add33">Extra variance ρ</label>
+        <select id="add33"><option value="0">0</option><option value="1">1</option><option value="3" selected>3</option></select><div class="field"><label for="amplitude33">Injected contrast</label><output id="amplitude33Out" for="amplitude33"></output></div>
+        <input type="range" id="amplitude33" min="0" max="7" step="1" value="0"><div class="measure"><span>Fraction above the single-test threshold</span><output id="frequency33" aria-live="polite"></output></div><p class="fine">Each point uses 16,384 simulations. At zero contrast the fraction gives the false alarm rate. For positive contrast the noise scale is estimated from the residual of the same series.</p><div class="work-links"><a href="data/forecast-power.csv" download>Rates · CSV</a><a href="data/forecast-injection.csv" download>Injections · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Fraction exceeding threshold, %</span></div>
+          <canvas id="power33" role="img" aria-label="Fraction exceeding threshold, %"></canvas>
+          <figcaption>Pink gives the ordinary Student threshold. Green accounts for correlations in a single test. Purple applies a correction for 1,728 tests to that same signal. The horizontal axis gives injected contrast in percent.</figcaption></figure><dl class="numbers"><div><dt>Ordinary</dt><dd id="naive33"></dd></div><div><dt>One phase</dt><dd id="fixed33"></dd></div><div><dt>Corrected</dt><dd id="family33"></dd></div></dl><p class="fine">These simulations test the procedure under specified noise laws. The data provide no independent detection.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="cadence33">
+      <div class="inputs">
+        <p class="kicker">03   /   Coverage</p>
+        <h2>Can ZTF see the transitions?</h2>
+        <label class="pick" for="window33">Maximum frame spacing</label>
+        <select id="window33"><option value="1800" selected>Up to 30 minutes</option><option value="600">Up to 10 minutes</option></select><div class="measure"><span>Pairs covering a transition</span><output id="covered33" aria-live="polite"></output></div><p class="fine">Adjacent frames in each band were compared with the fixed switching times, including each 30-second exposure.</p><div class="work-links"><a href="data/forecast-coverage.csv" download>ZTF · CSV</a><a href="analysis/forecast.py">Python</a><a href="tests/check_forecast.py">Verification ↗</a></div>
+      </div>
+      <div class="scope">
+        <dl class="numbers"><div><dt>Pairs in g</dt><dd id="g33"></dd></div><div><dt>Pairs in r</dt><dd id="r33"></dd></div><div><dt>Min. gap</dt><dd id="near33"></dd></div></dl><p class="fine"><strong>No sensitivity at this phase.</strong> Both frames in every tested pair fall on the same side of the nearest transition. The predicted difference vanishes for every amplitude of this template.</p><p class="fine">The TESS query at these coordinates returned only sectors 46 and 91. An independent test requires new observations spanning the predicted transitions with simultaneous control sources.</p><div class="work-links"><a href="https://mast.stsci.edu/tesscut/api/v0.1/sector?ra=187.27791587&amp;dec=2.05238861">MAST ↗</a><a href="controls.html">Control sources ↗</a><a href="quasar.html">Observations ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>От волны до показания — Ветвь τ</title>
+  <meta name="description" content="В сферической модели знак волны сохраняется до встречи со свободным датчиком. Сможет ли прибор его прочитать, зависит от шума, длительности измерения и доступной энергии.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/meter-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/meter.js"></script>
+  <link rel="alternate" hreflang="en" href="meter.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="meter.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Передача бита &nbsp; / &nbsp; 0.44</p>
+      <h1>От волны до показания</h1>
+      <p class="lead">В сферической модели знак волны сохраняется до встречи со свободным датчиком. Сможет ли прибор его прочитать, зависит от шума, длительности измерения и доступной энергии.</p>
+      <div class="jump"><a href="#speed44">Скорость</a><a href="#flight44">Полёт</a><a href="#initial44">Путь</a><a href="#cost44">Цена</a><a href="#pulse44">Время</a><a href="#reach44">Горизонт</a><a href="#cone44">Ветви</a><a href="margin.ru.html">Счёт меток ↗</a><a href="multiverse.ru.html">Дерево 3D ↗</a><a href="budget.ru.html">Энергия бита ↗</a></div>
+    </section>
+    <section class="paper-row" id="speed44">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Геометрия</p>
+        <h2>Где ставить датчик</h2>
+        <p class="fine">Сравните в одном событии две сферы. Одна расширяется вместе с веществом, другую задаёт расписание измерений. Их радиусы меняются с разной скоростью.</p>
+        <div class="field"><label for="b44">Настройка 10¹² b</label></div>
+        <select id="b44"><option value="180">180</option><option value="190" selected>190</option><option value="200">200</option><option value="220">220</option><option value="240">240</option><option value="260">260</option><option value="280">280</option></select>
+        <div class="field"><label for="clock44">Показание часов s</label><output id="clock44Out" for="clock44"></output></div>
+        <input type="range" min="0" max="40" value="20" id="clock44">
+        <div class="measure"><span>Отклонение от HR</span><output id="speed44Value"></output></div>
+        <p class="fine">Движение датчика ограничено скоростью света. По заданным местам замера он пройти не может. При свободном полёте достаточно начальной скорости до 0,0581 c и ошибки радиуса до 0,00003 L.</p>
+        <div class="work-links"><a href="notes/readout-speed.md">Скорости</a><a href="notes/comoving-speed.md">Допуск</a><a href="data/readout-speed.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Рост площадного радиуса в единицах c</span></div>
+          <canvas id="speed44Plot" role="img" aria-label="Рост площадного радиуса в единицах c"></canvas>
+          <figcaption>Зелёный — расширение HR. Розовый — радиус по расписанию. Время идёт вправо, показание s убывает. Дальняя точка x = 30/32 на фоне с нулевым сигналом.</figcaption></figure>
+        <dl class="numbers"><div><dt>HR</dt><dd id="speed44N0"></dd></div><div><dt>По расписанию</dt><dd id="speed44N1"></dd></div><div><dt>Местный сдвиг</dt><dd id="speed44N2"></dd></div></dl>
+        <p class="fine" id="speed44Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="flight44">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Физический датчик</p>
+        <h2>Скорость при чтении</h2>
+        <p class="fine">Задаём начальную скорость относительно местного вещества и отпускаем датчик. При расширении его импульс убывает обратно пропорционально масштабу. Настройка b и время связаны с верхним графиком.</p>
+        <div class="field"><label for="launch44">Начальная скорость</label><output id="launch44Out" for="launch44"></output></div>
+        <input type="range" min="0" max="581" value="581" id="launch44">
+        <div class="field"><label for="time44">Показание часов s</label><output id="time44Out" for="time44"></output></div>
+        <input type="range" min="0" max="40" value="20" id="time44">
+        <div class="measure"><span>Скорость относительно вещества</span><output id="flight44Value"></output></div>
+        <p class="fine">На однородном фоне при старте в покое скорость относительно вещества остаётся нулевой. При любом запуске в пределах допуска к моменту чтения она ниже 0,04 c.</p>
+        <div class="work-links"><a href="notes/sensor-motion.md">Уравнения</a><a href="data/sensor-motion.csv" download>CSV</a><a href="comoving.ru.html#motion42">Допуски</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Местная скорость в долях c</span></div>
+          <canvas id="flight44Plot" role="img" aria-label="Местная скорость в долях c"></canvas>
+          <figcaption>Зелёный — скорость свободного датчика в течение окна чтения. Пунктир — скорость при запуске до этого окна. Показание часов убывает вправо.</figcaption></figure>
+        <dl class="numbers"><div><dt>При запуске</dt><dd id="flight44N0"></dd></div><div><dt>При чтении</dt><dd id="flight44N1"></dd></div><div><dt>Изменение</dt><dd id="flight44N2"></dd></div></dl>
+        <p class="fine" id="flight44Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="initial44">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Классическое поле</p>
+        <h2>Сохранился ли знак?</h2>
+        <p class="fine">Для специально выбранного вещества и сферической записи получена достаточная граница амплитуды от раннего среза до чтения. Знак разности двух энергий совпадает с исходным битом.</p>
+        <div class="field"><label for="pos44">Центр датчика X</label><output id="pos44Out" for="pos44"></output></div>
+        <input type="range" min="96" max="232" value="232" id="pos44">
+        <div class="measure"><span>Нижняя граница N</span><output id="initial44Value"></output></div>
+        <p class="fine">Условие 0 < A ≤ exp(−1000 B), где B = 10^(10^200), задаёт крайне малый интервал. Это аналитическая оценка. Вычислить такую амплитуду обычной арифметикой невозможно.</p>
+        <div class="work-links"><a href="notes/initial-evolution.md">Вывод</a><a href="notes/comoving-finite.md">Отклик</a><a href="data/comoving-bound.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Запас знака в тысячах единиц N</span></div>
+          <canvas id="initial44Plot" role="img" aria-label="Запас знака в тысячах единиц N"></canvas>
+          <figcaption>Фиолетовый — первая вариация. Зелёный — после вычета 2500 единиц на ошибку геометрии. Модуль разности не меньше N × 10⁻¹² A b μ³.</figcaption></figure>
+        <dl class="numbers"><div><dt>Первая вариация</dt><dd id="initial44N0"></dd></div><div><dt>Вся полоса</dt><dd id="initial44N1"></dd></div><div><dt>10¹² b</dt><dd id="initial44N2"></dd></div></dl>
+        <p class="fine" id="initial44Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="cost44">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Чтение одной моды</p>
+        <h2>Сколько стоит замер</h2>
+        <p class="fine">Теперь прибор напрямую измеряет знак поля. Сжатие уменьшает шум выбранной переменной за счёт роста разброса сопряжённой. Сам замер тоже добавляет энергию полю.</p>
+        <div class="field"><label for="prob44">Нужная точность</label></div>
+        <select id="prob44"><option value="0.95">95 %</option><option value="0.99">99 %</option><option value="0.999">99,9 %</option></select>
+        <div class="field"><label for="signal44">Сила сигнала t</label><output id="signal44Out" for="signal44"></output></div>
+        <input type="range" min="-80" max="80" value="0" id="signal44">
+        <div class="measure"><span>Энергия поля сверх вакуума</span><output id="cost44Value"></output></div>
+        <p class="fine">Выбраны гауссовы состояния и измерение одной квадратуры. Физическая единица энергии равна ℏ c ω/L. Гравитация прибора в расчёт не входит.</p>
+        <div class="work-links"><a href="notes/meter-cost.md">Формулы</a><a href="data/meter-cost.csv" download>CSV</a><a href="data/meter-scale.csv" download>Масштабы</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Энергия при заданной точности</span></div>
+          <canvas id="cost44Plot" role="img" aria-label="Энергия при заданной точности"></canvas>
+          <figcaption>Зелёный — минимум энергии поля. Розовый — вклад измерения в этом решении. Фиолетовый — необходимый вклад для любого прибора той же связи при том же входе. Обе оси логарифмические.</figcaption></figure>
+        <dl class="numbers"><div><dt>Запись</dt><dd id="cost44N0"></dd></div><div><dt>Сжатие</dt><dd id="cost44N1"></dd></div><div><dt>Измерение</dt><dd id="cost44N2"></dd></div></dl>
+        <p class="fine" id="cost44Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="pulse44">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Длительность</p>
+        <h2>Когда замер теряет бит</h2>
+        <p class="fine">При постоянной связи в течение полного периода положительная и отрицательная части колебания компенсируются. Прибор даёт одинаковое распределение для обоих знаков.</p>
+        <div class="field"><label for="duration44">Число периодов</label><output id="duration44Out" for="duration44"></output></div>
+        <input type="range" min="1" max="160" value="80" id="duration44">
+        <div class="measure"><span>Точность при постоянной связи</span><output id="pulse44Value"></output></div>
+        <p class="fine">Ниже рассчитана минимальная цена 95 % при свободном выборе входа, включая кинетическую энергию прибора. Смену знака связи можно синхронизировать с волной.</p>
+        <div class="work-links"><a href="notes/meter-cost.md">Гамильтониан</a><a href="data/meter-pulse.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Правильные решения, %</span></div>
+          <canvas id="pulse44Plot" role="img" aria-label="Правильные решения, %"></canvas>
+          <figcaption>Для графика фиксированы t = 2 и несжатый вход. Зелёный — коррекция сдвига прибора, фиолетовый — только вычитание свободного хода. Ноль по времени обозначает предел коротких импульсов.</figcaption></figure>
+        <dl class="numbers"><div><dt>Отклик</dt><dd id="pulse44N0"></dd></div><div><dt>Цена без смены</dt><dd id="pulse44N1"></dd></div><div><dt>Со сменой</dt><dd id="pulse44N2"></dd></div></dl>
+        <p class="fine" id="pulse44Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="reach44">
+      <div class="inputs">
+        <p class="kicker">06 &nbsp; / &nbsp; Другая геометрия</p>
+        <h2>Как далеко дойдёт свет</h2>
+        <p class="fine">В пространстве де Ситтера с постоянным H две записи возникают по разные стороны от станции на расстоянии 3/8 радиуса горизонта. Когда обе доступны в одной точке?</p>
+        <div class="field"><label for="wait44">Ожидание H Δτ</label><output id="wait44Out" for="wait44"></output></div>
+        <input type="range" min="0" max="200" value="46" id="wait44">
+        <div class="measure"><span>Сигналы в центре</span><output id="reach44Value"></output></div>
+        <p class="fine">Радиус горизонта равен c/H. Станция занимает шар радиуса c/(32H). Даже бесконечное ожидание не даёт доступа к произвольно далёким записям.</p>
+        <div class="work-links"><a href="notes/lineage-cone.md">Причинность</a><a href="data/lineage-cone-window.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Дальность в долях c/H</span></div>
+          <canvas id="reach44Plot" role="img" aria-label="Дальность в долях c/H"></canvas>
+          <figcaption>Для заданного срока зелёный показывает дальность до центра, фиолетовый — до ближайшего края. Пунктир отмечает источники.</figcaption></figure>
+        <dl class="numbers"><div><dt>До края</dt><dd id="reach44N0"></dd></div><div><dt>До центра</dt><dd id="reach44N1"></dd></div><div><dt>Общий срок</dt><dd id="reach44N2"></dd></div></dl>
+        <p class="fine" id="reach44Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="cone44">
+      <div class="inputs">
+        <p class="kicker">07 &nbsp; / &nbsp; Наследование</p>
+        <h2>Сеть и один наблюдатель</h2>
+        <p class="fine">За время удвоения масштаба каждая ячейка делится пополам. На каждом шаге копия доходит с вероятностью p и меняет знак с вероятностью e при успехе. Центру доступны только две ближайшие ячейки.</p>
+        <div class="field"><label for="chance44">Доставка p / ошибка e</label></div>
+        <select id="chance44"><option value="0">80 % / 10 %</option><option value="1">100 % / 10 %</option><option value="2">80 % / 20 %</option><option value="3">100 % / 0 %</option></select>
+        <div class="field"><label for="copies44">Попыток в каждую половину</label></div>
+        <select id="copies44"><option value="1">1</option><option value="2">2</option></select>
+        <div class="field"><label for="level44">Поколение n</label><output id="level44Out" for="level44"></output></div>
+        <input type="range" min="1" max="128" value="20" id="level44">
+        <div class="measure"><span>Точность в центре</span><output id="cone44Value"></output></div>
+        <p class="fine">Это дерево записей на одном фоне. Возникновение новых вселенных и возможность неограниченно наращивать память в двух ячейках остаются гипотезами.</p>
+        <div class="work-links"><a href="notes/lineage-cone.md">Пороги</a><a href="data/lineage-cone.csv" download>CSV</a><a href="multiverse.ru.html">Ветви 3D</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Точность восстановления исходного знака, %</span></div>
+          <canvas id="cone44Plot" role="img" aria-label="Точность восстановления исходного знака, %"></canvas>
+          <figcaption>Зелёная полоса — границы при совместном чтении поколения, розовая — для центра. При одной попытке местная точность известна точно. При потере всех копий остаётся угадывание.</figcaption></figure>
+        <dl class="numbers"><div><dt>Вся сеть, от</dt><dd id="cone44N0"></dd></div><div><dt>Вся сеть, до</dt><dd id="cone44N1"></dd></div><div><dt>Есть копия здесь</dt><dd id="cone44N2"></dd></div></dl>
+        <p class="fine" id="cone44Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

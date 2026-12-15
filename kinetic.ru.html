@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Энергия записи — Ветвь τ</title>
+  <meta name="description" content="Интеграл энергии по полной световой линии отрицателен. Для позднего приёмника с шумом получена граница точности.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/kinetic-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/kinetic.js"></script>
+  <link rel="alternate" hreflang="en" href="kinetic.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="kinetic.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Гравитация · Условная теорема &nbsp; / &nbsp; 0.30</p>
+      <h1>Энергия записи</h1>
+      <p class="lead">Во всех фазах импульса интеграл энергии вдоль полного светового луча отрицателен. Обычная гравитация с усреднённым нулевым условием энергии исключает такой путь.</p>
+      <div class="jump"><a href="#beam">Полный луч</a><a href="#detector">Поздний приём</a><a href="#matter">Источник</a><a href="relay.ru.html">Траектория ↗</a><a href="transition.ru.html">Свет через отскок ↗</a></div>
+    </section>
+    <section class="paper-row" id="beam">
+      <div class="inputs">
+        <p class="kicker">01 · Коллапс и расширение</p>
+        <h2>Где меняется знак</h2>
+        <div class="field"><label for="phase">Фаза импульса</label><output id="phaseOut"></output></div>
+        <input type="range" id="phase" min="-20" max="20" step="1" value="0"><div class="field"><label for="cells">Отрезков перехода</label><output id="cellsOut"></output></div>
+        <input type="range" id="cells" min="0" max="5" step="1" value="2"><div class="measure"><span>Интеграл 4π ∫ Tₖₖ dλ</span><output id="energy"></output></div><p class="fine">Расчёт на фоне при A = 0. С учётом обратного влияния достаточно слабой записи интеграл остаётся ниже −35,7. Численный порог амплитуды неизвестен.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Обратный радиус 1/R</span></div>
+          <canvas id="optics" role="img" aria-label="Обратный радиус 1/R"></canvas>
+          <figcaption>По горизонтали — оптическое расстояние s. Белая линия показывает фон, зелёная соединяет выбранные узлы. Наибольшая высота соответствует наименьшему радиусу луча.</figcaption></figure><dl class="numbers"><div><dt>K</dt><dd id="optK"></dd></div><div><dt>Норма ломаной²</dt><dd id="poly"></dd></div><div><dt>Разность</dt><dd id="gap"></dd></div></dl><p class="fine">Квадрат нормы равен интегралу квадрата наклона. Он ограничивает снизу величину отрицательного вклада. Нормировка на входе dR/dλ = −1.</p><div class="work-links"><a href="notes/kinetic.md">Доказательство</a><a href="notes/kinetic-frame.md">Переменная связь</a><a href="data/kinetic.csv" download>CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="detector">
+      <div class="inputs">
+        <p class="kicker">02 · Два равновероятных знака</p>
+        <h2>Чтение без ранней памяти</h2>
+        <div class="field"><label for="strength">Начальный предел S₀</label><output id="strengthOut"></output></div>
+        <input type="range" id="strength" min="0" max="4" step="0.1" value="2"><div class="field"><label for="doublings">Удвоений масштаба до включения</label><output id="doublingsOut"></output></div>
+        <input type="range" id="doublings" min="0" max="10" step="1" value="2"><div class="measure"><span>Точность не выше</span><output id="accuracy"></output></div><p class="fine">У позднего тестового прибора разность двух отсчётов по модулю больше 11A/aᵢ. С ростом масштаба требуемая погрешность уменьшается.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Верхняя граница точности, %</span></div>
+          <canvas id="noise" role="img" aria-label="Верхняя граница точности, %"></canvas>
+          <figcaption>Горизонтальная ось показывает число удвоений масштаба. Учтено всё будущее время наблюдения. При фиксированной чувствительности предел приближается к 50 %.</figcaption></figure><dl class="numbers"><div><dt>Предел S</dt><dd id="snr"></dd></div><div><dt>Порог для 95 %</dt><dd id="threshold"></dd></div><div><dt>Случайный ответ</dt><dd id="chance"></dd></div></dl><p class="fine">Белый гауссов шум, измерение производных поля, ограниченное усиление. Параметр S = LA/(√80 aᵢ) задаёт предел отношения сигнала к шуму. Физическая величина L неизвестна.</p><div class="work-links"><a href="notes/kinetic-gradient.md">Градиент</a><a href="notes/kinetic-receiver.md">Шум прибора</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="matter">
+      <div class="inputs">
+        <p class="kicker">03 · Другая теория поля</p>
+        <h2>Устойчивость ядра</h2>
+        <div class="field"><label for="moment">Время t</label><output id="momentOut"></output></div>
+        <input type="range" id="moment" min="0" max="801" step="1" value="521"><div class="measure"><span>Скорость звука cₛ</span><output id="speed"></output></div><p class="fine">В отдельной модели однородного ядра один скаляр с производной связью даёт положительные коэффициенты при скоростях и градиентах. Для исходного стационарного слоя такого поля недостаточно.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Коэффициенты возмущений</span></div>
+          <canvas id="history" role="img" aria-label="Коэффициенты возмущений"></canvas>
+          <figcaption>Зелёная линия — кинетический коэффициент D, фиолетовая — градиентный N. Вертикальная шкала логарифмическая.</figcaption></figure><dl class="numbers"><div><dt>H</dt><dd id="hubble"></dd></div><div><dt>D</dt><dd id="coefD"></dd></div><div><dt>N</dt><dd id="coefN"></dd></div></dl><p class="fine">В среде только с первыми производными можно сделать матрицу скоростей положительной и сохранить отрицательную энергию волн. Устойчивая модель полного пути пока не построена.</p><div class="work-links"><a href="notes/kinetic-core.md">Ядро и слой</a><a href="notes/kinetic-medium.md">Энергия волн</a><a href="data/kinetic-core.csv" download>CSV ↓</a><a href="pixels.ru.html">3C 273 ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

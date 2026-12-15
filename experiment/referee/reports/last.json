@@ -1,0 +1,71 @@
+{
+  "ids": [
+    6272,
+    19442,
+    43814,
+    61070,
+    64334
+  ],
+  "wall": 10.997533334011678,
+  "cpu": 52.548954,
+  "date": "2026-12-15T02:49:39+00:00",
+  "gates": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "sha": "d2bfcfe99dc4b4bb45f01fbb199128d7f511db08f3fad60cbede7893d04430f0",
+  "code": "70ed65b7ce9cd146139af3e92350bbaa5793b37265457cf0fdcc69570e1104fb",
+  "worst_cu": 0.0004374046698552516,
+  "grids": [
+    {
+      "inputs": 5,
+      "stops": 0,
+      "signs": 5,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.025375484129828818,
+        "id": 61070
+      },
+      "strong": {
+        "minimum": 0.03985448024011784,
+        "id": 64334
+      }
+    },
+    {
+      "inputs": 5,
+      "stops": 0,
+      "signs": 5,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.025399831856230737,
+        "id": 61070
+      },
+      "strong": {
+        "minimum": 0.04005131309159449,
+        "id": 64334
+      }
+    },
+    {
+      "inputs": 5,
+      "stops": 0,
+      "signs": 5,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.025407632305574968,
+        "id": 61070
+      },
+      "strong": {
+        "minimum": 0.04010667870185558,
+        "id": 64334
+      }
+    }
+  ]
+}

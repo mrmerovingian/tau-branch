@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Возврат широких линий — Ветвь τ</title>
+  <meta name="description" content="У 22 активных ядер дважды менялись широкие линии в спектре. Можно ли для разных ядер по одному порогу светимости предсказать, видна ли широкая линия водорода Hβ?">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <link rel="alternate" hreflang="en" href="reactivation.html">
+  <script defer src="assets/reactivation-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/reactivation.js"></script>
+  <script defer src="assets/language.js"></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="reactivation.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Активные ядра · 66 спектров &nbsp; / &nbsp; 0.36</p>
+      <h1>Возврат широких линий</h1>
+      <p class="lead">У 22 активных ядер дважды менялись широкие линии в спектре. Можно ли для разных ядер по одному порогу светимости предсказать, видна ли широкая линия водорода Hβ?</p>
+      <div class="jump"><a href="epochs.ru.html">После третьего спектра ↗</a><a href="#spectra37">Спектры</a><a href="#infrared37">Инфракрасные данные</a><a href="quasar.ru.html#repeat">Другие вспышки ↗</a><a href="notes/reactivation.md">Метод ↗</a></div>
+    </section>
+    <section class="paper-row" id="spectra37">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Три эпохи · 18 ядер с Hβ</p>
+        <h2>Один порог для всех?</h2>
+        <label class="pick" for="object37">Ядро</label>
+        <select id="object37"><option>J0023+0035</option><option>J0043+1344</option><option>J0205-0456</option><option>J0207-0609</option><option>J0245+0037</option><option>J0726+4101</option><option selected>J0938+0743</option><option>J1011+5442</option><option>J1028+2351</option><option>J1053+3024</option><option>J1104+6343</option><option>J1118+3203</option><option>J1324+2802</option><option>J1324+4802</option><option>J1412+5400</option><option>J1533+0110</option><option>J1617+0638</option><option>J2252+0109</option></select>
+        <label class="pick" for="error37">Допуск для каждой эпохи</label>
+        <select id="error37"><option value="0">Как в таблице</option><option value="1">± одна погрешность</option><option value="2">± две погрешности</option></select>
+        <div class="field"><label for="shift37">Сдвиг для каждого ядра</label><output id="budget37" for="shift37">0 dex</output></div>
+        <input type="range" id="shift37" min="0" max="50" step="1" value="0">
+        <div class="measure"><span>Лучший общий порог</span><output id="best37" for="error37 shift37" aria-live="polite">8 / 18</output></div>
+        <div class="measure secondary"><span>Порог 1 % от предела Эддингтона</span><output id="one37" for="error37 shift37">6 / 18</output></div>
+        <p class="fine">Считаем ядра, у которых по одну сторону порога лежат все слабые состояния, по другую — все яркие. Для каждого ядра разрешён свой сдвиг сразу трёх оценок, например из-за ошибки массы.</p>
+        <p class="fine" id="levels37"></p>
+        <div class="work-links"><a href="data/reactivation-spectra.csv" download>Спектры · CSV</a><a href="data/reactivation-test.csv" download>Пороги · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>log₁₀ (L / L<sub>Edd</sub>)</span><span class="key"><i class="mint"></i>Подходит<i class="violet"></i>Вне порога</span></div>
+          <canvas id="thresholdPlot37" role="img" aria-describedby="fitCaption37" aria-label="Допустимые пороги по ядрам"></canvas>
+          <figcaption id="fitCaption37">Каждая строка показывает допустимые пороги для одного ядра. Пунктир отмечает один из лучших общих порогов. Концы интервалов исключены.</figcaption>
+        </figure>
+        <dl class="numbers">
+          <div><dt id="epoch137">MJD 52733</dt><dd id="ratio137"></dd></div>
+          <div><dt id="epoch237">MJD 54804</dt><dd id="ratio237"></dd></div>
+          <div><dt id="epoch337">MJD 59551</dt><dd id="ratio337"></dd></div>
+        </dl>
+        <p class="fine" id="summary37" aria-live="polite"></p>
+        <p class="fine">Даны исходные оценки L / L<sub>Edd</sub> в процентах. Допуски выбираются в пользу общего порога. Это проверка чувствительности, без вероятностной оценки ошибок.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="infrared37">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; WISE · 14 кандидатов</p>
+        <h2>Ещё один переход?</h2>
+        <label class="pick" for="candidate37">Кандидат</label>
+        <select id="candidate37"><option>J0023+0035</option><option>J0043+1344</option><option>J0207-0609</option><option>J0245+0037</option><option>J0726+4101</option><option>J0745+3809</option><option>J0927+0433</option><option>J0938+0743</option><option>J1028+2351</option><option selected>J1053+3024</option><option>J1104+6343</option><option>J1118+3203</option><option>J1324+2802</option><option>J1617+0638</option></select>
+        <label class="pick" for="margin37">Поправка к амплитудам</label>
+        <select id="margin37"><option value="0">Как в таблице</option><option value="1">Вычесть одну погрешность</option><option value="2">Вычесть две погрешности</option></select>
+        <label class="pick" for="order37">Начальная дата в ИК</label>
+        <select id="order37"><option value="0">Любая</option><option value="1">После третьего спектра</option></select>
+        <div class="field"><label for="cut37">Обе амплитуды выше</label><output id="cutOut37" for="cut37">0,30 mag</output></div>
+        <input type="range" id="cut37" min="0" max="75" step="1" value="30">
+        <div class="measure"><span>Прошли отбор</span><output id="both37" for="cut37 order37 margin37" aria-live="polite">5 / 14</output></div>
+        <p class="fine">Проверяем максимальные изменения блеска в двух полосах. Максимумы могут приходиться на разные даты. Для подтверждения следующей смены типа нужен новый спектр.</p>
+        <div class="work-links"><a href="data/reactivation-mir.csv" download>WISE · CSV</a><a href="data/reactivation-pairs.csv" download>Сравнение · CSV</a><a href="analysis/reactivation.py">Python</a><a href="tests/check_reactivation.py">Тест ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>ΔW2 · mag</span><span class="key"><i class="mint"></i>Прошли<i class="violet"></i>Остальные</span></div>
+          <canvas id="mirPlot37" role="img" aria-describedby="mirCaption37" aria-label="Изменения блеска в W1 и W2"></canvas>
+          <figcaption id="mirCaption37">По горизонтали ΔW1, по вертикали ΔW2. Обе амплитуды должны быть строго выше порога. Белое кольцо отмечает выбранное ядро.</figcaption>
+        </figure>
+        <dl class="numbers">
+          <div><dt>ΔW1 · mag</dt><dd id="w137"></dd></div>
+          <div><dt>ΔW2 · mag</dt><dd id="w237"></dd></div>
+          <div><dt>Разность дат · сут.</dt><dd id="gap37"></dd></div>
+        </dl>
+        <p class="fine" id="irText37" aria-live="polite"></p>
+        <p class="fine">Из 14 начальных дат шесть предшествуют третьему спектру и две совпадают с ним. Разность дат приведена в системе покоя источника. По ней нельзя измерить задержку излучения пыли.</p>
+      </div>
+    </section>
+    <p class="credit">Q. Dong et al. (2026). <a href="https://doi.org/10.3847/1538-4357/ae8095">Discovery of Repeating Transitions in 16 Changing-look Active Galactic Nuclei</a>. ApJ 1006, 133. Выборка из таблиц 1 и 2, расчёт порогов выполнен здесь. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

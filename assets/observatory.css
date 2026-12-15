@@ -1,0 +1,172 @@
+/* Only the destinations need a top offset. Keeping a scroll inset on the
+   viewport makes focusing the sticky language selector move the page. */
+html:has(body.observatory) { scroll-padding-top:0 }
+.observatory .paper-row { scroll-margin-top:calc(var(--head) + 8px) }
+.observatory .scope figure+.numbers { margin-top:24px }
+.observatory .paper-row .field:not(:first-child) { margin-top:19px }
+.observatory .scope .numbers+.numbers { border-top:0 }
+.observatory .paper-row .scope .fine { color:#bebec7 }
+.observatory .scope p { text-wrap:pretty }
+.observatory .scope p a, .observatory .credit a { text-underline-offset:3px }
+.observatory .scope .numbers div { min-width:0 }
+.observatory .numbers dd { font-variant-numeric:tabular-nums;overflow-wrap:anywhere }
+.observatory .scope .work-links { flex-wrap:wrap }
+.observatory .scope .work-links a { overflow-wrap:anywhere }
+.observatory .scope .equation { margin:0 0 18px }
+.observatory .field output { font-family:var(--mono); font-size:14px }
+.observatory .paper-row .inputs h2 { overflow-wrap:anywhere }
+.observatory .inputs select+.pick { margin-top:18px; display:block }
+.observatory .paper-row .measure output { overflow-wrap:anywhere }
+.observatory .gallery { display:grid;grid-template-columns:1fr 1fr;gap:24px 34px;margin:0 0 46px;scroll-margin-top:92px }
+.observatory .gallery figure { margin:0; min-width:0 }
+.observatory .gallery img,.observatory .echo img { max-width:100%;width:100%;display:block;object-fit:contain;background:#050506 }
+.observatory .gallery figure:not(.radio) img { height:clamp(280px,32vw,485px) }
+.observatory .gallery .radio { grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px }
+.observatory .gallery .radio img { max-height:560px;width:100% }
+.observatory .gallery figcaption { margin-top:12px; max-width:none }
+.observatory .gallery .band { display:flex;justify-content:space-between;align-items:baseline;gap:10px; border-top:1px solid var(--line);padding:15px 0 16px;color:white;font:500 14px var(--mono) }
+.observatory .band span {color:#acacb5;font:14px system-ui,sans-serif }
+.observatory .credit { display:block;margin-top:7px;color:#aaaab3;font-size:12px;line-height:1.6 }
+.observatory .echo { display:grid;grid-template-columns: minmax(145px,34%) 1fr;gap:24px;align-items:start }
+.observatory .echo img { max-height:345px }
+.observatory .echo p {margin:0 0 14px;line-height:1.55}
+.observatory .echo h3 {margin:0 0 16px;font-size:clamp(23px,2.3vw,35px);line-height:1.15}
+.observatory .echo .credit { margin-top:9px }
+.observatory .echo figure {margin:0}
+.observatory .fine strong { color:white }
+.observatory #spectrumPlot { height:290px }
+@media(max-width:700px) {
+  .observatory .gallery,.observatory .echo { grid-template-columns:1fr;gap:27px }
+  .observatory .gallery figure:not(.radio) img { height:auto }
+  .observatory .echo figure { order:2 }
+  .observatory .echo img { max-height:370px }
+  .observatory .gallery .band { font-size:13px }
+  .observatory .gallery .band span { font-size:12px }
+  .observatory .numbers div { gap:12px }
+  .observatory .numbers dd { text-align:right }
+  .observatory .paper-row .equation {font-size:19px}
+}
+.observatory #stokesPlane { height:clamp(300px,30vw,430px);cursor:crosshair }
+.observatory #triPlane { height:clamp(275px,25vw,350px) }
+.observatory .scope input[type=range] { width:100%; margin:10px 0 16px }
+.observatory #exposureOut { font-size:12px }
+.observatory .scope .field {display:flex;justify-content:space-between}
+.observatory #routeLate {height:300px}
+
+.observatory #flux .numbers + .pick {margin:20px 0 8px;display:block}
+.observatory #fluxBand {width:100%;margin-bottom:16px}
+.observatory #orderPlot {height:clamp(240px,20vw,325px)}
+
+.observatory #counterA,.observatory #counterB,.observatory #jointC,
+.observatory #fitRange,.observatory #original,.observatory #checkN {font-size:clamp(17px,1.48vw,22px)}
+.observatory #cutsPlot {height:210px}
+.observatory #tiltCases .numbers {margin-top:20px}
+.observatory #tiltCases dd {white-space:nowrap}
+.observatory #slope .fine + .pick {display:block;margin-top:20px}
+.observatory #pairsPlot, .observatory #fieldsPlot, .observatory #tracePlot {height:clamp(220px,20vw,320px)}
+.observatory #chipPlot { width:min(100%,495px);height:auto;aspect-ratio:1/1;display:block;margin-inline:auto }
+.observatory #limitR { font-size:clamp(16px,1.45vw,22px) }
+.observatory .ticks button[aria-pressed="true"] { color:var(--mint); border-color:var(--mint) }
+
+.observatory :is(#horizonX,#hitX,#readSign,#fluxLimit,#hits,#raised) {font-size:clamp(17px,1.62vw,24px)}
+.observatory :is(#controls,#withQ) {font-size:clamp(15px,1.25vw,20px)}
+.observatory #limits input[type=range]+.pick {display:block;margin-top:18px}
+.observatory #limits select+.measure, .observatory #colour select+.numbers {margin-top:22px}
+.observatory :is(#rayPlot,#limitPlot,#chargePlot,#dayPlot,#colourPlot,#fluxPlot) {height:clamp(235px,22vw,350px)}
+
+.observatory :is(#stage,#gain,#retained,#global,#frames,#caught) {font-size:clamp(16px,1.45vw,22px)}
+.observatory :is(#radius,#finalRadius,#origin,#crossing) {font-size:clamp(14px,1.15vw,20px)}
+.observatory :is(#journey,#mass,#daily,#sites,#space) select+:is(.field,.measure) {margin-top:22px}
+.observatory :is(#massPlot,#slipPlot,#limit24,#tessPlot,#sitesPlot) {height:clamp(235px,22vw,350px)}
+.observatory #journeyPlot {height:clamp(340px,33vw,500px);touch-action:pan-x}
+.observatory #journey .ticks {display:flex;justify-content:space-between;gap:6px}
+.observatory #journey .ticks button {font-size:clamp(11px,1vw,14px)}
+
+.observatory .relay-play {display:block;width:100%;height:38px;margin:18px 0 6px;background:transparent;color:var(--mint);border:1px solid #4c5b57;cursor:pointer;font:inherit;font-size:14px;border-radius:4px}
+.observatory .relay-play:hover,.observatory .relay-play:focus-visible {background:#8ce5bd14;color:white}
+
+.observatory #ray #shell { height:clamp(240px,27vw,360px);cursor:grab;touch-action:none }
+.observatory #ray #shell:active { cursor:grabbing }
+.observatory #ray .scope .numbers+figure { margin-top:30px }
+.observatory #flight #betaValue { font-size:clamp(22px,2vw,29px) }
+.observatory #ray #region { font-size:clamp(21px,1.95vw,28px) }
+.observatory #field .scope .numbers+figure { margin-top:28px }
+
+.observatory #station .measure output {font-size:clamp(22px,2vw,29px)}
+.observatory #station .field {flex-wrap:wrap}
+.observatory #station .field output {white-space:nowrap}
+.observatory #ray .inputs select+.field {margin-top:20px}
+
+.observatory #paths #worldtube { height:clamp(210px,22vw,322px) }
+.observatory :is(#paths,#drift,#train) .numbers+figure { margin-top:30px }
+.observatory #axis .numbers+figure { margin-top:25px }
+.observatory #paths .inputs select+.field {margin-top:20px}
+.observatory #statusRay,.observatory #state32 {font-size:clamp(20px,1.6vw,25px)}
+.observatory #state32 {font-family:inherit}
+.observatory #rule32 {margin:22px 0 4px;font-size:17px;line-height:1.5}
+.observatory :is(#drift,#train) .field {flex-wrap:wrap}
+.observatory #shape32 {height:clamp(205px,20vw,310px)}
+
+.observatory :is(#history33,#cone,#escape,#threshold33,#noise33) .field {flex-wrap:wrap;gap:6px}
+.observatory :is(#history33,#cone,#escape,#threshold33,#noise33) .measure output {font-size:clamp(20px,1.75vw,27px)}
+.observatory :is(#history33,#threshold33) .numbers + figure {margin-top:32px}
+.observatory #cap33 {height:clamp(215px,23vw,338px)}
+.observatory #history33 #cubic33 {height:clamp(210px,20vw,297px)}
+.observatory :is(#threshold33,#noise33,#escape) select + .field {margin-top:18px}
+.observatory :is(#threshold33,#noise33,#escape) select {width:100%;max-width:100%}
+.observatory :is(#threshold33,#noise33) .numbers dd {font-size:clamp(17px,1.6vw,26px)}
+
+.observatory :is(#profile34,#thickness,#decode34,#injection34,#limits34) .field {flex-wrap:wrap;gap:6px}
+.observatory :is(#profile34,#thickness,#decode34,#injection34,#limits34) .measure output {font-size:clamp(20px,1.75vw,27px)}
+.observatory :is(#profile34,#decode34) .numbers + figure {margin-top:32px}
+.observatory :is(#profile34,#thickness,#injection34) select + .field {margin-top:18px}
+.observatory :is(#profile34,#thickness,#injection34,#limits34) select {width:100%;max-width:100%}
+.observatory :is(#profile34,#thickness,#decode34,#injection34) .numbers dd {font-size:clamp(16px,1.45vw,25px)}
+.observatory .wordgrid {display:grid;gap:5px;margin:17px 0;font:500 clamp(12px,1.2vw,18px) var(--mono)}
+.observatory .wordgrid>div {display:grid;grid-template-columns:minmax(34px,1.8fr) repeat(15,1fr);gap:clamp(1px,.24vw,4px);align-items:center;text-align:center}
+.observatory .wordgrid span {padding:11px 0;background:#25252b;border-radius:3px}
+.observatory .wordgrid span:first-child {background:transparent;text-align:left;font-size:.88em}
+.observatory .wordgrid span:nth-child(5) {border-right:2px solid #ad99eb;border-radius:2px 0 0 2px}
+.observatory .wordgrid .agree {color:#8ce5bd;background:#12271e}
+.observatory .wordgrid .differ {color:#ff85c6;background:#37172a}
+
+.observatory :is(#phase35,#window35,#ports35,#signals35,#bound36,#controls36,#sample36,#lines36,#switch36,#read36,#spectra37,#infrared37,#paths37,#accuracy37,#energy37,#past37,#duty37,#light37,#colour37,#nights37) .numbers dd {font-size:clamp(16px,1.45vw,25px)}
+.observatory :is(#phase35,#window35,#ports35,#signals35,#bound36,#controls36,#sample36,#lines36,#switch36,#read36,#spectra37,#infrared37,#paths37,#accuracy37,#energy37,#past37,#duty37,#light37,#colour37,#nights37) .measure output {font-size:clamp(19px,1.6vw,26px)}
+.observatory :is(#phase35,#window35,#ports35,#signals35,#bound36,#controls36,#sample36,#lines36,#switch36,#read36,#spectra37,#infrared37,#paths37,#accuracy37,#energy37,#past37,#duty37,#light37,#colour37,#nights37) .field {gap:6px;flex-wrap:wrap}
+.observatory :is(#phase35,#signals35,#ports35,#bound36,#switch36,#paths37,#energy37) .ticks {display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 14px}
+.observatory #phase35 .scope .ticks + .numbers {margin-top:18px}
+.observatory #phasePlot35 {cursor:crosshair;height:280px}
+.observatory #windowPlot35 {height:190px}
+.observatory #edge35 {display:block;width:100%;margin-top:8px}
+.observatory #causal35 {height:clamp(251px,29vw,375px);max-width:100%}
+.observatory #sign35 {height:271px}
+.observatory #ports35 .calculation {font-size:15px;margin-top:21px}
+.observatory .proof35 {border-left:2px solid #8ce5bd;padding-left:17px}
+.observatory .proof35 + .proof35 {border-color:#b69afa;margin-top:32px}
+.observatory .proof35 strong {display:block;color:#f4f4f8;margin-bottom:8px}
+
+.observatory :is(#bound36,#controls36,#sample36,#lines36,#switch36,#spectra37,#infrared37,#paths37,#accuracy37,#energy37,#past37,#duty37,#light37,#colour37,#nights37) select {width:100%;max-width:100%;display:block;margin-top:8px}
+.observatory :is(#bound36,#controls36,#sample36,#lines36,#switch36,#spectra37,#infrared37,#paths37,#accuracy37,#energy37,#past37,#duty37,#light37,#colour37,#nights37) select + :is(.field,.pick) {margin-top:18px}
+.observatory #bound36 .scope .ticks + .numbers {margin-top:18px}
+.observatory :is(#samplePlot36,#growthPlot36,#gates36,#margin36,#phasePlot36,#exposurePlot36,#thresholdPlot37,#mirPlot37) {height:280px;cursor:crosshair}
+.observatory :is(#gates36,#margin36,#exposurePlot36,#cone36) {height:210px}
+.observatory #cone36 {height:235px}
+.observatory #thresholdPlot37 {height:355px}
+.observatory #mirPlot37 {height:260px}
+.observatory :is(#switch36,#sample36,#lines36) .fine + .field {margin-top:21px}
+
+.observatory :is(#routes37,#accuracyPlot37,#energyPlot37,#historyPlot37,#dutyPlot37,#lightPlot37,#colourPlot37,#nightPlot37) {height:280px}
+.observatory :is(#routes37,#lightPlot37,#nightPlot37) {height:330px}
+.observatory :is(#accuracyPlot37,#energyPlot37,#historyPlot37,#dutyPlot37,#lightPlot37) {cursor:crosshair}
+.observatory :is(#past37,#light37,#nights37) .fine + .field {margin-top:19px}
+
+.observatory #image46Plot {height:clamp(270px,36vw,420px);display:block;width:100%}
+.observatory :is(#shares46,#limit46,#packet46,#tree46,#cost46,#image46,#visits46,#inject46,#mix46,#error46) .numbers dd {font-size:clamp(16px,1.4vw,22px)}
+.observatory #cost46Value {font-size:clamp(22px,2.15vw,32px)}
+.observatory :is(#shares46,#limit46,#packet46,#tree46,#cost46,#image46,#visits46,#inject46,#mix46,#error46) .field {gap:10px}
+
+
+.observatory #causal46Plot {height:auto;width:100%;aspect-ratio:1.35;display:block}
+.observatory #causal46Value {font-size:clamp(20px,2vw,29px)}
+.observatory #causal46 .numbers dd,.observatory #vacua46 .numbers dd {font-size:clamp(16px,1.4vw,22px)}
+

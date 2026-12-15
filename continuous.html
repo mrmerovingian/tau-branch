@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3C 273 at any phase — Branch τ</title>
+  <meta name="description" content="How much could the light in the TESS aperture have increased if the source repeated one of 16 codewords every day? The start time can fall anywhere in the day.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <link rel="alternate" hreflang="ru" href="continuous.ru.html">
+  <script defer src="assets/continuous-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/continuous.js"></script>
+  <script defer src="assets/language.js"></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="continuous.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Quasar · Sectors 46 and 91 &nbsp; / &nbsp; 0.35</p>
+      <h1>3C 273 at any phase</h1>
+      <p class="lead">How much could the light in the TESS aperture have increased if the source repeated one of 16 codewords every day? The start time can fall anywhere in the day.</p>
+      <div class="jump"><a href="robust.html">3C 273 sign test ↗</a><a href="#phase35">Contrast limit</a><a href="#window35">Frame selection</a><a href="codeword.html#decode34">Codeword test ↗</a><a href="codeword.html#phase34">Discrete phases ↗</a></div>
+    </section>
+    <section class="paper-row" id="phase35">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; 95% coverage</p>
+        <h2>Limit for any phase</h2>
+        <label class="pick" for="edge35">Margin at each frame edge</label>
+        <select id="edge35"><option value="0">0 s</option><option value="120" selected>120 s</option><option value="240">240 s</option></select>
+        <div class="measure"><span>One word, any start time</span><output id="global35" for="edge35" aria-live="polite">0.40725%</output></div>
+        <div class="measure secondary"><span>Extra correction ×288</span><output id="globalAdj35" for="edge35">1.52893%</output></div>
+        <p class="fine">For a single unknown start time, the maximum of the green curve over the day is sufficient. The purple curve adds a correction for simultaneous tests across 288 intervals.</p>
+        <div class="work-links"><a href="notes/continuous.md">Derivation (RU) ↗</a><a href="data/continuous.csv" download>Limits · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Upper limit on contrast, %</span><span class="key"><i class="mint"></i>Base<i class="violet"></i>×288</span></div>
+          <canvas id="phasePlot35" role="img" aria-label="Upper limit on contrast, %" aria-describedby="phaseCaption35"></canvas>
+          <figcaption id="phaseCaption35">Hours run from the start of the HJD day. Each limit covers a full five-minute interval. Dots mark the selected interval.</figcaption>
+        </figure>
+        <div class="field"><label for="cell35">Interval <span id="cell35Out">155</span></label><output id="clock35" for="cell35">12:55–13:00</output></div>
+        <input type="range" id="cell35" min="0" max="287" step="1" value="155">
+        <div class="ticks"><button type="button" id="peak35">Maximum · 155</button><button type="button" id="peakAdj35">Maximum ×288 · 30</button></div>
+        <dl class="numbers">
+          <div><dt>Interval limit</dt><dd id="upper35"></dd></div>
+          <div><dt>Adjusted limit</dt><dd id="adjusted35"></dd></div>
+          <div><dt>Blocks 46 / 91</dt><dd id="blocks35"></dd></div>
+        </dl>
+        <p class="fine" id="term35"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="window35">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Exposure timing</p>
+        <h2>Which frames qualify?</h2>
+        <p class="fine">Each half of a bit lasts 48 minutes. We retain a frame only if its full exposure stays in that half for every start time in the selected interval.</p>
+        <p class="fine">We add 150 seconds to each edge margin to cover half the interval width. Measuring a bit requires at least two frames in each half.</p>
+        <p class="fine" id="drift35"></p>
+        <div class="work-links"><a href="controls.html">Neighbours ↗</a><a href="analysis/continuous.py">Python</a><a href="tests/check_continuous.py">Checks ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Frame midpoint, min</span><span class="key"><i class="mint"></i>Eligible<i class="violet"></i>Excluded</span></div>
+          <canvas id="windowPlot35" role="img" aria-label="Frame midpoint, min" aria-describedby="windowCaption35"></canvas>
+          <figcaption id="windowCaption35">Green marks the permitted range for a frame midpoint within one half of a bit. Nominal frame spans are 600 s in sector 46 and 200 s in sector 91.</figcaption>
+        </figure>
+        <dl class="numbers">
+          <div><dt>Interval</dt><dd id="interval35"></dd></div>
+          <div><dt>Frames · 46</dt><dd id="frames4635"></dd></div>
+          <div><dt>Frames · 91</dt><dd id="frames9135"></dd></div>
+        </dl>
+        <p class="fine">The bound assumes a constant contrast for one repeated word and Gaussian noise in the specified covariance class. The margin prevents a frame from crossing a transition. Trends and covariances still use nominal timestamps.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

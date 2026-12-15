@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Соседи 3C 273 — Ветвь τ</title>
+  <meta name="description" content="На 8 237 общих снимках TESS сравниваем квазар с пятью соседними источниками. При смене границы суток 3C 273 перемещается с последнего места на первое. Устойчивый сигнал не установлен.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/controls-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/controls.js"></script>
+  <link rel="alternate" hreflang="en" href="controls.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="controls.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Квазар · Наблюдения TESS &nbsp; / &nbsp; 0.31</p>
+      <h1>Соседи 3C 273</h1>
+      <p class="lead">На 8 237 общих снимках TESS сравниваем квазар с пятью соседними источниками. При смене границы суток 3C 273 перемещается с последнего места на первое. Устойчивый сигнал не установлен.</p>
+      <div class="jump"><a href="#field">Сравнение</a><a href="#recover">Проверка сигнала</a><a href="pixels.ru.html">Снимки ↗</a><a href="quasar.ru.html">Атлас ↗</a><a href="holdout.ru.html">Проверка фазы ↗</a><a href="forecast.ru.html">Пределы модуляции 3C 273 ↗</a></div>
+    </section>
+    <section class="paper-row" id="field">
+      <div class="inputs">
+        <p class="kicker">01   /   TESS 46 + 91</p>
+        <h2>Одна фаза в двух эпохах</h2>
+        <label class="pick" for="group">Вычесть медиану соседей</label>
+        <select id="group"><option value="fixed">Постоянная группа</option><option value="all">Все доступные</option><option value="raw">Без вычитания</option></select><label class="pick" for="degree">Удалить за сутки</label>
+        <select id="degree"><option value="0">Среднее</option><option value="1">Линейный тренд</option></select><div class="field"><label for="shift">Сдвиг границы суток</label><output id="shiftOut"></output></div>
+        <input type="range" id="shift" min="0" max="18" step="6" value="0"><div class="measure"><span>Место квазара</span><output id="rank"></output></div><p class="fine">Для каждой фазы берём меньший из двух откликов. Для каждого объекта находим фазу, где он максимален. Ранги показывают чувствительность к обработке.</p><div class="work-links"><a href="notes/controls-sample.md">Отбор ↗</a><a href="data/controls.csv" download>Ранги · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Максимальный общий контраст, %</span></div>
+          <canvas id="bars" role="img" aria-label="Максимальный общий контраст, %"></canvas>
+          <figcaption>Зелёный — 3C 273. Номера соседей соответствуют каталогу. Все пять источников краснее квазара.</figcaption></figure><dl class="numbers"><div><dt>Квазар</dt><dd id="target"></dd></div><div><dt>Лучший сосед</dt><dd id="other"></dd></div><div><dt>Начало фазы</dt><dd id="peak"></dd></div></dl><figure><div class="fig-head"><span>Контраст за 24 часа, %</span></div>
+          <canvas id="phaseScan" role="img" aria-label="Контраст за 24 часа, %"></canvas>
+          <figcaption>Зелёный — общий отклик квазара, розовый — максимум соседей в каждой фазе. Отсчёт идёт от HJD 2458000.</figcaption></figure><div class="work-links"><a href="data/controls-stars.csv" download>Каталог · CSV</a><a href="data/controls-phase.csv" download>Фазы · CSV</a><a href="data/controls-flux.csv.gz">Измерения · GZ</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="recover">
+      <div class="inputs">
+        <p class="kicker">02   /   Проверка метода</p>
+        <h2>Восстановление записи</h2>
+        <p class="fine">Вносим в поток два уровня яркости с периодом 24 часа. Проверяем 288 фаз. Граница суток здесь фиксирована на 0 ч. Группа и тренд выбраны выше.</p><div class="field"><label for="level">Добавка в поток</label><output id="levelOut"></output></div>
+        <input type="range" id="level" min="0" max="5" step="1" value="5"><div class="measure"><span>Меньший отклик</span><output id="paired"></output></div><div class="measure secondary"><span>Общая амплитуда</span><output id="joint"></output></div><p class="fine">Для успеха нужно превысить максимум соседей до инъекций, попасть в фазу с ошибкой до 10 минут и в амплитуду с ошибкой до 20 %.</p><div class="work-links"><a href="notes/controls.md">Метод ↗</a><a href="data/controls-test.csv" download>Инъекции · CSV</a><a href="data/controls-recovery.csv" download>Регрессия · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Число успешных испытаний из 288</span></div>
+          <canvas id="success" role="img" aria-label="Число успешных испытаний из 288"></canvas>
+          <figcaption>Зелёный — меньший отклик, фиолетовый — совместная регрессия. По горизонтали — добавка в процентах.</figcaption></figure><dl class="numbers"><div><dt>Выше порога</dt><dd id="above"></dd></div><div><dt>Время в допуске</dt><dd id="aligned"></dd></div><div><dt>Амплитуда в допуске</dt><dd id="accurate"></dd></div></dl><p class="fine">Счётчики под графиком относятся к совместной регрессии и могут пересекаться. При добавке 1 % в исходной настройке все 288 фаз укладываются в допуск по времени, но только 158 — по амплитуде.</p><p class="fine">Один и тот же ряд используется многократно. Эти доли не определяют вероятность ложной тревоги. Для проверки нужен новый ряд наблюдений с заранее выбранной обработкой.</p><div class="work-links"><a href="analysis/controls.py">Python</a><a href="analysis/controls_joint.py">Регрессия ↗</a><a href="tests/check_controls_joint.py">Сверка ↗</a><a href="https://asassn-v3.ifa.hawaii.edu/v3/tess/sources/4021762621188215918">Sky Patrol ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

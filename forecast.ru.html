@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Пределы модуляции 3C 273 — Ветвь τ</title>
+  <meta name="description" content="Суточная фаза из первой серии TESS не предсказала роста яркости во второй. Какой контраст ещё совместим с наблюдениями, если шум в соседних сутках связан?">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/forecast-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/forecast.js"></script>
+  <link rel="alternate" hreflang="en" href="forecast.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="forecast.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Квазар · Шум и чувствительность &nbsp; / &nbsp; 0.33</p>
+      <h1>Пределы модуляции 3C 273</h1>
+      <p class="lead">Суточная фаза из первой серии TESS не предсказала роста яркости во второй. Какой контраст ещё совместим с наблюдениями, если шум в соседних сутках связан?</p>
+      <div class="jump"><a href="#threshold33">Предел</a><a href="#noise33">Ложные тревоги</a><a href="#cadence33">Новые данные</a><a href="holdout.ru.html">Перенос фазы ↗</a><a href="codeword.ru.html">Код в свете 3C 273 ↗</a></div>
+    </section>
+    <section class="paper-row" id="threshold33">
+      <div class="inputs">
+        <p class="kicker">01   /   Сектор 91</p>
+        <h2>Сколько света могло остаться незамеченным</h2>
+        <label class="pick" for="trials33">Число проверок</label>
+        <select id="trials33"><option value="1" selected>1 · фиксированная фаза</option><option value="6">6 источников</option><option value="288">288 фаз</option><option value="1728">6 источников × 288 фаз</option></select><label class="pick" for="extra33">Добавочная дисперсия ρ</label>
+        <select id="extra33"><option value="0" selected>0 · базовая смесь</option><option value="1">1 · до удвоения</option><option value="3">3 · до учетверения</option></select><div class="measure"><span>Верхний предел при 95 %</span><output id="upper33" aria-live="polite"></output></div><p class="fine">Оцениваем добавку к полному потоку в апертуре в светлую половину суток. Период 86 400 с и фаза зафиксированы. Обе серии уже использовались. Поправка учитывает только выбранное число проверок.</p><div class="work-links"><a href="notes/forecast.md">Вывод ↗</a><a href="data/forecast.csv" download>Границы · CSV</a><a href="data/forecast-kernels.csv" download>Шум · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Отклик t на добавку к измеренному потоку, %</span></div>
+          <canvas id="contrast33" role="img" aria-label="Отклик t на добавку к измеренному потоку, %"></canvas>
+          <figcaption>Зелёная кривая — отклик на искусственную добавку. Розовая линия — порог обнаружения. Белая точка показывает добавку, при которой он достигнут.</figcaption></figure><dl class="numbers"><div><dt>Наблюдаемый t</dt><dd id="actual33"></dd></div><div><dt>Порог</dt><dd id="critical33"></dd></div><div><dt>Добавка</dt><dd id="needed33"></dd></div></dl><p class="fine"><strong>Почему два процента различаются?</strong> Верхний предел получен вычитанием пробного сигнала из данных. Для обнаружения сигнал добавляли к ним. Исходный отклик отрицателен.</p><p class="fine">Граница условна. Предполагаются центрированный гауссов шум с ковариацией из смеси шести моделей, фиксированные сопутствующие измерения и ограниченная добавочная дисперсия вдоль шаблона. Значение ρ по наблюдениям не установлено.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="noise33">
+      <div class="inputs">
+        <p class="kicker">02   /   Имитации</p>
+        <h2>Когда шум похож на сигнал</h2>
+        <label class="pick" for="kernel33">Модель шума</label>
+        <select id="kernel33"><option value="white0">Белый шум</option><option value="ou1">Экспонента · 1 ч</option><option value="ou24" selected>Экспонента · 24 ч</option><option value="ou96">Экспонента · 96 ч</option><option value="smooth24">Матерн · 24 ч</option><option value="smooth96">Матерн · 96 ч</option></select><label class="pick" for="add33">Добавочная дисперсия ρ</label>
+        <select id="add33"><option value="0">0</option><option value="1">1</option><option value="3" selected>3</option></select><div class="field"><label for="amplitude33">Искусственная добавка</label><output id="amplitude33Out" for="amplitude33"></output></div>
+        <input type="range" id="amplitude33" min="0" max="7" step="1" value="0"><div class="measure"><span>Доля выше порога одного теста</span><output id="frequency33" aria-live="polite"></output></div><p class="fine">Каждая точка основана на 16 384 имитациях. При нулевой добавке это частота ложных тревог. Для остальных точек масштаб шума оценён по остатку той же серии.</p><div class="work-links"><a href="data/forecast-power.csv" download>Частоты · CSV</a><a href="data/forecast-injection.csv" download>Добавки · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Доля превышений, %</span></div>
+          <canvas id="power33" role="img" aria-label="Доля превышений, %"></canvas>
+          <figcaption>Розовый — обычный порог Стьюдента. Зелёный — один тест с учётом корреляций. Фиолетовый — тот же тест с поправкой на 1 728 проверок. По горизонтали — добавка в процентах.</figcaption></figure><dl class="numbers"><div><dt>Обычный</dt><dd id="naive33"></dd></div><div><dt>Одна фаза</dt><dd id="fixed33"></dd></div><div><dt>С поправкой</dt><dd id="family33"></dd></div></dl><p class="fine">Это проверка свойств алгоритма при заданном шуме. Реального независимого обнаружения в этих данных нет.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="cadence33">
+      <div class="inputs">
+        <p class="kicker">03   /   Покрытие</p>
+        <h2>Видит ли ZTF переходы?</h2>
+        <label class="pick" for="window33">Интервал между кадрами</label>
+        <select id="window33"><option value="1800" selected>До 30 минут</option><option value="600">До 10 минут</option></select><div class="measure"><span>Пары с переходом</span><output id="covered33" aria-live="polite"></output></div><p class="fine">Соседние кадры одной полосы сравнивались с фиксированным временем переключения. Учтены 30 секунд каждой экспозиции.</p><div class="work-links"><a href="data/forecast-coverage.csv" download>ZTF · CSV</a><a href="analysis/forecast.py">Python</a><a href="tests/check_forecast.py">Проверка ↗</a></div>
+      </div>
+      <div class="scope">
+        <dl class="numbers"><div><dt>Пары g</dt><dd id="g33"></dd></div><div><dt>Пары r</dt><dd id="r33"></dd></div><div><dt>Мин. зазор</dt><dd id="near33"></dd></div></dl><p class="fine"><strong>Нет чувствительности к этой фазе.</strong> Все проверенные пары лежат по одну сторону ближайшего перехода. Любая амплитуда такого шаблона даёт нулевую разность.</p><p class="fine">В каталоге TESS по этим координатам нашлись только секторы 46 и 91. Чтобы независимо проверить прогноз, нужны новые серии, которые пересекают рассчитанные переходы и одновременно измеряют контрольные источники.</p><div class="work-links"><a href="https://mast.stsci.edu/tesscut/api/v0.1/sector?ra=187.27791587&amp;dec=2.05238861">MAST ↗</a><a href="controls.ru.html">Контрольные источники ↗</a><a href="quasar.ru.html">Наблюдения ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

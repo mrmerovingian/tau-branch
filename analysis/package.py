@@ -1,287 +1,103 @@
-"""Локальная сборка материалов. В архив попадают только файлы из списка проекта."""
-
-import csv
-import json
-import re
+"""Validate and package the complete local review edition, without any network access."""
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
-
-
-ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index", "review", "bit", "stability", "coupled", "transit", "tails",
-         "evidence", "nonlinear", "weak", "proof", "channel", "branch", "pulse", "energy", "sky", "bridge", "multiverse", "charge", "memory", "assembly", "pocket")
-SITE = tuple(name+suffix for name in PAGES for suffix in (".html", ".ru.html"))
-PATTERNS = (
-    "README.md", "README.ru.md", "THEORY.md", ".gitignore", ".nojekyll", *SITE,
-    "assets/*.css", "assets/*.svg", "assets/*.js", "analysis/*.py", "analysis/*.cpp", "analysis/*.js",
-    "notes/*.md", "data/*.csv", "tests/*.test.js", "tests/check_*.py",
-)
-
+import hashlib,re,sys,posixpath,io,os
+from urllib.parse import urlsplit,unquote
+from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
+ROOT=Path(__file__).resolve().parents[1]
 
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.ids = set()
-        self.links = []
+        self.ids=set()
+        self.links=[]
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if 'id' in attrs:
+            if attrs['id'] in self.ids: raise ValueError('Duplicate id '+attrs['id'])
+            self.ids.add(attrs['id'])
+        for attr in ['href','src']:
+            if attr in attrs and attrs[attr]:
+                self.links.append(attrs[attr])
 
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if "id" in attrs:
-            name = attrs["id"]
-            if name in self.ids:
-                raise ValueError(f"Повтор идентификатора {name}")
-            self.ids.add(name)
-        for key in ("href", "src"):
-            if key in attrs:
-                self.links.append(attrs[key])
-
+def collect():
+    files={}
+    dirs={'experiment','analysis','data','notes','output','assets','papers','tests','origins','conformal-phases'}
+    for p in ROOT.rglob('*'):
+        rel=p.relative_to(ROOT)
+        if p.is_symlink() or not p.is_file() or any(k in ['.git','.serena','.venv','tmp','__pycache__','node_modules','.DS_Store'] for k in rel.parts):continue
+        if len(rel.parts)==1 and p.suffix not in {'.html','.md'} and p.name not in ['.gitignore','.nojekyll','.gitattributes']:continue
+        if len(rel.parts)>1 and rel.parts[0] not in dirs:continue
+        if p.suffix in ['.pyc','.log','.tmp']:continue
+        if p.name.startswith('.') and p.name not in ('.gitignore','.nojekyll','.gitattributes'):raise ValueError(rel)
+        files[rel.as_posix()]=p.read_bytes()
+    return files
 
 def check(files):
-    pages = {}
-    links = {}
-    for name, content in files.items():
-        if name.endswith(".html"):
-            page = Links()
-            page.feed(content.decode())
-            pages[name] = page.ids
-            links[name] = page.links
-        elif name.endswith(".md"):
-            links[name] = re.findall(r"\]\(([^)]+)\)", content.decode())
-    count = 0
-    for name, refs in links.items():
+    ids={};links={};errors=set()
+    for n,b in files.items():
+        if n.endswith(('.js','.html','.md','.py','.cpp','.json','.css','.typ')):
+            s=b.decode()
+            if str(Path.home())+'/' in s or re.search(r'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[a-zA-Z0-9_]{30,}',s):errors.add('Private path or token in '+n)
+        if n.endswith('.html'):
+            page=Links()
+            try:page.feed(s)
+            except Exception as err:raise ValueError(n,err)
+            ids[n]=page.ids;links[n]=page.links
+        elif n.endswith('.md'):
+            links[n]=re.findall(r'\]\(((?:\.\.?/)*[\w/.+-]+\.[a-zA-Z0-9]{1,9}(?:#[^\s)]*)?)\)',s)
+        elif n.endswith('.css'):
+            links[n]=re.findall(r'url\([\'"]?([^\s\'")]+)',s)
+    count=0
+    for n,refs in links.items():
         for ref in refs:
-            url = urlsplit(ref)
-            if url.scheme == "https":
-                continue
-            target = (ROOT / name).parent / url.path if url.path else ROOT / name
-            target = target.resolve().relative_to(ROOT).as_posix()
-            if target not in files:
-                raise ValueError(f"{name} → {ref}")
-            if url.fragment and target in pages and url.fragment not in pages[target]:
-                raise ValueError(f"{name} → {ref}")
-            count += 1
-    print(f"Внутренних ссылок проверено — {count}")
-
-
+            url=urlsplit(ref)
+            if url.scheme in ('https','http','data','mailto','tel'):continue
+            target=posixpath.normpath(posixpath.join(posixpath.dirname(n),unquote(url.path))) if url.path else n
+            if target not in files or (url.fragment and target in ids and unquote(url.fragment) not in ids[target]):
+                errors.add(n+' -> '+ref)
+            count+=1
+    if errors:
+        print('\n'.join(sorted(errors)));raise SystemExit(f'{len(errors)} errors')
+    print(f'{len(ids)} HTML pages, {count} internal links checked')
+def seal(files):
+    return ''.join(hashlib.sha256(b).hexdigest()+'  '+n+'\n' for n,b in sorted(files.items())).encode()
 def main():
-    # Упаковываем оба численных решения в локальный JS для запуска через file://.
-    with (ROOT / "data/bit-wave.csv").open(encoding="utf-8") as file:
-        points = [[float(row[k]) for k in ("U", "received_plus", "received_minus")]
-                  for row in csv.DictReader(file)]
-    if len(points) != 641 or points[320][0] != 0:
-        raise ValueError("Неожиданная сетка волнового расчёта")
-    trace = json.dumps(points, separators=(",", ":"), allow_nan=False)
-    (ROOT / "assets/trace.js").write_text(
-        "// Generated from data/bit-wave.csv by analysis/package.py\nwindow.bitTrace="
-        + trace + ";\n", encoding="utf-8")
-    with (ROOT/'data/coupled.csv').open(encoding='utf-8') as file:
-        series = {(float(r['duration']),float(r['dose'])):
-                  {**{k:float(v) for k,v in r.items()},'trace':[]}
-                  for r in csv.DictReader(file)}
-    with (ROOT/'data/coupled-wave.csv').open(encoding='utf-8') as file:
-        for r in csv.DictReader(file):
-            case = series[float(r['duration']),float(r['dose'])]
-            case['trace'].append([float(r[k]) for k in ('time','Y1','Y0')])
-    if len(series)!=68 or any(len(r['trace'])!=r['N']+1 for r in series.values()):
-        raise ValueError("Неполная серия нелинейной эволюции")
-    encoded = json.dumps(list(series.values()),separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/coupled-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.coupledData='+encoded+';\n',encoding='utf-8')
-    def get_table(name):
-        with (ROOT/'data'/(name+'.csv')).open(encoding='utf-8') as file:
-            for row in csv.DictReader(file):
-                yield (row['duration'],row['dose']), row
-    parent=dict(get_table('parent-flux'))
-    transits={key:{**{k:float(v) for k,v in {**data,**parent[key]}.items()},
-                   'path':[],'wave':[]} for key,data in get_table('transit')}
-    for key,d in get_table('transit-map'):
-        point=[round(float(d[x]),7) for x in ('radius','central','incident','Y')]
-        transits[key]['path'].append(point+[d['profile']])
-    for key,d in get_table('transit-wave'):
-        transits[key]['wave'].append([round(float(d[x]),10) for x in ('time','Y1','Y0')])
-    if len(transits)!=11 or any(len(c['path'])!=1025 or len(c['wave'])!=2881
-                                for c in transits.values()):
-        raise ValueError("Неполный сквозной расчёт")
-    packed=json.dumps(list(transits.values()),separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/transit-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.transitData='+packed+';\n',encoding='utf-8')
-    def tail_rows(name):
-        with (ROOT/'data'/(name+'.csv')).open(encoding='utf-8') as file:
-            for row in csv.DictReader(file):
-                yield (float(row['k']),float(row['energy'])),row
-    tails={key:{**{k:float(v) for k,v in row.items()},'path':[],'wave':[]}
-           for key,row in tail_rows('tails')}
-    for key,row in tail_rows('tail-paths'):
-        tails[key]['path'].append([float(row[k]) for k in ('x','I','ratio','Gamma')])
-    for key,row in tail_rows('tail-transit'):
-        if row['control']=='pair':
-            tails[key]['arrival']=float(row['arrival'])
-    for key,row in tail_rows('tail-wave'):
-        tails[key]['wave'].append([round(float(row[k]),10) for k in ('time','Y1','Y0')])
-    if len(tails)!=27 or any(len(c['path'])!=193 or len(c['wave'])!=
-                               (3361 if c['k'] in (4,6,8) else 0) for c in tails.values()):
-        raise ValueError('Неполная серия хвостов излучения')
-    packed=json.dumps(list(tails.values()),separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/tails-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.tailsData='+packed+';\n',encoding='utf-8')
-    def study_table(name):
-        def parse(s):
-            if s=="inf":
-                return "limit"
-            if not s:
-                return None
-            try:
-                return float(s)
-            except ValueError:
-                return s
-        with (ROOT/'data'/(name+'.csv')).open(encoding='utf-8') as stream:
-            return [{k:parse(v) for k,v in row.items()} for row in csv.DictReader(stream)]
-    studies={name:study_table(name) for name in
-             ('scatter','scatter-paths','pressure','detector','thermal','thermal-injections')}
-    if [len(rows) for rows in studies.values()]!=[9,876,4,20,5,7]:
-        raise ValueError('Неполный набор данных четырёх проверок')
-    packed=json.dumps(studies,separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/evidence-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.studies='+packed+';\n',encoding='utf-8')
-    paths=study_table('nonlinear-paths')
-    grid=study_table('nonlinear-map')
-    if len(paths)!=4*3*281 or len(grid)!=2*61*101:
-        raise ValueError('Неполные данные двумерной сетки')
-    results={}
-    for model in ('directed','sheet','blank'):
-        rays={U:[[r[key] for key in ('v','phi','log_W','m_J','m_E','Z','chi_u','chi_v')]
-                 for r in paths if r['model']==model and r['U']==U] for U in (-32,-16,0)}
-        values=[r['psi'] for r in grid if r['model']==model]
-        results[model]=dict(rays=rays,grid=values)
-    packed=json.dumps(results,separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/nonlinear-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.nullData='+packed+';\n',encoding='utf-8')
-    def key(r):
-        return (r['model'],r['cut'],r['beta'],r['mode'])
-    controls={key(r):{**{k:r[k] for k in ('model','cut','beta','mode','Zc','strain','crossing')},
-                      'wave':[],'meter':[]}
-              for r in study_table('weak') if r['res']==4 and r['P0']==r['sign']==1 and not r['core']}
-    for point in study_table('weak-paths'):
-        controls[key(point)]['wave'].append(point['Y'])
-    for row in study_table('weak-detector'):
-        controls[key(row)]['meter'].append({k:row[k] for k in (
-            'duration','tau','mu','TV','N95','ideal_N95','error','ideal_error','memory','snr')})
-    focus={m:[] for m in ('directed','sheet')}
-    for row in study_table('weak-focus'):
-        focus[row['model']].append(row['max_affine'])
-    if len(controls)!=36 or any(len(v['meter'])!=9 or len(v['wave'])!=221
-            for v in controls.values()) or any(len(v)!=251 for v in focus.values()):
-        raise ValueError('Неполные данные о продолжении')
-    packed=json.dumps(dict(focus=focus,cases=list(controls.values())),separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/weak-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.weakData='+packed+';\n',encoding='utf-8')
-    proof={name:study_table(name) for name in ('coherent','long-tail','degenerate','transfer')}
-    if [len(rows) for rows in proof.values()]!=[1000,546,14,3]:
-        raise ValueError('Неполные данные исследования 0.13')
-    packed=json.dumps(proof,separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/proof-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.proofData='+packed+';\n',encoding='utf-8')
-    channel={name:study_table(name) for name in
-             ('central','central-wave','central-path','receiver','receiver-noise',
-              'codes','autonomy','central-limit','radial','probe','receiver-check')}
-    if [len(rows) for rows in channel.values()]!=[26,1930,2010,2,201,808,3,9,303,404,4]:
-        raise ValueError('Неполные данные исследования 0.14')
-    packed=json.dumps(channel,separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/channel-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.channelData='+packed+';\n',encoding='utf-8')
-    branch={name:study_table(name) for name in
-            ('branch','flight','flight-scan','flight-path','shell','branch-bounds','fixed-clock')}
-    if [len(rows) for rows in branch.values()]!=[1,2,201,482,802,20,14]:
-        raise ValueError('Неполные данные исследования 0.15')
-    packed=json.dumps(branch,separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/branch-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.branchData='+packed+';\n',encoding='utf-8')
-    pulse={name:study_table(name) for name in
-           ('pulse','pulse-profile','pulse-meter','pulse-density','pulse-bounds','positive')}
-    if [len(rows) for rows in pulse.values()]!=[12,498,270,603,19,12]:
-        raise ValueError('Неполные данные исследования 0.16')
-    packed=json.dumps(pulse,separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/pulse-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.pulseData='+packed+';\n',encoding='utf-8')
-    energy={name:study_table(name) for name in
-            ('dec-background','dec-field','dec-profile','nec-window')}
-    if [len(rows) for rows in energy.values()]!=[361,241,434,25]:
-        raise ValueError('Неполные данные исследования 0.17')
-    packed=json.dumps(energy,separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/energy-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.energyData='+packed+';\n',encoding='utf-8')
-    sky={name:study_table('sky-'+name) for name in
-         ('history','packet','runs','archive','tail','late')}
-    if [len(rows) for rows in sky.values()]!=[1044,8586,66,416,14,10]:
-        raise ValueError('Неполные данные исследования 0.18')
-    # Keep only the columns needed by the interactive figures.
-    sky['packet']=[[r['step'],r['eta'],r['chi'],r['phi'],r['radius']]
-                   for r in sky['packet'] if r['case']=='B']
-    sky['history']=[[r['step'],r['volume_radius']] for r in sky['history']
-                    if r['case']=='B' and r['bit']==0 and r['step']%5==0]
-    sky['archive']=[[r['word'],r['tau'],r['phi']] for r in sky['archive']]
-    packed=json.dumps(sky,separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/sky-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.skyData='+packed+';\n',encoding='utf-8')
-    bridge={name:study_table(name) for name in
-            ('bridge','bridge-core','bridge-layer','collar','collar-history','collar-profile')}
-    if [len(rows) for rows in bridge.values()]!=[4,1004,804,8,141,2349]:
-        raise ValueError('Неполные расчёты с веществом и двумя полями')
-    packed=json.dumps(bridge,separators=(',',':'),allow_nan=False)
-    (ROOT/'assets/bridge-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.bridgeData='+packed+';\n',encoding='utf-8')
-    if len(study_table('assembly')) != 108:
-        raise ValueError('Неполный расчёт сборки')
-    quasar=study_table('quasar')
-    if len(quasar)!=7:
-        raise ValueError('Неполные расчёты обмена у квазара')
-    (ROOT/'assets/quasar-data.js').write_text(
-        '// Generated by analysis/package.py\nwindow.quasarData='+
-        json.dumps(quasar,separators=(',',':'),allow_nan=False)+';\n',encoding='utf-8')
-    for page, tables, sizes in (
-        ('charge',('charge','charge-history','charge-bounds','charge-band'),[8,1353,90,16]),
-        ('memory',('memory','feedback','cadence','visits'),[18,193,27,66]),
-        ('pocket',('pocket','pocket-paths'),[92,6736])
-    ):
-        data={t:study_table(t) for t in tables}
-        if [len(d) for d in data.values()]!=sizes:
-            raise ValueError('Неполный расчёт '+page)
-        (ROOT/('assets/'+page+'-data.js')).write_text(
-            '// Generated by analysis/package.py\nwindow.'+page+'Data='+
-            json.dumps(data,separators=(',',':'),allow_nan=False)+';\n',encoding='utf-8')
-    sources = {}
-    for pattern in PATTERNS:
-        for path in ROOT.glob(pattern):
-            if not path.is_file() or path.is_symlink():
-                raise ValueError(path)
-            sources[path.relative_to(ROOT).as_posix()] = path.read_bytes()
-    check({**sources, "materials.zip": b""})
-    for name in SITE:
-        content = sources[name].decode()
-        content = content.replace("branch-materials.zip", "THEORY.md")
-        content = content.replace("materials.zip", "THEORY.md")
-        content = content.replace("Text, calculations, tables and source code · ZIP", "Hypothesis in Russian · MD")
-        content = content.replace("<span> materials</span>", "<span> manuscript (RU)</span>")
-        for label in ("Materials ↓", "Research archive ↓"):
-            content = content.replace(label, "Manuscript (RU) ↓")
-        content = content.replace("Ветвь-материалы.zip", "THEORY.md")
-        content = content.replace("Текст, расчёты, таблицы и исходный код · ZIP", "Текст гипотезы · MD")
-        content = content.replace("<span> материалы</span>", "<span> текст</span>")
-        sources[name] = content.replace("Материалы ↓", "Текст гипотезы ↓").encode()
-    check(sources)
-    output = ROOT / "materials.zip"
-    with ZipFile(output, "w") as archive:
-        for name, content in sorted(sources.items()):
-            info = ZipInfo("tau-branch/" + name, date_time=(2026, 12, 14, 0, 0, 0))
-            info.external_attr = 0o100644 << 16
-            archive.writestr(info, content, compress_type=ZIP_DEFLATED)
-    with ZipFile(output) as archive:
-        if archive.testzip() is not None:
-            raise ValueError("Ошибка проверки архива")
-        print(f"{output.name} — {len(archive.namelist())} файлов")
-
-
-if __name__ == "__main__":
-    main()
+    files=collect()
+    supplemental=ROOT/'stress-data.zip'
+    extra={'stress-data.zip':supplemental.read_bytes()} if supplemental.exists() else {}
+    check({**files,**extra,'materials.zip':b''})
+    if '--check' in sys.argv:return
+    dist=files.copy()
+    for n,b in files.items():
+        if n in ('README.md','README.ru.md'):
+            # Preserve clickable GitHub Pages links in the repo and relative targets offline.
+            dist[n]=b.replace(b'https://mrmerovingian.github.io/tau-branch/',b'')
+        if n.endswith('.html') and (b'href="materials.zip"' in b or b'href="stress-data.zip"' in b):
+            ru=n.endswith('.ru.html')
+            s=b.decode()
+            if n.startswith(('index.','library.','atlas.','threshold.')):
+                s=re.sub(r'<a href="(?:materials|stress-data)\.zip">.*?</a>','',s)
+            else:
+                s=re.sub(r'<a class="button download" href="materials.zip".*?</a>',('<a class="button download" href="library.ru.html">Архив ↗</a>' if ru else '<a class="button download" href="library.html">Archive ↗</a>'),s,flags=re.S)
+                s=re.sub(r'<a[^>]*href="materials\.zip"[^>]*>.*?</a>',('<a href="library.ru.html">Библиотека ↗</a>' if ru else '<a href="library.html">Library ↗</a>'),s,flags=re.S)
+                assert 'href="materials.zip"' not in s,n
+            dist[n]=s.encode()
+    check(dist)
+    dist['SHA256SUMS']=seal(dist)
+    target=ROOT/'materials.zip'
+    tmp=target.with_suffix('.zip.tmp')
+    with ZipFile(tmp,'w') as archive:
+        for n,b in sorted(dist.items()):
+            i=ZipInfo('tau-branch/'+n,(2026,12,15,0,0,0))
+            i.external_attr=0o100644<<16
+            archive.writestr(i,b,compress_type=ZIP_DEFLATED)
+    with ZipFile(tmp) as archive:
+        assert archive.testzip() is None
+        for n,b in dist.items():assert archive.read('tau-branch/'+n)==b
+    os.replace(tmp,target)
+    files.update(extra)
+    files['materials.zip']=target.read_bytes()
+    (ROOT/'SHA256SUMS').write_bytes(seal(files))
+    print(len(dist),'archive entries,',target.stat().st_size,'bytes')
+if __name__=='__main__':main()

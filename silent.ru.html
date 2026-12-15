@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Что остаётся после выключения источника? · Ветвь τ</title>
+  <meta name="description" content="Издалека больше не поступает энергия. Вокруг чёрной дыры уже есть уходящая волна. Один прибор пересекает её, другой получает только слабое эхо.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/silent-data.js"></script>
+  <script defer src="assets/silent.js"></script>
+  <link rel="alternate" hreflang="en" href="silent.html">
+  <script src="assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C53"] {color:var(--mint)} .pair dd[id$="A53"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,22px)} .observatory .scope .field {margin-top:8px} .observatory .scope #flightPlot53{touch-action:pan-x} .observatory .scope #returnA53{color:#ff85c6} .observatory .scope .fine+.numbers{margin-top:15px} .observatory .scope .fine+.work-links{margin-top:18px} </style>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="silent.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Рассеяние на чёрной дыре &nbsp; / &nbsp; 0.53</p>
+      <h1>Что остаётся после выключения источника?</h1>
+      <p class="lead">Издалека больше не поступает энергия. Вокруг чёрной дыры уже есть уходящая волна. Один прибор пересекает её, другой получает только слабое эхо.</p>
+      <div class="jump"><a href="#flight53">Волна</a><a href="#echo53">Эхо</a><a href="#limit53">Точность</a><a href="#speed53">Скорость</a><a href="notes/silent-exterior.ru.html">Доказательство ↗</a></div>
+    </section>
+    <section class="paper-row" id="flight53">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Шесть решений</p>
+        <h2>Пересечение волны</h2>
+        <div class="field"><label for="size53">Начальный радиус N</label><output id="sizeOut53" for="size53"></output></div><input id="size53" type="range" min="0" max="5" step="1" value="2">
+        <div class="ticks"><button type="button" data-size="0">32</button><button type="button" data-size="1">64</button><button type="button" data-size="2">128</button><button type="button" data-size="3">256</button><button type="button" data-size="4">512</button><button type="button" data-size="5">1024</button></div>
+        <div class="field"><label for="moment53">Время v / N</label><output id="momentOut53" for="moment53"></output></div><input id="moment53" type="range" min="0" max="5" step="0.03125" value="3">
+        <div class="ticks"><button type="button" data-moment="0">0</button><button type="button" data-moment="1">Вход</button><button type="button" data-moment="3">Центр</button><button type="button" data-moment="5">Выход</button></div>
+        <button class="relay-play" id="play53" type="button">Запустить</button>
+        <p class="fine">Вначале поле занимает радиусы от N до 2N. Волна обгоняет движущийся наружу прибор. Раз в единицу собственного времени он измеряет поле и определяет общий знак импульса.</p>
+        <div class="work-links"><a href="data/silent-slices.csv">Сечения · CSV</a><a href="notes/silent-exterior.ru.html#silent-10">Метод</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Время ↑   Радиус →</span><span class="key"><i class="mint"></i>Волна<i class="violet"></i>Прибор<i class="pink"></i>Эхо</span></div>
+          <svg role="img" aria-label="Траектория прибора пересекает исходящую оболочку" id="flightPlot53" viewBox="0 0 560 303"></svg>
+          <figcaption>Зелёная полоса ограничена световыми лучами от краёв пакета. За её внутренней границей остаётся рассеянный сигнал. Время v нормировано на бесконечности.</figcaption>
+        </figure>
+        <dl class="numbers pair"><div><dt>Радиус r / N</dt><dd id="probe53"></dd></div><div><dt>Отсчёты</dt><dd id="count53"></dd></div><div><dt>Точность</dt><dd id="seenA53"></dd></div></dl>
+        <p class="fine">Известны два равновероятных знака поля. Геометрия одинакова. Ошибки независимы и гауссовы, σ = 0,25. До входа в волну прибор выключен.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="echo53">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Обратное рассеяние</p>
+        <h2>Сколько энергии возвращается?</h2>
+        <p class="fine">Проследим массу, пересёкшую внутреннюю границу волны к моменту v = 5N. Часть энергии возвращается в область, где исходно поля не было.</p>
+        <p class="fine">При удвоении N возвращается примерно вчетверо меньше. Сколько в итоге поглотит горизонт, из этого расчёта неизвестно.</p>
+        <div class="work-links"><a href="notes/silent-exterior.ru.html#silent-eq-20">Формула 20</a><a href="data/silent-echo.csv">Эхо · CSV</a><a href="data/silent-shell.csv">Сетки · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>10³ N² Δm</span><span class="key"><i class="mint"></i>Расчёт<i class="violet"></i>Предел</span></div>
+          <svg role="img" aria-label="Сходимость нормированного обратного потока" id="echoPlot53" viewBox="0 0 560 222"></svg>
+          <figcaption>При умножении на N² численные значения приближаются к аналитическому пределу 0,002520. Выберите точку на графике.</figcaption>
+        </figure>
+        <dl class="numbers pair"><div><dt>Размер N</dt><dd id="n53"></dd></div><div><dt>Вернулось Δm</dt><dd id="returnedC53"></dd></div><div><dt>N² Δm</dt><dd id="asym53"></dd></div></dl>
+        <p class="fine">Для сравнения берём равное число отсчётов при σ = 0,25. Первый прибор слушает центральную часть импульса. Второй неподвижен на r = N и измеряет только эхо с v = N до 1,5N. Окна наблюдения различны.</p>
+        <dl class="numbers pair"><div><dt>Отсчётов у каждого</dt><dd id="echoCount53"></dd></div><div><dt>Прямой сигнал</dt><dd id="directC53"></dd></div><div><dt>Только эхо</dt><dd id="returnA53"></dd></div></dl>
+        <p class="fine">В каждой серии входящая масса постоянна во времени. В шести расчётах она немного различается. Аналитически можно задать одинаковую массу для всех размеров.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="limit53">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Предел при росте N</p>
+        <h2>Как помогает выбор пути?</h2>
+        <div class="field"><label for="theta53">Старт θ = V / N</label><output id="thetaOut53" for="theta53"></output></div><input id="theta53" type="range" min="0" max="9" step="1" value="3">
+        <div class="ticks"><button type="button" data-theta="0">0</button><button type="button" data-theta="3">1</button><button type="button" data-theta="5">4</button><button type="button" data-theta="7">16</button><button type="button" data-theta="9">64</button></div>
+        <div class="field"><label for="noise53">Шум σ</label><output id="noiseOut53" for="noise53"></output></div><input id="noise53" type="range" min="0.1" max="0.5" step="0.01" value="0.25">
+        <p class="fine">Здесь N растёт при фиксированной полной массе. Прибор может заранее ждать далеко от дыры. Шаг его часов равен единице. Для каждого старта сравниваются один пробный путь и лучший допустимый результат.</p>
+        <div class="work-links"><a href="notes/silent-exterior.ru.html#silent-9">Проверка границ</a><a href="data/silent-bounds.csv">Интервалы · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Точность, %</span><span class="key"><i class="mint"></i>Оптимум<i class="violet"></i>Пробный путь</span></div>
+          <svg role="img" aria-label="Точность чтения при разных моментах старта" id="choicePlot53" viewBox="0 0 560 222"></svg>
+          <figcaption>Показаны десять значений θ. Точки оптимума лежат в середине вычисленных интервалов. Для θ = 1 пробный путь совпадает с путём из первого опыта.</figcaption>
+        </figure>
+        <dl class="numbers pair"><div><dt>Нижняя оценка</dt><dd id="loC53"></dd></div><div><dt>Верхняя оценка</dt><dd id="hiC53"></dd></div><div><dt>Пробный путь</dt><dd id="trialA53"></dd></div></dl>
+        <p class="fine">Границы округлены наружу. Они относятся к пределу, когда волна становится сколь угодно широкой. Для одного фиксированного пакета результат иной.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="speed53">
+      <div class="inputs"><p class="kicker">04 &nbsp; / &nbsp; Один фиксированный пакет</p>
+        <h2>Цена позднего старта</h2>
+        <div class="work-links"><a href="notes/silent-exterior.ru.html#silent-5">Предел скорости</a><a href="readout.ru.html">При внешнем потоке ↗</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine">Пусть V — время первого измерения. Ниже указан порядок убывания преимущества над угадыванием. Чем быстрее растёт показатель степени по модулю, тем быстрее теряется различимость.</p>
+        <dl class="numbers"><div><dt>Свободный путь</dt><dd>V<sup>−3/4</sup></dd></div><div><dt>Скорость ограничена</dt><dd>V<sup>−1</sup></dd></div><div><dt>Старт вблизи дыры</dt><dd>O(V<sup>−5/2+ε</sup>)</dd></div></dl>
+        <p class="fine">Для первого порядка нужен доступ к лоренц-факторам порядка √V. Во втором случае лоренц-фактор ограничен на всём пути. В третьем случае дан только верхний предел при любом малом ε &gt; 0. Во всех случаях точность стремится к 50 %.</p>
+        <p class="fine">Рассмотрены сферическая геометрия, безмассовое поле и пробный приёмник. Передача через внутренний горизонт и отскок остаётся открытой. Внешней рецензии нет.</p>
+        <div class="work-links"><a href="notes/silent-exterior.ru.html">Доказательство</a><a href="notes/silent-exterior.md">Markdown · RU</a><a href="tests/check_silent.py">Python</a><a href="strata.ru.html#memory51">Космология</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

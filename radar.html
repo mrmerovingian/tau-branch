@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How does receiver size affect the signal? · Branch τ</title>
+  <meta name="description" content="A falling observer measures a field and exchanges light signals with the edges of a region. How far can the field move while the entire region stays trapped?">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/radar-data.js"></script>
+  <script defer src="assets/radar.js"></script>
+  <link rel="alternate" hreflang="ru" href="radar.ru.html">
+  <script src="assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C57"] {color:var(--mint)} .pair dd[id$="A57"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.57vw,22px)} .observatory .scope svg {cursor:default} .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .radar-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} </style>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="radar.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.57 &nbsp; / &nbsp; Radial measurements</p>
+      <h1>How does receiver size affect the signal?</h1>
+      <p class="lead">A falling observer measures a field and exchanges light signals with the edges of a region. How far can the field move while the entire region stays trapped?</p>
+      <div class="jump"><a href="#width57">Two families</a><a href="#radii57">Radius</a><a href="#strain57">Stretch</a><a href="#limits57">Scope</a><a href="notes/radar-limit.ru.html">Proof · RU ↗</a></div>
+    </section>
+    <section class="paper-row" id="width57">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Compare solutions</p>
+        <h2>How far can the field move?</h2>
+        <div class="ticks"><button type="button" data-case="0">Uncharged</button><button type="button" data-case="1">Critical charge</button></div>
+        <div class="field"><label for="step57">Half-width L</label><output id="stepOut57" for="step57"></output></div><input id="step57" type="range" min="5" max="13" step="1" value="9">
+        <p class="fine" id="setup57"></p>
+        <p class="fine">L is half the round-trip light time to the edge, with light speed set to one. Receiver mass and material strength are outside this model.</p>
+        <div class="work-links"><a href="notes/radar-limit.ru.html#radar-1">Theorems · RU</a><a href="data/radar-axis.csv">CSV</a><a href="analysis/radar.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="metric57"></span><span class="key"><i class="mint"></i>Computed<i class="violet"></i>Selected</span></div>
+        <svg role="img" aria-label="Nine solutions for the selected family" id="series57" viewBox="0 0 560 253"></svg>
+        <figcaption id="xaxis57"></figcaption></figure>
+        <dl class="numbers pair"><div><dt>Field change |Δφ|</dt><dd id="fieldC57"></dd></div><div><dt>Proper time T</dt><dd id="timeA57"></dd></div><div><dt>Half-width L</dt><dd id="size57"></dd></div><div><dt>Stretch J</dt><dd id="stretch57"></dd></div></dl>
+        <p class="fine radar-note" id="finding57" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="radii57">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Along the path</p>
+        <h2>Where does the field change?</h2>
+        <div class="ticks"><button type="button" data-view="0">Contribution</button><button type="button" data-view="1">Field rate</button><button type="button" data-view="2">Contraction</button></div>
+        <p class="fine" id="profileHint57"></p>
+        <p class="fine" id="params57"></p>
+        <div class="work-links"><a href="#width57">Change settings</a><a href="notes/radar-limit.ru.html#radar-9">Method · RU</a><a href="data/radar-strip.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="ylabel57"></span><span class="key" id="paramLabel57"></span></div>
+        <svg role="img" aria-label="Profile along decreasing areal radius" id="profile57" viewBox="0 0 560 252"></svg>
+        <figcaption>Areal radius r decreases from left to right. The chart displays 151 samples. Integration uses a separate grid.</figcaption></figure>
+        <dl class="numbers pair"><div><dt>Grid trapping margin</dt><dd id="trapC57"></dd></div><div><dt>Sampled peak tide</dt><dd id="peakA57"></dd></div></dl>
+        <p class="fine">A positive margin means that sphere area decreases in both future null directions. The sign between grid points is proved analytically.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="strain57">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Λ = 1 &nbsp; · &nbsp; Q = 0</p>
+        <h2>How much stretch is allowed?</h2>
+        <div class="field"><label for="budget57">Limit H</label><output id="budgetOut57" for="budget57"></output></div><input id="budget57" type="range" min="0" max="32" step="1" value="12">
+        <p class="fine">Two freely falling particles start at rest relative to each other. J is the ratio of their final to initial infinitesimal transverse separation.</p>
+        <p class="fine">H limits stretch relative to L. In this separate experiment the admissible stretch grows inversely with the half-width.</p>
+        <div class="work-links"><a href="notes/radar-limit.ru.html#radar-eq-2">Definition of H · RU</a><a href="notes/radar-limit.ru.html#radar-eq-15">Formula · RU</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Sharp limit as L → 0</span><span class="key">C(H)</span></div>
+        <svg role="img" aria-label="Limiting coefficient versus allowed stretch" id="curve57" viewBox="0 0 560 252"></svg>
+        <figcaption>Vertical axis shows the limiting product of L and the largest possible field change. Increasing H beyond the threshold brings no further gain.</figcaption></figure>
+        <dl class="numbers pair"><div><dt>Coefficient C(H)</dt><dd id="limitC57"></dd></div><div><dt>Selected radii</dt><dd id="rangeA57"></dd></div></dl>
+        <p class="fine" id="limitHint57"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="limits57">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Interpretation</p>
+        <h2>What follows</h2>
+        <div class="work-links"><a href="interior.html">Pointwise limit</a><a href="notes/radar-limit.ru.html#radar-8">Cosmology · RU</a><a href="notes/radar-limit.md">Markdown</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine"><b>Ordinary case.</b> For fixed initial sphere parameters, positive width and bounded tides, a finite bound holds if all zeros of Λr² + Q²/r² − 1 are simple or absent.</p>
+        <p class="fine"><b>Exception.</b> An accessible double zero permits unbounded field change across solutions. Observation time also grows. A fixed cap on the stretch of an initially resting pair rules this out.</p>
+        <p class="fine">These are local spherical solutions. Formation from a regular centre, transmission through a bounce and survival of a material instrument remain open. No external review yet.</p>
+        <div class="work-links"><a href="notes/radar-limit.ru.html#radar-10">Sources</a><a href="tests/check_radar.py">Checks</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

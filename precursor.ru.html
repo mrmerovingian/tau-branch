@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Прошлое начального шара — Ветвь τ</title>
+  <meta name="description" content="В исходной модели кривизна в прошлом центра расходится. Можно ли устранить эту особенность, сохранив начальные данные и показания приёмника?">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/precursor-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/precursor.js"></script>
+  <link rel="alternate" hreflang="en" href="precursor.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="precursor.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Гравитация · Условия коллапса &nbsp; / &nbsp; 0.33</p>
+      <h1>Прошлое начального шара</h1>
+      <p class="lead">В исходной модели кривизна в прошлом центра расходится. Можно ли устранить эту особенность, сохранив начальные данные и показания приёмника?</p>
+      <div class="jump"><a href="#history33">Прошлое</a><a href="#cone">Границы вывода</a><a href="#escape">Видимость</a><a href="parent.ru.html">Чтение бита ↗</a><a href="wall.ru.html">Динамика границы шара ↗</a></div>
+    </section>
+    <section class="paper-row" id="history33">
+      <div class="inputs">
+        <p class="kicker">01   /   Одинаковые данные</p>
+        <h2>Два прошлых</h2>
+        <div class="field"><label for="beta33">Высота плато β</label><output id="beta33Out" for="beta33"></output></div>
+        <input type="range" id="beta33" min="0" max="500" step="1" value="0"><div class="measure"><span>Внутри шара</span><output id="outcome33" aria-live="polite"></output></div><p class="fine">При β = 0 используется закон 0.32. Ползунок меняет потенциал только за пределами начального диапазона поля. В будущем вдоль пути записи законы совпадают.</p><div class="work-links"><a href="notes/precursor.md">Доказательство ↗</a><a href="notes/past.md">Центр ↗</a><a href="data/precursor.csv" download>β · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Какая часть прошлого известна</span></div>
+          <canvas id="cap33" role="img" aria-label="Какая часть прошлого известна"></canvas>
+          <figcaption>От широкого края вправо отсчитывается время в прошлое. Кольца показывают границу точного центрального решения в сопутствующих координатах. Розовый срез отмечает расходимость кривизны.</figcaption></figure><dl class="numbers"><div><dt>До особенности s∗</dt><dd id="time33"></dd></div><div><dt>Запас b − s∗</dt><dd id="margin33"></dd></div><div><dt>Минимум f</dt><dd id="minimum33"></dd></div></dl><figure><div class="fig-head"><span>Допустимость траектории · H² / r<sub>c</sub>² = f(x)</span></div>
+          <canvas id="cubic33" role="img" aria-label="Допустимость траектории · H² / r_c² = f(x)"></canvas>
+          <figcaption>В прошлое движемся от x = 1 влево. При первом простом нуле f масштаб достигает максимума. Если f строго положительна, однородная модель продолжается в прошлое без сингулярности.</figcaption></figure><p class="fine">При β ≈ 0,516553 минимум касается нуля. Этот порог относится к однородному продолжению. На конечном шаре область применимости заканчивается раньше.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="cone">
+      <div class="inputs">
+        <p class="kicker">02   /   Независимая проверка</p>
+        <h2>Насколько устойчив вывод</h2>
+        <div class="field"><label for="delay33">Задержка ступени u</label><output id="delay33Out" for="delay33"></output></div>
+        <input type="range" id="delay33" min="0" max="300" step="1" value="150"><div class="measure"><span>Центральная область</span><output id="verdict33" aria-live="polite"></output></div><p class="fine">В этом опыте смещаем первую ступень потенциала. Меняется и внешний слой. При u ≤ 0,15 сингулярность доказана для обоих знаков записи. При u ≥ 0,22 однородная особенность выходит за пределы данных шара.</p><div class="work-links"><a href="data/past.csv" download>Расчёт · CSV</a><a href="data/past-layer.csv" download>Слой · CSV</a><a href="tests/check_past.py">Оценки ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Время до особенности s∗</span></div>
+          <canvas id="delayPlot33" role="img" aria-label="Время до особенности s∗"></canvas>
+          <figcaption>Зелёная линия — однородное решение. Нижняя граница полосы b = 1,128047 задаётся краем записи. Верхняя граница 1,20 задаётся краем шара. Между ними возмущение уже существенно для вывода.</figcaption></figure><dl class="numbers"><div><dt>Сдвиг поля</dt><dd id="step33"></dd></div><div><dt>s∗</dt><dd id="star33"></dd></div><div><dt>b − s∗</dt><dd id="reserve33"></dd></div></dl><p class="fine"><strong>Что можно узнать по биту?</strong> В первом опыте при β = 0 и β = 1 один и тот же приёмник видит одинаковые поля и метрику. Если повторить одну запись при одинаковом шуме, лучший шанс угадать закон равен 50 % при равных начальных вероятностях.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="escape">
+      <div class="inputs">
+        <p class="kicker">03   /   Внешний поток</p>
+        <h2>Виден ли отправитель</h2>
+        <label class="pick" for="slice33">Начальный срез</label>
+        <select id="slice33"><option value="smooth" selected>Гладкий профиль</option><option value="early">Ранняя граница</option><option value="late">Поздняя граница</option><option value="anchor">Сфера x = 1</option></select><div class="field"><label for="mass33">Конечная масса B = 2M / L</label><output id="mass33Out" for="mass33"></output></div>
+        <input type="range" id="mass33" min="0" max="188" step="1" value="156"><div class="measure"><span>Уходящий свет</span><output id="visible33" aria-live="polite"></output></div><p class="fine">Внешний импульс задаётся отдельно. Если свет от внутреннего края известной внешности остаётся за горизонтом, отправитель тоже скрыт. Если свет выходит, дальнейшая видимость отправителя зависит от нерешённого промежуточного слоя.</p><div class="work-links"><a href="notes/access.md">Доказательство ↗</a><a href="data/access.csv" download>Фронт · CSV</a><a href="exterior.ru.html">Горизонт ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Радиус фронта минус радиус горизонта</span></div>
+          <canvas id="access33" role="img" aria-label="Радиус фронта минус радиус горизонта"></canvas>
+          <figcaption>По горизонтали — B. Нуль соответствует предельному лучу. Серые линии показывают крайние наклоны начального среза.</figcaption></figure><dl class="numbers"><div><dt>Фронт x</dt><dd id="front33"></dd></div><div><dt>Разность x − B</dt><dd id="gap33"></dd></div><div><dt>Порог B∗</dt><dd id="limit33"></dd></div></dl><p class="fine">При 2,35 ≤ B ≤ 4,8 отправитель скрыт для всех допустимых наклонов от края вакуума. При B ≤ 2,10 данных внешнего решения недостаточно. В гладком продолжении за первым фронтом должен появиться поток поля среды. По нему знак бита не различить.</p><div class="work-links"><a href="analysis/precursor.py">Python</a><a href="tests/check_precursor.py">Проверка ↗</a><a href="analysis/access.py">Внешность ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

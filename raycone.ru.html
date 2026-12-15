@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Сигнал и часы — Ветвь τ</title>
+  <meta name="description" content="Сохранилась ли волна и успел ли её увидеть приёмник? Три расчёта разделяют эти вопросы. У них разные начальные условия.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/raycone-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/raycone.js"></script>
+  <link rel="alternate" hreflang="en" href="raycone.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="raycone.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Передача одного бита &nbsp; / &nbsp; 0.41</p>
+      <h1>Сигнал и часы</h1>
+      <p class="lead">Сохранилась ли волна и успел ли её увидеть приёмник? Три расчёта разделяют эти вопросы. У них разные начальные условия.</p>
+      <div class="jump"><a href="#front41">Чтение</a><a href="#speed41">Скорости</a><a href="#beam41">Узкая посылка</a><a href="#domain41">Широкая оболочка</a><a href="difference.ru.html">Два датчика ↗</a><a href="shear.ru.html">Устойчивость ↗</a><a href="comoving.ru.html">Свободные датчики ↗</a></div>
+    </section>
+    <section class="paper-row" id="front41">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Точная граница</p>
+        <h2>Оба датчика перед волной</h2>
+        <p class="fine">На включение приёмника уходит энергия часов. За время задержки расширение сдвигает оба отсчёта при заданном радиусе ближе к центру в сопутствующих координатах.</p>
+        <div class="field"><label for="ruler41">Выбор точек</label></div>
+        <select id="ruler41"><option value="radius" selected>По заданному радиусу</option><option value="com">Вместе с расширением</option></select>
+        <div class="field"><label for="offset41">Настройка b × 10¹²</label><output id="offset41Out" for="offset41"></output></div>
+        <input type="range" min="0" max="12" value="7" id="offset41">
+        <div class="field"><label for="read41">Уровень часов s</label><output id="read41Out" for="read41"></output></div>
+        <input type="range" min="0" max="40" value="20" id="read41">
+        <div class="measure"><span>Граница x на шкале датчиков</span><output id="front41Value"></output></div>
+        <p class="fine">Зелёная кривая показывает верхнюю границу области без сигнала. Всё ниже неё ещё не зависит от знака. Пунктир отмечает дальний край приёмника.</p>
+        <div class="work-links"><a href="notes/readout-front.md">Доказательство</a><a href="notes/clock-work.md">Энергия часов</a><a href="data/readout-front.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Положение границы в течение окна</span></div>
+          <canvas id="front41Plot" role="img" aria-label="Положение границы в течение окна"></canvas>
+          <figcaption>Время растёт вправо. Фиолетовым показаны опорная полоса и диапазон сигнальных точек. Розовая линия показывает границу без затрат на включение.</figcaption></figure>
+        <dl class="numbers"><div><dt>Масштаб a / a₁*</dt><dd id="front41N0"></dd></div><div><dt>Дальний край</dt><dd id="front41N1"></dd></div><div><dt>Запас по x</dt><dd id="front41N2"></dd></div></dl>
+        <p class="fine" id="front41Note"></p>
+        <p class="fine">* Относительно фона при тех же часах. При p₀ = 1, d₀ = 0 и 162 ≤ 10¹²b ≤ 280 для всего окна строго доказано TV = 0 для отсчётов по радиусу на внутренней ветви. Для s = 1 достаточно 133 ≤ 10¹²b ≤ 280.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="speed41">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Проверка траектории</p>
+        <h2>Успеет ли один датчик</h2>
+        <p class="fine">Сравним физические часы с эталоном без затрат. На каждой отметке задан радиус замера. Один датчик может следовать этим точкам только при скорости ниже световой.</p>
+        <div class="field"><label for="bSpeed41">Настройка b × 10¹²</label><output id="bSpeed41Out" for="bSpeed41"></output></div>
+        <input type="range" min="0" max="12" value="7" id="bSpeed41">
+        <div class="field"><label for="sSpeed41">Уровень часов s</label><output id="sSpeed41Out" for="sSpeed41"></output></div>
+        <input type="range" min="0" max="40" value="20" id="sSpeed41">
+        <div class="field"><label for="vSpeed41">Сравнить</label></div>
+        <select id="vSpeed41"><option value="expansion" selected>Рост радиуса и расширение</option><option value="speed">Скорость смены точек / свет</option><option value="ratio">Отклонение от фона, %</option></select>
+        <div class="measure"><span id="speed41Label">Смещение точек |v| / c</span><output id="speed41Value"></output></div>
+        <p class="fine">Сама волна локально идёт со скоростью света. Сопутствующий датчик покоится относительно вещества. Сверхсветовое смещение выбранных точек исключает непрерывное слежение одним прибором.</p>
+        <div class="work-links"><a href="notes/readout-speed.md">Вывод</a><a href="data/readout-speed.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Внешняя граница приёмника · x = 30/32</span></div>
+          <canvas id="speed41Plot" role="img" aria-label="Внешняя граница приёмника · x = 30/32"></canvas>
+          <figcaption id="speed41Caption">Темп изменения радиуса в долях скорости света.</figcaption></figure>
+        <dl class="numbers"><div><dt>Ход часов</dt><dd id="speed41N0"></dd></div><div><dt>Время замера</dt><dd id="speed41N1"></dd></div><div><dt>Масштаб</dt><dd id="speed41N2"></dd></div></dl>
+        <p class="fine" id="speed41Note"></p>
+        <p class="fine">Для 162 ≤ 10¹²b ≤ 280 строго получено |v| > 2,25c при постоянной метке x на обеих площадках. Разовый замер в одной точке остаётся возможен.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="beam41">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Нелинейный расчёт</p>
+        <h2>Два луча узкой посылки</h2>
+        <p class="fine">Сферическое поле меняет геометрию. Сравните середину посылки и луч ближе к её внешнему краю. Начальные данные заданы на срезе Σ.</p>
+        <div class="field"><label for="signal41">Амплитуда записи A</label></div>
+        <select id="signal41"><option value="1e-10">1 × 10⁻¹⁰</option><option value="2e-10">2 × 10⁻¹⁰</option><option value="1e-7">1 × 10⁻⁷</option><option value="2e-7">2 × 10⁻⁷</option><option value="3e-7">3 × 10⁻⁷</option><option value="5e-7">5 × 10⁻⁷</option><option value="1e-6" selected>1 × 10⁻⁶</option><option value="2e-6">2 × 10⁻⁶</option></select>
+        <div class="field"><label for="mode41">Величина</label></div>
+        <select id="mode41"><option value="wave" selected>Поле χ / A × 10³</option><option value="speed">Скорость часов / свет</option><option value="cone">Коэффициенты конуса</option></select>
+        <div class="field"><label for="ray41">Время η</label><output id="ray41Out" for="ray41"></output></div>
+        <input type="range" min="0" max="440" value="440" id="ray41">
+        <div class="measure"><span>В середине · χ / A × 10³</span><output id="beam41Value"></output></div>
+        <p class="fine">График заканчивается до включения приёмника. Моделируется внутренняя часть шара без внешнего потока.</p>
+        <div class="work-links"><a href="notes/raycone.md">Уравнения</a><a href="data/raycone-grid.csv" download>Сетки · CSV</a><a href="data/raycone.csv" download>Лучи · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Сжатие, минимум и расширение</span></div>
+          <canvas id="beam41Plot" role="img" aria-label="Сжатие, минимум и расширение"></canvas>
+          <figcaption>Зелёный и фиолетовый показывают два луча для поля и скорости. Для коэффициентов показаны минимумы по оболочке. Вертикаль отмечает выбранное время.</figcaption></figure>
+        <dl class="numbers"><div><dt>Край · χ / A × 10³</dt><dd id="beam41N0"></dd></div><div><dt>Макс. скорость</dt><dd id="beam41N1"></dd></div><div><dt>Встречная / свет</dt><dd id="beam41N2"></dd></div></dl>
+        <p class="fine" id="beam41Note"></p>
+        <p class="fine">Показаны 128 интервалов на ширину импульса. Превышение скорости света относится к скалярным часам. Знак записи переносит другое поле.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="domain41">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Контрпример</p>
+        <h2>Где исчезает волновой режим</h2>
+        <p class="fine">Внутри широкой оболочки начальная скорость поля постоянна и равна 0,001. Входящий луч проходит минимум объёма. Затем меняется тип уравнения часов.</p>
+        <div class="field"><label for="focus41">Масштаб</label></div>
+        <select id="focus41"><option value="late" selected>Вблизи нуля</option><option value="all">Весь путь</option><option value="region">Область зависимости</option></select>
+        <div class="field"><label for="wide41">Время η</label><output id="wide41Out" for="wide41"></output></div>
+        <input type="range" min="0" max="822" value="802" id="wide41">
+        <div class="measure"><span>Квадрат скорости c²</span><output id="domain41Value"></output></div>
+        <p class="fine">Строгая граница первого нуля лежит между 0,241320 и 0,241368. В этот момент поле записи и геометрия регулярны.</p>
+        <div class="work-links"><a href="notes/pulse-domain.md">Доказательство</a><a href="data/pulse-domain.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Входящий луч в широкой оболочке</span></div>
+          <canvas id="domain41Plot" role="img" aria-label="Входящий луч в широкой оболочке"></canvas>
+          <figcaption>Розовый участок после нуля показывает продолжение однородных уравнений. Устойчивое распространение произвольных возмущений там не установлено.</figcaption></figure>
+        <dl class="numbers"><div><dt>Радиус R</dt><dd id="domain41N0"></dd></div><div><dt>Расширение H</dt><dd id="domain41N1"></dd></div><div><dt>Поле χ × 10⁴</dt><dd id="domain41N2"></dd></div></dl>
+        <p class="fine" id="domain41Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

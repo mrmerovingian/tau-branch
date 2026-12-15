@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Свет через отскок — Ветвь τ</title>
+  <meta name="description" content="В замкнутой модели один прибор различает знак слабой волны после отскока. Геометрия реагирует на сигнал. Возникновение отдельной вселенной остаётся открытым вопросом.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/transition-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/transition.js"></script>
+  <link rel="alternate" hreflang="en" href="transition.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="transition.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Гравитация · Условный результат &nbsp; / &nbsp; 0.31</p>
+      <h1>Свет через отскок</h1>
+      <p class="lead">В замкнутой модели один прибор различает знак слабой волны после отскока. Геометрия реагирует на сигнал. Возникновение отдельной вселенной остаётся открытым вопросом.</p>
+      <div class="jump"><a href="#ray">Линия света</a><a href="#flight">Приёмник</a><a href="#station">Из покоя</a><a href="#limits">Условия</a><a href="kinetic.ru.html">Энергия ↗</a><a href="parent.ru.html">Шар и внешняя область ↗</a></div>
+    </section>
+    <section class="paper-row" id="ray">
+      <div class="inputs">
+        <p class="kicker">01   /   S³</p>
+        <h2>Путь луча</h2>
+        <label class="pick" for="stage">Момент</label>
+        <select id="stage"><option value="-350">Запись</option><option value="-225" selected>Захват</option><option value="0">Минимум объёма</option><option value="225">Расширение</option><option value="425">Первое чтение</option></select><div class="field"><label for="slice">Конформное время η</label><output id="sliceOut"></output></div>
+        <input type="range" id="slice" min="-350" max="425" step="1" value="-225"><div class="measure"><span>Сфера на пути луча</span><output id="region"></output></div><p class="fine">У захваченной сферы оба будущих световых фронта уменьшают площадь. После отскока оба могут её увеличивать.</p><div class="work-links"><a href="notes/transition.md">Уравнения ↗</a><a href="data/transition.csv" download>Фон · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Меридиональное сечение</span></div>
+          <canvas id="shell" role="img" aria-label="Меридиональное сечение"></canvas>
+          <figcaption>Сечение S² сферы S³ в единицах текущего масштаба. Зелёная окружность отмечает положение фронта, дуга — пройденный угол. Потяните схему, чтобы повернуть её.</figcaption></figure><dl class="numbers"><div><dt>Масштаб a</dt><dd id="scale"></dd></div><div><dt>Радиус R</dt><dd id="radius"></dd></div><div><dt>Скорость роста H</dt><dd id="hubble"></dd></div></dl><figure><div class="fig-head"><span>Производные радиуса в световых направлениях</span></div>
+          <canvas id="fronts" role="img" aria-label="Производные радиуса в световых направлениях"></canvas>
+          <figcaption>Зелёный — к меньшим ξ, розовый — к большим. Показан луч через точку чтения на невозмущённом фоне.</figcaption></figure><dl class="numbers"><div><dt>dR / dλ₋</dt><dd id="inward"></dd></div><div><dt>dR / dλ₊</dt><dd id="outward"></dd></div><div><dt>cₛ² / c²</dt><dd id="sound"></dd></div></dl>
+      </div>
+    </section>
+    <section class="paper-row" id="flight">
+      <div class="inputs">
+        <p class="kicker">02   /   Два знака</p>
+        <h2>Цена перелёта</h2>
+        <p class="fine">Две узкие оболочки несут запись с нулевым суммарным зарядом. Замена знака сохраняет энергию. Прибор включается до прихода волны и измеряет изменение поля.</p><div class="field"><label for="clock">После первого чтения</label><output id="clockOut"></output></div>
+        <input type="range" id="clock" min="0" max="511" step="1" value="0"><div class="measure"><span>Лоренц-фактор γ</span><output id="gamma"></output></div><div class="measure secondary"><span>Доля скорости света β</span><output id="betaValue"></output></div><p class="fine">Для выбранного пути нужен большой начальный импульс. Расчёт не учитывает массу прибора и энергию разгона.</p><div class="work-links"><a href="notes/transition-signal.md">Вывод границ ↗</a><a href="data/transition-boost.csv" download>Полёт · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Как расширение замедляет приёмник</span></div>
+          <canvas id="boost" role="img" aria-label="Как расширение замедляет приёмник"></canvas>
+          <figcaption>Каждый шаг по горизонтали уменьшает оставшееся конформное время в десять раз. Вертикальная шкала γ логарифмическая. Показан фон с мгновенным стартом. В доказательстве допустим плавный разгон.</figcaption></figure><dl class="numbers"><div><dt>p*</dt><dd id="impulse"></dd></div><div><dt>T − η</dt><dd id="left"></dd></div><div><dt>Δv / ℓ</dt><dd id="slip"></dd></div></dl><p class="fine">Для достаточно малой амплитуды A и ширины ℓ = 1/512 абсолютная ошибка меньше 0,06 Aℓ позволяет прочесть знак в первый раз. Для всего последующего пути достаточно ошибки меньше 0,002 Aℓ².</p>
+      </div>
+    </section>
+    <section class="paper-row" id="station">
+      <div class="inputs">
+        <p class="kicker">03   /   Позднее чтение</p>
+        <h2>Без начального разгона</h2>
+        <p class="fine">Другой приёмник включается в η = 1,20 до прихода волны. Он свободно движется из состояния покоя. Раннего чтения в η = 0,85 у него нет.</p><div class="field"><label for="waitTime">Остаток времени 16h / ℓ</label><output id="waitTimeOut"></output></div>
+        <input type="range" id="waitTime" min="0" max="90" step="1" value="40"><div class="measure"><span>Допуск на ошибку в долях A</span><output id="margin"></output></div><p class="fine">Чем раньше требуется прочесть знак, тем точнее нужно выбрать место старта. Прибор накапливает изменение поля с момента включения.</p><div class="work-links"><a href="notes/transition-station.md">Доказательство ↗</a><a href="data/transition-station.csv" download>Границы · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Допустимые начальные положения</span></div>
+          <canvas id="windowPlot" role="img" aria-label="Допустимые начальные положения"></canvas>
+          <figcaption>Зелёная область даёт достаточный диапазон стартов. По вертикали — отклонение от точки X в ширинах оболочки. По горизонтали — оставшееся время в единицах ℓ/16.</figcaption></figure><dl class="numbers"><div><dt>Чтение η</dt><dd id="lateEta"></dd></div><div><dt>Масштаб</dt><dd id="lateScale"></dd></div><div><dt>Ширина на старте</dt><dd id="lateWidth"></dd></div></dl><p class="fine">X — предельная координата опорного луча. Длины даны в единицах минимального масштаба. Граница рассчитана для точечного прибора. Вне выделенной области результат неизвестен.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="limits">
+      <div class="inputs">
+        <p class="kicker">04   /   Границы вывода</p>
+        <h2>Что требуется от материи</h2>
+        <div class="measure"><span>Интеграл энергии ∫ Tₖₖ dλ</span><output id="anec"></output></div><p class="fine">Вдоль полной световой линии усреднённое нулевое условие энергии нарушено. Число дано для фона при dη/dλ = 1/a².</p><div class="work-links"><a href="notes/transition-cone.md">Полный луч ↗</a><a href="notes/transition-core.md">Граница ядра ↗</a><a href="relay.ru.html">Внешняя область ↗</a></div>
+      </div>
+      <div class="scope">
+        <p><strong>Устойчивость.</strong> На фоне у распространяющихся скалярных мод с ℓ ≥ 2 оба квадратичных коэффициента положительны. Однородная вариация имеет отрицательный кинетический коэффициент. Квантовая устойчивость не установлена.</p><p><strong>Причинность.</strong> К моменту чтения прибор и исходная метка уже не имеют общего будущего. Пространство остаётся связным. Замкнутый фон и закон материи заданы заранее.</p><p class="fine">Для нелинейного решения доказательство использует малость данных. Численный предел амплитуды неизвестен. Локальная подготовка оболочек и передача через горизонт внешней чёрной дыры здесь не выведены.</p><div class="work-links"><a href="notes/transition-modes.md">Моды ↗</a><a href="notes/transition-ends.md">Продолжение ↗</a><a href="analysis/transition.py">Python</a><a href="analysis/transition_boost.py">Траектория ↗</a><a href="tests/check_transition.py">Сверка ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

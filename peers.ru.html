@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Насколько необычен J0209? — Ветвь τ</title>
+  <meta name="description" content="Среди 28 похожих ядер J0209 показал самый сильный одновременный рост в двух инфракрасных полосах. При допуске более шумных измерений четыре объекта его обошли.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/peers-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/peers.js"></script>
+  <link rel="alternate" hreflang="en" href="peers.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="peers.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Квазары · NEOWISE-R &nbsp; / &nbsp; 0.44</p>
+      <h1>Насколько необычен J0209?</h1>
+      <p class="lead">Среди 28 похожих ядер J0209 показал самый сильный одновременный рост в двух инфракрасных полосах. При допуске более шумных измерений четыре объекта его обошли.</p>
+      <div class="jump"><a href="#sample44">Рост</a><a href="#gaps44">Пропуски</a><a href="#forecast44">Прогноз</a><a href="#curve44">По датам</a><a href="predictive.ru.html">Снимки J0209 ↗</a><a href="six.ru.html">Шесть ядер ↗</a><a href="selection.ru.html">Слабые состояния ↗</a></div>
+    </section>
+    <section class="paper-row" id="sample44">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Архив</p>
+        <h2>Две полосы, один ранг</h2>
+        <p class="fine">Отобраны 40 ядер с близкими красным смещением, светимостью и оптическим потоком. Для каждой полосы делим позднюю медиану на раннюю. Сравниваем меньший из двух приростов G.</p>
+        <div class="field"><label for="sampleMode44">Качество и минимум визитов</label></div>
+        <select id="sampleMode44"><option value="primary">A/B · 8 + 5 визитов</option><option value="strict">A/B · 12 + 8 визитов</option><option value="abc">A/B/C · 8 + 5 визитов</option><option value="partial">A/B · часть пограничного визита</option></select>
+        <div class="measure"><span>Место J0209 с учётом цели</span><output id="sample44Value"></output></div>
+        <p class="fine">Граница периодов — MJD 58847. Основное правило исключает весь визит на границе. В сравнении использован наблюдаемый поток с вкладом диска и галактики.</p>
+        <div class="work-links"><a href="notes/echo-peers.md">Отбор</a><a href="notes/peers-protocol.md">Протокол</a><a href="data/peers-rise.csv" download>CSV</a><a href="https://arxiv.org/abs/2403.01885">Mandal et al.</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Прирост G по убыванию, %</span></div>
+          <canvas id="sample44Plot" role="img" aria-label="Прирост G по убыванию, %"></canvas>
+          <figcaption>Розовый — J0209. Зелёный — контрольные ядра. Каждая точка соответствует одному источнику. Пять ранее изученных ядер учитываются отдельно.</figcaption></figure>
+        <dl class="numbers"><div><dt>W1 · J0209</dt><dd id="sample44N0"></dd></div><div><dt>W2 · J0209</dt><dd id="sample44N1"></dd></div><div><dt>Контроли ≥ цели</dt><dd id="sample44N2"></dd></div></dl>
+        <p class="fine" id="sample44Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="gaps44">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Полнота</p>
+        <h2>Что скрывают пропуски</h2>
+        <p class="fine">Сохраним измеренные потоки. Для каждого отброшенного визита разрешим любые положительные значения. У скольких из всех 40 ядер рост мог достичь уровня J0209?</p>
+        <div class="field"><label for="missingMode44">Качество и минимум визитов</label></div>
+        <select id="missingMode44"><option value="primary">A/B · 8 + 5 визитов</option><option value="abc">A/B/C · 8 + 5 визитов</option></select>
+        <div class="measure"><span>Допустимое число из 40</span><output id="gaps44Value"></output></div>
+        <p class="fine">Границы учитывают только визиты с записями в каталоге. Нужна фотометрия по фиксированным координатам на всех снимках, включая слабые состояния.</p>
+        <div class="work-links"><a href="notes/peers-predict.md">Границы</a><a href="data/echo-peers-visits.csv" download>Визиты</a><a href="data/peers-summary.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Возможный рост в каждой цели, %</span></div>
+          <canvas id="gaps44Plot" role="img" aria-label="Возможный рост в каждой цели, %"></canvas>
+          <figcaption>По горизонтали — номер по близости к J0209. Зелёный — прошедшие отбор, фиолетовый — исключённые. Розовая линия — рост J0209. Интервалы обрезаны на краях шкалы.</figcaption></figure>
+        <dl class="numbers"><div><dt>Ранние визиты</dt><dd id="gaps44N0"></dd></div><div><dt>Поздние визиты</dt><dd id="gaps44N1"></dd></div><div><dt>Среди принятых</dt><dd id="gaps44N2"></dd></div></dl>
+        <p class="fine" id="gaps44Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="forecast44">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Прогноз</p>
+        <h2>Насколько связаны оптика и нагрев?</h2>
+        <p class="fine">По ранним данным строим прогноз обеих ИК-полос. Сравниваем с вариантом, где источник нагрева независим от оптики при заданных параметрах. Положительная разность логарифмов означает лучший прогноз.</p>
+        <div class="field"><label for="fitMode44">Качество и минимум визитов</label></div>
+        <select id="fitMode44"><option value="primary">A/B · 8 + 5 визитов</option><option value="abc">A/B/C · 8 + 5 визитов</option></select>
+        <div class="field"><label for="link44">Корреляция процессов r</label></div>
+        <select id="link44"><option value="1">1 · общий источник</option><option value="0.5">0,5 · частичная связь</option></select>
+        <div class="measure"><span>Улучшение у контролей</span><output id="forecast44Value"></output></div>
+        <p class="fine">Все поздние значения оцениваются совместно с учётом корреляций. Сетка из 144 вариантов едина для всех ядер. Индивидуальные карты пыли в этот тест не входят.</p>
+        <div class="work-links"><a href="notes/peers-predict.md">Расчёт</a><a href="data/peers-predict.csv" download>A/B · CSV</a><a href="data/peers-abc-predict.csv" download>A/B/C · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Разность логарифмов прогнозных плотностей</span></div>
+          <canvas id="forecast44Plot" role="img" aria-label="Разность логарифмов прогнозных плотностей"></canvas>
+          <figcaption>Источники упорядочены от наибольшего выигрыша к наибольшей потере. Розовый — J0209. Сумма и медиана рассчитаны по контролям.</figcaption></figure>
+        <dl class="numbers"><div><dt>J0209</dt><dd id="forecast44N0"></dd></div><div><dt>Медиана</dt><dd id="forecast44N1"></dd></div><div><dt>Сумма</dt><dd id="forecast44N2"></dd></div></dl>
+        <p class="fine" id="forecast44Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="curve44">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Проверка по датам</p>
+        <h2>Рост или ошибка модели?</h2>
+        <p class="fine">Сравните J0209 и ядро 2024309. У второго медианы выросли всего на 5–7 %, хотя средняя ошибка жёсткого прогноза больше.</p>
+        <div class="field"><label for="lightMode44">Качество и минимум визитов</label></div>
+        <select id="lightMode44"><option value="primary">A/B · 8 + 5 визитов</option><option value="abc">A/B/C · 8 + 5 визитов</option></select>
+        <div class="field"><label for="object44">Идентификатор DBID</label></div>
+        <select id="object44"><option value="1716222">J0209</option></select>
+        <div class="field"><label for="rho44">Связь с оптикой r</label></div>
+        <select id="rho44"><option value="1">1 · общий источник</option><option value="0.5">0,5 · частичная связь</option><option value="0">0 · независимый нагрев</option></select>
+        <div class="field"><label for="infra44">Полоса графика</label></div>
+        <select id="infra44"><option value="W1">W1</option><option value="W2">W2</option></select>
+        <div class="measure"><span>Средняя невязка обеих полос</span><output id="curve44Value"></output></div>
+        <p class="fine">Средняя невязка дана в долях ранних медиан. Вероятность относится к ошибке среднего в выбранной модели. По ней нельзя судить о разумном управлении источником.</p>
+        <div class="work-links"><a href="data/peers-curves.csv" download>A/B · CSV</a><a href="data/peers-abc-curves.csv" download>A/B/C · CSV</a><a href="data/peers-optical.csv" download>Оптика</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Поздний поток, мЯн</span></div>
+          <canvas id="curve44Plot" role="img" aria-label="Поздний поток, мЯн"></canvas>
+          <figcaption>Зелёные точки — данные NEOWISE-R. Фиолетовый — средний прогноз и одно стандартное отклонение в каждую сторону. Пунктир — ранняя медиана. По горизонтали указаны даты MJD.</figcaption></figure>
+        <dl class="numbers"><div><dt>Выше прогноза</dt><dd id="curve44N0"></dd></div><div><dt>Вероятность</dt><dd id="curve44N1"></dd></div><div><dt>Рост G</dt><dd id="curve44N2"></dd></div></dl>
+        <p class="fine" id="curve44Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

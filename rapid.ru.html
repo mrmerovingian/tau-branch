@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>83 секунды у 3C 273 — Ветвь τ</title>
+  <meta name="description" content="3 марта 2022 года квазар потускнел на 8,6 % за 83 секунды. На тех же кадрах потускнели все 12 соседних источников сравнения.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/rapid-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/rapid.js"></script>
+  <link rel="alternate" hreflang="en" href="rapid.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="rapid.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Квазары · Фотометрия ZTF &nbsp; / &nbsp; 0.27</p>
+      <h1>83 секунды у 3C 273</h1>
+      <p class="lead">3 марта 2022 года квазар потускнел на 8,6 % за 83 секунды. На тех же кадрах потускнели все 12 соседних источников сравнения.</p>
+      <div class="jump"><a href="palette.ru.html">Пределы сигнала 3C 273 ↗</a><a href="#field">Кадры</a><a href="#pairs">632 пары</a><a href="#drift">Градиент</a><a href="#nights">По ночам</a><a href="quasar.ru.html">Атлас ↗</a></div>
+    </section>
+    <section class="paper-row" id="field">
+      <div class="inputs">
+        <p class="kicker">01 · Два кадра в полосе r</p>
+        <h2>Что изменилось рядом</h2>
+        <label class="pick" for="fieldScale">Область кадра</label>
+        <select id="fieldScale"><option value="chip">Весь квадрант</option><option value="near">Квазар и 12 соседей</option></select><div class="measure"><span>Потускнение квазара · mag</span><output id="rawChange"></output></div><div class="measure secondary"><span>Остаток по соседям · mag</span><output id="corrected"></output></div><p class="fine">Вычитаем среднее изменение соседей. При каталожных ошибках отклонение уменьшается с 4,67 до 0,66 σ. Собственное изменение квазара не установлено.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Карта детектора · координаты в пикселях</span></div>
+          <canvas id="chipPlot" role="img" aria-label="Карта детектора · координаты в пикселях"></canvas>
+          <figcaption>Кольцом отмечен квазар. Розовый — потускнение, синий — рост блеска. Размер точки зависит от модуля изменения. Карта построена по фотометрии отдельных кадров, числа слева — по рядам DR24.</figcaption></figure><dl class="numbers"><div><dt>Другие источники</dt><dd id="objects"></dd></div><div><dt>Потускнели</dt><dd id="dimmed"></dd></div><div><dt>Интервал</dt><dd id="dt"></dd></div></dl><div class="work-links"><a href="notes/rapid.md">Метод и источники</a><a href="data/rapid-frames.csv" download>Соседи · CSV</a><a href="data/rapid-chip.csv" download>Карта · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="pairs">
+      <div class="inputs">
+        <p class="kicker">02 · 210 дат</p>
+        <h2>Короткие интервалы</h2>
+        <label class="pick" for="correction">Обработка</label>
+        <select id="correction"><option value="corrected">Вычесть среднее соседей</option><option value="raw">Как в каталоге</option></select><div class="measure"><span>Максимальное отклонение</span><output id="maxZ"></output></div><div class="measure secondary"><span>Пар выше 3 σ</span><output id="outliers"></output></div><p class="fine">Пары частично используют общие кадры. Разброс после вычитания соседей меньше предсказания модели независимых ошибок. Значения σ здесь ориентировочные.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Отклонение и интервал между кадрами</span></div>
+          <canvas id="pairsPlot" role="img" aria-label="Отклонение и интервал между кадрами"></canvas>
+          <figcaption>Зелёный — полоса g, розовый — r. Белым выделены 83 секунды. По горизонтали — секунды в логарифмической шкале.</figcaption></figure><div class="work-links"><a href="data/rapid.csv" download>Все пары · CSV</a><a href="data/rapid-controls.csv" download>Контроли · CSV</a><a href="lag.ru.html">Задержки ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="drift">
+      <div class="inputs">
+        <p class="kicker">03 · Неравномерный отклик</p>
+        <h2>Допустим ли постоянный блеск?</h2>
+        <label class="pick" for="budget">Допуск на разность · mag</label>
+        <select id="budget"><option value="10">0,010</option><option value="15">0,015</option><option value="20" selected>0,020</option><option value="25">0,025</option><option value="30">0,030</option><option value="40">0,040</option><option value="50">0,050</option></select><div class="measure"><span>Пара 3 марта</span><output id="canStay"></output></div><p class="fine">В каждой паре допускаем плавный линейный градиент яркости по полю кадра. Ползунок задаёт предел ошибки, он не измерен независимо.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Изменение 3C 273 за 83 с · mag</span></div>
+          <canvas id="windowPlot" role="img" aria-label="Изменение 3C 273 за 83 с · mag"></canvas>
+          <figcaption>Зелёная линия охватывает все допустимые изменения при заданной ошибке. Пробел означает, что не проходят сами соседи. Ниже — число пар каждой категории.</figcaption></figure><dl class="numbers"><div><dt>Ноль допустим</dt><dd id="accept"></dd></div><div><dt>Ноль исключён</dt><dd id="reject"></dd></div><div><dt>Сбой контроля</dt><dd id="fail"></dd></div></dl><div class="work-links"><a href="notes/gradient.md">Точная граница</a><a href="data/gradient.csv" download>Допуски · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="nights">
+      <div class="inputs">
+        <p class="kicker">04 · Общая поправка для каждого кадра</p>
+        <h2>Целые ночи</h2>
+        <label class="pick" for="filter">Полоса</label>
+        <select id="filter"><option value="g">g</option><option value="r">r</option></select><label class="pick" for="weight">Масштаб допуска</label>
+        <select id="weight"><option value="mag">Одинаковый · mag</option><option value="catalogue">Множитель ошибки каталога</option></select><div class="measure"><span>Порог для соседей</span><output id="controlsOnly"></output></div><div class="measure secondary"><span>С квазаром</span><output id="withTarget"></output></div><p class="fine">Показан максимальный по ночам минимальный допуск. Это точная граница для выбранной модели. Она не определяет вероятность обнаружения.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Допуск для каждой ночи</span></div>
+          <canvas id="nightPlot" role="img" aria-label="Допуск для каждой ночи"></canvas>
+          <figcaption>По горизонтали — номер ночи в выбранной полосе. Вертикальные отрезки показывают, как меняется минимум после добавления квазара. Пунктиром отмечен наибольший порог соседей.</figcaption></figure><p class="fine">В полосе g три ночи превышают максимум соседей. Для 29 апреля 2018 года оценка с поправкой на цвет снижает минимум с 0,01758 до 0,00827 mag. Цвета оценены косвенно. Свидетельств искусственного сигнала нет.</p><div class="work-links"><a href="notes/rapid-colour.md">Цвет источников</a><a href="data/night-plane.csv" download>По ночам · CSV</a><a href="data/night-proof.csv" download>Проверка · CSV</a><a href="https://doi.org/10.26131/IRSA598">ZTF DR24 ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

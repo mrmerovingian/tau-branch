@@ -1,0 +1,18 @@
+A3 impossible violation unsat 
+control without past constraint sat [b = 3/2, a = 1/4, x = 1/2]
+b>=1 forces a<1 unsat 
+no loss at comparison cut unsat 
+strict slope necessary for strict Wronskian argument sat [d = 1,
+ C = 1,
+ W = 1,
+ F = 1,
+ p = -1,
+ V = -1,
+ /0 = [(-1, 1) -> -1, else -> 0]]
+tangent at prospective past zero unsat 
+quadratic lower bound unsat 
+existence of transverse sign pair unsat 
+mass on expanding unit level unsat 
+control without second expansion sign sat [c = 1, M = 1/4, rv = -1, ru = 1/12, r = 1]
+inner gluing sign unsat 
+Z3 4.15.4

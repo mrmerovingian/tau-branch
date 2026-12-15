@@ -1,0 +1,3 @@
+Rows 294912 R2 [10, 1, 0, 0] integral [71, 19, 3, 0] flagged 90 retained 42147
+Distinct R2 IDs 11
+Retained in 0.79 35857 after all filters on three last grids 35856 exception 81837

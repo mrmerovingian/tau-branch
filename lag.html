@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Optical and X-ray data — Branch τ</title>
+  <meta name="description" content="The two optical bands of 3C 273 vary together. Estimated lags depend on the noise model. The apparent X-ray correlation changes with the dates selected.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/lag-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/lag.js"></script>
+  <link rel="alternate" hreflang="ru" href="lag.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="lag.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">3C 273 &nbsp; / &nbsp; ZTF DR24 + Swift/BAT &nbsp; / &nbsp; 0.22</p>
+      <h1>Optical and X-ray data</h1>
+      <p class="lead">The two optical bands of 3C 273 vary together. Estimated lags depend on the noise model. The apparent X-ray correlation changes with the dates selected.</p>
+      <div class="jump"><a href="rapid.html">83 seconds at 3C 273 ↗</a><a href="stokes.html">3C 273 polarisation ↗</a><a href="#light">Light curves</a><a href="#delay">Lag</a><a href="#xray">Swift/BAT</a><a href="quasar.html">Quasar atlas ↗</a></div>
+    </section>
+    <section class="paper-row" id="light">
+      <div class="inputs">
+        <p class="kicker">01 / ZTF photometry</p>
+        <h2>Eight seasons</h2>
+        <label class="pick" for="season">Period for both charts</label>
+        <select id="season"><option value="0">All seasons</option><option value="9">Seasons 5–8</option><option value="1">Season 1</option><option value="2">Season 2</option><option value="3">Season 3</option><option value="4">Season 4</option><option value="5">Season 5</option><option value="6">Season 6</option><option value="7">Season 7</option><option value="8">Season 8</option></select><div class="measure"><span>Exposures</span><output id="total"></output></div><p class="fine">Brighter points appear higher. Gaps over 100 days separate seasons. The plot includes all accepted exposures in the selected period.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Magnitude · HJD − 2,400,000.5</span><span class="key"><i class="mint"></i>g<i class="pink"></i>r</span></div>
+          <canvas id="optical" role="img" aria-label="Magnitude · HJD − 2,400,000.5"></canvas>
+          <figcaption>ZTF DR24, 2018–2025. Quality cuts leave 582 g and 608 r measurements. Gaps have been left open.</figcaption></figure><div class="work-links"><a href="https://doi.org/10.26131/IRSA598">ZTF · NASA/IPAC IRSA ↗</a><a href="notes/dense-observed.md">Selection (RU)</a><a href="data/dense-observed.csv" download>ZTF · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="delay">
+      <div class="inputs">
+        <p class="kicker">02 / Statistical model</p>
+        <h2>Which band lags?</h2>
+        <label class="pick" for="noise">Analysis</label>
+        <select id="noise"><option value="base">Extra noise 0.015 mag</option><option value="nominal">ZTF errors only</option><option value="quality">Stricter cuts</option><option value="night">One exposure per band per day</option><option value="fitted">Fit on seasons 1–4</option></select><div class="measure"><span>Peak, days</span><output id="best"></output></div><div class="field"><label for="trial">Test lag, days</label><output id="trialOut"></output></div>
+        <input type="range" id="trial" min="-40" max="40" step="0.5" value="11"><div class="measure secondary"><span>Loss from peak</span><output id="gap"></output></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Δℓ vs independent bands · days</span></div>
+          <canvas id="likelihood" role="img" aria-label="Δℓ vs independent bands · days"></canvas>
+          <figcaption>Positive lags mean r follows g. The white line marks the selected lag. Higher values favour a shared signal at that lag.</figcaption></figure><dl class="numbers"><div><dt>Samples</dt><dd id="used"></dd></div><div><dt>max Δℓ</dt><dd id="score"></dd></div><div><dt>χ² / dof</dt><dd id="chi"></dd></div></dl><p class="fine">Residuals are smaller than expected under the baseline model. After fitting noise on the first four seasons, the remaining four peak at +2.5 days. A robust lag remains unresolved.</p><p class="fine">For a simulated 27.792-day lag, 234 out of 256 trials recover it to within a day. This checks the method under its own assumptions.</p><div class="work-links"><a href="notes/lag.md">Method (RU)</a><a href="data/lag.csv" download>All fits · CSV ↓</a><a href="data/lag-injections.csv" download>Trials · CSV ↓</a><a href="analysis/lag.cpp">C++</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="xray">
+      <div class="inputs">
+        <p class="kicker">03 / 15–50 keV</p>
+        <h2>How dates change the result</h2>
+        <label class="pick" for="pairs">30-day windows</label>
+        <select id="pairs"><option value="same">Both g and r available</option><option value="all">Selected per band</option><option value="early">Last season excluded</option></select><label class="pick" for="filter">Optical band</label>
+        <select id="filter"><option value="g">g</option><option value="r">r</option></select><div class="measure"><span>Pearson correlation</span><output id="corr"></output></div><div class="measure secondary"><span>Windows</span><output id="windows"></output></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>BAT × 10⁴ [counts / cm² / s] vs brightness [−mag]</span></div>
+          <canvas id="bat" role="img" aria-label="BAT × 10⁴ [counts / cm² / s] vs brightness [−mag]"></canvas>
+          <figcaption>Each point combines at least 15 BAT days and three optical exposures. Optical brightness increases to the right and X-ray count rate upwards.</figcaption></figure><p class="fine">The g correlation is −0.279 with separate windows and +0.023 with shared ones. The final season drops out entirely when matching both bands. A stable anticorrelation is unsupported.</p><small class="credit">Swift/BAT transient monitor results provided by the Swift/BAT team. <a href="https://doi.org/10.1088/0067-0049/209/1/14">Krimm et al. (2013)</a></small><div class="work-links"><a href="notes/spectrum.md">Selection and errors (RU)</a><a href="data/bat-daily.csv" download>BAT · CSV ↓</a><a href="data/bat-offsets.csv" download>210 variants · CSV ↓</a><a href="memory.html#observations">NEOWISE ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

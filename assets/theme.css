@@ -1,0 +1,62 @@
+button.theme-toggle{min-height:34px;width:34px;height:34px;flex:none;display:inline-grid;place-items:center;cursor:pointer;line-height:1;background:transparent;color:inherit;border-radius:50%;padding:0;border:1px solid var(--l,var(--line));transition:background .2s,color .2s}
+.theme-toggle svg{transition:transform .35s ease}
+.theme-toggle:hover svg{transform:rotate(22deg)}
+.theme-toggle:hover{background:var(--l,var(--line));color:inherit}
+.theme-toggle .night,[data-theme=light] .theme-toggle .day{display:none}
+[data-theme=light] .theme-toggle .night{display:block}
+.langs .theme-toggle{color:#dbe0dd;margin-left:7px}
+.bar nav,.word{white-space:nowrap}
+@media(min-width:801px) and (max-width:1150px){
+ .bar{gap:clamp(12px,2vw,24px)}.bar nav{font-size:13px;gap:clamp(11px,1.8vw,20px)}
+}
+@media(min-width:801px) and (max-width:925px){
+ .bar{gap:12px}.bar nav{font-size:12px;gap:11px}.word{font-size:20px}.word img{width:28px;margin-right:7px}.langs{gap:7px}.langs a+a{padding-left:7px}.langs .theme-toggle{margin-left:0}
+}
+@media(max-width:420px){
+ .langs{gap:8px}.langs a+a{padding-left:8px}.langs .theme-toggle{margin-left:1px}
+ .header-in .brand img{display:none}.model-page .header-tools{gap:6px}
+}
+@media(max-width:370px){
+ .word img{width:24px;margin-right:6px}.word{font-size:19px}.word i{font-size:23px}
+ .header-in .brand{font-size:16px;gap:3px}.model-page .header-tools{gap:4px}
+ .model-page .header-in:has(#nav) .download{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .theme-toggle svg,button.theme-toggle{transition:none}.theme-toggle:hover svg{transform:none}
+ html{scroll-behavior:auto!important}
+}
+@media screen{
+ html[data-theme=light]:not(.model-page){
+  color-scheme:light;--mint:#006c4d;--violet:#66379c;--f:#536059;--l:#bbc5bb;
+  --paper:#e9ebe5;--ink:#19231f;--panel:#f2f4ef;
+  background:var(--paper);color:var(--ink)
+ }
+ [data-theme=light] .mast{background:rgba(233,235,229,.96)}
+ [data-theme=light] :is(.bar nav,.langs,.begin>p,.bigstat i,.signed,.micro,.shelf aside a,.key,.switch,.plotbox label){color:#47554f}
+ [data-theme=light] .bar :is([aria-current],.theme-toggle),[data-theme=light] :is(.lead,.body .formula,.levels button,figcaption button){color:var(--ink)}
+ [data-theme=light] .menu span{border-color:var(--ink)}
+ [data-theme=light] .word img{filter:invert(.88)}
+ [data-theme=light] .mast a:hover,[data-theme=light] .shelf aside a:hover,[data-theme=light] .levels button:hover{color:var(--mint)}
+ [data-theme=light]:not(.model-page) p{color:#3f4d47}
+ [data-theme=light]:not(.model-page) p.lead{color:var(--ink)}
+ [data-theme=light] :is(.primary,.switch [aria-pressed=true]){background:var(--ink);color:#f0f3ee}
+ [data-theme=light] .primary:hover{background:var(--mint);color:white}
+ [data-theme=light] :is(.directory,.feature,.switch button,.totals,.langs a+a){border-color:var(--l)}
+ [data-theme=light] :is(.plotbox,.expr,.lab,.shelf input,.funnel figcaption button){background:var(--panel);color:var(--ink);border-color:var(--l)}
+ [data-theme=light] :is(.links a,.body>a,details>a,.jump){text-decoration-color:#819087}
+ [data-theme=light] :is(.links span,.body>a span){color:#52685c}
+ [data-theme=light] :is(#direction img,.lab svg){filter:invert(1) hue-rotate(180deg)}
+ @media(max-width:800px){[data-theme=light] .bar nav{background:var(--paper)}}
+ /* The earlier interactive models draw their own dark SVG and canvas palettes.
+    Map their luminance together, keeping hue, and restore photographic pixels. */
+ html.model-page[data-theme=light]{filter:invert(1) hue-rotate(180deg) brightness(.94);background:#e9ebe5}
+ .model-page[data-theme=light] body{background:#090b09;min-height:100vh}
+ .model-page[data-theme=light] img:not([src$=".svg"]){filter:brightness(1.064) hue-rotate(180deg) invert(1)}
+ .model-page[data-theme=light] dialog[open]{filter:invert(1) hue-rotate(180deg) brightness(.94)}
+}
+@media print{.theme-toggle{display:none!important}}
+.switching-theme :is(a,button,input,summary,select){transition:none!important}
+@media(prefers-reduced-motion:reduce){:is(a,button,input,summary,select){transition:none!important}}
+@media(min-width:371px) and (max-width:409px){.model-page .header-in:has(#nav) .download{display:none}}
+@media(min-width:421px) and (max-width:510px){.model-page .header-in:has(#nav) .brand img{display:none}}
+@media screen{html[data-theme=light]:not(.model-page) .ledger-heading .micro{color:var(--f)}}

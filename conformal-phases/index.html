@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scalar field phase separation at a conformal boundary</title>
+<link rel="alternate" hreflang="ru" href="index.ru.html">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script src="phase.js" defer></script>
+</head>
+<body>
+<header><b><img src="mark.svg" width="32" height="32" alt="">CONFORMAL PHASES</b>
+<nav class="links"><a href="../index.html">Branch τ ↗</a><span aria-current="page">EN</span><a lang="ru" href="index.ru.html">RU</a></nav></header>
+<main>
+<section class="intro">
+<div><div class="k">Mathematical physics · working paper</div>
+<h1>Scalar field phase separation at a conformal boundary</h1>
+<p>Can two regions with different field values share a regular future boundary? If a nonzero potential slope separates them, the answer depends on metric regularity.</p>
+<div class="read"><a class="primary" href="output/pdf/conformal-phases.en.pdf">Read the paper · PDF ↗</a><a href="sources.zip" download>Source ↓</a></div>
+</div>
+<figure class="panel">
+<div class="row"><label for="family">Solution parameter <i>k</i></label><output id="value" for="family">3</output></div>
+<input id="family" type="range" min="2.41" max="6" step="0.01" value="3">
+<svg viewBox="0 0 440 321" role="img" aria-label="Future boundary faces and constant field lines">
+<path id="patch" fill="#fff" d="M16 76L220 229H424V309H16Z"/>
+<path id="rays" fill="none" stroke="#abb1b0" stroke-width="1.15"/>
+<path id="left" d="M16 76L220 229" stroke="#6b429b" stroke-width="4"/>
+<path d="M220 229H424" stroke="#14644d" stroke-width="4"/>
+<circle cx="220" cy="229" r="5.5" fill="#fff" stroke="#151617" stroke-width="3"/>
+<path d="M403 109V41M396 48L403 40L410 48" stroke="#161818" stroke-width="1.5" fill="none"/>
+<g font-size="18" font-family="Georgia,serif" fill="#151617">
+<text x="384" y="52" font-style="italic">t</text>
+<text x="220" y="205" text-anchor="middle">F = 0</text>
+<text x="116" y="93" fill="#6b429b">V₊</text><text x="353" y="210" fill="#14644d">V₋</text>
+</g></svg>
+<div class="phases"><span>V₊ = <span id="vplus">7.56</span></span><span>V₋ = <span id="vminus">27</span></span></div>
+<figcaption>Time runs upward. Grey lines connect points at equal field values. Regularity fails where the two faces meet. <span id="type"></span></figcaption>
+</figure>
+</section>
+<section>
+<div><div class="k">01 / Conditional theorem</div>
+<h2>One boundary phase</h2>
+<p>Two open regions on opposite sides of a field band are incompatible with a finite squared gradient integral for the conformal metric. No symmetry is required.</p>
+<details><summary>Assumptions</summary>
+<p>In four dimensions we assume a full one-sided collar, a regular defining function and bounds on the conformal metric and its inverse. In the band we require Ric(K,K) ≥ (Kψ)² for all null K and □ψ ≥ c &gt; 0 up to reversing the sign of the field.</p>
+<p>Exclusion along every sequence to a boundary point is proved under stronger conditions. Even W<sup>1,4</sup> alone is insufficient for the stated inequalities.</p></details>
+</div>
+<div><div class="k">02 / Corollary</div><h2>The field limit</h2>
+<p>For a bounded canonical scalar with no flat interval of the potential and the curvature bound on all noncritical bands, the same critical value is reached in mean near almost every point of one connected component.</p>
+<p class="fine">The result does not establish universe formation in a collapse. External review and priority remain open.</p></div>
+</section>
+<section>
+<div><div class="k">03 / Exact solution</div><h2>Threshold at p = 2</h2>
+<p>In the example above, derivatives of the metric grow inversely with distance to the junction in the transverse plane. The integral stays finite for p &lt; 2. At p = 2 the divergence is logarithmic.</p>
+<p class="formula">I<sub>p</sub> = ∫<sub>ε</sub>¹ ρ<sup>1−p</sup> dρ</p>
+<div class="read"><a href="tests/check_example.py">Metric check</a><a href="tests/check_family.py">Solution family</a></div></div>
+<figure class="plot"><img src="integral.svg" alt="Radial integral at three values of p"><figcaption>Horizontal axis ln(1/ε), vertical axis Iₚ. The angular factor is removed. The black line marks the threshold.</figcaption></figure>
+</section>
+<section id="critical">
+<div><div class="k">04 / Theorem C</div>
+<h2>Can the field return to the same value?</h2>
+<p>In four spacetime dimensions the threshold is sharp. For γ &gt; 7 a finite weighted integral rules out repeated returns to the separating value arbitrarily close to the boundary.</p>
+<p class="formula">∫ G⁴ [ln(e + G)]<sup>γ</sup> d⁴x &lt; ∞</p>
+<p class="fine">G is the norm of first derivatives of the conformal metric. See § 8 for the geometry and field assumptions.</p>
+<div class="read"><a href="output/pdf/conformal-phases.en.pdf#page=9">Proof ↗</a><a href="REVIEW.md">Verification record</a></div></div>
+<div class="panel">
+<div class="row"><label for="gamma">Weight exponent γ</label><output id="gammaOut" for="gamma"></output></div>
+<input type="range" min="5" max="9" step="0.1" value="7" id="gamma">
+<p class="formula">∫₁<sup>∞</sup> L<sup>−γ/7</sup> dL = <output id="weightValue"></output></p>
+<p id="verdict" aria-live="polite"></p>
+<p class="fine">The example satisfies the two inequalities. No single smooth scalar potential can generate it. A detector averaging over a fixed duration sees a stable limit in this example.</p>
+<div class="read"><a href="tests/check_endpoint.py">SymPy</a><a href="tests/check_bounds.py">Boundary cases</a></div>
+</div>
+</section></main>
+<footer><a id="related" href="../index.html">← Main study · Branch τ</a><a href="https://github.com/mrmerovingian/tau-branch">GitHub · Branch τ ↗</a></footer>
+</body></html>

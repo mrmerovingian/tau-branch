@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calibrating 3C 273 — Branch τ</title>
+  <meta name="description" content="What changes when we mask strong lines and allow the instrument to amplify blue and red light differently? We test two fixed spectra against 298 observations.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/colours-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/colours.js"></script>
+  <link rel="alternate" hreflang="ru" href="colours.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="colours.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Quasars · Observations &nbsp; / &nbsp; 0.25</p>
+      <h1>Calibrating 3C 273</h1>
+      <p class="lead">What changes when we mask strong lines and allow the instrument to amplify blue and red light differently? We test two fixed spectra against 298 observations. The new analysis excludes four exposures flagged by the observatory.</p>
+      <div class="jump"><a href="calibration.html">3C 273 by run ↗</a><a href="#cuts">Masks</a><a href="#slope">Colour tilt</a><a href="#repeat">Repeat visits</a><a href="chromatic.html">Spectra ↗</a><a href="quasar.html">Atlas ↗</a></div>
+    </section>
+    <section class="paper-row" id="cuts">
+      <div class="inputs">
+        <p class="kicker">01 · Five bands</p>
+        <h2>Which lines to mask</h2>
+        <label class="pick" for="subset">Observations</label>
+        <select id="subset"><option value="all">298 · all spectra</option><option value="slit" selected>159 · 7.6″ slit</option><option value="march">13 · March 2010</option></select><label class="pick" for="mask">Mask for all calculations</label>
+        <select id="mask"><option value="raw">Original bands</option><option value="air">Mask O₂</option><option value="agn">Mask nuclear lines</option><option value="both">Both masks</option><option value="shift_raw">Shifted · no masks</option><option value="shift_air">Shifted · mask O₂</option><option value="shift_agn">Shifted · mask nuclear lines</option><option value="shift_both" selected>Shifted · both masks</option><option value="hb">Mask Hβ and [O III]</option><option value="o2b">Mask O₂ B band</option></select><div class="measure"><span>Smallest allowance</span><output id="fitRange"></output></div><p class="fine">Two spectra retain their shapes while their weights vary. We seek the smallest error allowance per integral that admits a fit to every band and date.</p><p class="fine">The 159 spectra from cycles 3–10 have the same slit width and airmass at most 1.5. Masks were chosen after inspecting the data.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Retained parts of the spectrum</span></div>
+          <canvas id="cutsPlot" role="img" aria-label="Retained parts of the spectrum"></canvas>
+          <figcaption>Original bands above and selected bands below. Colours identify bands. Gaps are omitted from integration. Wavelengths are in the observer frame.</figcaption></figure><dl class="numbers"><div><dt>Retained out of 2000 Å</dt><dd id="kept"></dd></div><div><dt>Unmasked on the same grid</dt><dd id="original"></dd></div><div><dt>Bands for the lower bound</dt><dd id="basis"></dd></div></dl><p class="fine">Three bands give a lower bound. An explicit five-band fit gives the upper bound. Narrower windows are more sensitive to noise. Lines may extend beyond the masks.</p><div class="work-links"><a href="notes/continuum.md">Mask selection · RU</a><a href="notes/masking.md">Bounds · RU</a><a href="data/masking.csv" download>30 fits · CSV</a><a href="data/continuum.csv" download>Integrals · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="slope">
+      <div class="inputs">
+        <p class="kicker">02 · Testing the mixture</p>
+        <h2>Variable response</h2>
+        <p class="fine" id="currentMask"></p><label class="pick" for="drift">Response ratio over 2000 Å</label>
+        <select id="drift"><option value="-1">Free tilt at band centres</option><option value="2">Within bands · up to 2 %</option><option value="5">Within bands · up to 5 %</option><option value="10">Within bands · up to 10 %</option><option value="20">Within bands · up to 20 %</option></select><div class="measure"><span>Lower error bound</span><output id="tiltBound"></output></div><p class="fine">The log response is linear in wavelength with a separate slope per exposure. The first model applies a factor at each band centre. Other models act within the band before integration.</p>
+      </div>
+      <div class="scope">
+        <p>Among three observations, one must lie in the middle by its fraction of the first source. For each candidate we seek three bands that rule out this position. Excluding all three rules out the model at the specified precision.</p><div id="tiltCases"></div><p class="fine">This test gives a lower bound only. Finding no such triple leaves the fit unresolved. The data provide no independent limit on calibration errors.</p><div class="work-links"><a href="notes/tilt.md">Inequality · RU</a><a href="data/tilt.csv" download>Triples · CSV</a><a href="tests/check_tilt.py">Checks</a><a href="#cuts">Change mask ↑</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="repeat">
+      <div class="inputs">
+        <p class="kicker">03 · Repeat visits</p>
+        <h2>A few hours later</h2>
+        <p class="fine" id="pairMask"></p><div class="field"><label for="pairNo">Pair</label><output id="pairNoOut"></output></div>
+        <input type="range" id="pairNo" min="1" max="8" step="1" value="2"><div class="measure"><span>Single-shape allowance</span><output id="pairBound"></output></div><p class="fine">Eight pairs from cycle 2. We test one fixed shape for each pair with arbitrary normalisation and tilt at band centres. Only the mask in section 01 affects this sample.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Same-date discrepancy, %</span></div>
+          <canvas id="pairsPlot" role="img" aria-label="Same-date discrepancy, %"></canvas>
+          <figcaption>Bars are in chronological order. The white dot marks the selected pair. Both observations may receive a correction of the displayed size.</figcaption></figure><dl class="numbers"><div><dt>UT date</dt><dd id="pairDate"></dd></div><div><dt>Separation</dt><dd id="pairTime"></dd></div><div><dt>Slit widths</dt><dd id="slits"></dd></div><div><dt>Airmasses</dt><dd id="airmass"></dd></div></dl><p class="fine">These pairs fall outside the 159-spectrum subset. The quasar may itself vary over hours. Standards from the same runs are needed to separate variability from systematic errors. There is no evidence here of intelligent control.</p><div class="work-links"><a href="notes/pairs.md">Derivation · RU</a><a href="data/pairs.csv" download>Eight pairs · CSV</a><a href="https://james.as.arizona.edu/~psmith/Fermi/DATA/Objects/3c273.html">Steward Observatory</a></div><small class="credit">Data from the Steward Observatory spectropolarimetric monitoring project were used. This program is supported by Fermi Guest Investigator grants NNX08AW56G, NNX09AU10G, NNX12AO93G, and NNX15AU81G.</small>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

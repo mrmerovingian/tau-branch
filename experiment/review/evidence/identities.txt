@@ -1,0 +1,16 @@
+OK Q derivative
+OK cosine action
+OK tail action
+OK chord
+OK double integration
+OK rational action
+OK exact zeroth coefficient
+OK J2 by rational action
+OK mass derivative
+OK Nariai factor
+OK vacuum intercept
+OK past slope limit
+OK future coordinate determinant
+OK future slope
+OK inner Kottler root
+SymPy 1.14.0

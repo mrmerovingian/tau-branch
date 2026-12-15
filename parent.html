@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The ball and its exterior — Branch τ</title>
+  <meta name="description" content="Can a record survive collapse? We start with identical data and compare canonical fields with a model in which their interaction changes later.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/parent-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/parent.js"></script>
+  <link rel="alternate" hreflang="ru" href="parent.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="parent.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Gravity · Domain of dependence &nbsp; / &nbsp; 0.32</p>
+      <h1>The ball and its exterior</h1>
+      <p class="lead">Can a record survive collapse? We start with identical data and compare canonical fields with a model in which their interaction changes later.</p>
+      <div class="jump"><a href="#paths">Two laws</a><a href="#layer">Initial ball</a><a href="#station">Readout</a><a href="#axis">Via the centre</a><a href="transition.html">Closed model ↗</a><a href="precursor.html">Past of the ball ↗</a></div>
+    </section>
+    <section class="paper-row" id="paths">
+      <div class="inputs">
+        <p class="kicker">01   /   Light</p>
+        <h2>Identical start</h2>
+        <label class="pick" for="law">Matter law</label>
+        <select id="law"><option value="mix">Interaction switches on</option><option value="plain">Canonical fields</option></select><div class="field"><label for="instant">Conformal time η</label><output id="instantOut"></output></div>
+        <input type="range" id="instant" min="-200" max="700" step="1" value="450"><div class="measure"><span>Sphere on the light path</span><output id="statusRay"></output></div><p class="fine">Both radii decrease on a trapped sphere and increase on an anti-trapped one. With canonical fields, the incoming front keeps contracting even after the scale factor passes its minimum.</p><div class="work-links"><a href="notes/parent.md">Action ↗</a><a href="notes/parent-cone.md">Obstruction ↗</a><a href="data/parent.csv" download>Background · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Light-front radius over time</span></div>
+          <canvas id="worldtube" role="img" aria-label="Light-front radius over time"></canvas>
+          <figcaption>Time runs left to right. Rings show the sphere radius on the unperturbed background. The white ring marks the selected slice.</figcaption></figure><dl class="numbers"><div><dt>Scale a</dt><dd id="factor"></dd></div><div><dt>Radius R</dt><dd id="areaR"></dd></div><div><dt>H</dt><dd id="rateH"></dd></div></dl><figure><div class="fig-head"><span>Radial rates dR/dλ</span></div>
+          <canvas id="signPlot" role="img" aria-label="Radial rates dR/dλ"></canvas>
+          <figcaption>Green shows the inward direction and pink the outward one. Both theories use the same initial light-ray normalisation.</figcaption></figure><dl class="numbers"><div><dt>dR / dλ₋</dt><dd id="rateIn"></dd></div><div><dt>dR / dλ₊</dt><dd id="rateOut"></dd></div><div><dt>Integral of R Tₖₖ</dt><dd id="cost"></dd></div></dl><p class="fine">The integral runs from η = −0.10 to 0.45. Escaping the trapped region along this ray requires a negative energy contribution.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="layer">
+      <div class="inputs">
+        <p class="kicker">02   /   Initial data</p>
+        <h2>One exterior end</h2>
+        <div class="field"><label for="edge">Radius R / Rᵦ</label><output id="edgeOut"></output></div>
+        <input type="range" id="edge" min="0" max="200" step="1" value="120"><div class="measure"><span>Compactness 2m / R</span><output id="compact"></output></div><p class="fine">Initially 2m/R is below one throughout the ball and layer. The radius grows from the centre to the exterior. This layer spans 2% of the ball radius.</p><div class="work-links"><a href="data/parent-layer.csv" download>Layer · CSV</a><a href="exterior.html">External flux ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Transition to vacuum</span></div>
+          <canvas id="mass32" role="img" aria-label="Transition to vacuum"></canvas>
+          <figcaption>Dashes mark the local threshold 2m/R = 1. The event horizon depends on the future of spacetime.</figcaption></figure><dl class="numbers"><div><dt>Rᵦ</dt><dd id="rb32"></dd></div><div><dt>2m</dt><dd id="mass2"></dd></div><div><dt>Density</dt><dd id="rho32"></dd></div></dl><p class="fine">A separate radiation pulse guarantees complete future null infinity. In that variant the source is already behind the event horizon. Preparing the record from outside remains an open problem.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="station">
+      <div class="inputs">
+        <p class="kicker">03   /   Switching interaction</p>
+        <h2>Late readout</h2>
+        <div class="field"><label for="read32">Time remaining 16h / ℓ</label><output id="read32Out"></output></div>
+        <input type="range" id="read32" min="0" max="100" step="1" value="50"><div class="measure"><span>Sufficient tolerance relative to A</span><output id="tol32"></output></div><p class="fine">The detector starts from rest after the bounce, before the wave arrives. It integrates the field change. Earlier readout calls for more precise initial placement.</p><div class="work-links"><a href="notes/parent-readout.md">Bound ↗</a><a href="data/parent-station.csv" download>Positions · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Detector starting coordinate ξ</span></div>
+          <canvas id="starts32" role="img" aria-label="Detector starting coordinate ξ"></canvas>
+          <figcaption>Green shows a sufficient range. The horizontal axis measures time to the future boundary in units of ℓ/16.</figcaption></figure><dl class="numbers"><div><dt>Readout η</dt><dd id="readEta"></dd></div><div><dt>Lower bound</dt><dd id="startL"></dd></div><div><dt>Upper bound</dt><dd id="startH"></dd></div></dl><p class="fine">The wave gravitates in the small-amplitude argument. There is no numerical upper limit for the admissible A. Detector gravity and noise have yet to be modelled.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="axis">
+      <div class="inputs">
+        <p class="kicker">04   /   Different initial data</p>
+        <h2>Through the centre</h2>
+        <div class="field"><label for="cross32">Conformal time η</label><output id="cross32Out"></output></div>
+        <input type="range" id="cross32" min="0" max="1060" step="1" value="650"><div class="measure"><span>Axis crossing</span><output id="axisMode"></output></div><p class="fine">Both fields are canonical here. The initial slice already has a throat. At the centre the front focuses to a point and spreads out again.</p><div class="work-links"><a href="notes/parent-axis.md">Derivation ↗</a><a href="data/parent-axis.csv" download>Path · CSV</a><a href="data/parent-pulse.csv" download>Pulse · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Radius along the ray, R</span></div>
+          <canvas id="axisR" role="img" aria-label="Radius along the ray, R"></canvas>
+          <figcaption>At η = 1.30 the ingoing ray crosses the axis and becomes outgoing. The null expansions are undefined at the focus.</figcaption></figure><dl class="numbers"><div><dt>R</dt><dd id="radius32"></dd></div><div><dt>a</dt><dd id="scale32"></dd></div><div><dt>Sphere</dt><dd id="state32"></dd></div></dl><figure><div class="fig-head"><span>Two readings after the bounce</span></div>
+          <canvas id="shape32" role="img" aria-label="Two readings after the bounce"></canvas>
+          <figcaption>The curve shows the free part of the normalised wave. The band bounds backscattering. Pink dots mark the two phases being compared.</figcaption></figure><p class="fine">The difference reads the sign when the error is below 0.85 Aε, with ε = 1/16,384. This model has a singular past. Neither construction derives the birth of a separate universe.</p><div class="work-links"><a href="analysis/parent.py">Python</a><a href="analysis/parent_axis.py">Axis crossing ↗</a><a href="tests/check_parent_bounds.py">Verification ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

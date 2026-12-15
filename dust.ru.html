@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Один проход облака? — Ветвь τ</title>
+  <meta name="description" content="Цвет двух ядер допускает переменное поглощение. Проверим более сильное условие — может ли одно сгущение пыли объяснить всю последовательность изменений.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/dust-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/dust.js"></script>
+  <link rel="alternate" hreflang="en" href="dust.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="dust.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Активные ядра · Пыль &nbsp; / &nbsp; 0.38</p>
+      <h1>Один проход облака?</h1>
+      <p class="lead">Цвет двух ядер допускает переменное поглощение. Проверим более сильное условие — может ли одно сгущение пыли объяснить всю последовательность изменений.</p>
+      <div class="jump"><a href="#turn38">Форма кривой</a><a href="#law38">Поглощение</a><a href="infrared.ru.html">Четыре полосы ↗</a><a href="epochs.ru.html">Оптика ↗</a></div>
+    </section>
+    <section class="paper-row" id="turn38">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Порядок измерений</p>
+        <h2>Один разворот</h2>
+        <p class="fine">При постоянном источнике и одном максимуме поглощения свет сначала слабеет, затем усиливается. Для просвета в пыли порядок обратный. Допускаем общую точку смены хода в g и r.</p>
+        <div class="field"><label for="dustName38">Активное ядро</label></div>
+        <select id="dustName38"><option value="J1028+2351">J1028+2351</option><option value="J1053+3024" selected>J1053+3024</option></select>
+        <div class="field"><label for="shape38">Форма</label></div>
+        <select id="shape38"><option value="cloud">Сгущение</option><option value="gap">Просвет</option></select>
+        <div class="field"><label for="dustK38">Допуск в единицах magerr</label><output id="dustK38Out" for="dustK38"></output></div>
+        <input type="range" min="1" max="4" value="2" id="dustK38">
+        <div class="measure"><span>Минимум исключённых отсчётов</span><output id="turn38Value"></output></div>
+        <p class="fine">К каждому допуску добавлено 0,05 mag. Порог без исключений показан отдельно.</p>
+        <div class="work-links"><a href="notes/dust-screen.md">Метод ↗</a><a href="data/dust-screen-turn.csv" download>Порядок · CSV</a><a href="data/dust-screen-sign.csv" download>Знаки · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Изменение относительно медианы своей полосы, mag</span></div>
+          <canvas id="turn38Plot" role="img" aria-label="Изменение относительно медианы своей полосы, mag"></canvas>
+          <figcaption>Зелёный — g, фиолетовый — r. Вверх ярче. Пунктир отмечает один из лучших разворотов без исключений. Затенены четыре интервала проверки знаков.</figcaption></figure>
+        <dl class="numbers"><div><dt>Сверх допуска, mag</dt><dd id="turn38N0"></dd></div><div><dt>Разворот, MJD</dt><dd id="turn38N1"></dd></div><div><dt>Путь за Δt / R</dt><dd id="turn38N2"></dd></div></dl>
+        <p class="fine" id="turn38Note"></p>
+        <p class="fine">Путь дан для круговой скорости на оценённом радиусе области широких линий за время между двумя спектрами. Размер и местоположение облака неизвестны.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="law38">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Избирательное поглощение</p>
+        <h2>Если облако неоднородно</h2>
+        <p class="fine">Теперь разрешим любую историю столба пыли. При общем экране и постоянном фоне потоки связаны степенной зависимостью.</p>
+        <div class="field"><label for="lawName38">Активное ядро</label></div>
+        <select id="lawName38"><option value="J1028+2351" selected>J1028+2351</option><option value="J1053+3024">J1053+3024</option></select>
+        <div class="field"><label for="lawGap38">Разнос измерений</label></div>
+        <select id="lawGap38"><option value="0">Одни сутки UTC</option><option value="60">До 60 мин</option><option value="30">До 30 мин</option></select>
+        <div class="field"><label for="rv38">Rᵥ · CCM89</label></div>
+        <select id="rv38"><option value="2.5">2,5</option><option value="3.1" selected>3,1</option><option value="5.5">5,5</option></select>
+        <div class="field"><label for="lawK38">Допуск</label></div>
+        <select id="lawK38"><option value="1">± magerr</option><option value="2" selected>± 2 magerr</option></select>
+        <div class="measure"><span>Дополнительный допуск, mag</span><output id="law38Value"></output></div>
+        <p class="fine">Потоки даны относительно источника 20-й величины в той же полосе. Коэффициенты поглощения рассчитаны на опорных длинах волн.</p>
+        <div class="work-links"><a href="data/dust-screen.csv" download>Параметры · CSV</a><a href="analysis/dust_screen.py">Python</a><a href="tests/check_dust_screen.py">Тест ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Поток g в зависимости от потока r</span></div>
+          <canvas id="law38Plot" role="img" aria-label="Поток g в зависимости от потока r"></canvas>
+          <figcaption>Точки — ночные пары. Штрихи показывают допуски на обеих осях. Зелёная кривая совместима с данными при верхней границе найденного порога.</figcaption></figure>
+        <dl class="numbers"><div><dt>Пар</dt><dd id="law38N0"></dd></div><div><dt>Степень q</dt><dd id="law38N1"></dd></div><div><dt>При +0,05</dt><dd id="law38N2"></dd></div></dl>
+        <p class="fine" id="law38Note"></p>
+        <p class="fine">Допуски задают интервалы совместимости. Вероятность присутствия пыли из них не следует.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

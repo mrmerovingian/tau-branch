@@ -1,0 +1,65 @@
+{
+  "accepted": 35860,
+  "matching": 35857,
+  "lost": [
+    42542,
+    51497,
+    72209
+  ],
+  "G": {
+    "median_difference": 0.0001359238410003627,
+    "max_difference": 0.040435239440000714,
+    "min_fine": 0.1594021953153,
+    "max_fine": 15.66035400333
+  },
+  "x": {
+    "median_difference": 6.733730001373672e-08,
+    "max_difference": 7.652255650003603e-05,
+    "min_fine": 0.2618897205186,
+    "max_fine": 0.4993526009168
+  },
+  "b": {
+    "median_difference": 1.7196699952926053e-08,
+    "max_difference": 0.00015113458349996778,
+    "min_fine": 0.03911907670939,
+    "max_fine": 1.185651790994
+  },
+  "gap": {
+    "median_difference": 3.5601004817475967e-06,
+    "max_difference": 0.0002828850381292325,
+    "min_fine": 0.029110541363054354,
+    "max_fine": 1.2482722342132009
+  },
+  "balance": {
+    "median_difference": 6.680036818141e-07,
+    "max_difference": 0.0006546624391987,
+    "min_fine": 1.36067823675e-11,
+    "max_fine": 0.0002183344492807
+  },
+  "strong": {
+    "median_difference": 1.8500453640712955e-06,
+    "max_difference": 0.0002423126490146421,
+    "min_fine": 0.0014228539102681403,
+    "max_fine": 0.8166757578750127
+  },
+  "cu": {
+    "median_difference": 1.9700724437429998e-05,
+    "max_difference": 0.00045577475761640005,
+    "min_fine": 1.936967548135e-07,
+    "max_fine": 0.0003325384635872
+  },
+  "cv": {
+    "median_difference": 3.9736158738800005e-05,
+    "max_difference": 0.0015113013598879999,
+    "min_fine": 8.014218293317e-08,
+    "max_fine": 0.0005031154980374
+  },
+  "changed": [
+    42542,
+    44230,
+    51497,
+    72209,
+    94985
+  ],
+  "max_relative_G_change": 0.0034088501181238433
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Which quasars did selection miss? — Branch τ</title>
+  <meta name="description" content="All 18 late measurements of J0209 exceed the early medians. A second nucleus shares this pattern in the new reduction. The earlier filter left it with just two early visits.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/selection-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/selection.js"></script>
+  <link rel="alternate" hreflang="ru" href="selection.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="selection.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Quasars · 41 objects &nbsp; / &nbsp; 0.45</p>
+      <h1>Which quasars did selection miss?</h1>
+      <p class="lead">All 18 late measurements of J0209 exceed the early medians. A second nucleus shares this pattern in the new reduction. The earlier filter left it with just two early visits.</p>
+      <div class="jump"><a href="#forced45">DR11</a><a href="#signed45">Selection</a><a href="#visits45">Visits</a><a href="#robust45">Errors</a><a href="#predict45">Heating</a><a href="peers.html">Original test ↗</a><a href="predictive.html">Frames ↗</a><a href="blends.html">NEOWISE maps ↗</a></div>
+    </section>
+    <section class="paper-row" id="forced45">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Fixed positions</p>
+        <h2>All 40 controls recovered</h2>
+        <p class="fine">Legacy Surveys DR11 measures flux at optical positions, retaining faint states. Compare G, the smaller increase across two infrared bands, against J0209.</p>
+        <div class="field"><label for="method45">DR11 reduction</label></div>
+        <select id="method45"><option value="plain">Primary component</option><option value="season">Separate seasons</option><option value="group">Sum within 6″</option></select>
+        <div class="measure"><span>Controls matching or exceeding J0209</span><output id="forced45Value"></output></div>
+        <p class="fine">The analysis uses 880 flux pairs from the same WISE images. The target was selected after inspection. Rank does not establish significance.</p>
+        <div class="work-links"><a href="notes/peers-forced.md">Method</a><a href="data/peers-forced-rise.csv" download>CSV</a><a href="https://www.legacysurvey.org/dr11/catalogs/">Legacy Surveys</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Rise in descending order, %</span></div>
+          <canvas id="forced45Plot" role="img" aria-label="Rise in descending order, %"></canvas>
+          <figcaption>Pink identifies J0209, violet marks 25819 and green shows the rest. The seasonal statistic takes the minimum across both bands and both seasons.</figcaption></figure>
+        <dl class="numbers"><div><dt>G · J0209</dt><dd id="forced45N0"></dd></div><div><dt>G · 25819</dt><dd id="forced45N1"></dd></div><div><dt>Above every time</dt><dd id="forced45N2"></dd></div></dl>
+        <p class="fine" id="forced45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="signed45">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Single exposures</p>
+        <h2>Faint states</h2>
+        <p class="fine">NEOWISE retains raw fluxes, including negative estimates. See what changes when the signal cut is removed and visits are restored.</p>
+        <div class="field"><label for="cut45">Selection rule</label></div>
+        <select id="cut45"><option value="primary">Original A/B filter</option><option value="same">All fluxes in the same visits</option><option value="all" selected>All usable visits</option></select>
+        <div class="measure"><span>Rank including J0209</span><output id="signed45Value"></output></div>
+        <p class="fine">The original filter excluded 204 of 859 control pairs in DR11. In W2 the omitted visits were fainter in 25 of the 32 comparable nuclei.</p>
+        <div class="work-links"><a href="notes/peers-signed.md">Calibration</a><a href="data/peers-signed-rise.csv" download>CSV</a><a href="data/peers-forced-selection.csv" download>Missing visits</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>W1 and W2 increases, %</span></div>
+          <canvas id="signed45Plot" role="img" aria-label="W1 and W2 increases, %"></canvas>
+          <figcaption>Each dot is a nucleus. Above and to the right of the dashed corner both increases exceed the target G. A catalogue entry is still needed even without a flux cut.</figcaption></figure>
+        <dl class="numbers"><div><dt>Target G</dt><dd id="signed45N0"></dd></div><div><dt>At least target G</dt><dd id="signed45N1"></dd></div><div><dt>Above every time</dt><dd id="signed45N2"></dd></div></dl>
+        <p class="fine" id="signed45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="visits45">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Two reductions</p>
+        <h2>Where the estimates differ</h2>
+        <p class="fine">Individual frames are matched to coadd dates. Three additional optical components lie within 6″ of J0209. How their light is separated changes the estimated rise.</p>
+        <div class="field"><label for="obj45">Nucleus · DBID</label></div>
+        <select id="obj45"><option value="1716222">J0209 · 1716222</option></select>
+        <div class="field"><label for="band45">Band</label></div>
+        <select id="band45"><option value="W1">W1</option><option value="W2">W2</option></select>
+        <div class="measure"><span>Primary component rise</span><output id="visits45Value"></output></div>
+        <p class="fine">Alternating differences between reductions call for a check of scan direction. They do not establish a quasar period.</p>
+        <div class="work-links"><a href="data/peers-forced.csv" download>DR11 · CSV</a><a href="data/peers-signed-visits.csv" download>L1b · CSV</a><a href="data/peers-forced-match.csv" download>Matches</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Flux by MJD, mJy</span></div>
+          <canvas id="visits45Plot" role="img" aria-label="Flux by MJD, mJy"></canvas>
+          <figcaption>Green shows the DR11 primary, violet the sum within 6″ and pink dots the NEOWISE frame averages per visit. The cut is MJD 58847.</figcaption></figure>
+        <dl class="numbers"><div><dt>Early visits</dt><dd id="visits45N0"></dd></div><div><dt>Late visits</dt><dd id="visits45N1"></dd></div><div><dt>Within 6″</dt><dd id="visits45N2"></dd></div></dl>
+        <p class="fine" id="visits45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="robust45">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Sensitivity</p>
+        <h2>All 18 above the median?</h2>
+        <p class="fine">Let every flux change by up to k quoted errors in either direction. For each k use the smallest possible late flux and the largest possible early median.</p>
+        <div class="field"><label for="objErr45">Nucleus</label></div>
+        <select id="objErr45"><option value="1716222">J0209</option><option value="25819">25819</option></select>
+        <div class="field"><label for="split45">Early median</label></div>
+        <select id="split45"><option value="0">One per band</option><option value="1">Per band and season</option></select>
+        <div class="field"><label for="error45">Allowance k</label><output id="error45Out" for="error45"></output></div>
+        <input type="range" min="0" max="300" value="100" id="error45">
+        <div class="measure"><span>All points guaranteed above</span><output id="robust45Value"></output></div>
+        <p class="fine">The threshold k is not a detection significance. All errors can move in the least favourable directions at once.</p>
+        <div class="work-links"><a href="notes/peers-forced.md">Bound</a><a href="data/peers-forced-tolerance.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Smallest margin, mJy</span></div>
+          <canvas id="robust45Plot" role="img" aria-label="Smallest margin, mJy"></canvas>
+          <figcaption>Green is W1 and violet W2. Reaching zero removes the guarantee. Only the quoted catalogue errors enter this test.</figcaption></figure>
+        <dl class="numbers"><div><dt>Critical k</dt><dd id="robust45N0"></dd></div><div><dt>W1</dt><dd id="robust45N1"></dd></div><div><dt>W2</dt><dd id="robust45N2"></dd></div></dl>
+        <p class="fine" id="robust45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="predict45">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Echo prediction</p>
+        <h2>How reliable is the prediction?</h2>
+        <p class="fine">Early data predict later infrared flux assuming full coupling of optical light and heating. Change the season model and compare nuclei.</p>
+        <div class="field"><label for="fitObj45">Nucleus · DBID</label></div>
+        <select id="fitObj45"><option value="1716222">J0209 · 1716222</option></select>
+        <div class="field"><label for="model45">Offsets and noise</label></div>
+        <select id="model45"><option value="season">Two seasons · 1%</option><option value="constant">Single offset · 1%</option><option value="wide">Two seasons · 5%</option></select>
+        <div class="field"><label for="fitBand45">Band</label></div>
+        <select id="fitBand45"><option value="W1">W1</option><option value="W2">W2</option></select>
+        <div class="measure"><span>Mean residual across both bands</span><output id="predict45Value"></output></div>
+        <p class="fine">Positive Δ favours optical coupling over independent heating. For J0209 the sign depends on seasonal offsets. The data do not establish intelligent control.</p>
+        <div class="work-links"><a href="notes/peers-signed.md">Method</a><a href="data/peers-season.csv" download>CSV</a><a href="data/peers-season-curves.csv" download>Curves</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Late DR11 flux, mJy</span></div>
+          <canvas id="predict45Plot" role="img" aria-label="Late DR11 flux, mJy"></canvas>
+          <figcaption>Green shows measurements. Violet gives the mean prediction and one standard deviation. The tail is the model probability of a mean residual at least as large in magnitude.</figcaption></figure>
+        <dl class="numbers"><div><dt>Above forecast</dt><dd id="predict45N0"></dd></div><div><dt>Δ ln p</dt><dd id="predict45N1"></dd></div><div><dt>Tail</dt><dd id="predict45N2"></dd></div></dl>
+        <p class="fine" id="predict45Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

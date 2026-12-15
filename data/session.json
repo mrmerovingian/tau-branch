@@ -1,0 +1,19 @@
+{
+  "cut_utc": "2026-12-15T01:09:34Z",
+  "first_record_utc": "2026-12-13T19:06:55Z",
+  "model": "gpt-6.3-astra",
+  "goal": {
+    "started_utc": "2026-12-13T22:56:12Z",
+    "active_seconds": 89811,
+    "tokens_used": 33372680
+  },
+  "main_thread": {
+    "input_tokens": 1040365329,
+    "cached_input_tokens": 1030114600,
+    "output_tokens": 3536058,
+    "total_tokens": 1043901387,
+    "spawn_agent_calls": 3,
+    "followup_task_calls": 608
+  },
+  "scope": "Snapshot at the research pause. Main-thread and goal counters have different scope and may overlap. Cached input is included. No pricing or all-agent total is inferred. Editorial work after the cut is excluded."
+}

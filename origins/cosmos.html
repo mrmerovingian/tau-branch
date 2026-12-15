@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Автономная исследовательская модель: расширение ΛCDM, компактность, отскок и гипотеза космологического наследования разума.">
+<title>Наследование разума · космологическая лаборатория</title>
+<style>:root{--bg:#07090e;--panel:#10141c;--panel2:#141a24;--line:#252c39;--text:#e9edf4;--muted:#9ba6b7;--faint:#657085;--orange:#ff9657;--orange2:#ffc493;--teal:#83d6c6;--purple:#bbb2f3;--red:#f58d97;--radius:18px;--font:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.55;background-image:radial-gradient(ellipse at 75% -5%,#38221744 0,transparent 35%)}button,input,select{font:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}a{color:var(--orange2);text-underline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-offset:4px}button{color:var(--text);border:0}button:hover{filter:brightness(1.13)}h1,h2,h3,p{margin:0}h2{font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.03em}h3{font-size:15px;line-height:1.45;font-weight:600}p+p{margin-top:12px}[hidden]{display:none!important}.app-shell{max-width:1800px;margin:auto;padding:0 40px}.topbar{height:92px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--text);font-size:16px;letter-spacing:.13em;line-height:1.1}.brand b{color:var(--orange);font-weight:500}.brand small{display:block;color:var(--faint);font-size:8px;letter-spacing:.22em;margin-top:8px}.brand-orbit{width:37px;height:37px;border:1px solid var(--orange);border-radius:50%;display:grid;place-items:center;transform:rotate(-30deg)}.brand-orbit:before{content:"";width:47px;height:16px;border:1px solid var(--orange);border-radius:50%;position:absolute}.brand-orbit i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 20px #ff965755}.header-actions{display:flex;align-items:center;gap:22px}.version,.mini-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--faint)}.quiet-btn{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:#141923;color:#b9c3d3;font-size:12px;transition:background .15s}.quiet-btn:hover{background:#1b2330}.quiet-btn span{margin-left:15px}.accent-btn{background:var(--orange);color:#17100a;font-weight:650;font-size:12px;padding:10px 15px;border-radius:9px}.full{display:block;width:100%;margin-top:12px}.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:65px;padding:40px 0 35px;align-items:center}.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--orange);display:block}.live-dot,.orange-dot{display:inline-block;background:var(--orange);height:5px;width:5px;border-radius:50%;margin:0 8px 2px 0;box-shadow:0 0 12px #ff965766}.intro h1{font-size:clamp(35px,3.8vw,60px);font-weight:500;line-height:1.05;letter-spacing:-.055em;margin:19px 0 16px}.intro h1 em{font-style:normal;color:var(--orange2)}.intro-copy{max-width:650px;color:var(--muted);font-size:14px;line-height:1.75}.intro-aside{max-width:450px;justify-self:end;padding-left:28px;border-left:1px solid #6a402b}.intro-aside>p{font-size:20px;font-weight:400;line-height:1.5;letter-spacing:-.02em;margin-top:12px}.legend{display:grid;gap:7px;margin-top:19px;color:var(--muted);font-size:11px}.legend i,.swatch{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:8px}.known{color:var(--teal)}.assumed{color:var(--orange)}.open{color:var(--purple)}i.known{background:var(--teal)}i.assumed{background:var(--orange)}i.open{background:var(--purple)}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto;scrollbar-width:thin}.tab{background:none;color:var(--muted);white-space:nowrap;padding:16px 19px;font-size:12px;border-bottom:2px solid transparent;letter-spacing:.01em}.tab span{font-family:var(--mono);font-size:10px;margin-right:8px;color:var(--faint)}.tab.active{color:var(--orange2);border-bottom-color:var(--orange);background:linear-gradient(transparent,#ff96570c)}.tab.active span{color:var(--orange)}.workspace{display:grid;grid-template-columns:255px minmax(0,1fr) 250px;gap:16px;align-items:start}.panel{background:linear-gradient(140deg,#121721,#0e121a);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-heading h2{font-size:16px;letter-spacing:0}.tag{font-family:var(--mono);font-size:8px;letter-spacing:.045em;font-weight:500;white-space:nowrap;padding:4px 7px;border-radius:5px;border:1px solid currentColor;background:#ffffff03;display:inline-block}.muted{color:var(--muted)}.small{font-size:11px;line-height:1.7}.fineprint{font-size:10px;color:var(--faint);line-height:1.65;margin-top:14px}.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:17px 0 21px}.preset{font-size:10px;padding:10px 5px;border-radius:7px;background:#181e29;color:#aab4c3;border:1px solid #252d3b}.preset.active{border-color:#9c603d;color:var(--orange2);background:#34241b}.control-group{margin:21px 0}.control-group label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:#c0c9d7;margin-bottom:10px}.control-group output{font-family:var(--mono);color:var(--orange2);font-size:11px;white-space:nowrap}.control-group select,select{border:1px solid var(--line);background:#0d121a;border-radius:7px;color:var(--text);width:100%;padding:10px 11px;font-size:11px}input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:4px;background:linear-gradient(90deg,#c77949 0%,#bd7346 var(--fill,50%),#303846 var(--fill,50%));border-radius:10px;cursor:pointer;margin:8px 0 10px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#ffbc91;box-shadow:0 0 0 4px #ff965714;border:2px solid #ffcba9}input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#ffbc91;border:1px solid #ffcba9}.range-hint{display:flex;justify-content:space-between;color:var(--faint);font-size:9px;margin-top:1px}.switch-list{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 0}.switch-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;padding:11px 0;color:#d0d7e2;font-size:11px}.switch-row small{display:block;color:var(--faint);font-size:9px;margin-top:3px;line-height:1.4}.switch-row input{position:absolute;right:0;width:33px;height:25px;opacity:0;cursor:pointer}.switch{display:block;flex:0 0 29px;height:16px;background:#313948;border-radius:12px;transition:.2s;position:relative;pointer-events:none}.switch:after{content:"";position:absolute;top:3px;left:3px;width:10px;height:10px;border-radius:50%;background:#8c99aa;transition:.2s}.switch-row input:checked+.switch{background:#8e5030}.switch-row input:checked+.switch:after{background:#ffd3b4;transform:translateX(13px)}.switch-row input:focus-visible+.switch{outline:2px solid var(--orange);outline-offset:3px}.readout{background:#080c12;border:1px solid #3b2b20;border-radius:9px;padding:13px;display:grid;grid-template-columns:1fr auto;align-items:center;font-family:var(--mono)}.readout span{font-size:11px;color:var(--muted)}.readout strong{font-size:18px;color:var(--orange2);font-weight:500}.readout small{grid-column:1/-1;color:var(--faint);font-family:var(--font);font-size:10px;margin-top:4px}.scene-panel{padding:0;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 40%,#17202b55,transparent 60%),#080b12;height:585px}.scene-top{position:absolute;z-index:2;top:16px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.segmented{background:#0a101adb;border:1px solid #2b3341;border-radius:9px;padding:4px;display:flex;max-width:100%}.segmented button{background:none;font-size:10px;color:var(--muted);padding:7px 9px;border-radius:5px;white-space:nowrap}.segmented button.active{background:#2a211e;color:var(--orange2)}.icon-btn{width:31px;height:31px;border:1px solid var(--line);border-radius:8px;background:#0a101acc;color:var(--muted);font-size:20px}.scene-panel canvas{display:block;width:100%;height:100%;touch-action:none}.scene-bottom{position:absolute;z-index:2;bottom:15px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;pointer-events:none;color:var(--muted);font-size:9px}.scene-bottom>span:first-child{color:#d5c1b2}.scene-gesture{font-size:8px;max-width:180px;text-align:right}.timeline-panel{margin-top:15px;padding:17px 20px}.timeline-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.play-btn{width:34px;height:34px;border-radius:50%;background:#33231c;border:1px solid #6e452c;color:var(--orange2);font-size:12px;flex-shrink:0}.timeline-top h3{font-size:12px}.timeline-top output{font-family:var(--mono);font-size:12px;color:var(--orange);margin-left:auto}.timeline-top .small{font-size:10px}.story-steps{display:flex;justify-content:space-between;gap:8px}.story-steps button{padding:4px 0;font-size:9px;color:var(--faint);background:none;line-height:1.3}.story-steps button.active{color:var(--orange2)}.timeline-panel .fineprint{font-size:9px}.insight-column{display:grid;gap:14px}.selected-panel h3{font-size:19px;margin-bottom:10px;letter-spacing:-.03em}.node-index{font-family:var(--mono);color:var(--faint);font-size:18px}.metric-list{margin:16px 0 12px}.metric-list>div{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:11px 0;border-bottom:1px solid #242c38}.metric-list>div:last-child{border-bottom:0}.metric-list dt{color:var(--muted);font-size:10px;line-height:1.5}.metric-list dd{margin:0;text-align:right;font-family:var(--mono);font-size:11px;line-height:1.5;max-width:60%;overflow-wrap:anywhere}.formula{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:18px;color:#e0d5c8;line-height:1.8;overflow-wrap:anywhere;margin:12px 0}.formula sub,.formula sup{font-size:.64em}.small-formula{font-size:16px;line-height:1.65}.arrow-separator{font-family:var(--mono);font-size:13px;color:var(--faint)}.principle-card .small{font-size:10px}.status-list{padding:0;list-style:none;margin:11px 0 0;display:grid;gap:9px;font-size:10px;color:var(--muted)}.status-list li{position:relative;padding-left:13px;line-height:1.5}.status-list li:before{content:"";width:4px;height:4px;background:var(--orange);border-radius:50%;position:absolute;top:6px;left:0}.status-list li.off:before{background:var(--faint)}.status-list li.ok:before{background:var(--teal)}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:25px;margin:30px 0 24px}.section-heading h2{font-size:30px;font-weight:500;letter-spacing:-.04em;margin:8px 0 9px}.section-heading p{color:var(--muted);font-size:12px;max-width:800px}.lab-grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}.lab-content{display:grid;gap:18px;min-width:0}.metrics-row{display:grid;gap:12px}.metrics-row.four{grid-template-columns:repeat(4,minmax(0,1fr))}.metrics-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}.metric-card{background:#111720;border:1px solid var(--line);border-radius:12px;padding:19px 18px;min-width:0}.metric-card>span{display:block;color:var(--muted);font-size:10px;line-height:1.5;min-height:16px}.metric-card strong{display:block;font-family:var(--mono);font-size:clamp(18px,1.9vw,29px);font-weight:400;color:var(--orange2);line-height:1.25;margin:11px 0 3px;white-space:nowrap}.metric-card small{color:var(--faint);font-size:9px}.metric-card sup{font-size:.55em;vertical-align:super}.epoch-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 15px}.epoch-buttons button{font-size:10px;padding:7px 9px;background:#1a222e;border:1px solid #2d3747;border-radius:6px;color:#adb8c8}.epoch-buttons button.active{border-color:#946243;color:var(--orange2)}.graph-panel .panel-heading{margin-bottom:0}.graph-panel .panel-heading p{margin-top:5px}.chart{display:block;width:100%;height:320px;margin-top:12px}.short-chart{height:215px}.two-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two-cards p{font-size:12px;color:var(--muted);line-height:1.85}.two-cards p.formula{font-size:20px;color:#e0d5c8}.two-cards h3{margin-bottom:12px}.density-bar{height:12px;background:#252e3c;display:flex;overflow:hidden;border-radius:6px;margin:22px 0 10px}.density-bar i{display:block;transition:width .2s}.density-bar i:nth-child(1),.radiation{background:var(--orange)}.density-bar i:nth-child(2),.matter{background:var(--teal)}.density-bar i:nth-child(3),.darkenergy{background:var(--purple)}.source-link{display:inline-block;margin-top:13px;font-size:11px}.collapse-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.collapse-grid .metric-card{padding:14px 12px}.collapse-grid .metric-card strong{font-size:23px}.collapse-grid .panel-heading .tag{font-size:7px}.compactness-track{height:8px;background:linear-gradient(90deg,#214b48,#5b4b38 77%,#824034);border-radius:20px;position:relative;margin:25px 0 8px}.compactness-track>div{position:absolute;width:3px;height:17px;background:#fff3dc;top:-5px;border-radius:3px;box-shadow:0 0 10px #ffffff66}.horizon-line{height:16px;border-left:1px dashed #e2c6af;position:absolute;left:77%;top:-4px}.result-line{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:20px 0 8px;margin-top:21px;font-family:var(--mono);font-size:13px}.result-line strong{font-size:24px;font-weight:400;color:var(--orange2)}.button-row{display:flex;gap:8px;margin-top:17px;flex-wrap:wrap}.button-row .accent-btn{margin-left:auto}details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;color:var(--muted);font-size:11px}details p{font-size:12px}.phase-label{color:var(--orange2);font-size:12px;text-align:center}.equation-strip{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:35px;margin-top:20px}.equation-strip .formula{font-size:19px}.section-note{color:var(--muted);font-size:11px;line-height:1.8;max-width:1120px;margin:17px 0}.plain-list{padding-left:17px;color:var(--muted);font-size:12px;line-height:1.9}.plain-list li{padding-left:4px;margin:8px 0}.science-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.science-grid h3{font-size:19px;margin:18px 0 12px}.science-grid p{font-size:12px;color:var(--muted);line-height:1.9}.science-grid .formula{font-size:19px;color:var(--orange2)}.term-panel{margin:20px 0}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px;text-align:left;margin-top:15px;min-width:650px}th{font-size:10px;font-weight:500;color:var(--faint);padding:11px 12px;border-bottom:1px solid var(--line)}td{vertical-align:top;padding:15px 12px;border-bottom:1px solid #202936;color:var(--muted);line-height:1.7}td:first-child{color:#d8dfeb;min-width:170px}tr:last-child td{border-bottom:0}.source-panel{margin-top:20px}.sources{display:grid;grid-template-columns:1fr 1fr;gap:18px 45px;padding-left:21px;color:var(--faint);font-size:11px}.sources li{padding-left:3px}.sources a{color:#d8c6b6;text-decoration:none}.sources a:hover{text-decoration:underline}.sources span{display:block;color:var(--faint);font-size:10px;margin-top:4px}.self-check{border:1px solid #274e46;padding:10px 12px;border-radius:8px;color:var(--teal);font-size:11px;margin-top:15px}footer{margin-top:45px;padding:23px 0 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--faint);font-size:9px}footer>span{font-family:var(--mono);font-size:9px;letter-spacing:.06em}.footer-dot{width:4px;height:4px;border-radius:50%;background:var(--orange);display:inline-block;margin-right:8px}.motion-control{cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px}.motion-control input{accent-color:var(--orange)}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);padding:12px 20px;background:#1b2926;border:1px solid #3b675b;border-radius:9px;color:#caf1e6;font-size:12px;z-index:10;opacity:0;pointer-events:none;transition:.2s;max-width:90vw}.toast.visible{opacity:1;transform:translate(-50%,0)}.noscript{position:fixed;bottom:0;left:0;right:0;background:#6c3620;padding:16px;color:white;z-index:20}
+@media(min-width:1650px){.workspace{grid-template-columns:280px minmax(0,1fr) 270px}.scene-panel{height:635px}.control-panel{padding:24px}.intro{padding-top:49px}.scene-gesture{max-width:none}}
+@media(max-width:1300px){.app-shell{padding:0 24px}.workspace{grid-template-columns:235px minmax(0,1fr)}.insight-column{grid-column:1/-1;grid-template-columns:1.2fr 1fr 1fr;align-items:start}.insight-column>.full{grid-column:1/-1;width:220px;justify-self:end;margin-top:0}.selected-panel .metric-list{margin:12px 0}.selected-panel .metric-list>div{padding:7px 0}.selected-panel h3{font-size:17px}.scene-panel{height:580px}.intro{gap:45px}.tab{padding:14px 13px}.metric-card{padding:17px 13px}.lab-grid{grid-template-columns:255px minmax(0,1fr)}.collapse-grid .panel-heading{align-items:flex-start;flex-direction:column;gap:8px}.section-heading h2{font-size:27px}}
+@media(max-width:900px){.intro{grid-template-columns:1fr 1fr;gap:25px}.intro-aside>p{font-size:17px}.intro-copy{font-size:12px}.intro h1{font-size:40px}.header-actions .version{display:none}.scene-panel{height:520px}.scene-gesture{display:none}.workspace{grid-template-columns:215px minmax(0,1fr);gap:12px}.workspace>.control-panel{padding:18px}.segmented button{padding:7px 6px;font-size:9px}.scene-top{left:10px;right:10px;top:10px}.insight-column{gap:12px}.panel{padding:19px}.scene-panel{padding:0}.lab-grid{grid-template-columns:220px minmax(0,1fr);gap:14px}.metrics-row.four{grid-template-columns:1fr 1fr}.two-cards{grid-template-columns:1fr;gap:14px}.collapse-grid{grid-template-columns:1fr}.collapse-grid .panel-heading{flex-direction:row}.science-grid{grid-template-columns:1fr}.science-grid .panel{padding:24px}.equation-strip{gap:20px;grid-template-columns:1fr 1fr}.equation-strip>div:last-child{grid-column:1/-1}.sources{gap:17px 30px}.section-heading{align-items:flex-start}.section-heading>.tag{margin-top:8px;max-width:180px;white-space:normal}.intro-aside{padding-left:20px}footer{flex-wrap:wrap}.insight-column .metric-list dd{font-size:10px}}
+@media(max-width:650px){.app-shell{padding:0 16px}.topbar{height:74px}.brand{font-size:13px;gap:10px}.brand small{font-size:6px}.brand-orbit{width:30px;height:30px}.brand-orbit:before{width:39px;height:13px}.header-actions>.quiet-btn{font-size:0;padding:8px 12px}.header-actions>.quiet-btn:after{content:"JSON ↗";font-size:10px}.header-actions>.quiet-btn span{display:none}.intro{grid-template-columns:1fr;gap:23px;padding:28px 0 24px}.intro h1{font-size:43px;letter-spacing:-.055em}.eyebrow{font-size:8px;letter-spacing:.11em}.intro-copy{font-size:12px;line-height:1.8}.intro-aside{justify-self:stretch;border-left:0;border-top:1px solid var(--line);padding:18px 0 0;max-width:none}.intro-aside>.mini-label{display:none}.intro-aside>p{font-size:16px;max-width:380px;margin:0}.legend{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:9px;margin-top:15px}.tabs{margin-left:-16px;margin-right:-16px;padding:0 12px;margin-bottom:16px;gap:0}.tab{font-size:11px;padding:13px 10px}.tab span{font-size:9px;margin-right:6px}.workspace{display:flex;flex-direction:column;gap:15px}.scene-column{order:0;width:100%}.workspace>.control-panel{order:1;width:100%;padding:21px}.insight-column{order:2;width:100%;display:grid;grid-template-columns:1fr;gap:14px}.insight-column>.full{grid-column:auto;width:100%}.scene-panel{height:470px;border-radius:14px}.scene-top{left:10px;right:10px;top:12px}.segmented button{font-size:9px;padding:7px 8px}.icon-btn{flex-shrink:0}.scene-bottom{font-size:8px;left:12px;right:12px;bottom:12px}.timeline-panel{padding:16px;margin-top:12px}.timeline-top h3{font-size:11px}.timeline-top .small{font-size:9px;line-height:1.5;display:block;margin-top:3px}.timeline-top{gap:10px}.timeline-top output{font-size:11px}.story-steps{gap:8px}.story-steps button{font-size:8px}.timeline-panel .fineprint{font-size:8px}.switch-list{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px}.switch-row{font-size:10px;align-items:flex-start}.switch-row .switch{margin-top:2px}.switch-row small{font-size:8px}.preset-grid{margin-bottom:10px}.control-group{margin:19px 0}.section-heading{display:block;margin:23px 0 18px}.section-heading h2{font-size:25px;margin:10px 0}.section-heading p{font-size:11px;line-height:1.8}.section-heading>.tag{margin-top:13px;max-width:none}.lab-grid{display:flex;flex-direction:column;gap:15px}.lab-grid>.control-panel{width:100%;order:1}.lab-content{width:100%;order:0;gap:14px}.metrics-row{gap:8px}.metrics-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}.metric-card{padding:12px 9px;border-radius:9px}.metric-card>span{font-size:8px;min-height:24px}.metric-card strong{font-size:21px;letter-spacing:-.04em;margin-top:8px}.metric-card small{font-size:8px}.graph-panel .panel-heading{align-items:flex-start}.graph-panel h3{font-size:13px}.graph-panel .small{font-size:10px}.chart{height:270px}.short-chart{height:240px}.panel{padding:19px;border-radius:14px}.scene-panel{padding:0}.collapse-grid{gap:15px}.collapse-grid .panel-heading{flex-direction:column}.collapse-grid .metric-card{padding:12px 8px}.collapse-grid .metric-card strong{font-size:19px}.collapse-grid .metric-card span{font-size:8px}.equation-strip{grid-template-columns:1fr;gap:20px}.equation-strip>div:last-child{grid-column:auto}.equation-strip .formula{font-size:18px}.sources{grid-template-columns:1fr;gap:16px;padding-left:17px}.source-panel .panel-heading{flex-direction:column;align-items:flex-start}.science-grid .panel{padding:21px}.two-cards .formula{font-size:18px}.source-panel .small{font-size:9px}.section-note{font-size:10px}.term-panel{padding-left:14px;padding-right:14px}table{font-size:10px}.selected-panel .metric-list dd{font-size:11px}.panel-heading h2{font-size:15px}footer{margin-top:30px;padding:20px 0;gap:13px;font-size:8px}footer>span{font-size:8px}.motion-control{margin-left:auto}.intro-aside .legend span:last-child{width:100%}.button-row .accent-btn{margin-left:0}.phase-label{font-size:11px}.table-scroll{margin:0 -4px}.status-panel{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.tabs::-webkit-scrollbar{height:4px}
+.tabs::-webkit-scrollbar-track{background:#0b0f16}
+.tabs::-webkit-scrollbar-thumb{background:#3b424d;border-radius:4px}
+@media(max-width:650px){.legend{display:grid;grid-template-columns:1fr;gap:6px}}
+@media print{body{background:white;color:#111}.topbar,.tabs,.workspace,.control-panel,footer,.header-actions,.toast{display:none!important}.tab-panel{display:block!important;break-before:page}.panel{background:white;color:#111;border-color:#aaa;break-inside:avoid}.muted,.fineprint,p{color:#333!important}.formula{color:#111!important}.sources a{color:#111}.intro{display:block}.intro-aside{display:none}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="В начало"><span class="brand-orbit" aria-hidden="true"><i></i></span><span>COSMIC <b>LINEAGE</b><small>КОСМОЛОГИЧЕСКАЯ ЛАБОРАТОРИЯ</small></span></a>
+  <div class="header-actions"><span class="version">V0.3 · 13.12.2026</span><button id="exportParams" class="quiet-btn">Экспорт параметров <span aria-hidden="true">↗</span></button></div>
+</header>
+<main>
+<section class="intro" aria-labelledby="pageTitle">
+  <div><p class="eyebrow"><span class="live-dot"></span> ИНТЕРАКТИВНАЯ ИССЛЕДОВАТЕЛЬСКАЯ МОДЕЛЬ</p><h1 id="pageTitle">От биологии<br>к <em>единому разуму.</em></h1><p class="intro-copy">Расширение Вселенной, пределы компактности и предполагаемое рождение новых космологических ветвей. Исследуй связи — меняй условия, наблюдай формулы.</p></div>
+  <aside class="intro-aside"><span class="mini-label">ЦЕНТРАЛЬНЫЙ ВОПРОС</span><p>Может ли развивающийся разум продолжить свою историю в дочерней вселенной?</p><div class="legend"><span><i class="known"></i> Модель на основе наблюдений</span><span><i class="assumed"></i> Допущение гипотезы</span><span><i class="open"></i> Открытый вопрос</span></div></aside>
+</section>
+<nav class="tabs" role="tablist" aria-label="Разделы лаборатории">
+ <button class="tab active" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="true" data-tab="map"><span>01</span> Карта вселенных</button>
+ <button class="tab" role="tab" id="tab-universe" aria-controls="panel-universe" aria-selected="false" data-tab="universe"><span>02</span> Наша Вселенная</button>
+ <button class="tab" role="tab" id="tab-collapse" aria-controls="panel-collapse" aria-selected="false" data-tab="collapse"><span>03</span> Коллапс и отскок</button>
+ <button class="tab" role="tab" id="tab-fermi" aria-controls="panel-fermi" aria-selected="false" data-tab="fermi"><span>04</span> Цивилизации</button>
+ <button class="tab" role="tab" id="tab-science" aria-controls="panel-science" aria-selected="false" data-tab="science"><span>05</span> Формулы и источники</button>
+</nav>
+
+<section class="tab-panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
+ <div class="workspace">
+ <aside class="control-panel panel">
+  <div class="panel-heading"><h2>Сценарий</h2><span class="tag assumed">ГИПОТЕЗА</span></div>
+  <p class="muted small">Наша Вселенная показана как возможная дочерняя область. Происхождение от родительской чёрной дыры не установлено.</p>
+  <div class="preset-grid"><button class="preset active" data-preset="hypothesis">Наша гипотеза</button><button class="preset" data-preset="science">Только ΛCDM</button><button class="preset" data-preset="noBounce">Без отскока</button><button class="preset" data-preset="noArchive">Без наследования</button></div>
+  <div class="control-group"><label for="generations">Дочерние поколения <output id="generationsValue">2</output></label><input id="generations" type="range" min="0" max="3" step="1" value="2"><div class="range-hint"><span>Исходная область</span><span>3 поколения</span></div></div>
+  <div class="control-group"><label for="branches">Ветвей на область <output id="branchesValue">2</output></label><input id="branches" type="range" min="1" max="3" step="1" value="2"></div>
+  <div class="switch-list">
+   <label class="switch-row"><span>Родительская область<small>Её существование — постулат</small></span><input id="showParent" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+   <label class="switch-row"><span>Канал с родителем закрыт<small>Условная причинная изоляция</small></span><input id="closure" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+   <label class="switch-row"><span>Разрешить отскок<small>Дополнительная динамика</small></span><input id="bounceEnabled" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+   <label class="switch-row"><span>Сохранить организацию разума<small>Надёжность канала не рассчитана</small></span><input id="preserveArchive" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+  </div>
+  <div class="control-group"><label for="compactSource">Компактность в сцене</label><select id="compactSource"><option value="story">Сценарная траектория</option><option value="calculator">Из калькулятора коллапса</option></select></div>
+  <div class="readout compact-readout"><span>𝒞 = 2GM / c²R</span><strong id="mapCompactness">1,40</strong><small id="mapCompactnessHint">Порог горизонта достигнут</small></div>
+ </aside>
+ <div class="scene-column">
+  <div class="scene-panel panel">
+   <div class="scene-top"><div class="segmented" aria-label="Вид сцены"><button data-view="tree" class="active">Поколения</button><button data-view="local">Локальная область</button><button data-view="expansion">Расширение</button></div><button id="resetCamera" class="icon-btn" aria-label="Сбросить положение камеры" title="Сбросить камеру">⟲</button></div>
+   <canvas id="universeScene" aria-label="Интерактивная перспективная схема родительской, нашей и дочерних космологических областей"></canvas>
+   <div class="scene-bottom"><span><i class="orange-dot"></i> <span id="sceneStatus">Расширение дочерней области</span></span><span class="scene-gesture">Перетаскивание — поворот · колесо — масштаб</span></div>
+  </div>
+  <div class="timeline-panel panel">
+   <div class="timeline-top"><button id="playStory" class="play-btn" aria-label="Запустить сценарий">▶</button><div><h3 id="storyTitle">Продолжение внутренней истории</h3><span class="muted small" id="storyCaption">Геометрия и наследование заданы разными допущениями.</span></div><output id="storyPercent">80%</output></div>
+   <input id="storyProgress" aria-label="Последовательность сценария" type="range" min="0" max="1000" value="800" step="1">
+   <div class="story-steps"><button data-stage="0">Биология</button><button data-stage="300">Общий разум</button><button data-stage="550">Горизонт</button><button data-stage="700">Отскок</button><button data-stage="1000">Новые ветви</button></div>
+   <p class="fineprint">Шкала задаёт последовательность гипотезы, а не физически вычисленную скорость эволюции. Направление «вниз», размер листов и линии связи — условные обозначения.</p>
+  </div>
+ </div>
+ <aside class="insight-column">
+  <div class="panel selected-panel"><div class="panel-heading"><h2>Выбранная область</h2><span class="node-index" id="nodeId">U₀</span></div><h3 id="nodeTitle">Наша Вселенная</h3><span class="tag known" id="nodeTag">ΛCDM · ЧИСЛЕННЫЙ РАСЧЁТ</span><dl class="metric-list"><div><dt>Внутреннее время</dt><dd id="nodeTime">13,79 млрд лет</dd></div><div><dt>Масштаб a</dt><dd id="nodeScale">1,000</dd></div><div><dt>Связь с родителем</dt><dd id="nodeConnection">Закрыта по допущению</dd></div></dl><p id="nodeDescription" class="muted small">Расширение описано упрощённой плоской ΛCDM. Родительская область добавляется отдельно как гипотеза.</p></div>
+  <div class="panel principle-card"><span class="mini-label">ДВА РАЗНЫХ ПРОЦЕССА</span><p class="formula small-formula">R<sub>H</sub> = 2GM / c²<br><span class="arrow-separator">≠</span><br>a(τ) — внутренний масштаб</p><p class="muted small">Внешний радиус горизонта и внутреннее расширение не являются одной величиной.</p></div>
+  <div class="panel status-panel"><span class="mini-label">СОСТОЯНИЕ МОДЕЛИ</span><ul class="status-list" id="scenarioStatus"></ul></div>
+  <button id="saveScene" class="quiet-btn full">Сохранить кадр PNG ↗</button>
+ </aside>
+ </div>
+</section>
+
+<section class="tab-panel" id="panel-universe" role="tabpanel" aria-labelledby="tab-universe" hidden>
+ <div class="section-heading"><div><span class="eyebrow">НАБЛЮДАЕМАЯ ОСНОВА</span><h2>Наша Вселенная: расширение ΛCDM</h2><p>Параметры базовой модели Planck 2018. Возраст и эпохи вычисляются интегрированием уравнения Фридмана.</p></div><span class="tag known">ПЛОСКАЯ ΛCDM</span></div>
+ <div class="lab-grid"><aside class="panel control-panel"><h3>Космологические параметры</h3>
+  <div class="control-group"><label for="hubble">H₀, км/с/Мпк <output id="hubbleValue">67,4</output></label><input id="hubble" type="range" min="55" max="85" step="0.1" value="67.4"></div>
+  <div class="control-group"><label for="omegaMatter">Ω<sub>m</sub> <output id="omegaMatterValue">0,315</output></label><input id="omegaMatter" type="range" min="0.10" max="0.50" step="0.001" value="0.315"></div>
+  <div class="control-group"><label for="cosmicScale">Эпоха: log₁₀ a <output id="cosmicScaleValue">0,000</output></label><input id="cosmicScale" type="range" min="-4" max="0.60206" step="0.001" value="0"></div>
+  <div class="epoch-buttons"><button data-epoch="recombination">Рекомбинация</button><button data-epoch="1gyr">1 млрд лет</button><button data-epoch="today" class="active">Сегодня</button><button data-epoch="future">a = 2</button></div>
+  <dl class="metric-list"><div><dt>Ω<sub>r</sub>, фиксированное приближение</dt><dd>0,000092</dd></div><div><dt>Ω<sub>Λ</sub> = 1 − Ω<sub>m</sub> − Ω<sub>r</sub></dt><dd id="omegaLambdaValue">0,684908</dd></div></dl>
+  <button id="resetCosmology" class="quiet-btn full">Вернуть Planck 2018</button><button id="cosmosOnMap" class="accent-btn full">Посмотреть эпоху в 3D →</button>
+  <p class="fineprint">Сдвиг ползунков — эксперимент с параметрами, не новое измерение. Инфляция, происхождение начального состояния и детальная физика нейтрино здесь не рассчитаны.</p>
+ </aside><div class="lab-content">
+  <div class="metrics-row four"><div class="metric-card"><span>Возраст модели при a = 1</span><strong id="universeAge">13,79</strong><small>млрд лет</small></div><div class="metric-card"><span>Время выбранной эпохи</span><strong id="cosmicTime">13,79</strong><small id="cosmicTimeUnit">млрд лет</small></div><div class="metric-card"><span>Масштаб</span><strong id="scaleMetric">1,000</strong><small>a / a₀</small></div><div class="metric-card"><span>Темп расширения</span><strong id="hubbleMetric">67,40</strong><small>км/с/Мпк</small></div></div>
+  <div class="panel graph-panel"><div class="panel-heading"><div><h3>Космологическое время и масштаб</h3><p class="muted small">Точка показывает выбранную эпоху; a₀ = 1 — настоящее модели.</p></div><button class="quiet-btn" id="cosmosCsv">CSV ↗</button></div><canvas id="cosmosChart" class="chart" aria-label="График масштабного фактора по космологическому времени"></canvas></div>
+  <div class="two-cards"><div class="panel"><h3>Состав энергии в выбранную эпоху</h3><div id="densityBar" class="density-bar"><i></i><i></i><i></i></div><dl class="metric-list"><div><dt><i class="swatch radiation"></i> Излучение</dt><dd id="fractionRadiation"></dd></div><div><dt><i class="swatch matter"></i> Материя</dt><dd id="fractionMatter"></dd></div><div><dt><i class="swatch darkenergy"></i> Λ</dt><dd id="fractionLambda"></dd></div><div><dt>z = 1/a − 1</dt><dd id="redshiftValue"></dd></div></dl></div><div class="panel equation-card"><span class="mini-label">УРАВНЕНИЯ РАСШИРЕНИЯ</span><p class="formula">H(a) = H₀ √(Ω<sub>r</sub>a<sup>−4</sup> + Ω<sub>m</sub>a<sup>−3</sup> + Ω<sub>Λ</sub>)</p><p class="formula">t(a) = ∫₀ᵃ da′ / [a′ H(a′)]</p><p class="muted small">Большой взрыв обозначает раннюю горячую плотную фазу. Эти уравнения не доказывают родительскую чёрную дыру, её «закрытие» или бесконечность всей Вселенной.</p><a class="source-link" href="https://arxiv.org/abs/1807.06209" target="_blank" rel="noopener noreferrer">Planck 2018 VI · первоисточник ↗</a></div></div>
+ </div></div>
+</section>
+
+<section class="tab-panel" id="panel-collapse" role="tabpanel" aria-labelledby="tab-collapse" hidden>
+ <div class="section-heading"><div><span class="eyebrow">ДВА НЕЗАВИСИМЫХ КРИТЕРИЯ</span><h2>Коллапс снаружи. Отскок внутри.</h2><p>Компактность определяет гравитационный режим. Отскок требует отдельной модели динамики.</p></div><span class="tag open">НЕ ПОЛНОЕ РЕШЕНИЕ ГЕОМЕТРИИ</span></div>
+ <div class="collapse-grid">
+ <div class="panel"><div class="panel-heading"><h3>01 / Калькулятор компактности</h3><span class="tag known">ОТО · СФЕРИЧЕСКАЯ ОЦЕНКА</span></div>
+  <div class="control-group"><label for="massLog">Масса: log₁₀ M, кг <output id="massLogValue"></output></label><input id="massLog" type="range" min="0" max="39" step="0.001" value="24.776134"></div>
+  <div class="epoch-buttons"><button data-mass="earth" class="active">Земля</button><button data-mass="sun">Солнце</button><button data-mass="million">10⁶ Солнц</button></div>
+  <div class="control-group"><label for="radiusLog">Радиус: log₁₀ R, м <output id="radiusLogValue"></output></label><input id="radiusLog" type="range" min="-28" max="15" step="0.001" value="6.804207"></div>
+  <div class="metrics-row three"><div class="metric-card"><span>Масса M</span><strong id="massMetric"></strong><small>кг</small></div><div class="metric-card"><span>Радиус R</span><strong id="radiusMetric"></strong><small>м</small></div><div class="metric-card"><span>Радиус горизонта Rₛ</span><strong id="horizonMetric"></strong><small>м</small></div></div>
+  <div class="compactness-track"><div id="compactnessMarker"></div><span class="horizon-line"></span></div><div class="range-hint"><span>Рассеянная система</span><span>𝒞 = 1</span><span>Компактная область</span></div>
+  <div class="result-line"><span>𝒞 = 2GM / c²R</span><strong id="compactnessMetric"></strong></div><p id="collapseStatus" class="small"></p>
+  <div class="button-row"><button id="setHorizon" class="quiet-btn">R = Rₛ</button><button id="useCompactness" class="accent-btn">Применить к карте →</button></div>
+  <details><summary>Энтропия и ограничения</summary><p class="formula">I<sub>BH</sub> = 4πGM² / (ℏc ln 2)</p><p id="entropyValue"></p><p class="muted small">Это энтропия в битах, не доказанная адресуемая память разума. Для динамической чёрной дыры нужны причинная структура и условия движения световых лучей. Вращение и заряд в калькуляторе не учитываются.</p></details>
+ </div>
+ <div class="panel"><div class="panel-heading"><h3>02 / Эффективный отскок</h3><span class="tag assumed">ВЫБРАННАЯ ДИНАМИКА</span></div>
+  <div class="control-group"><label for="equationState">Уравнение состояния p = wρc²</label><select id="equationState"><option value="0">w = 0 · пылевидное вещество</option><option value="0.3333333333333333">w = ⅓ · излучение</option><option value="1">w = 1 · жёсткое состояние</option></select></div>
+  <div class="control-group"><label for="bounceTime">Внутреннее время x = τ/τ* <output id="bounceTimeValue">1,00</output></label><input id="bounceTime" type="range" min="-6" max="6" value="1" step="0.01"></div>
+  <div class="metrics-row three"><div class="metric-card"><span>a / a<sub>min</sub></span><strong id="bounceScaleMetric"></strong></div><div class="metric-card"><span>ρ / ρ<sub>c</sub></span><strong id="bounceDensityMetric"></strong></div><div class="metric-card"><span>Hτ*</span><strong id="bounceHMetric"></strong></div></div>
+  <canvas id="bounceChart" class="chart short-chart" aria-label="Размер и плотность области до и после предполагаемого отскока"></canvas>
+  <p id="bouncePhase" class="phase-label"></p>
+  <div class="button-row"><button id="toggleBounceModel" class="quiet-btn">Выключить отскок</button><button id="bounceCsv" class="quiet-btn">CSV отскока ↗</button></div>
+  <p class="fineprint">Контроль «без отскока» останавливает классическое описание на сингулярности. Продолжение к дочерней области не рисуется. ρ<sub>c</sub> не равна плотности на горизонте.</p>
+ </div>
+ </div>
+ <div class="equation-strip panel"><div><span class="mini-label">ЭФФЕКТИВНАЯ ПОПРАВКА</span><p class="formula">H² = (8πG/3)ρ(1 − ρ/ρ<sub>c</sub>)</p></div><div><span class="mini-label">АНАЛИТИЧЕСКОЕ РЕШЕНИЕ</span><p class="formula">a/a<sub>min</sub> = (1 + x²)<sup>1/[3(1+w)]</sup><br>ρ/ρ<sub>c</sub> = (1 + x²)<sup>−1</sup></p></div><div><span class="mini-label">ХАРАКТЕРНОЕ ВРЕМЯ</span><p class="formula">τ* = [6πGρ<sub>c</sub>(1+w)²]<sup>−½</sup></p><p class="muted small">ρ — энергия / c², кг/м³. Значение ρ<sub>c</sub> здесь не подбирается под наблюдения.</p></div></div>
+ <p class="section-note">Решение проверяет форму сжатия и расширения. Оно не описывает сшивку внешней и внутренней областей, информационный канал или сознание. <a href="https://arxiv.org/abs/gr-qc/0606032" target="_blank" rel="noopener noreferrer">Физический контекст эффективного уравнения ↗</a></p>
+</section>
+
+<section class="tab-panel" id="panel-fermi" role="tabpanel" aria-labelledby="tab-fermi" hidden>
+ <div class="section-heading"><div><span class="eyebrow">НАБЛЮДАЕМОСТЬ ЦИВИЛИЗАЦИЙ</span><h2>Короткая видимая фаза — меньше обнаружений?</h2><p>Популяционная модель показывает зависимость. Она не доказывает, что цивилизации уходят в чёрные дыры.</p></div><span class="tag assumed">УСЛОВНЫЕ ПАРАМЕТРЫ</span></div>
+ <div class="lab-grid"><aside class="panel control-panel"><h3>Условия эксперимента</h3>
+  <div class="control-group"><label for="fermiRate">log₁₀ Γ, цивилизаций в год <output id="fermiRateValue"></output></label><input id="fermiRate" type="range" min="-8" max="0" step="0.1" value="-4"></div>
+  <div class="control-group"><label for="fermiShort">log₁₀ L<sub>tr</sub>, лет <output id="fermiShortValue"></output></label><input id="fermiShort" type="range" min="1" max="7" step="0.1" value="3"></div>
+  <div class="control-group"><label for="fermiLong">log₁₀ L<sub>stay</sub>, лет <output id="fermiLongValue"></output></label><input id="fermiLong" type="range" min="3" max="10" step="0.1" value="6"></div>
+  <div class="control-group"><label for="fermiFraction">Доля совершающих переход f <output id="fermiFractionValue"></output></label><input id="fermiFraction" type="range" min="0" max="1" step="0.001" value="0.99"></div>
+  <div class="control-group"><label for="fermiDetection">Вероятность обнаружения p<sub>det</sub> <output id="fermiDetectionValue"></output></label><input id="fermiDetection" type="range" min="0.001" max="1" step="0.001" value="0.1"></div>
+  <div class="epoch-buttons"><button id="fermiAll">Все переходят</button><button id="fermiOnePercent">1% остаётся</button></div><p class="fineprint">Все числа — выбранный эксперимент. Γ и сроки жизни цивилизаций не измерены. p<sub>det</sub> зависит от программы поиска.</p>
+ </aside><div class="lab-content">
+  <div class="metrics-row three"><div class="metric-card"><span>Ожидаемые обнаружения λ</span><strong id="fermiExpected"></strong><small>для выбранных параметров</small></div><div class="metric-card"><span>Вероятность нуля обнаружений</span><strong id="fermiZero"></strong><small>при допущении Пуассона</small></div><div class="metric-card"><span>Вклад остающихся цивилизаций</span><strong id="fermiRemaining"></strong><small>в ожидаемые обнаружения</small></div></div>
+  <div class="panel graph-panel"><h3>Как меняется ожидаемое число обнаружений</h3><p class="muted small">Горизонтальная ось: доля цивилизаций, совершающих переход.</p><canvas id="fermiChart" class="chart" aria-label="Ожидаемое число обнаружений в зависимости от доли переходящих цивилизаций"></canvas></div>
+  <div class="two-cards"><div class="panel equation-card"><span class="mini-label">СМЕСЬ ДВУХ ПОПУЛЯЦИЙ</span><p class="formula">λ = Γp<sub>det</sub>[fL<sub>tr</sub> + (1−f)L<sub>stay</sub>]</p><p class="formula">P(N = 0) = e<sup>−λ</sup></p><p class="muted small">Стационарная модель. Формула Пуассона предполагает независимость событий. Космологические задержки и колонизация требуют более полной модели.</p></div><div class="panel"><h3>Что эта идея не скрывает</h3><ul class="plain-list"><li>Уже испущенные сигналы продолжают распространяться.</li><li>Сбор вещества и теплоотвод могут оставлять техносигнатуры.</li><li>Долгоживущие исключения могут преобладать в обнаружениях.</li><li>Неразумная жизнь не обязана проходить этот сценарий.</li></ul></div></div>
+ </div></div>
+</section>
+
+<section class="tab-panel" id="panel-science" role="tabpanel" aria-labelledby="tab-science" hidden>
+ <div class="section-heading"><div><span class="eyebrow">ЧТО УСТАНОВЛЕНО И ЧТО ПРЕДПОЛАГАЕТСЯ</span><h2>Одна визуализация. Разный статус утверждений.</h2><p>Наличие формулы делает допущения явными. Оно не превращает выбранный сценарий в доказанный закон природы.</p></div><span class="tag open">ПРОВЕРЯЕМОСТЬ</span></div>
+ <div class="science-grid"><article class="panel"><span class="tag known">НАУЧНАЯ ОСНОВА</span><h3>Расширение и гравитация</h3><p>В лаборатории рассчитывается плоская ΛCDM с излучением, материей и Λ. Гравитационная компактность и радиус Шварцшильда оцениваются в сферическом невращающемся приближении.</p><p class="formula">G<sub>μν</sub> + Λg<sub>μν</sub> = (8πG/c⁴)T<sub>μν</sub></p><p>Разум может менять геометрию, перераспределяя энергию и вещество. Отдельной «массы смысла» в уравнении нет.</p></article><article class="panel"><span class="tag assumed">АВТОРСКАЯ ГИПОТЕЗА</span><h3>Наследование между мирами</h3><p>Цивилизация создаёт новые формы разума, интегрируется с ними, организует достаточно компактную систему и продолжает развитие в предполагаемой дочерней области. Наша Вселенная показана как один из возможных узлов такой последовательности.</p><p>Родительская чёрная дыра, прекращение связи, ветвление и сохранение организации разума заданы как независимые допущения.</p></article><article class="panel"><span class="tag open">НЕ ВЫВЕДЕНО</span><h3>Сознание и перенос</h3><p>Общий архив, связанная вычисляющая система и единый субъект опыта — разные утверждения. Квантовый компьютер сам по себе не доказывает сознание.</p><p class="formula">Pr[D(Y) = A | B] ≥ 1 − ε</p><p>Это требование к восстановлению архива A после события перехода B. Канал, декодер D и ошибка ε не вычислены из выбранных космологических уравнений.</p></article></div>
+ <div class="panel term-panel"><h3>Точный язык модели</h3><div class="table-scroll"><table><thead><tr><th>Образ гипотезы</th><th>Что обозначает в модели</th><th>Ограничение</th></tr></thead><tbody><tr><td>«Новый слой ниже»</td><td>Дочерняя область пространства-времени</td><td>Вертикальное направление — условность рисунка</td></tr><tr><td>«Чёрная дыра закрылась»</td><td>Постулированное прекращение доступного обмена</td><td>Не расчёт испарения или исчезновения горизонта</td></tr><tr><td>«Новая линия времени»</td><td>Собственная космологическая история дочерней области</td><td>Не путешествие в прошлое и не квантовое ветвление Эверетта</td></tr><tr><td>«Квазар — форма материи»</td><td>Гипотетическая вычисляющая материя</td><td>Научный термин «квазар» означает активное ядро галактики с аккрецией на сверхмассивную ЧД</td></tr><tr><td>«Разум становится бесконечным»</td><td>Возможность дальнейшего развития в расширяющейся среде</td><td>Неограниченное расширение не доказывает бесконечную память или субъективное время</td></tr><tr><td>«Переписывает всё вещество»</td><td>Физически перестраивает доступные материальные носители</td><td>Масштаб, энергия, охлаждение и скорость такой перестройки не выведены</td></tr></tbody></table></div></div>
+ <div class="two-cards"><article class="panel"><h3>Почему это пока не единая физическая теория</h3><ol class="plain-list"><li>Нужны уравнения накопления и сжатия реальной материи.</li><li>Нужно согласовать внешнюю геометрию с внутренним отскоком.</li><li>Нужно описать сохранение и чтение информации.</li><li>Нужны критерий единого сознания и допустимые причинные связи.</li><li>Нужны отличимые от естественных процессов наблюдаемые предсказания.</li></ol><p>Отключение допущений в интерфейсе показывает зависимость визуализации от них. Оно не заменяет экспериментальную проверку.</p></article><article class="panel"><h3>Численный метод</h3><p>t(a) вычисляется на логарифмической сетке с численным интегрированием. Возраст базового набора — около 13,79 млрд лет. Это результат упрощённой модели с округлёнными параметрами, а не новое измерение.</p><p>Отскок вычисляется аналитически. Модель Ферми — стационарная смесь двух условных популяций. 3D-сцена использует перспективную проекцию и сжатый масштаб для обзора.</p><p>Большой взрыв на карте — граница ранней истории модели. Динамика родительского перехода не была численно соединена с ΛCDM.</p><div id="selfCheckSummary" class="self-check">Проверка математического ядра…</div></article></div>
+ <div class="panel source-panel"><div class="panel-heading"><h3>Первоисточники и близкие идеи</h3><span class="muted small">Внешние ссылки открываются только по нажатию</span></div><ol class="sources">
+ <li><a href="https://arxiv.org/abs/1807.06209" target="_blank" rel="noopener noreferrer">Planck Collaboration · Planck 2018 VI: Cosmological parameters</a><span>Параметры базовой ΛCDM, 2018/2020.</span></li>
+ <li><a href="https://science.nasa.gov/mission/webb/big-bang-q-and-a/" target="_blank" rel="noopener noreferrer">NASA / John Mather · Webb Telescope & the Big Bang</a><span>Расширение пространства и смысл горячей ранней фазы.</span></li>
+ <li><a href="https://arxiv.org/abs/gr-qc/9408002" target="_blank" rel="noopener noreferrer">Sean Hayward · Gravitational Energy in Spherical Symmetry</a><span>Масса, компактность и маргинальные поверхности, 1996.</span></li>
+ <li><a href="https://arxiv.org/abs/gr-qc/0606032" target="_blank" rel="noopener noreferrer">Singh, Vandersloot, Vereshchagin · Non-Singular Bouncing Universes in LQC</a><span>Контекст выбранной эффективной поправки, 2006.</span></li>
+ <li><a href="https://arxiv.org/abs/1509.08899" target="_blank" rel="noopener noreferrer">Ashtekar & Gupt · Generalized effective description of LQC</a><span>Эффективные уравнения и границы приближения, 2015.</span></li>
+ <li><a href="https://journals.aps.org/prd/abstract/10.1103/PhysRevD.41.383" target="_blank" rel="noopener noreferrer">Frolov, Markov, Mukhanov · Black holes as possible sources of closed and semiclosed worlds</a><span>Гипотетическая внутренняя космология, 1990.</span></li>
+ <li><a href="https://arxiv.org/abs/1410.3881" target="_blank" rel="noopener noreferrer">Nikodem Popławski · Universe in a black hole in Einstein–Cartan gravity</a><span>Другой теоретический механизм отскока, 2016.</span></li>
+ <li><a href="https://arxiv.org/abs/hep-th/9402104" target="_blank" rel="noopener noreferrer">Louis Crane · Possible Implications of the Quantum Theory of Gravity</a><span>Медузо-антропная гипотеза, 1994.</span></li>
+ <li><a href="https://accelerating.org/articles/transcensionhypothesis.html" target="_blank" rel="noopener noreferrer">John Smart · The Transcension Hypothesis</a><span>Близкая спекулятивная идея о судьбе цивилизаций, 2012.</span></li>
+ <li><a href="https://arxiv.org/abs/1810.01207" target="_blank" rel="noopener noreferrer">Grimaldi & Marcy · Bayesian approach to SETI</a><span>Наблюдаемость и смысл отсутствия обнаружений, 2018.</span></li>
+ <li><a href="https://arxiv.org/abs/1408.1134" target="_blank" rel="noopener noreferrer">Wright et al. · Ĝ Infrared Search, II</a><span>Энергетические бюджеты и поиск отходящего тепла, 2014.</span></li>
+ <li><a href="https://arxiv.org/abs/2308.08708" target="_blank" rel="noopener noreferrer">Butlin et al. · Consciousness in Artificial Intelligence</a><span>Признаки организации и вопрос субъективного опыта, 2023.</span></li>
+ <li><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-quasars/" target="_blank" rel="noopener noreferrer">NASA Hubble · Quasars</a><span>Астрономическое значение термина «квазар».</span></li>
+ <li><a href="https://www.nature.com/articles/35023282" target="_blank" rel="noopener noreferrer">Seth Lloyd · Ultimate physical limits to computation</a><span>Предельные оценки вычислений и их ограничения, 2000.</span></li>
+ </ol></div>
+</section>
+</main>
+<footer><span><span class="footer-dot"></span> COSMIC LINEAGE / AUTONOMOUS LAB</span><p>Гипотеза Адама · математическая формализация и визуализация · 2026</p><label class="motion-control"><input id="reduceMotion" type="checkbox"> Меньше анимации</label></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><div class="noscript">Для интерактивной модели включите JavaScript. Формулы и текст остаются доступны в этом файле и в THEORY.md.</div></noscript>
+<script>/*
+ * Cosmological Inheritance — numerical background and explicit toy models.
+ * SI units unless the function name or documentation states otherwise.
+ * No component here computes consciousness, a universe-creation probability,
+ * information survival through a bounce, or a connection between spacetimes.
+ *
+ * Background: flat radiation + matter + cosmological constant (LCDM).
+ * H0 and OmegaM defaults: Planck 2018 VI, arXiv:1807.06209.
+ * OmegaR is an approximate effective radiation density. This simplified
+ * background does not solve massive-neutrino transitions or inflation.
+ * Bounce: explicit effective rho(1-rho/rho_c) model; see gr-qc/0606032.
+ */
+(function (root, factory) {
+  "use strict";
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.CosmoMath = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  var constants = Object.freeze({
+    G: 6.67430e-11,
+    c: 299792458,
+    Msun: 1.98847e30,
+    Mearth: 5.9722e24,
+    Mpc: 3.0856775814913673e22,
+    year: 31557600,
+    Gyr: 31557600e9,
+    hbar: 1.054571817e-34,
+    kB: 1.380649e-23
+  });
+
+  function finite(value, name) {
+    if (!Number.isFinite(value)) throw new RangeError(name + " must be finite");
+    return value;
+  }
+
+  function nonnegative(value, name) {
+    finite(value, name);
+    if (value < 0) throw new RangeError(name + " must be nonnegative");
+    return value;
+  }
+
+  function positive(value, name) {
+    finite(value, name);
+    if (value <= 0) throw new RangeError(name + " must be positive");
+    return value;
+  }
+
+  function probability(value, name) {
+    nonnegative(value, name);
+    if (value > 1) throw new RangeError(name + " must not exceed one");
+    return value;
+  }
+
+  function binaryInterval(array, value) {
+    var low = 0;
+    var high = array.length - 1;
+    while (high - low > 1) {
+      var middle = (low + high) >>> 1;
+      if (array[middle] <= value) low = middle;
+      else high = middle;
+    }
+    return low;
+  }
+
+  /**
+   * Create a flat background with a(today)=1 and age measured from the
+   * mathematical a=0 limit of this background, not a physical creation event.
+   * H: km/s/Mpc; timeAtA/aAtTime: Gyr; density fractions: dimensionless.
+   * Integration: Simpson per log-a interval, plus an analytic early tail.
+   */
+  function createLCDM(options) {
+    options = options || {};
+    var H0 = positive(options.H0 === undefined ? 67.4 : options.H0, "H0");
+    var OmegaM = nonnegative(options.OmegaM === undefined ? 0.315 : options.OmegaM, "OmegaM");
+    var OmegaR = nonnegative(options.OmegaR === undefined ? 0.000092 : options.OmegaR, "OmegaR");
+    var OmegaL = 1 - OmegaM - OmegaR;
+    if (OmegaL < -1e-14) throw new RangeError("OmegaM + OmegaR must not exceed one");
+    OmegaL = Math.max(0, OmegaL);
+    if (OmegaM === 0 && OmegaR === 0) {
+      throw new RangeError("Pure de Sitter has no finite age from a=0 in this chart");
+    }
+    var aMax = positive(options.aMax === undefined ? 4 : options.aMax, "aMax");
+    if (aMax < 1) throw new RangeError("aMax must include the present epoch a=1");
+    var count = options.points === undefined ? 1601 : options.points;
+    if (!Number.isInteger(count) || count < 65 || count > 20001) {
+      throw new RangeError("points must be an integer from 65 to 20001");
+    }
+
+    var H0SI = H0 * 1000 / constants.Mpc;
+    var hubbleTimeGyr = 1 / (H0SI * constants.Gyr);
+    // Keep the tail radiation-dominated even for user-chosen tiny OmegaR.
+    var aMin = 1e-9;
+    if (OmegaR > 0 && OmegaM > 0) {
+      aMin = Math.min(aMin, 1e-5 * OmegaR / OmegaM);
+    }
+    if (!(aMin > 0) || aMin < 1e-100) {
+      throw new RangeError("Radiation density is too small for this numerical range");
+    }
+    var xMin = Math.log(aMin);
+    var xMax = Math.log(aMax);
+    var logA = new Float64Array(count);
+    var timeGyr = new Float64Array(count);
+    var scaleA = new Float64Array(count);
+
+    function E(a) {
+      nonnegative(a, "scale factor");
+      if (a === 0) return Infinity;
+      // Algebraically identical to sqrt(Or/a^4 + Om/a^3 + Ol),
+      // without enormous powers at early times.
+      var a2 = a * a;
+      return Math.sqrt(OmegaR + OmegaM * a + OmegaL * a2 * a2) / a2;
+    }
+
+    function inverseELog(x) {
+      var a = Math.exp(x);
+      var a2 = a * a;
+      return a2 / Math.sqrt(OmegaR + OmegaM * a + OmegaL * a2 * a2);
+    }
+
+    function simpsonLog(left, right) {
+      var middle = (left + right) / 2;
+      return (right - left) * (inverseELog(left) + 4 * inverseELog(middle) + inverseELog(right)) / 6;
+    }
+
+    function earlyTime(a) {
+      if (a === 0) return 0;
+      if (OmegaR > 0) {
+        var ratio = OmegaM * a / OmegaR;
+        // First terms of the radiation-era integral; ratio <= 1e-5 here.
+        return hubbleTimeGyr * a * a / (2 * Math.sqrt(OmegaR)) *
+          (1 - ratio / 3 + 3 * ratio * ratio / 16);
+      }
+      // Exact matter-dominated asymptote; Lambda correction vanishes as a^3.
+      return hubbleTimeGyr * 2 * Math.pow(a, 1.5) / (3 * Math.sqrt(OmegaM));
+    }
+
+    for (var i = 0; i < count; i++) {
+      logA[i] = xMin + (xMax - xMin) * i / (count - 1);
+      scaleA[i] = Math.exp(logA[i]);
+      timeGyr[i] = i === 0 ? earlyTime(aMin) :
+        timeGyr[i - 1] + simpsonLog(logA[i - 1], logA[i]) * hubbleTimeGyr;
+    }
+    scaleA[count - 1] = aMax;
+
+    function integrateExtension(left, right) {
+      var segments = Math.max(1, Math.ceil(Math.abs(right - left) / 0.015));
+      var total = 0;
+      for (var j = 0; j < segments; j++) {
+        total += simpsonLog(left + (right - left) * j / segments,
+          left + (right - left) * (j + 1) / segments);
+      }
+      return total * hubbleTimeGyr;
+    }
+
+    function timeAtA(a) {
+      nonnegative(a, "scale factor");
+      if (a <= aMin) return earlyTime(a);
+      var x = Math.log(a);
+      if (a >= aMax) {
+        return timeGyr[count - 1] + integrateExtension(xMax, x);
+      }
+      var at = binaryInterval(logA, x);
+      return timeGyr[at] + simpsonLog(logA[at], x) * hubbleTimeGyr;
+    }
+
+    function aAtTime(gyr) {
+      nonnegative(gyr, "time in Gyr");
+      if (gyr === 0) return 0;
+      if (gyr < timeGyr[0]) {
+        var asymptotic = OmegaR > 0 ?
+          Math.sqrt(2 * Math.sqrt(OmegaR) * gyr / hubbleTimeGyr) :
+          Math.pow(1.5 * Math.sqrt(OmegaM) * gyr / hubbleTimeGyr, 2 / 3);
+        // Tiny radiation/matter cross term is irrelevant at these times.
+        return asymptotic;
+      }
+      var left;
+      var right;
+      if (gyr >= timeGyr[count - 1]) {
+        left = xMax;
+        right = left + 1;
+        var attempts = 0;
+        while (timeAtA(Math.exp(right)) < gyr && attempts++ < 250) right += 1;
+        if (attempts >= 250) throw new RangeError("Requested future time exceeds numerical range");
+      } else {
+        var at = binaryInterval(timeGyr, gyr);
+        left = logA[at];
+        right = logA[at + 1];
+      }
+      for (var step = 0; step < 44; step++) {
+        var middle = (left + right) / 2;
+        if (timeAtA(Math.exp(middle)) < gyr) left = middle;
+        else right = middle;
+      }
+      return Math.exp((left + right) / 2);
+    }
+
+    function redshift(a) {
+      nonnegative(a, "scale factor");
+      return a === 0 ? Infinity : 1 / a - 1;
+    }
+
+    function densityFractions(a) {
+      nonnegative(a, "scale factor");
+      if (a === 0) {
+        return { radiation: OmegaR > 0 ? 1 : 0, matter: OmegaR > 0 ? 0 : 1, lambda: 0 };
+      }
+      var a2 = a * a;
+      var radiation = OmegaR;
+      var matter = OmegaM * a;
+      var vacuum = OmegaL * a2 * a2;
+      var total = radiation + matter + vacuum;
+      return { radiation: radiation / total, matter: matter / total, lambda: vacuum / total };
+    }
+
+    var table = [];
+    for (var n = 0; n < count; n++) {
+      table.push(Object.freeze({ a: scaleA[n], tGyr: timeGyr[n], H: H0 * E(scaleA[n]), z: redshift(scaleA[n]) }));
+    }
+    return Object.freeze({
+      params: Object.freeze({ H0: H0, OmegaM: OmegaM, OmegaR: OmegaR, OmegaL: OmegaL, aMin: aMin, aMax: aMax, points: count }),
+      H0SI: H0SI,
+      hubbleTimeGyr: hubbleTimeGyr,
+      ageGyr: timeAtA(1),
+      maxTimeGyr: timeGyr[count - 1],
+      table: Object.freeze(table),
+      E: E,
+      H: function (a) { return H0 * E(a); },
+      timeAtA: timeAtA,
+      aAtTime: aAtTime,
+      redshift: redshift,
+      densityFractions: densityFractions
+    });
+  }
+
+  function schwarzschild(massKg) {
+    nonnegative(massKg, "mass");
+    return 2 * constants.G * massKg / (constants.c * constants.c);
+  }
+
+  function compactness(massKg, radiusM) {
+    positive(radiusM, "radius");
+    return schwarzschild(massKg) / radiusM;
+  }
+
+  function criticalMass(radiusM) {
+    nonnegative(radiusM, "radius");
+    return constants.c * constants.c * radiusM / (2 * constants.G);
+  }
+
+  function bhEntropyBits(massKg) {
+    nonnegative(massKg, "mass");
+    // Thermodynamic entropy in bits; NOT demonstrated addressable memory.
+    return 4 * Math.PI * constants.G * massKg * massKg /
+      (constants.hbar * constants.c * Math.log(2));
+  }
+
+  /** x=tau/tauStar, p=w*rho*c^2, rho is energy density/c^2. */
+  function bounce(x, w) {
+    finite(x, "dimensionless bounce time");
+    w = w === undefined ? 0 : finite(w, "equation-of-state parameter");
+    if (w <= -1) throw new RangeError("This bounce solution requires w > -1");
+    var denominator = 1 + x * x;
+    var exponent = 1 / (3 * (1 + w));
+    var scale = Math.pow(denominator, exponent);
+    var density = 1 / denominator;
+    var Hscaled = 2 * exponent * x / denominator;
+    return {
+      scale: scale,
+      density: density,
+      Hscaled: Hscaled,
+      dHscaledDx: 2 * exponent * (1 - x * x) / (denominator * denominator),
+      dScaleDx: scale * Hscaled,
+      dDensityDx: -2 * x / (denominator * denominator)
+    };
+  }
+
+  function tBounce(rhoCritical, w) {
+    positive(rhoCritical, "critical mass-equivalent density");
+    w = w === undefined ? 0 : finite(w, "equation-of-state parameter");
+    if (w <= -1) throw new RangeError("This bounce solution requires w > -1");
+    return 1 / Math.sqrt(6 * Math.PI * constants.G * rhoCritical * (1 + w) * (1 + w));
+  }
+
+  function fermiExpectation(ratePerYear, visibleYears, detectionProbability) {
+    nonnegative(ratePerYear, "civilization emergence rate");
+    nonnegative(visibleYears, "visible lifetime");
+    detectionProbability = detectionProbability === undefined ? 1 : detectionProbability;
+    probability(detectionProbability, "detection probability");
+    return ratePerYear * visibleYears * detectionProbability;
+  }
+
+  function zeroDetectionProbability(expected) {
+    nonnegative(expected, "expected detections");
+    // Conditional on a Poisson model of independent detection events.
+    return Math.exp(-expected);
+  }
+
+  function fermiMixture(ratePerYear, fractionTransition, shortYears, longYears, detectionProbability) {
+    probability(fractionTransition, "fraction making the transition");
+    nonnegative(shortYears, "short visible lifetime");
+    nonnegative(longYears, "long visible lifetime");
+    detectionProbability = detectionProbability === undefined ? 1 : detectionProbability;
+    var transitionContribution = fermiExpectation(ratePerYear, fractionTransition * shortYears, detectionProbability);
+    var remainingContribution = fermiExpectation(ratePerYear, (1 - fractionTransition) * longYears, detectionProbability);
+    var expected = transitionContribution + remainingContribution;
+    return {
+      expected: expected,
+      effectiveVisibleYears: fractionTransition * shortYears + (1 - fractionTransition) * longYears,
+      pZero: zeroDetectionProbability(expected),
+      transitionContribution: transitionContribution,
+      remainingContribution: remainingContribution,
+      remainingShare: expected > 0 ? remainingContribution / expected : 0
+    };
+  }
+
+  return Object.freeze({
+    version: "1.0.0",
+    constants: constants,
+    createLCDM: createLCDM,
+    schwarzschild: schwarzschild,
+    schwarzschildRadius: schwarzschild,
+    compactness: compactness,
+    criticalMass: criticalMass,
+    bhEntropyBits: bhEntropyBits,
+    bounce: bounce,
+    tBounce: tBounce,
+    fermiExpectation: fermiExpectation,
+    fermiMixture: fermiMixture,
+    zeroDetectionProbability: zeroDetectionProbability
+  });
+});
+</script>
+<script>/*
+ * Cosmological Inheritance — standalone perspective scene.
+ * Canvas geometry is a schematic projection, never a metric solution.
+ * No external resources, no WebGL requirement, no random network requests.
+ */
+(function (global) {
+  'use strict';
+
+  var TAU = Math.PI * 2;
+  var PALETTE = {
+    cyan: [104, 214, 225],
+    orange: [255, 158, 85],
+    mint: [131, 224, 181],
+    red: [244, 129, 125],
+    white: [229, 238, 247]
+  };
+
+  function clamp(x, lo, hi) { return Math.max(lo, Math.min(hi, x)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + clamp(a, 0, 1) + ')'; }
+  function hash(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    return h >>> 0;
+  }
+  function random(seed) {
+    return function () {
+      seed += 0x6D2B79F5;
+      var t = seed;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function bezier(a, b, c, d, t) {
+    var s = 1 - t;
+    return {
+      x: s * s * s * a.x + 3 * s * s * t * b.x + 3 * s * t * t * c.x + t * t * t * d.x,
+      y: s * s * s * a.y + 3 * s * s * t * b.y + 3 * s * t * t * c.y + t * t * t * d.y,
+      z: s * s * s * a.z + 3 * s * s * t * b.z + 3 * s * t * t * c.z + t * t * t * d.z
+    };
+  }
+  function safeNumber(value, fallback) { return Number.isFinite(Number(value)) ? Number(value) : fallback; }
+
+  function create(canvas, options) {
+    if (!canvas || typeof canvas.getContext !== 'function') throw new Error('CosmoScene requires a canvas.');
+    options = options || {};
+    var ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) throw new Error('Canvas 2D is not available.');
+
+    var state = {
+      progress: 0.8, expansion: 1, generation: 2, branchCount: 2,
+      selectedId: 'our', compactness: 1.2, bounceEnabled: true,
+      preserveArchive: true, showParent: true, closure: true,
+      animate: true, reduceMotion: false, equationW: 0
+    };
+    var camera = { yaw: -0.25, pitch: 0.74, zoom: 1 };
+    var mode = 'tree';
+    var width = 900, height = 620, dpr = 1;
+    var fit = 1, origin = { x: 0, y: 0 };
+    var distance = 2200;
+    var destroyed = false, dirty = true, frameId = 0, lastDraw = -1000;
+    var phase = 0, previousTime = 0;
+    var nodes = [], links = [], hitTargets = [], labels = [];
+    var pointerMap = new Map(), dragOrigin = null, moved = false;
+    var initialPinch = null, initialZoom = 1;
+    var starRng = random(102842);
+    var stars = Array.from({ length: 135 }, function () {
+      return { x: starRng(), y: starRng(), r: 0.35 + starRng() * 0.75, a: 0.13 + starRng() * 0.4, p: starRng() * TAU };
+    });
+    var pointCache = new Map();
+    var onSelect = typeof options.onSelect === 'function' ? options.onSelect : function () {};
+
+    canvas.style.touchAction = 'none';
+    if (!canvas.hasAttribute('tabindex')) canvas.tabIndex = 0;
+    if (!canvas.hasAttribute('role')) canvas.setAttribute('role', 'img');
+    if (!canvas.hasAttribute('aria-label')) {
+      canvas.setAttribute('aria-label', 'Интерактивная геометрическая схема космологических областей. Перетаскивание и стрелки поворачивают камеру, плюс и минус меняют масштаб.');
+    }
+
+    function rawProject(p) {
+      var cy = Math.cos(camera.yaw), sy = Math.sin(camera.yaw);
+      var cp = Math.cos(camera.pitch), sp = Math.sin(camera.pitch);
+      var x = p.x * cy + p.z * sy;
+      var z = -p.x * sy + p.z * cy;
+      var y = p.y * cp - z * sp;
+      z = p.y * sp + z * cp;
+      var perspective = distance / Math.max(distance * 0.22, distance + z);
+      return { x: x * perspective, y: -y * perspective, z: z, p: perspective };
+    }
+    function project(p) {
+      var v = rawProject(p);
+      return { x: origin.x + v.x * fit, y: origin.y + v.y * fit, z: v.z, p: v.p * fit };
+    }
+
+    function pointsFor(id) {
+      if (pointCache.has(id)) return pointCache.get(id);
+      var rng = random(hash(id));
+      var points = [];
+      for (var i = 0; i < 145; i++) {
+        points.push({ r: Math.sqrt(rng()) * 0.94, t: rng() * TAU, y: rng() * 0.08, size: 0.5 + rng() * 1.45, a: 0.22 + rng() * 0.72, drift: 0.4 + rng() * 0.6 });
+      }
+      pointCache.set(id, points);
+      return points;
+    }
+
+    function buildTree() {
+      var out = [], paths = [], root = {
+        id: 'our', title: 'Наша Вселенная', sub: 'ΛCDM · наблюдаемая космология',
+        x: 0, y: 0, z: 0, radius: 218, alpha: 1, depth: 0,
+        color: PALETTE.cyan, kind: 'our', parent: null
+      };
+      if (state.showParent) {
+        var parent = {
+          id: 'parent', title: 'Родительская область', sub: 'Гипотеза происхождения',
+          x: -40, y: 270, z: 75, radius: 173, alpha: 0.8, depth: -1,
+          color: PALETTE.orange, kind: 'parent', parent: null
+        };
+        out.push(parent);
+        paths.push({ from: parent, to: root, parentLink: true });
+      }
+      out.push(root);
+      var previous = [root];
+      var eligible = state.bounceEnabled && state.compactness >= 1 && state.progress > 0.68;
+      if (eligible) {
+        for (var level = 1; level <= state.generation; level++) {
+          var birth = 0.68 + (level - 1) * 0.08;
+          var alpha = ease((state.progress - birth) / 0.06);
+          if (alpha <= 0.001) break;
+          // Local daughter clock is assigned by the storyboard. Its expansion
+          // follows the analytic bounce, with a stated logarithmic display scale.
+          var localX = Math.max(0, (state.progress - birth) * 20);
+          var bounceScale = Math.pow(1 + localX * localX, 1 / (3 * (1 + state.equationW)));
+          var displayExpansion = Math.min(1.38, 0.86 + 0.24 * Math.log(bounceScale));
+          var levelCount = previous.length * state.branchCount;
+          var span = level === 1 ? 600 : 650 + level * 10;
+          var gap = span / Math.max(1, levelCount);
+          var r = Math.min(level === 1 ? 102 : 66, gap * 0.41);
+          var current = [];
+          for (var j = 0; j < levelCount && out.length < 40; j++) {
+            var ancestor = previous[Math.floor(j / state.branchCount)];
+            var index = j % state.branchCount + 1;
+            var id = ancestor.id === 'our' ? 'child-' + index : ancestor.id + '-' + index;
+            var node = {
+              id: id, title: level === 1 ? 'Дочерняя ' + index : 'Ветвь ' + id.replace('child-', '').replace(/-/g, '.'),
+              sub: 'Гипотеза · поколение ' + level,
+              x: (j - (levelCount - 1) / 2) * gap,
+              y: -205 * level,
+              z: 10 + Math.sin(j * 1.4) * 20,
+              radius: r * lerp(0.65, 1, alpha) * displayExpansion, alpha: alpha, depth: level,
+              color: PALETTE.orange, kind: 'child', parent: ancestor.id
+            };
+            out.push(node);
+            current.push(node);
+            ancestor.hasChildren = true;
+            paths.push({ from: ancestor, to: node, parentLink: false });
+          }
+          previous = current;
+        }
+      }
+      return { nodes: out, links: paths };
+    }
+
+    function buildScene() {
+      var tree = buildTree();
+      if (mode === 'tree') {
+        nodes = tree.nodes;
+        links = tree.links;
+      } else {
+        var selected = tree.nodes.find(function (n) { return n.id === state.selectedId; });
+        if (mode === 'expansion') selected = tree.nodes.find(function (n) { return n.id === 'our'; });
+        selected = selected || tree.nodes.find(function (n) { return n.id === 'our'; });
+        nodes = [Object.assign({}, selected, { x: 0, y: -15, z: 0, radius: mode === 'expansion' ? 270 : 245, alpha: 1 })];
+        links = [];
+      }
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      nodes.forEach(function (n) {
+        for (var i = 0; i < 24; i++) {
+          var t = i / 24 * TAU;
+          var p = rawProject({ x: n.x + n.radius * Math.cos(t), y: n.y, z: n.z + n.radius * Math.sin(t) });
+          minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+          minY = Math.min(minY, p.y - 20); maxY = Math.max(maxY, p.y + 45);
+        }
+      });
+      var gutterX = width < 550 ? 32 : 70;
+      var availableH = Math.max(150, height - 122);
+      fit = Math.min((width - gutterX * 2) / Math.max(250, maxX - minX), availableH / Math.max(240, maxY - minY)) * camera.zoom;
+      fit = clamp(fit, 0.16, 2.4);
+      origin = {
+        x: width / 2 - (minX + maxX) / 2 * fit,
+        y: height / 2 + 5 - (minY + maxY) / 2 * fit
+      };
+    }
+
+    function line3D(points, color, lineWidth, dash) {
+      if (points.length < 2) return;
+      ctx.beginPath();
+      points.forEach(function (p, i) {
+        var q = project(p);
+        if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+      });
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth || 1;
+      ctx.setLineDash(dash || []);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function surfacePoint(n, x, z, offset) {
+      var radius = Math.sqrt(x * x + z * z);
+      var depth = 0;
+      if (mode !== 'expansion' && n.kind === 'our') {
+        var c = clamp(state.compactness, 0, 1.7);
+        depth = -Math.min(38, n.radius * 0.18) * c * Math.exp(-Math.pow(radius / (n.radius * 0.2), 2));
+      }
+      return { x: n.x + x, y: n.y + depth + (offset || 0), z: n.z + z };
+    }
+
+    function drawBackground() {
+      var g = ctx.createRadialGradient(width * 0.48, height * 0.4, 20, width * 0.5, height * 0.4, Math.max(width, height) * 0.72);
+      g.addColorStop(0, '#0c1624'); g.addColorStop(0.55, '#080d17'); g.addColorStop(1, '#04070d');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, width, height);
+      stars.forEach(function (s) {
+        var twinkle = state.reduceMotion ? 1 : 0.87 + Math.sin(phase * 0.25 + s.p) * 0.13;
+        ctx.beginPath(); ctx.arc(s.x * width, s.y * height, s.r, 0, TAU);
+        ctx.fillStyle = 'rgba(177,195,222,' + s.a * twinkle + ')'; ctx.fill();
+      });
+      var halo = ctx.createRadialGradient(width * 0.55, height * 0.65, 0, width * 0.55, height * 0.65, width * 0.46);
+      halo.addColorStop(0, 'rgba(207,106,47,0.025)'); halo.addColorStop(1, 'rgba(207,106,47,0)');
+      ctx.fillStyle = halo; ctx.fillRect(0, 0, width, height);
+    }
+
+    function drawLink(link) {
+      var a = link.from, d = link.to;
+      var alpha = Math.min(a.alpha, d.alpha) * 0.8;
+      var p0 = { x: a.x, y: a.y - 5, z: a.z };
+      var p1 = { x: a.x, y: lerp(a.y, d.y, 0.39), z: a.z + 20 };
+      var p2 = { x: d.x, y: lerp(a.y, d.y, 0.63), z: d.z + 20 };
+      var p3 = { x: d.x, y: d.y + 5, z: d.z };
+      var isClosed = link.parentLink && state.closure;
+      var color = link.parentLink ? PALETTE.orange : (state.preserveArchive ? PALETTE.mint : PALETTE.orange);
+
+      for (var strand = 0; strand < 4; strand++) {
+        var points = [], theta = strand / 4 * TAU;
+        for (var i = 0; i <= 56; i++) {
+          var t = i / 56;
+          if (isClosed && t > 0.39 && t < 0.58) {
+            if (points.length > 1) line3D(points, rgba(color, alpha * 0.17), 0.9, [3, 5]);
+            points = [];
+            continue;
+          }
+          var p = bezier(p0, p1, p2, p3, t);
+          var tubeRadius = 4 + 12 * Math.pow(Math.abs(2 * t - 1), 2);
+          p.x += Math.cos(theta) * tubeRadius;
+          p.z += Math.sin(theta) * tubeRadius;
+          points.push(p);
+        }
+        line3D(points, rgba(color, alpha * 0.23), 0.9, [3, 5]);
+      }
+      if (!isClosed) {
+        var axis = [];
+        for (var j = 0; j <= 48; j++) axis.push(bezier(p0, p1, p2, p3, j / 48));
+        line3D(axis, rgba(color, alpha * (state.preserveArchive ? 0.47 : 0.23)), 1.1, [2, 5]);
+      }
+      if (!isClosed && state.preserveArchive) {
+        for (var k = 0; k < 3; k++) {
+          var tt = (phase * 0.08 + k / 3 + a.depth * 0.11) % 1;
+          var point = project(bezier(p0, p1, p2, p3, tt));
+          var rad = Math.max(1.2, 2.3 * point.p);
+          ctx.beginPath(); ctx.arc(point.x, point.y, rad, 0, TAU);
+          ctx.fillStyle = rgba(color, alpha * 0.9); ctx.shadowBlur = 9;
+          ctx.shadowColor = rgba(color, 0.6); ctx.fill(); ctx.shadowBlur = 0;
+        }
+      }
+      if (link.parentLink) {
+        var mid = project(bezier(p0, p1, p2, p3, 0.49));
+        var badge = isClosed ? 'Канал закрыт · постулат' : 'Канал открыт · постулат';
+        if (width > 520) labels.push({ x: mid.x + 33, y: mid.y - 1, text: badge, sub: '', color: PALETTE.orange, small: true, alpha: 0.85 });
+        if (isClosed) {
+          ctx.strokeStyle = rgba(PALETTE.orange, 0.65);
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(mid.x - 5, mid.y - 5); ctx.lineTo(mid.x + 5, mid.y + 5); ctx.moveTo(mid.x + 5, mid.y - 5); ctx.lineTo(mid.x - 5, mid.y + 5); ctx.stroke();
+        }
+      }
+    }
+
+    function drawPlane(n) {
+      var color = n.color, alpha = n.alpha;
+      var selected = n.id === state.selectedId || mode === 'expansion';
+      var pcenter = project({ x: n.x, y: n.y, z: n.z });
+      var r = n.radius;
+      var visualExpansion = mode === 'expansion' ? clamp(0.44 + Math.log1p(Math.max(0, state.expansion)) * 0.8, 0.45, 1.45) : 1;
+      var extent = r * visualExpansion;
+      var contour = [];
+      for (var i = 0; i <= 72; i++) {
+        var theta = i / 72 * TAU;
+        contour.push(surfacePoint(n, Math.cos(theta) * extent, Math.sin(theta) * extent));
+      }
+      ctx.beginPath();
+      contour.forEach(function (p, j) {
+        var q = project(p);
+        if (!j) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+      });
+      ctx.closePath();
+      var fill = ctx.createRadialGradient(pcenter.x, pcenter.y, 0, pcenter.x, pcenter.y, Math.max(10, extent * pcenter.p));
+      fill.addColorStop(0, rgba(color, alpha * (selected ? 0.1 : 0.065)));
+      fill.addColorStop(0.8, rgba(color, alpha * 0.025));
+      fill.addColorStop(1, rgba(color, alpha * 0.012));
+      ctx.fillStyle = fill; ctx.fill();
+      ctx.strokeStyle = rgba(color, alpha * (selected ? 0.7 : 0.4));
+      ctx.lineWidth = selected ? 1.25 : 0.8;
+      ctx.setLineDash(n.kind === 'our' ? [] : [5, 6]); ctx.stroke(); ctx.setLineDash([]);
+
+      var gridCount = n.radius < 35 ? 4 : 8;
+      for (var axis = 0; axis < 2; axis++) {
+        for (var line = -gridCount + 1; line < gridCount; line++) {
+          var offset = line * extent / gridCount;
+          var max = Math.sqrt(Math.max(0, extent * extent - offset * offset));
+          var points = [];
+          for (var seg = 0; seg <= 24; seg++) {
+            var other = -max + 2 * max * seg / 24;
+            points.push(surfacePoint(n, axis ? other : offset, axis ? offset : other));
+          }
+          line3D(points, rgba(color, alpha * (line === 0 ? 0.23 : 0.12)), line === 0 ? 0.85 : 0.65);
+        }
+      }
+      // Faint concentric distances convey a coordinate patch, not a physical wall.
+      if (n.radius > 50) {
+        [0.33, 0.67].forEach(function (fraction) {
+          var ring = [];
+          for (var v = 0; v <= 60; v++) {
+            var t = v / 60 * TAU;
+            ring.push(surfacePoint(n, Math.cos(t) * extent * fraction, Math.sin(t) * extent * fraction));
+          }
+          line3D(ring, rgba(color, alpha * 0.12), 0.7);
+        });
+      }
+      drawGalaxies(n, extent);
+      if (mode !== 'expansion') drawCore(n);
+      else drawExpansionRuler(n, extent);
+
+      var edge = project({ x: n.x, y: n.y + 9, z: n.z + extent });
+      var labelColor = n.kind === 'our' ? PALETTE.cyan : PALETTE.orange;
+      if (n.radius >= 38 || selected) {
+        labels.push({ x: pcenter.x, y: edge.y + 21, text: n.title, sub: n.sub, color: labelColor, alpha: alpha, centered: true, small: n.radius < 75 });
+      }
+      var pxEdge = project({ x: n.x + extent, y: n.y, z: n.z });
+      var hitRadius = Math.max(15, Math.abs(pxEdge.x - pcenter.x) * 0.83);
+      hitTargets.push({ id: n.id, x: pcenter.x, y: pcenter.y, r: hitRadius, ry: Math.max(14, hitRadius * Math.sin(camera.pitch)), z: pcenter.z });
+    }
+
+    function drawGalaxies(n, extent) {
+      var all = pointsFor(n.id), count = n.radius < 30 ? 18 : (n.radius < 70 ? 50 : 135);
+      var glowColor = n.kind === 'our' ? PALETTE.cyan : PALETTE.orange;
+      for (var i = 0; i < count; i++) {
+        var star = all[i];
+        var t = star.t + (mode === 'local' ? phase * 0.008 * star.drift : 0);
+        var p = surfacePoint(n, Math.cos(t) * star.r * extent, Math.sin(t) * star.r * extent, star.y * n.radius + 3);
+        var q = project(p);
+        var radius = Math.max(0.42, Math.min(2.4, star.size * Math.sqrt(q.p)));
+        ctx.beginPath(); ctx.arc(q.x, q.y, radius, 0, TAU);
+        var central = star.r < 0.2 && n.kind === 'our' && mode !== 'expansion';
+        ctx.fillStyle = rgba(central ? PALETTE.orange : glowColor, star.a * n.alpha * 0.78);
+        ctx.fill();
+        if (i % 19 === 0 && n.radius > 80) {
+          ctx.beginPath(); ctx.arc(q.x, q.y, radius * 2.8, 0, TAU);
+          ctx.fillStyle = rgba(glowColor, n.alpha * 0.04); ctx.fill();
+        }
+      }
+    }
+
+    function drawCore(n) {
+      var center = project(surfacePoint(n, 0, 0, 2));
+      var horizon = n.kind === 'parent' ||
+        (n.kind === 'our' && state.compactness >= 1) ||
+        (n.kind === 'child' && n.hasChildren);
+      var coreWorld = n.radius * (n.kind === 'our' ? 0.075 : 0.07);
+      var r = clamp(coreWorld * center.p, 2.4, mode === 'local' ? 28 : 18);
+      var color = n.kind === 'our' ? PALETTE.orange : n.color;
+      var halo = ctx.createRadialGradient(center.x, center.y, r * 0.2, center.x, center.y, r * 4.2);
+      halo.addColorStop(0, rgba(color, n.alpha * 0.32));
+      halo.addColorStop(0.3, rgba(color, n.alpha * 0.13));
+      halo.addColorStop(1, rgba(color, 0));
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(center.x, center.y, r * 4.2, 0, TAU); ctx.fill();
+
+      if (horizon) {
+        ctx.beginPath(); ctx.ellipse(center.x, center.y, r * 1.18, r * 0.83, -camera.yaw * 0.22, 0, TAU);
+        ctx.fillStyle = '#020306'; ctx.fill();
+        ctx.strokeStyle = rgba(color, n.alpha * 0.95); ctx.lineWidth = 1.25; ctx.shadowBlur = 8; ctx.shadowColor = rgba(color, 0.45); ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.beginPath(); ctx.ellipse(center.x, center.y, r * 1.55, r * 0.42, -camera.yaw * 0.22, 0, TAU);
+        ctx.strokeStyle = rgba(color, n.alpha * 0.4); ctx.lineWidth = 0.75; ctx.stroke();
+      } else {
+        var r0 = r * (0.25 + 0.6 * Math.sqrt(clamp(state.compactness, 0, 1)));
+        ctx.beginPath(); ctx.arc(center.x, center.y, Math.max(1.8, r0), 0, TAU);
+        ctx.fillStyle = rgba(PALETTE.white, 0.9 * n.alpha); ctx.fill();
+        ctx.beginPath(); ctx.arc(center.x, center.y, r * 1.35, 0, TAU);
+        ctx.strokeStyle = rgba(color, 0.32); ctx.setLineDash([2, 4]); ctx.stroke(); ctx.setLineDash([]);
+      }
+
+      if (mode === 'local') {
+        var tag = horizon ? 'Локальный горизонт' : 'Концентрация вещества';
+        labels.push({ x: center.x + r * 2.1 + 16, y: center.y - 16, text: tag, sub: horizon ? 'Образование горизонта ≠ доказательство отскока' : 'Горизонт ещё не образован', color: PALETTE.orange, alpha: 1, small: true });
+        var rays = [];
+        for (var i = 0; i < 4; i++) {
+          var theta = i / 4 * TAU + 0.5;
+          rays = [];
+          for (var j = 0; j <= 32; j++) {
+            var rr = n.radius * (0.12 + j / 32 * 0.66);
+            rays.push(surfacePoint(n, Math.cos(theta) * rr, Math.sin(theta) * rr, 2));
+          }
+          line3D(rays, rgba(PALETTE.orange, 0.13), 1, [2, 6]);
+        }
+      }
+    }
+
+    function drawExpansionRuler(n, extent) {
+      var a = surfacePoint(n, -extent * 0.5, -extent * 0.12, 12);
+      var b = surfacePoint(n, extent * 0.5, -extent * 0.12, 12);
+      line3D([a, b], rgba(PALETTE.mint, 0.8), 1.4, [4, 4]);
+      [a, b].forEach(function (p) {
+        var q = project(p);
+        ctx.beginPath(); ctx.arc(q.x, q.y, 4.5, 0, TAU);
+        ctx.fillStyle = rgba(PALETTE.mint, 0.95); ctx.fill();
+      });
+      var mid = project({ x: (a.x + b.x) / 2, y: a.y + 22, z: a.z });
+      labels.push({ x: mid.x, y: mid.y - 10, text: 'd(τ) = a(τ) · χ', sub: 'Показан ограниченный участок; край не является границей Вселенной', centered: true, small: true, color: PALETTE.mint, alpha: 1 });
+    }
+
+    function roundedRect(x, y, w, h, radius) {
+      var r = Math.min(radius, h / 2, w / 2);
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    }
+
+    function drawLabels() {
+      var occupied = [];
+      labels.sort(function (a, b) { return (b.centered ? 1 : 0) - (a.centered ? 1 : 0); });
+      labels.forEach(function (label) {
+        if (label.alpha < 0.2) return;
+        var fontSize = label.small ? (width < 550 ? 10 : 11) : (width < 550 ? 12 : 13);
+        ctx.font = '500 ' + fontSize + 'px Arial, "DejaVu Sans", sans-serif';
+        var mainW = ctx.measureText(label.text).width;
+        var sub = width < 550 && label.small ? '' : label.sub;
+        ctx.font = '400 ' + (fontSize - 1) + 'px Arial, "DejaVu Sans", sans-serif';
+        var subW = sub ? ctx.measureText(sub).width : 0;
+        // Avoid long scientific subtitles overflowing mobile canvases.
+        if (subW > width - 58) { sub = ''; subW = 0; }
+        var boxW = Math.min(width - 28, Math.max(mainW, subW) + 18);
+        var boxH = sub ? 39 : 25;
+        var x = label.centered ? label.x - boxW / 2 : label.x;
+        var y = label.y - 16;
+        x = clamp(x, 12, Math.max(12, width - boxW - 12));
+        y = clamp(y, 65, Math.max(65, height - boxH - 38));
+        for (var i = 0; i < occupied.length; i++) {
+          var other = occupied[i];
+          if (x < other.x + other.w && x + boxW > other.x && y < other.y + other.h && y + boxH > other.y) y = other.y + other.h + 4;
+        }
+        if (y + boxH > height - 35) return;
+        occupied.push({ x: x, y: y, w: boxW, h: boxH });
+        roundedRect(x, y, boxW, boxH, 5);
+        ctx.fillStyle = 'rgba(5,10,17,' + 0.8 * label.alpha + ')'; ctx.fill();
+        ctx.textAlign = label.centered ? 'center' : 'left';
+        var tx = label.centered ? x + boxW / 2 : x + 9;
+        ctx.font = '500 ' + fontSize + 'px Arial, "DejaVu Sans", sans-serif';
+        ctx.fillStyle = rgba(label.color, label.alpha * 0.96); ctx.fillText(label.text, tx, y + 16);
+        if (sub) {
+          ctx.font = '400 ' + (fontSize - 1) + 'px Arial, "DejaVu Sans", sans-serif';
+          ctx.fillStyle = 'rgba(163,180,201,' + label.alpha * 0.82 + ')'; ctx.fillText(sub, tx, y + 31);
+        }
+      });
+      ctx.textAlign = 'left';
+    }
+
+    function drawOverlays() {
+      ctx.textAlign = 'left';
+      ctx.font = '600 10px Arial, "DejaVu Sans", sans-serif';
+      ctx.fillStyle = '#8497b2';
+      var title = mode === 'tree' ? 'ГЕОМЕТРИЧЕСКАЯ СХЕМА' : (mode === 'local' ? 'ЛОКАЛЬНАЯ КОМПАКТНОСТЬ' : 'РАСШИРЕНИЕ КООРДИНАТНОГО УЧАСТКА');
+      ctx.fillText(title, 19, 25);
+      ctx.font = '400 11px Arial, "DejaVu Sans", sans-serif';
+      ctx.fillStyle = '#5e718c';
+      var subtitle = mode === 'expansion' ? 'Положение галактик условное · масштаб отображения логарифмический' : 'Проекция 3D · расположение слоёв условное';
+      if (width < 550) subtitle = mode === 'expansion' ? 'Условные галактики · логарифмический масштаб' : 'Расположение слоёв условное';
+      if (mode === 'tree' && !state.preserveArchive && width <= 650) subtitle = 'Проекция 3D · наследование не задано';
+      ctx.fillText(subtitle, 19, 44);
+
+      ctx.font = '400 10px Arial, "DejaVu Sans", sans-serif';
+      ctx.fillStyle = '#62748c';
+      var help = width < 550 ? 'Жест: поворот · два пальца: масштаб' : 'Перетаскивание: поворот · колёсико: масштаб · H: исходный вид';
+      ctx.fillText(help, 19, height - 17);
+      if (!state.preserveArchive && mode === 'tree') {
+        ctx.textAlign = 'right'; ctx.fillStyle = rgba(PALETTE.orange, 0.9);
+        if (width > 650) ctx.fillText('Наследование не задано', width - 19, height - 17);
+        ctx.textAlign = 'left';
+      }
+
+      if (mode === 'tree' && (!state.bounceEnabled || state.progress <= 0.68 || state.compactness < 1) && state.generation > 0) {
+        var reason = !state.bounceEnabled ? 'Отскок выключен: дочерние ветви не возникают' :
+          (state.compactness < 1 ? 'До горизонта: дочерний переход ещё не задан' : 'Горизонт сформирован; отскок ещё впереди');
+        ctx.font = '400 11px Arial, "DejaVu Sans", sans-serif';
+        var tW = ctx.measureText(reason).width;
+        if (tW < width - 46) {
+          roundedRect((width - tW) / 2 - 12, height - 64, tW + 24, 25, 6);
+          ctx.fillStyle = 'rgba(7,12,20,0.88)'; ctx.fill();
+          ctx.fillStyle = '#b59a7e'; ctx.textAlign = 'center'; ctx.fillText(reason, width / 2, height - 47); ctx.textAlign = 'left';
+        }
+      }
+    }
+
+    function draw(time) {
+      if (destroyed || width <= 0 || height <= 0) return;
+      if (previousTime && !state.reduceMotion && state.animate) phase += Math.min(0.1, (time - previousTime) / 1000);
+      previousTime = time;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      drawBackground();
+      buildScene();
+      labels = []; hitTargets = [];
+      links.forEach(drawLink);
+      nodes.slice().sort(function (a, b) { return rawProject(b).z - rawProject(a).z; }).forEach(drawPlane);
+      drawLabels();
+      if (options.showHUD !== false) drawOverlays();
+      dirty = false;
+    }
+
+    function frame(time) {
+      frameId = 0;
+      if (destroyed || document.hidden) { previousTime = 0; return; }
+      var live = state.animate && !state.reduceMotion;
+      if ((dirty || live) && time - lastDraw >= 1000 / 30 - 1) {
+        draw(time); lastDraw = time;
+      }
+      if (live || dirty) frameId = requestAnimationFrame(frame);
+    }
+    function invalidate() {
+      if (destroyed) return;
+      dirty = true;
+      if (!frameId && !document.hidden) frameId = requestAnimationFrame(frame);
+    }
+
+    function resize() {
+      if (destroyed) return;
+      var rect = canvas.getBoundingClientRect();
+      width = Math.max(1, rect.width || canvas.clientWidth || 900);
+      height = Math.max(1, rect.height || canvas.clientHeight || 620);
+      dpr = Math.min(1.7, global.devicePixelRatio || 1);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      invalidate();
+    }
+    function setState(next) {
+      next = next || {};
+      Object.keys(state).forEach(function (key) { if (next[key] !== undefined) state[key] = next[key]; });
+      state.progress = clamp(safeNumber(state.progress, 0.8), 0, 1);
+      state.expansion = Math.max(0, safeNumber(state.expansion, 1));
+      state.compactness = Math.max(0, safeNumber(state.compactness, 0));
+      state.generation = Math.round(clamp(safeNumber(state.generation, 1), 0, 3));
+      state.branchCount = Math.round(clamp(safeNumber(state.branchCount, 2), 1, 3));
+      state.equationW = clamp(safeNumber(state.equationW, 0), 0, 1);
+      ['bounceEnabled', 'preserveArchive', 'showParent', 'closure', 'animate', 'reduceMotion'].forEach(function (k) { state[k] = Boolean(state[k]); });
+      invalidate();
+    }
+    function setView(next) {
+      if (['tree', 'local', 'expansion'].indexOf(next) === -1) return;
+      mode = next;
+      camera.zoom = 1;
+      invalidate();
+    }
+    function resetCamera() { camera.yaw = -0.25; camera.pitch = 0.74; camera.zoom = 1; invalidate(); }
+    function localPosition(event) {
+      var rect = canvas.getBoundingClientRect();
+      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    }
+    function pointerDistance() {
+      var arr = Array.from(pointerMap.values());
+      return arr.length < 2 ? 0 : Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
+    }
+    function down(event) {
+      if (event.button !== undefined && event.button !== 0) return;
+      var p = localPosition(event);
+      pointerMap.set(event.pointerId, p);
+      moved = false;
+      dragOrigin = p;
+      if (pointerMap.size === 2) { initialPinch = pointerDistance(); initialZoom = camera.zoom; moved = true; }
+      try { canvas.setPointerCapture(event.pointerId); } catch (_) {}
+      canvas.style.cursor = 'grabbing';
+    }
+    function move(event) {
+      if (!pointerMap.has(event.pointerId)) return;
+      var p = localPosition(event), old = pointerMap.get(event.pointerId);
+      pointerMap.set(event.pointerId, p);
+      if (pointerMap.size >= 2 && initialPinch) {
+        camera.zoom = clamp(initialZoom * pointerDistance() / Math.max(1, initialPinch), 0.55, 2.2);
+        moved = true;
+      } else {
+        var dx = p.x - old.x, dy = p.y - old.y;
+        camera.yaw += dx * 0.005;
+        camera.pitch = clamp(camera.pitch + dy * 0.004, 0.25, 1.27);
+        if (dragOrigin && Math.hypot(p.x - dragOrigin.x, p.y - dragOrigin.y) > 4) moved = true;
+      }
+      invalidate();
+    }
+    function up(event) {
+      var wasTracked = pointerMap.has(event.pointerId);
+      var p = localPosition(event);
+      pointerMap.delete(event.pointerId);
+      if (wasTracked && !moved && pointerMap.size === 0) {
+        var hit = hitTargets.slice().sort(function (a, b) { return a.z - b.z; }).find(function (target) {
+          return Math.pow((p.x - target.x) / target.r, 2) + Math.pow((p.y - target.y) / target.ry, 2) <= 1;
+        });
+        if (hit) { state.selectedId = hit.id; onSelect(hit.id); invalidate(); }
+      }
+      if (pointerMap.size < 2) initialPinch = null;
+      if (!pointerMap.size) canvas.style.cursor = 'grab';
+    }
+    function cancel(event) { pointerMap.delete(event.pointerId); initialPinch = null; canvas.style.cursor = 'grab'; }
+    function wheel(event) {
+      event.preventDefault();
+      camera.zoom = clamp(camera.zoom * Math.exp(-event.deltaY * 0.001), 0.55, 2.2);
+      invalidate();
+    }
+    function key(event) {
+      var used = true;
+      if (event.key === 'ArrowLeft') camera.yaw -= 0.08;
+      else if (event.key === 'ArrowRight') camera.yaw += 0.08;
+      else if (event.key === 'ArrowUp') camera.pitch = clamp(camera.pitch - 0.06, 0.25, 1.27);
+      else if (event.key === 'ArrowDown') camera.pitch = clamp(camera.pitch + 0.06, 0.25, 1.27);
+      else if (event.key === '+' || event.key === '=') camera.zoom = clamp(camera.zoom * 1.1, 0.55, 2.2);
+      else if (event.key === '-' || event.key === '_') camera.zoom = clamp(camera.zoom / 1.1, 0.55, 2.2);
+      else if (event.key.toLowerCase() === 'h' || event.key === 'Home') resetCamera();
+      else used = false;
+      if (used) { event.preventDefault(); invalidate(); }
+    }
+    function visible() { if (!document.hidden) { previousTime = 0; invalidate(); } }
+
+    canvas.addEventListener('pointerdown', down);
+    canvas.addEventListener('pointermove', move);
+    canvas.addEventListener('pointerup', up);
+    canvas.addEventListener('pointercancel', cancel);
+    canvas.addEventListener('wheel', wheel, { passive: false });
+    canvas.addEventListener('keydown', key);
+    document.addEventListener('visibilitychange', visible);
+    global.addEventListener('resize', resize);
+    canvas.style.cursor = 'grab';
+    var observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    if (observer) observer.observe(canvas);
+    resize();
+
+    function destroy() {
+      destroyed = true;
+      if (frameId) cancelAnimationFrame(frameId);
+      if (observer) observer.disconnect();
+      canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move);
+      canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', cancel);
+      canvas.removeEventListener('wheel', wheel); canvas.removeEventListener('keydown', key);
+      document.removeEventListener('visibilitychange', visible); global.removeEventListener('resize', resize);
+      pointCache.clear();
+    }
+    return {
+      setState: setState, setView: setView, resetCamera: resetCamera, resize: resize, destroy: destroy,
+      getDebugInfo: function () {
+        return { mode: mode, width: width, height: height, dpr: dpr, nodeCount: nodes.length,
+          nodeIds: nodes.map(function (n) { return n.id; }), linkCount: links.length,
+          camera: Object.assign({}, camera), state: Object.assign({}, state),
+          childThreshold: 0.68, maxNodes: 40 };
+      }
+    };
+  }
+
+  var api = { create: create };
+  global.CosmoScene = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* Cosmic Lineage: offline UI. Physical models and scenario choices remain separate. */
+(function () {
+  'use strict';
+  const M = window.CosmoMath;
+  const $ = id => document.getElementById(id);
+  const $$ = sel => Array.from(document.querySelectorAll(sel));
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const number = (x, digits = 2) => Number.isFinite(x) ? x.toLocaleString('ru-RU', {minimumFractionDigits: digits, maximumFractionDigits: digits}) : 'не определено';
+  const sci = (x, digits = 2) => {
+    if (!Number.isFinite(x)) return 'не определено';
+    if (x === 0) return '0';
+    const exp = Math.floor(Math.log10(Math.abs(x)));
+    if (exp >= -2 && exp <= 3) return number(x, Math.abs(x) < 1 ? 3 : digits);
+    return number(x / 10 ** exp, digits) + ' × 10<sup>' + exp + '</sup>';
+  };
+  const tick = x => Math.abs(x) >= 1e4 || (Math.abs(x) > 0 && Math.abs(x) < .001) ? x.toExponential(1).replace('e+', 'e') : number(x, Math.abs(x) < 10 && x % 1 ? 1 : 0);
+  const ageText = gyr => {
+    if (gyr >= 1) return [number(gyr, 2), 'млрд лет'];
+    if (gyr >= .001) return [number(gyr * 1000, 2), 'млн лет'];
+    if (gyr >= .000001) return [number(gyr * 1e6, 2), 'тыс. лет'];
+    return [sci(gyr * 1e9), 'лет'];
+  };
+  const state = {
+    tab: 'map', view: 'tree', progress: .8, generation: 2, branchCount: 2,
+    selectedId: 'our', showParent: true, closure: true, bounceEnabled: true,
+    preserveArchive: true, playing: false, compactSource: 'story',
+    reduceMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    H0: 67.4, OmegaM: .315, OmegaR: .000092, scale: 1,
+    massKg: M.constants.Mearth, radiusM: 6371000, bounceX: 1, w: 0,
+    fermi: {rate: 1e-4, short: 1e3, long: 1e6, fraction: .99, p: .1}
+  };
+  let background = M.createLCDM({H0: state.H0, OmegaM: state.OmegaM, OmegaR: state.OmegaR});
+  let scene = null, playFrame = 0, lastPlay = 0, lastUI = 0, toastTimer = 0, redrawFrame = 0;
+  const colors = {grid:'#26313e', text:'#8c99aa', muted:'#526174', orange:'#ffad75', teal:'#83d6c6', purple:'#bbb2f3'};
+
+  function setText(id, text) { $(id).textContent = text; }
+  function setHtml(id, html) { $(id).innerHTML = html; }
+  function fill(input) {
+    const val = Number(input.value), lo = Number(input.min), hi = Number(input.max);
+    input.style.setProperty('--fill', ((val - lo) / (hi - lo) * 100) + '%');
+  }
+  function setRange(id, value) { $(id).value = String(value); fill($(id)); }
+  function notify(message) {
+    clearTimeout(toastTimer); setText('toast', message); $('toast').classList.add('visible');
+    toastTimer = setTimeout(() => $('toast').classList.remove('visible'), 3200);
+  }
+  function download(name, body, type) {
+    const blob = body instanceof Blob ? body : new Blob([body], {type: type || 'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    notify('Файл подготовлен: ' + name);
+  }
+  function storyCompactness() {
+    if (state.compactSource === 'calculator') return M.compactness(state.massKg, state.radiusM);
+    // Chosen kinematic storyboard, not a physical collapse trajectory.
+    return state.progress <= .55 ? Math.pow(10, -9 + 9 * state.progress / .55) : 1 + 1.6 * (state.progress - .55);
+  }
+  function sceneState() {
+    return {progress: state.progress, expansion: state.scale, generation: state.generation,
+      branchCount: state.branchCount, selectedId: state.selectedId, compactness: storyCompactness(),
+      bounceEnabled: state.bounceEnabled, preserveArchive: state.preserveArchive,
+      showParent: state.showParent, closure: state.closure,
+      animate: state.tab === 'map' && !state.reduceMotion, reduceMotion: state.reduceMotion, equationW: state.w};
+  }
+
+  function selectionDetails() {
+    const id = state.selectedId;
+    if (id === 'our') {
+      setText('nodeId','U₀'); setText('nodeTitle','Наша Вселенная');
+      setText('nodeTag','ΛCDM · ЧИСЛЕННЫЙ РАСЧЁТ'); $('nodeTag').className='tag known';
+      const age = ageText(background.timeAtA(state.scale));
+      setHtml('nodeTime', age[0] + ' ' + age[1]); setHtml('nodeScale',sci(state.scale,3));
+      setText('nodeConnection', state.showParent ? state.closure ? 'Закрыта по допущению' : 'Задана по допущению' : 'Родитель не задан');
+      setText('nodeDescription', 'Расширение описано упрощённой плоской ΛCDM. Родительская область добавляется отдельно как гипотеза. Граница участка не является краем Вселенной.');
+    } else if (id === 'parent') {
+      setText('nodeId','U₋₁'); setText('nodeTitle','Родительская область');
+      setText('nodeTag','ГИПОТЕЗА ПРОИСХОЖДЕНИЯ'); $('nodeTag').className='tag assumed';
+      setText('nodeTime','Не определено'); setText('nodeScale','Не определён');
+      setText('nodeConnection',state.closure ? 'Обмен прекращён' : 'Связь постулирована');
+      setText('nodeDescription','Наш Большой взрыв интерпретируется как дочерний переход только в авторском сценарии. Внешняя геометрия, вероятность перехода и механизм закрытия канала не рассчитаны.');
+    } else {
+      const path = id.replace('child-', '').split('-'), gen = path.length;
+      const x = Math.max(0, (state.progress - (.68 + (gen - 1) * .08)) * 20);
+      const b = M.bounce(x, state.w);
+      setText('nodeId','U' + path.join('.')); setText('nodeTitle','Дочерняя область ' + path.join('.'));
+      setText('nodeTag','ГИПОТЕЗА · ПОКОЛЕНИЕ ' + gen); $('nodeTag').className='tag assumed';
+      setText('nodeTime',number(x,2) + ' τ* · условно'); setText('nodeScale',number(b.scale,3) + ' aₘᵢₙ');
+      setText('nodeConnection','Геометрия не сшита');
+      setText('nodeDescription',state.preserveArchive ? 'Показано аналитическое расширение отскока. Восстановление организации разума и жизни отдельно постулировано; возраст ветви не связан с часами нашей Вселенной.' : 'Геометрическая ветвь показана, но сохранение архива и продолжение разума отключены. Возникновение области не гарантирует наследование.');
+    }
+  }
+
+  function updateStory() {
+    if (state.selectedId === 'parent' && !state.showParent) state.selectedId = 'our';
+    if (state.selectedId.startsWith('child-')) {
+      const path = state.selectedId.replace('child-', '').split('-').map(Number);
+      const birth = .68 + (path.length - 1) * .08;
+      if (!state.bounceEnabled || storyCompactness() < 1 || state.progress <= birth || path.length > state.generation || path.some(i => i > state.branchCount)) state.selectedId = 'our';
+    }
+    setRange('storyProgress', state.progress * 1000);
+    setText('storyPercent',Math.round(state.progress * 100) + '%');
+    const c = storyCompactness();
+    const phase = state.progress < .12 ? 0 : state.progress < .55 ? 1 : state.progress <= .68 ? 2 : state.progress < .84 ? 3 : 4;
+    let titles = ['Биологическая цивилизация','Интеграция и преобразование материи','Достижение гравитационной компактности','Предполагаемый внутренний отскок','Следующие космологические ветви'];
+    let captions = ['Исходная форма жизни в авторском сценарии.','Общий разум — самостоятельное допущение о сознании.','Горизонт и отскок задаются разными критериями.','Применяется выбранная эффективная динамика.','Каждая ветвь имеет собственное внутреннее время.'];
+    let status = titles[phase];
+    if (!state.bounceEnabled && state.progress > .68) { status = 'Отскок выключен — дочерние ветви не появляются'; captions[phase] = 'Коллапс сам по себе не доказывает рождения новой вселенной.'; }
+    else if (c < 1 && state.progress > .55) { status = 'Компактность ниже порога — переход заблокирован'; captions[phase] = 'Измените массу или радиус либо верните сценарную траекторию.'; }
+    else if (!state.preserveArchive && state.progress > .68) { status = 'Геометрия продолжается, наследование не задано'; captions[phase] = 'Архив и разум не выводятся из уравнения отскока.'; }
+    setText('storyTitle',status);setText('storyCaption',captions[phase]);setText('sceneStatus',status);
+    setHtml('mapCompactness',sci(c,2));
+    setText('mapCompactnessHint',c>=1 ? 'Порог компактности достигнут · сферическая оценка' : 'Порог горизонта не достигнут');
+    $$('.story-steps button').forEach((el,i)=>el.classList.toggle('active',i===phase));
+    setText('generationsValue',state.generation);setText('branchesValue',state.branchCount);
+    $('playStory').textContent=state.playing?'Ⅱ':'▶';$('playStory').setAttribute('aria-label',state.playing?'Остановить сценарий':'Запустить сценарий');
+    $('scenarioStatus').innerHTML = [
+      [true,'Фон: ΛCDM с выбранными параметрами'],
+      [state.showParent,'Родитель: '+(state.showParent?'добавлен как постулат':'не задан')],
+      [state.bounceEnabled,'Отскок: '+(state.bounceEnabled?'разрешён':'отключён')],
+      [state.preserveArchive,'Наследование: '+(state.preserveArchive?'предполагается':'не задано')],
+      [false,'Субъективное сознание не вычисляется']
+    ].map((v,i)=>'<li class="'+(v[0]?(i===0?'ok':''):'off')+'">'+v[1]+'</li>').join('');
+    if (scene) {
+      scene.setState(sceneState());
+    }
+    selectionDetails();
+  }
+
+  function selectTab(name) {
+    if (!['map','universe','collapse','fermi','science'].includes(name)) return;
+    state.tab=name;
+    $$('.tab').forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});
+    $$('.tab-panel').forEach(p=>p.hidden=p.id!=='panel-'+name);
+    if (name!=='map' && state.playing) stopPlay();
+    updateStory();
+    requestAnimationFrame(()=>{if(scene && name==='map')scene.resize();drawVisibleCharts();});
+  }
+
+  function applyPreset(kind) {
+    state.selectedId='our';state.compactSource='story';state.progress=.88;
+    state.showParent=kind!=='science';state.generation=kind==='science'?0:2;
+    state.bounceEnabled=!['noBounce','science'].includes(kind);
+    state.preserveArchive=!['noArchive','science'].includes(kind);
+    state.closure=true;
+    if(kind==='science') {state.view='expansion';state.scale=1;setRange('cosmicScale',0);}
+    else state.view='tree';
+    ['showParent','closure','bounceEnabled','preserveArchive'].forEach(id=>$(id).checked=state[id]);
+    $('compactSource').value=state.compactSource;setRange('generations',state.generation);
+    $$('.preset').forEach(b=>b.classList.toggle('active',b.dataset.preset===kind));
+    $$('.segmented button').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view));
+    scene.setView(state.view);updateBounceControl();updateStory();updateCosmology(false);
+  }
+
+  function startPlay() {
+    if(state.progress>=.999)state.progress=0;
+    state.playing=true;lastPlay=0;lastUI=0;updateStory();
+    function run(now) {
+      if(!state.playing)return;
+      if(document.hidden){lastPlay=now;playFrame=requestAnimationFrame(run);return;}
+      if(!lastPlay)lastPlay=now;
+      state.progress=Math.min(1,state.progress+Math.min(now-lastPlay,100)/65000);lastPlay=now;
+      if(now-lastUI>70 || state.progress>=1){updateStory();lastUI=now;}
+      if(state.progress>=1){stopPlay();return;}
+      playFrame=requestAnimationFrame(run);
+    }
+    playFrame=requestAnimationFrame(run);
+  }
+  function stopPlay(){state.playing=false;cancelAnimationFrame(playFrame);updateStory();}
+
+  // Graphs use real numerical series. Perspective scene uses a declared display transform.
+  function chartBase(canvas, bounds, options) {
+    const rect=canvas.getBoundingClientRect();if(rect.width<2 || rect.height<2)return null;
+    const dpr=Math.min(window.devicePixelRatio||1,1.8),w=rect.width,h=rect.height;
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    const left=w<450?45:59,right=20,top=31,bottom=44;
+    const pw=w-left-right,ph=h-top-bottom;
+    const X=x=>left+(x-bounds.x0)/(bounds.x1-bounds.x0)*pw;
+    const Y=y=>top+ph-(y-bounds.y0)/(bounds.y1-bounds.y0)*ph;
+    ctx.font='9px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';ctx.lineWidth=1;
+    for(let i=0;i<=4;i++){
+      const y=bounds.y0+(bounds.y1-bounds.y0)*i/4,py=Y(y);
+      ctx.strokeStyle=colors.grid;ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(w-right,py);ctx.stroke();
+      ctx.textAlign='right';ctx.fillStyle=colors.text;ctx.fillText(tick(y),left-10,py+3);
+    }
+    for(let i=0;i<=5;i++){
+      const x=bounds.x0+(bounds.x1-bounds.x0)*i/5,px=X(x);
+      ctx.strokeStyle='#202a36';ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,h-bottom);ctx.stroke();
+      ctx.fillStyle=colors.text;ctx.textAlign='center';ctx.fillText(tick(x),px,h-bottom+19);
+    }
+    ctx.textAlign='left';ctx.fillStyle='#a5afbe';ctx.fillText(options.yLabel||'',left,13);
+    ctx.textAlign='right';ctx.fillStyle=colors.text;ctx.fillText(options.xLabel||'',w-right,h-5);
+    function series(data,color,dash,width){ctx.save();ctx.beginPath();ctx.rect(left,top,pw,ph);ctx.clip();ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width||2;ctx.setLineDash(dash||[]);let started=false;for(const p of data){if(!Number.isFinite(p[0])||!Number.isFinite(p[1])){started=false;continue;}if(!started){ctx.moveTo(X(p[0]),Y(p[1]));started=true;}else ctx.lineTo(X(p[0]),Y(p[1]));}ctx.stroke();ctx.restore();}
+    function marker(x,y,color){if(!Number.isFinite(x)||!Number.isFinite(y))return;ctx.save();ctx.setLineDash([3,5]);ctx.strokeStyle=color+'66';ctx.beginPath();ctx.moveTo(X(x),top);ctx.lineTo(X(x),h-bottom);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(X(x),Y(y),4,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.beginPath();ctx.arc(X(x),Y(y),9,0,Math.PI*2);ctx.strokeStyle=color+'44';ctx.stroke();ctx.restore();}
+    function legend(items){let offset=0;ctx.font='9px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif';items.slice().reverse().forEach(v=>{const width=ctx.measureText(v[0]).width;ctx.textAlign='right';ctx.fillStyle=v[1];ctx.fillText(v[0],w-right-offset,13);offset+=width+17;});}
+    return{ctx,X,Y,w,h,left,right,top,bottom,series,marker,legend};
+  }
+  function drawCosmos(){
+    const g=chartBase($('cosmosChart'),{x0:0,x1:background.maxTimeGyr,y0:0,y1:4.15},{xLabel:'Время, млрд лет',yLabel:'Масштаб a'});if(!g)return;
+    const data=[[0,0],...background.table.map(p=>[p.tGyr,p.a])];g.series(data,colors.teal);
+    g.series([[background.ageGyr,0],[background.ageGyr,4.15]],'#798598',[3,5],1);
+    g.marker(background.timeAtA(state.scale),state.scale,colors.orange);g.legend([['ΛCDM',colors.teal],['Выбранная эпоха',colors.orange]]);
+  }
+  function drawBounce(){
+    const x0=-6,x1=state.bounceEnabled?6:0;
+    let dataA=[],dataR=[];
+    const power=2/(3*(1+state.w));
+    for(let i=0;i<=360;i++){const x=x0+(x1-x0)*i/360;
+      if(state.bounceEnabled){const b=M.bounce(x,state.w);dataA.push([x,b.scale]);dataR.push([x,b.density]);}
+      else dataA.push([x,Math.pow(-x,power)]);
+    }
+    const ymax=Math.max(1.15,...dataA.map(p=>p[1]))*1.12;
+    const g=chartBase($('bounceChart'),{x0,x1,y0:0,y1:ymax},{xLabel:'x = τ / τ*',yLabel:'Нормированные значения'});if(!g)return;
+    g.series(dataA,colors.orange);if(state.bounceEnabled)g.series(dataR,colors.teal);
+    const value=state.bounceEnabled?M.bounce(state.bounceX,state.w).scale:Math.pow(-state.bounceX,power);
+    g.marker(state.bounceX,value,colors.orange);
+    g.legend(state.bounceEnabled?[['a / aₘᵢₙ',colors.orange],['ρ / ρc',colors.teal]]:[['Классическое a ∝ (−x)ⁿ',colors.orange]]);
+    if(!state.bounceEnabled){g.ctx.textAlign='right';g.ctx.fillStyle=colors.purple;g.ctx.fillText('x = 0: описание прекращается',g.w-g.right,g.top+17);}
+  }
+  function fermiResult(){const f=state.fermi;return M.fermiMixture(f.rate,f.fraction,f.short,f.long,f.p);}
+  function drawFermi(){
+    const f=state.fermi,max=Math.max(f.rate*f.p*Math.max(f.short,f.long)*1.1,1e-12);
+    const g=chartBase($('fermiChart'),{x0:0,x1:1,y0:0,y1:max},{xLabel:'Доля переходящих цивилизаций f',yLabel:'Ожидаемые обнаружения λ'});if(!g)return;
+    const data=[];for(let i=0;i<=100;i++){const fraction=i/100;data.push([fraction,f.rate*f.p*(fraction*f.short+(1-fraction)*f.long)]);}
+    g.series(data,colors.purple);g.marker(f.fraction,fermiResult().expected,colors.orange);g.legend([['λ(f)',colors.purple]]);
+  }
+  function drawVisibleCharts(){if(state.tab==='universe')drawCosmos();if(state.tab==='collapse')drawBounce();if(state.tab==='fermi')drawFermi();}
+  function scheduleRedraw(){cancelAnimationFrame(redrawFrame);redrawFrame=requestAnimationFrame(()=>{drawVisibleCharts();if(scene&&state.tab==='map')scene.resize();});}
+
+  function updateCosmology(rebuild) {
+    if(rebuild)background=M.createLCDM({H0:state.H0,OmegaM:state.OmegaM,OmegaR:state.OmegaR});
+    setText('hubbleValue',number(state.H0,1));setText('omegaMatterValue',number(state.OmegaM,3));
+    setText('omegaLambdaValue',number(background.params.OmegaL,6));
+    setText('cosmicScaleValue',number(Math.log10(state.scale),3));setText('universeAge',number(background.ageGyr,2));
+    const time=ageText(background.timeAtA(state.scale));setHtml('cosmicTime',time[0]);setText('cosmicTimeUnit',time[1]);
+    setHtml('scaleMetric',sci(state.scale,3));setHtml('hubbleMetric',sci(background.H(state.scale),2));
+    const fractions=background.densityFractions(state.scale);
+    ['radiation','matter','lambda'].forEach((key,i)=>{
+      const id=['fractionRadiation','fractionMatter','fractionLambda'][i];
+      setText(id,fractions[key]<.000001?'<0,0001%':number(fractions[key]*100,fractions[key]<.001?4:2)+'%');
+      $$('#densityBar i')[i].style.width=(fractions[key]*100)+'%';
+    });
+    setHtml('redshiftValue',sci(background.redshift(state.scale),3));
+    $$('.epoch-buttons [data-epoch]').forEach(b=>b.classList.toggle('active',b.dataset.epoch==='today'&&Math.abs(state.scale-1)<1e-8));
+    updateStory();if(state.tab==='universe')drawCosmos();
+  }
+  function updateCompactness() {
+    const c=M.compactness(state.massKg,state.radiusM),rs=M.schwarzschild(state.massKg);
+    setText('massLogValue',number(Math.log10(state.massKg),3));setText('radiusLogValue',number(Math.log10(state.radiusM),3));
+    setHtml('massMetric',sci(state.massKg));setHtml('radiusMetric',sci(state.radiusM));setHtml('horizonMetric',sci(rs));setHtml('compactnessMetric',sci(c));
+    const pct=c<=1?clamp((Math.log10(c)+12)/12*.77,0,.77):.77+clamp(Math.log10(c)/6,0,1)*.23;
+    $('compactnessMarker').style.left=(pct*100)+'%';
+    setText('collapseStatus',c<1?'Компактность ниже горизонта в выбранном приближении.':Math.abs(c-1)<1e-10?'R = Rₛ: порог компактности в сферической невращающейся оценке.':'R < Rₛ: область высокой компактности. Это не расчёт её устойчивости или внутренней динамики.');
+    $('collapseStatus').style.color=c>=1?'var(--orange2)':'var(--teal)';
+    setHtml('entropyValue','Энтропия ЧД этой массы: <strong>'+sci(M.bhEntropyBits(state.massKg))+'</strong> бит.');
+    updateStory();
+  }
+  function updateBounceControl(){
+    $('bounceTime').max=state.bounceEnabled?'6':'0';
+    if(!state.bounceEnabled&&state.bounceX>0)state.bounceX=-1;
+    setRange('bounceTime',state.bounceX);updateBounce();
+  }
+  function updateBounce(){
+    const x=state.bounceX;setText('bounceTimeValue',number(x,2));
+    if(state.bounceEnabled){const b=M.bounce(x,state.w);
+      setText('bounceScaleMetric',number(b.scale,3));setText('bounceDensityMetric',number(b.density,3));setText('bounceHMetric',number(b.Hscaled,3));
+      setText('bouncePhase',Math.abs(x)<.005?'Отскок: a > 0, H = 0, dH/dτ > 0':x<0?'Сжатие: плотность возрастает к ρc':'Расширение: плотность уменьшается');
+    } else if(x===0){
+      setText('bounceScaleMetric','0');setText('bounceDensityMetric','∞');setText('bounceHMetric','—');setText('bouncePhase','Классическая сингулярность: продолжение не рассчитано');
+    } else {
+      setText('bounceScaleMetric',number(Math.pow(-x,2/(3*(1+state.w))),3));setHtml('bounceDensityMetric',sci(1/(x*x),3));setHtml('bounceHMetric',sci(2/(3*(1+state.w)*x),3));setText('bouncePhase','Контроль: классическое сжатие без перехода к новой области');
+    }
+    setText('toggleBounceModel',state.bounceEnabled?'Выключить отскок':'Включить отскок');
+    if(state.tab==='collapse')drawBounce();updateStory();
+  }
+  function updateFermi(){
+    const f=state.fermi,r=fermiResult();
+    setText('fermiRateValue',number(Math.log10(f.rate),1));setText('fermiShortValue',number(Math.log10(f.short),1));setText('fermiLongValue',number(Math.log10(f.long),1));
+    setText('fermiFractionValue',number(f.fraction*100,1)+'%');setText('fermiDetectionValue',number(f.p*100,1)+'%');
+    setHtml('fermiExpected',sci(r.expected,3));setText('fermiZero',r.pZero>.99995?'>99,99%':r.pZero<.00005?'<0,005%':number(r.pZero*100,2)+'%');
+    setText('fermiRemaining',number(r.remainingShare*100,1)+'%');if(state.tab==='fermi')drawFermi();
+  }
+
+  function snapshot(){
+    const c=M.compactness(state.massKg,state.radiusM);
+    return {title:'Cosmological inheritance of intelligence',version:'0.3',exportedAt:new Date().toISOString(),
+      status:'research-illustration-not-validated-universe-creation-model',
+      scenario:{progress:state.progress,generations:state.generation,branches:state.branchCount,parent:state.showParent,closedParentChannel:state.closure,bounce:state.bounceEnabled,archive:state.preserveArchive,compactnessSource:state.compactSource,sceneCompactness:storyCompactness()},
+      lcdm:{...background.params,selectedScale:state.scale,selectedTimeGyr:background.timeAtA(state.scale),presentAgeGyr:background.ageGyr,fractions:background.densityFractions(state.scale)},
+      compactness:{massKg:state.massKg,radiusM:state.radiusM,schwarzschildM:M.schwarzschild(state.massKg),C:c,entropyBits:M.bhEntropyBits(state.massKg)},
+      bounce:state.bounceEnabled?{enabled:true,x:state.bounceX,w:state.w,...M.bounce(state.bounceX,state.w)}:{enabled:false,x:state.bounceX,w:state.w,continuationBeyondSingularity:null},
+      fermi:{...state.fermi,...fermiResult()},
+      limitations:['No physical junction between parent, black hole and LCDM is solved.','Parent closure and information survival are independent postulates.','No consciousness, quantum AI or matter-rewriting process is simulated.','Scenario coordinate is not physical evolutionary time.','Rendering geometry is schematic; daughter ages are normalized and independently assigned.','LCDM background omits inflation and detailed massive-neutrino evolution.'],
+      sources:['https://arxiv.org/abs/1807.06209','https://arxiv.org/abs/gr-qc/0606032','https://arxiv.org/abs/gr-qc/9408002','https://arxiv.org/abs/1810.01207']};
+  }
+  function quickCheck(){
+    const b=M.bounce(0,0),rho=M.bounce(1,0);
+    const checks=[Math.abs(background.H(1)-state.H0)<1e-8,Math.abs(background.aAtTime(background.ageGyr)-1)<1e-7,b.scale===1,b.density===1,b.Hscaled===0,b.dHscaledDx>0,Math.abs(rho.density-.5)<1e-12,Math.abs(M.compactness(1,M.schwarzschild(1))-1)<1e-12];
+    setText('selfCheckSummary',checks.every(Boolean)?'Быстрая проверка: 8/8 численных и алгебраических условий выполнены. Полный набор проверок — в ZIP.':'Есть ошибка численной проверки. Не используйте результаты до проверки исходников.');
+    return checks.every(Boolean);
+  }
+
+  $$('.tab').forEach(b=>{b.addEventListener('click',()=>selectTab(b.dataset.tab));b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const tabs=$$('.tab'),i=tabs.indexOf(b),target=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];selectTab(target.dataset.tab);target.focus();});});
+  $$('.segmented button').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view;$$('.segmented button').forEach(v=>v.classList.toggle('active',v===b));scene.setView(state.view);updateStory();}));
+  $$('.preset').forEach(b=>b.addEventListener('click',()=>applyPreset(b.dataset.preset)));
+  ['showParent','closure','bounceEnabled','preserveArchive'].forEach(id=>$(id).addEventListener('change',()=>{state[id]=$(id).checked;$$('.preset').forEach(b=>b.classList.remove('active'));if(id==='bounceEnabled')updateBounceControl();if(id==='showParent'&&!state.showParent&&state.selectedId==='parent')state.selectedId='our';updateStory();}));
+  ['generations','branches'].forEach(id=>$(id).addEventListener('input',()=>{fill($(id));state[id==='generations'?'generation':'branchCount']=Number($(id).value);updateStory();}));
+  $('compactSource').addEventListener('change',()=>{state.compactSource=$('compactSource').value;updateStory();});
+  $('storyProgress').addEventListener('input',()=>{if(state.playing)stopPlay();state.progress=Number($('storyProgress').value)/1000;updateStory();});
+  $$('.story-steps button').forEach(b=>b.addEventListener('click',()=>{stopPlay();state.progress=Number(b.dataset.stage)/1000;updateStory();}));
+  $('playStory').addEventListener('click',()=>state.playing?stopPlay():startPlay());
+  $('resetCamera').addEventListener('click',()=>scene.resetCamera());
+  $('reduceMotion').checked=state.reduceMotion;$('reduceMotion').addEventListener('change',()=>{state.reduceMotion=$('reduceMotion').checked;if(state.reduceMotion)stopPlay();updateStory();});
+  $('hubble').addEventListener('input',()=>{state.H0=Number($('hubble').value);fill($('hubble'));updateCosmology(true);quickCheck();});
+  $('omegaMatter').addEventListener('input',()=>{state.OmegaM=Number($('omegaMatter').value);fill($('omegaMatter'));updateCosmology(true);quickCheck();});
+  $('cosmicScale').addEventListener('input',()=>{state.scale=clamp(10**Number($('cosmicScale').value),1e-4,4);fill($('cosmicScale'));updateCosmology(false);});
+  $$('[data-epoch]').forEach(b=>b.addEventListener('click',()=>{state.scale=b.dataset.epoch==='today'?1:b.dataset.epoch==='future'?2:b.dataset.epoch==='recombination'?1/1101:background.aAtTime(1);setRange('cosmicScale',Math.log10(state.scale));updateCosmology(false);$$('[data-epoch]').forEach(v=>v.classList.toggle('active',v===b));}));
+  $('resetCosmology').addEventListener('click',()=>{state.H0=67.4;state.OmegaM=.315;state.scale=1;setRange('hubble',67.4);setRange('omegaMatter',.315);setRange('cosmicScale',0);updateCosmology(true);quickCheck();});
+  $('cosmosOnMap').addEventListener('click',()=>{state.view='expansion';scene.setView('expansion');$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='expansion'));selectTab('map');$('tab-map').scrollIntoView({block:'start',behavior:state.reduceMotion?'auto':'smooth'});});
+  $('massLog').addEventListener('input',()=>{state.massKg=10**Number($('massLog').value);fill($('massLog'));$$('[data-mass]').forEach(b=>b.classList.remove('active'));updateCompactness();});
+  $('radiusLog').addEventListener('input',()=>{state.radiusM=10**Number($('radiusLog').value);fill($('radiusLog'));updateCompactness();});
+  $$('[data-mass]').forEach(b=>b.addEventListener('click',()=>{state.massKg=b.dataset.mass==='earth'?M.constants.Mearth:b.dataset.mass==='sun'?M.constants.Msun:1e6*M.constants.Msun;setRange('massLog',Math.log10(state.massKg));$$('[data-mass]').forEach(v=>v.classList.toggle('active',v===b));updateCompactness();}));
+  $('setHorizon').addEventListener('click',()=>{state.radiusM=M.schwarzschild(state.massKg);setRange('radiusLog',Math.log10(state.radiusM));updateCompactness();});
+  $('useCompactness').addEventListener('click',()=>{state.compactSource='calculator';$('compactSource').value='calculator';state.view='tree';scene.setView('tree');$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='tree'));selectTab('map');notify('Компактность карты теперь берётся из калькулятора');});
+  $('equationState').addEventListener('change',()=>{state.w=Number($('equationState').value);updateBounce();});
+  $('bounceTime').addEventListener('input',()=>{state.bounceX=Number($('bounceTime').value);fill($('bounceTime'));updateBounce();});
+  $('toggleBounceModel').addEventListener('click',()=>{state.bounceEnabled=!state.bounceEnabled;$('bounceEnabled').checked=state.bounceEnabled;$$('.preset').forEach(b=>b.classList.remove('active'));updateBounceControl();});
+  const fermiControls={fermiRate:['rate',true],fermiShort:['short',true],fermiLong:['long',true],fermiFraction:['fraction',false],fermiDetection:['p',false]};
+  Object.keys(fermiControls).forEach(id=>$(id).addEventListener('input',()=>{const v=fermiControls[id];state.fermi[v[0]]=v[1]?10**Number($(id).value):Number($(id).value);fill($(id));updateFermi();}));
+  $('fermiAll').addEventListener('click',()=>{state.fermi.fraction=1;setRange('fermiFraction',1);updateFermi();});
+  $('fermiOnePercent').addEventListener('click',()=>{state.fermi.fraction=.99;state.fermi.short=1e3;state.fermi.long=1e6;setRange('fermiFraction',.99);setRange('fermiShort',3);setRange('fermiLong',6);updateFermi();});
+  $('exportParams').addEventListener('click',()=>download('cosmic-lineage-parameters.json',JSON.stringify(snapshot(),null,2),'application/json;charset=utf-8'));
+  $('cosmosCsv').addEventListener('click',()=>{const rows=['a;time_Gyr;H_km_s_Mpc;redshift;Omega_r;Omega_m;Omega_L'];background.table.forEach(p=>{const f=background.densityFractions(p.a);rows.push([p.a,p.tGyr,p.H,p.z,f.radiation,f.matter,f.lambda].map(v=>v.toPrecision(14)).join(';'));});download('lcdm-expansion.csv',rows.join('\n'),'text/csv;charset=utf-8');});
+  $('bounceCsv').addEventListener('click',()=>{const rows=['x_tau_over_tauStar;scale_normalized;density_normalized;H_tauStar;w;bounce_enabled'];for(let i=0;i<=600;i++){const x=-6+(state.bounceEnabled?12:6)*i/600;let vals;if(state.bounceEnabled){const b=M.bounce(x,state.w);vals=[x,b.scale,b.density,b.Hscaled,state.w,1];}else{vals=[x,Math.pow(-x,2/(3*(1+state.w))),x===0?'':1/(x*x),x===0?'':2/(3*(1+state.w)*x),state.w,0];}rows.push(vals.join(';'));}download('bounce-model.csv',rows.join('\n'),'text/csv;charset=utf-8');});
+  $('saveScene').addEventListener('click',()=>{$('universeScene').toBlob(blob=>{if(blob)download('cosmic-lineage-scene.png',blob,'image/png');else notify('Браузер не смог сохранить кадр');},'image/png');});
+  window.addEventListener('resize',scheduleRedraw);
+
+  scene=window.CosmoScene.create($('universeScene'),{showHUD:false,onSelect:id=>{state.selectedId=id;updateStory();}});
+  $$('input[type="range"]').forEach(fill);
+  setRange('massLog',Math.log10(state.massKg));setRange('radiusLog',Math.log10(state.radiusM));
+  updateCosmology(false);updateCompactness();updateBounceControl();updateFermi();quickCheck();selectTab('map');
+  window.cosmoLab=Object.freeze({
+    version:'0.3',snapshot,selectTab,
+    setProgress:p=>{state.progress=clamp(p,0,1);updateStory();},
+    getSceneInfo:()=>scene.getDebugInfo(),
+    verify:quickCheck
+  });
+})();
+</script>
+</body>
+</html>

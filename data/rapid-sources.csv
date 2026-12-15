@@ -1,0 +1,12 @@
+file,url
+rapid-control-g.csv,https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?POS=CIRCLE+187.277915+2.052388+0.15&BANDNAME=g&MAG=12.5+16.5&FORMAT=CSV&COLLECTION=ztf_dr24
+rapid-control-r.csv,https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?POS=CIRCLE+187.277915+2.052388+0.15&BANDNAME=r&MAG=12.5+16.5&FORMAT=CSV&COLLECTION=ztf_dr24
+rapid-meta.csv,"https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?POS=187.277915,2.052388&WHERE=obsjd%20BETWEEN%202459641.815%20AND%202459641.825&ct=csv"
+rapid-316088-sciimg.fits,"https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2022/0303/316088/ztf_20220303316088_000473_zr_c01_o_q2_sciimg.fits?center=187.277915,2.052388&size=41px&gzip=false"
+rapid-316088-mskimg.fits,"https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2022/0303/316088/ztf_20220303316088_000473_zr_c01_o_q2_mskimg.fits?center=187.277915,2.052388&size=41px&gzip=false"
+rapid-316088-psfcat.fits,https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2022/0303/316088/ztf_20220303316088_000473_zr_c01_o_q2_psfcat.fits
+rapid-316088-sexcat.fits,https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2022/0303/316088/ztf_20220303316088_000473_zr_c01_o_q2_sexcat.fits
+rapid-317049-sciimg.fits,"https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2022/0303/317049/ztf_20220303317049_000473_zr_c01_o_q2_sciimg.fits?center=187.277915,2.052388&size=41px&gzip=false"
+rapid-317049-mskimg.fits,"https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2022/0303/317049/ztf_20220303317049_000473_zr_c01_o_q2_mskimg.fits?center=187.277915,2.052388&size=41px&gzip=false"
+rapid-317049-psfcat.fits,https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2022/0303/317049/ztf_20220303317049_000473_zr_c01_o_q2_psfcat.fits
+rapid-317049-sexcat.fits,https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2022/0303/317049/ztf_20220303317049_000473_zr_c01_o_q2_sexcat.fits

@@ -1,0 +1,4 @@
+rule,i,observed,total,p,reject
+train,245,710,1024,0.693359375,50
+reuse,49,34,1024,0.033203125,188
+repeat_search,49,762,1024,0.744140625,0

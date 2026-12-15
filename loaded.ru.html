@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Гравитация сигнала — Ветвь τ</title>
+  <meta name="description" content="Если сигнал сам меняет геометрию, можно ли прочесть бит после сжатия? В специально построенной модели ответ положительный для достаточно слабого сигнала. У её вещества энергия не ограничена снизу.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/loaded-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/loaded.js"></script>
+  <link rel="alternate" hreflang="en" href="loaded.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="loaded.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Гравитация и информация &nbsp; / &nbsp; 0.22</p>
+      <h1>Гравитация сигнала</h1>
+      <p class="lead">Если сигнал сам меняет геометрию, можно ли прочесть бит после сжатия? В специально построенной модели ответ положительный для достаточно слабого сигнала. У её вещества энергия не ограничена снизу.</p>
+      <div class="jump"><a href="relay.ru.html">Путь сквозь горизонт ↗</a><a href="balance.ru.html">Энергия расширения ↗</a><a href="freeze.ru.html">Позднее чтение бита ↗</a><a href="#mass">Масса</a><a href="#arrival">Приём</a><a href="#future">Будущее ядра</a><a href="pocket.ru.html">Геометрия в 3D ↗</a></div>
+    </section>
+    <section class="paper-row" id="mass">
+      <div class="inputs">
+        <p class="kicker">01 / Начальные данные</p>
+        <h2>Два знака, одна масса</h2>
+        <label class="pick" for="amplitude">Амплитуда A</label>
+        <select id="amplitude"></select><label class="pick" for="sign">Входной бит</label>
+        <select id="sign"><option value="1">0 · +φ</option><option value="-1">1 · −φ</option></select><div class="measure"><span>Добавка к массе Δm</span><output id="added"></output></div><div class="measure secondary"><span>Доля начальной массы</span><output id="fraction"></output></div><p class="fine">Единицы G = c = 2M₀ = 1. При A = 0 сигнал отсутствует.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Профиль в начальной оболочке · z</span><span class="key"><i class="mint"></i>Rφ<i class="violet"></i>Δm</span></div>
+          <canvas id="shell" role="img" aria-label="Профиль в начальной оболочке · z"></canvas>
+          <figcaption>Пакет задан снаружи сжимающейся области. Поле и накопленная добавка к массе показаны относительно своих максимумов по модулю. При смене знака геометрия сохраняется.</figcaption></figure><p class="fine">При малых A добавка к массе близка к 311 555 A². Таблица проверяет начальные связи. Верхний предел амплитуды для успешной передачи пока неизвестен.</p><div class="work-links"><a href="notes/loaded-entry.md">Пыль и скаляр</a><a href="data/loaded.csv" download>Массы · CSV ↓</a><a href="data/loaded-shell.csv" download>Оболочка · CSV ↓</a><a href="analysis/loaded.py">Python</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="arrival">
+      <div class="inputs">
+        <p class="kicker">02 / Условная оценка</p>
+        <h2>После минимума</h2>
+        <label class="pick" for="expansion">Темп расширения H</label>
+        <select id="expansion"><option value="18">18</option><option value="24" selected>24</option><option value="32">32</option><option value="40">40</option></select><div class="field"><label for="error">Ошибка прибора / A</label><output id="errorOut"></output></div>
+        <input type="range" id="error" min="0" max="0.8" step="0.01" value="0.4"><div class="measure"><span>Гарантированный запас / A</span><output id="margin"></output></div><p class="fine">Предполагается достаточно малое A > 0. Эта оценка не привязана к выбранной выше массе.</p>
+      </div>
+      <div class="scope">
+        <p class="equation">σ Rφ &gt; 0.70 A &nbsp; · &nbsp; σ = ±1</p>
+        <p>Для двух противоположных сигналов уравнения Эйнштейна дают одинаковую метрику. Приёмник усредняет поле внутри средней трети импульса. Детектор энергии различить знаки не сможет.</p><p class="fine">Для синхронизации ниже использован центральный луч в пределе нулевой амплитуды. Приём при t = 0,05.</p><dl class="numbers"><div><dt>Начало tᵢ</dt><dd id="start"></dd></div><div><dt>Вход, x</dt><dd id="surface"></dd></div><div><dt>νᵣ / νₑ</dt><dd id="ratio"></dd></div></dl><p class="fine">Для обычной пыли проверен только этап входа. Отдельное действие с четырьмя полями воспроизводит сжатие и расширение. У него есть одно направление отрицательной кинетической энергии.</p><div class="work-links"><a href="notes/loaded.md">Доказательство</a><a href="notes/loaded-medium.md">Действие</a><a href="data/loaded-rays.csv" download>Лучи · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="future">
+      <div class="inputs">
+        <p class="kicker">03 / Причинная структура</p>
+        <h2>Граница вывода</h2>
+        <p class="fine">Утверждение относится к ядру в построенной модели. Глобальная устойчивость внешней области остаётся открытым вопросом.</p>
+      </div>
+      <div class="scope">
+        <p>В модели с четырьмя полями будущие причинные геодезические из области приёма полны. У измерения и позднего события на внешней станции нет общего причинного будущего. Пространство сохраняет связность.</p><p class="fine">При H = 40 следующая оценка даёт ненулевой предел поля. По мере расширения к точности нового приёмника предъявляются всё более строгие требования. Остаётся найти физически допустимое вещество, способное создать такое ядро, и получить количественный предел ошибки для реального прибора.</p><div class="work-links"><a href="freeze.ru.html">Позднее чтение бита ↗</a><a href="notes/loaded-future.md">Устойчивость ядра</a><a href="notes/loaded-cone.md">Причинный конус</a><a href="tests/check_loaded.py">Проверка</a><a href="energy.ru.html">Условия на энергию</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

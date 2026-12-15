@@ -1,0 +1,199 @@
+{
+  "story": [
+    [
+      "Может ли ИИ сделать открытие в физике?",
+      "Can AI make a discovery in physics?"
+    ],
+    [
+      "Я собрал идеи из работ и лекций по теоретической физике и добавил свои предположения о разуме, коллапсе и рождении вселенных. Мне было интересно, сможет ли ИИ найти в этой смеси вопрос, который можно строго решить.",
+      "I brought together ideas from papers and lectures on theoretical physics and my own conjectures about intelligence, collapse and the birth of universes. I wanted to see whether AI could find a question in that mix that admits a rigorous answer."
+    ],
+    [
+      "Я попросил ChatGPT сопоставить эти идеи с литературой, искать контрпримеры и параллельно проверять расчёты. Модель разрабатывала аргументы, писала код и тексты. Три субагента работали с отдельными задачами. Точного списка моих исходных чтений и лекций пока нет. Библиография показывает, к каким работам обращалась модель при проверке.",
+      "I asked ChatGPT to compare the ideas with the literature, look for counterexamples and check calculations in parallel. The model developed the arguments, wrote the code and drafted the texts. Three subagents took on separate tasks. I do not yet have a complete record of the original reading and lectures. The bibliography documents the works consulted during the investigation."
+    ],
+    [
+      "В этом эксперименте ИИ смог перейти от общей гипотезы к конкретным утверждениям, для которых можно проверить каждый шаг. Установить научное открытие по одной сессии нельзя. Остаётся проверить доказательства и найти ближайшие опубликованные результаты.",
+      "In this experiment AI turned a broad conjecture into specific claims that can be checked step by step. One session cannot establish a scientific discovery. The arguments still need expert review and comparison with the closest published results."
+    ],
+    [
+      "Из одной гипотезы получились три разных вопроса. Может ли свет попасть в расширяющуюся область? Различит ли приёмник две записи? Допускают ли уравнения два разных состояния поля на одной связной границе будущего? У каждого вопроса свои условия.",
+      "The conjecture split into three questions. Can light reach an expanding region? Can a detector distinguish two records? Do the equations allow different field phases on one connected future boundary? Each question has its own assumptions."
+    ],
+    [
+      "Идея и постановка эксперимента",
+      "Idea and experimental design"
+    ],
+    [
+      "Автор текстов, моделей и проектов доказательств",
+      "Author of the texts, models and proposed proofs"
+    ],
+    [
+      "Проверка внутри одной системы ИИ не заменяет независимую экспертизу. Научный приоритет не установлен.",
+      "Checks within one AI system do not constitute independent review. Scientific priority has not been established."
+    ]
+  ],
+  "steps": [
+    [
+      "01–14",
+      "От гипотезы к одному биту",
+      "From conjecture to one bit",
+      "Передачу памяти свели к различению двух сигналов. Отскок меняет ход расширения. Сохранение различимого сигнала нужно проверять отдельно.",
+      "Memory transfer became a test of whether two signals can be distinguished. A bounce changes the expansion history. A readable record needs a separate test.",
+      "bounce",
+      "transit",
+      "channel"
+    ],
+    [
+      "15–21",
+      "Кто получает запись",
+      "Who receives the record",
+      "Место отправки, траектория и доступные приёмнику измерения меняют ответ. Дерево вселенных иллюстрирует исходное предположение.",
+      "The answer depends on the source, the path and the measurements a receiver can make. The branching diagram illustrates the conjecture.",
+      "multiverse",
+      "receiver",
+      "memory"
+    ],
+    [
+      "22–46",
+      "Что видно у квазаров",
+      "What quasars reveal",
+      "На снимках NEOWISE проверили рост инфракрасного потока. У девяти из сорока контрольных объектов меньший из двух приростов достиг уровня J0209. Признаков искусственного источника это сравнение не установило.",
+      "NEOWISE images were used to check infrared brightening. In nine of forty controls the smaller of two increases reached that of J0209. The comparison did not establish an artificial source.",
+      "quasar",
+      "selection",
+      "blends"
+    ],
+    [
+      "47–54",
+      "Каким может быть далёкое будущее",
+      "What the far future can look like",
+      "Вопрос об отделении области привёл к задаче о границе пространства-времени. В ней регулярность геометрии ограничивает набор предельных состояний поля.",
+      "The question of separation led to the boundary of spacetime. In this problem geometric regularity constrains the possible limiting phases of a field.",
+      "conformal-phases/index",
+      "strata",
+      "formation"
+    ],
+    [
+      "55–74",
+      "Что ограничивает связь",
+      "What limits communication",
+      "В одной сферической модели короткого импульса приём в одной точке ограничен примерно 82,54 % исходной сферы. Эта оценка относится к причинной доступности участков поверхности.",
+      "In one spherical short-pulse limit, at most about 82.54% of the original sphere can signal a single event. The bound concerns the causal accessibility of surface regions.",
+      "interior",
+      "critical",
+      "reach"
+    ],
+    [
+      "75–78",
+      "Где проходит граница возможного",
+      "Where the limit lies",
+      "Построена специальная геометрия, в которой знак поля можно прочесть после локального минимума. Для другого набора уравнений выведены ограничения на радиус и начальную массу.",
+      "A special geometry allows a field sign to be read after a local minimum. A different system of equations gives bounds on radius and initial mass.",
+      "neck",
+      "affine",
+      "threshold"
+    ]
+  ],
+  "findings": [
+    [
+      "Условная теорема",
+      "Conditional theorem",
+      "Одно будущее, одна средняя фаза",
+      "One future, one mean phase",
+      "В четырёхмерной модели при условиях теоремы A и конечном интеграле квадрата первых производных конформной метрики на связной компоненте границы возможен только один средний след фазы. Две открытые области с разными фазами требуют как минимум логарифмической расходимости этого интеграла. Сферическая симметрия не нужна.",
+      "In four dimensions, under the hypotheses of Theorem A, square-integrable first derivatives of the conformal metric allow just one mean phase trace on a connected boundary component. Two open regions with distinct phases require at least logarithmic divergence of that integral. Spherical symmetry is unnecessary.",
+      "conformal-phases/index",
+      "conformal-phases/REVIEW"
+    ],
+    [
+      "Модельный пример",
+      "Model example",
+      "Что переживает отскок",
+      "What survives a bounce",
+      "Для двух специально подобранных полей записи разного знака имеют одинаковую начальную геометрию. Чувствительный к знаку приёмник различает их при ограниченной ошибке. Начальная область записи уже космологически расширяется. Происхождение дочерней вселенной из коллапса звезды остаётся открытым.",
+      "In a specially constructed two-field model, records of opposite sign share the same initial geometry. A sign-sensitive detector distinguishes them under a bounded error. The initial recording region is already expanding cosmologically. The birth of a daughter universe from stellar collapse remains open.",
+      "neck",
+      "notes/neck.ru.html"
+    ],
+    [
+      "Строгая оценка",
+      "Strict bound",
+      "Радиус зависит от прошлого луча",
+      "The past of a ray bounds the radius",
+      "Для сферической модели с одним свободным безмассовым полем и положительной Λ радиус строго захваченной сферы ограничен долей аффинной длины луча в прошлом. В примерах, близких к грани, уже есть сингулярность белой дыры. Оценка не задаёт размер горизонта любой чёрной дыры.",
+      "In a spherical model with a free massless field and positive Λ, the radius of a strictly trapped sphere is bounded by the past fraction of a light ray’s affine length. The near-limit examples already contain a white-hole singularity. This bound cannot be applied to arbitrary black hole horizons.",
+      "affine",
+      "notes/affine.ru.html"
+    ],
+    [
+      "Проект доказательства",
+      "Proposed proof",
+      "Сколько массы требуется",
+      "How much mass is needed",
+      "В той же модели для выхода из захваченной сферы к неограниченному расширению начальная безразмерная масса где-то должна превысить ⅓. Масса снаружи может быть меньше. Численная проверка охватывает тождества и знаки, а глобальное построение и оценка плотности требуют отдельной рецензии.",
+      "In the same model, access from a trapped sphere to unbounded expansion requires the dimensionless initial mass to exceed ⅓ somewhere. The exterior value may be smaller. Checks cover identities and signs. The global construction and density estimates require separate review.",
+      "threshold",
+      "notes/threshold.ru.html"
+    ]
+  ],
+  "proof": [
+    [
+      "Одна оценка по шагам",
+      "One bound, step by step"
+    ],
+    [
+      "Берём модель (A1)–(A2) с одним безмассовым полем и Λ > 0. Сфера строго захвачена, если свет в обоих будущих радиальных направлениях сначала уменьшает её площадь. Радиус на начальном срезе обозначим a, на этой сфере — b. Длины измеряем в единицах 1/√Λ.",
+      "Take the single massless field model (A1)–(A2) with Λ > 0. A sphere is strictly trapped if its area initially decreases along both future radial light directions. Let a be the radius on the initial slice and b the trapped radius, in units of 1/√Λ."
+    ],
+    [
+      "r″ = −r(φ′)²/2 ≤ 0",
+      "Вдоль входящего луча радиус вогнут по аффинному параметру. Нормируем интервал от среза до сферы к единице. Если P — предшествующая длина луча в той же нормировке, продолжение хорды назад и положительность радиуса дают a ≥ xb, где x = P/(P+1).",
+      "The radius is concave in the incoming ray’s affine parameter. Set the interval from the slice to the sphere to one. Let P be the earlier length in this normalisation. Extending the chord backwards and using positivity gives a ≥ xb with x = P/(P+1)."
+    ],
+    [
+      "2(r k(r))′ = r² − 1",
+      "Здесь k — будущее исходящее световое направление с произведением −1 с касательной луча. Производная k(r) меняет знак с плюса на минус. Интеграл правой части от нуля до единицы строго отрицателен.",
+      "Here k is the future outgoing null direction normalised to have inner product −1 with the ray tangent. The derivative k(r) changes from positive to negative. The integral of the right side from zero to one is strictly negative."
+    ],
+    [
+      "b²(1+x+x²)/3 ≤ (a²+ab+b²)/3 < 1",
+      "Радиус лежит не ниже хорды. Интеграл квадрата хорды равен средней величине в этом неравенстве. При x = 1/2 получаем b < √(12/7) ≈ 1,3093. При бесконечной предшествующей длине x = 1 и b < 1.",
+      "The radius stays above or on its chord. Integrating the squared chord gives the middle expression. At x = 1/2 this gives b < √(12/7) ≈ 1.3093. Infinite past length gives x = 1 and b < 1."
+    ],
+    [
+      "Здесь выведено только необходимое ограничение. Для точности верхней грани нужна отдельная конструкция. Из этой оценки не следует, что сигнал перейдёт через отскок.",
+      "This proves only the necessary inequality. Sharpness requires a separate construction. The bound does not imply signal transmission through a bounce."
+    ]
+  ],
+  "review": [
+    [
+      "Критерий научного результата",
+      "How to assess the result"
+    ],
+    [
+      "Воспроизвести",
+      "Reproduce",
+      "Сопоставить обозначения в рукописи и в таблицах. Повторить 15 рациональных тестовых примеров, проверить световые производные и пределы интегрирования. Затем независимо вывести формулы без программы.",
+      "Match notation to the data. Repeat the 15 rational test cases and check null derivatives and integration limits. Then derive the equations independently without the code."
+    ],
+    [
+      "Искать контрпример",
+      "Seek a counterexample",
+      "Для теоремы A нужен связный регулярный край с двумя открытыми фазами и конечным интегралом при всех её предпосылках. Для оценки радиуса достаточно одного допустимого решения с нарушением неравенства.",
+      "For Theorem A, look for a connected regular boundary with two open phases and finite integral under all hypotheses. For the radius bound, one admissible solution violating the inequality would suffice."
+    ],
+    [
+      "Сопоставить с литературой",
+      "Compare with previous work",
+      "Hayward, Shiromizu и Nakao изучали площадь горизонтов. Здесь рассматривается строго захваченная сфера. Сравнение требует проверить определения поверхности, условий на материю и типа границы.",
+      "Hayward, Shiromizu and Nakao studied horizon areas. The object here is a strictly trapped sphere. Comparisons must check the surface definition, matter assumptions and type of boundary."
+    ],
+    [
+      "Отделить интерпретацию",
+      "Separate interpretation",
+      "Результат об одной системе уравнений нельзя автоматически переносить на другую. Обычный звёздный коллапс, возникновение отдельной вселенной и сквозная передача бита между двумя вселенными остаются открытыми вопросами.",
+      "A result for one system of equations need not hold for another. Ordinary stellar collapse as a source of a new universe and transmission of a bit between universes remain open questions."
+    ]
+  ]
+}

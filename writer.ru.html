@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Бит с видимого среза — Ветвь τ</title>
+  <meta name="description" content="В этой модели из места записи ещё можно послать свет наружу. Другой луч пересекает горизонт событий и достигает расширяющейся области. Знак поля различим при достаточно малой ошибке измерения.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/writer-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/writer.js"></script>
+  <link rel="alternate" hreflang="en" href="writer.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="writer.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Геометрия · Передача знака &nbsp; / &nbsp; 0.35</p>
+      <h1>Бит с видимого среза</h1>
+      <p class="lead">В этой модели из места записи ещё можно послать свет наружу. Другой луч пересекает горизонт событий и достигает расширяющейся области. Знак поля различим при достаточно малой ошибке измерения.</p>
+      <div class="jump"><a href="receiver.ru.html">Чтение после отскока ↗</a><a href="#ports35">Видимость</a><a href="#signals35">Путь волны</a><a href="#proof35">Границы вывода</a><a href="wall.ru.html">Исходный слой ↗</a></div>
+    </section>
+    <section class="paper-row" id="ports35">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; До коллапса</p>
+        <h2>Два направления света</h2>
+        <p class="fine">Из одной точки на раннем срезе Σ′ выходят два луча. На срезе Σ наружный луч уже дальше горизонта, а входящий несёт запись в шар.</p>
+        <div class="field"><label for="flight35">От записи до Σ</label><output id="clockOut35" for="flight35"></output></div>
+        <input id="flight35" type="range" min="0" max="1000" value="650">
+        <div class="ticks"><button id="send35">Запись</button><button id="cross35">Горизонт</button><button id="arrive35">Срез Σ</button></div>
+        <div class="measure"><span>Входящий луч</span><output id="seen35"></output></div>
+        <p class="fine">Положение горизонта задаёт будущий поток материи. Внешний импульс подобран так, чтобы на фоне горизонт пересекал Σ при R = 1,065.</p>
+        <div class="work-links"><a href="notes/writer-strip.md">Граница шара ↗</a><a href="notes/writer-exterior.md">Внешность ↗</a><a href="data/writer.csv" download>Лучи · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Движение к будущему направлено вверх</span></div>
+          <canvas id="causal35" role="img" aria-label="Две световые характеристики и горизонт"></canvas>
+          <figcaption>По горизонтали дана радиальная метка x. Пунктир обозначает горизонт. Шкала времени показывает долю координатного интервала. Показан фон в пределе малой записи.</figcaption></figure>
+        <dl class="numbers"><div><dt>Наружу · R на Σ</dt><dd id="outside35"></dd></div><div><dt>Горизонт · R на Σ</dt><dd>1,065</dd></div><div><dt>Масса 2m / L</dt><dd id="mass35"></dd></div></dl>
+        <p class="fine">Все точки двух оболочек могут послать свет к родительской бесконечности. Существование такого пути сохраняется для достаточно малой записи с учётом её гравитации.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="signals35">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Через минимум</p>
+        <h2>Как меняется радиус</h2>
+        <p class="fine">Следим за входящим лучом. Если в обоих световых направлениях радиус убывает, сфера захвачена. Если растёт, она антизахвачена.</p>
+        <div class="field"><label for="epoch35">Конформное время η</label><output id="epochOut35" for="epoch35"></output></div>
+        <input id="epoch35" type="range" min="0" max="975" value="100">
+        <div class="ticks"><button data-epoch="0">Старт</button><button data-epoch="100">Сжатие</button><button data-epoch="200">Отскок</button><button data-epoch="650">Рост</button><button data-epoch="975">Приём</button></div>
+        <div class="measure"><span>Сфера</span><output id="state35"></output></div>
+        <div class="work-links"><a href="data/writer-ray.csv" download>Радиус · CSV</a><a href="analysis/writer.py">Python</a><a href="tests/check_writer.py">Проверка ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Световые производные радиуса</span></div>
+          <canvas id="sign35" role="img" aria-label="Знаки изменения радиуса вдоль двух световых направлений"></canvas>
+          <figcaption>Фиолетовый показывает входящее направление, зелёный — исходящее. Обе производные вычислены на одном пути. Положение нуля отскока выбрано по минимуму масштаба.</figcaption></figure>
+        <dl class="numbers"><div><dt>Внутрь</dt><dd id="minus35"></dd></div><div><dt>Наружу</dt><dd id="plus35"></dd></div><div><dt>Радиус R</dt><dd id="radius35"></dd></div></dl>
+        <p class="fine">График получен для нулевой амплитуды. Для малых ненулевых волн строгие знаки в контрольных точках сохраняются по непрерывности решения.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="proof35">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Условная теорема</p>
+        <h2>Что различает прибор</h2>
+        <p class="fine">Две записи отличаются знаком скорости поля χ. Их энергия, метрика и нулевой суммарный заряд совпадают. Пробный прибор измеряет изменение χ после отскока.</p>
+        <div class="measure"><span>Порог ошибки / A</span><output>1,4305 × 10⁻⁸</output></div>
+        <p class="fine">Ошибка по модулю ниже порога гарантирует верный знак при достаточно малой амплитуде A. Реальная достижимость чувствительности неизвестна.</p>
+        <div class="work-links"><a href="notes/writer.md">Доказательство ↗</a><a href="tests/check_writer_strip.py">Неравенства ↗</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine proof35"><strong>Что изменено</strong>Запись перенесена на более раннюю поверхность. Второй подъём потенциала начинается при Y = 0,20. Вещество у отскока нарушает нулевое условие энергии. Подобранный закон не подтверждён наблюдениями.</p>
+        <p class="fine proof35"><strong>Какие вопросы остались</strong>Нужно получить сигнал от одной станции из общего прошлого, учесть воздействие прибора и проверить независимость расширяющейся области. Передача в отдельную вселенную не установлена.</p>
+        <p class="fine proof35"><strong>Контроль исходного закона</strong>При β = 1 и Δ = 0,0001 доказано отсутствие антизахвата в области прошлого, заданной начальным перепадом потенциала. Дальнейшее влияние внутренних слоёв остаётся открытым.</p>
+        <div class="work-links"><a href="notes/past-flux.md">Два потока ↗</a><a href="tests/check_past_flux.py">Проверка ↗</a><a href="parent.ru.html">Модель 0.32 ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

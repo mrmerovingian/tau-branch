@@ -1,0 +1,100 @@
+{
+  "flags": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "code/stress.cpp"
+  ],
+  "header": "c5dd9503edbd45e3772e76097b2d7fd658a8118362ce479cacecaf072ddd12de",
+  "arch": "arm64",
+  "threads": 10,
+  "python": "3.14.8",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "hashes": {
+    "code/run.py": "dfaebfa49c965df90bb7c7574dbe48143db65f1c24c05989260c30fa30b6d407",
+    "code/stress.cpp": "58a07e3784108dde1f03821fd36e1f8b55dc60575fd9d38a943f7bf36bc4861c",
+    "code/evolve.cpp": "acfa49d9b003a025ea27dc6b169dd0554a94e87f894454a930715d1f072f6ea1",
+    "code/differences.hpp": "3a303195a6309676e3c0cf12ee21cf4ca2e092d814057ee9d42fb23c284ba5dc",
+    "protocol.md": "3b3c09d4341d1af5c6309914b829b2c892afa208bca5748ca1b8b6727460310a"
+  },
+  "start": "2026-12-15T02:43:21+00:00",
+  "runs": [
+    {
+      "file": "block00.csv.gz",
+      "first": 0,
+      "count": 8192,
+      "wall": 33.27298504195642,
+      "cpu": 300.602592,
+      "csv_sha256": "85929f7a90c7a50923da545792a126f3b08f54ac20859a8345d0f2e5b4483f21"
+    },
+    {
+      "file": "block01.csv.gz",
+      "first": 8192,
+      "count": 8192,
+      "wall": 32.71312770899385,
+      "cpu": 305.22973399999995,
+      "csv_sha256": "21634fef872d47f3ac8394073e1ce615ca8dec8253a3b892e70249957eab8d11"
+    },
+    {
+      "file": "block02.csv.gz",
+      "first": 16384,
+      "count": 8192,
+      "wall": 33.67343820899259,
+      "cpu": 307.58271,
+      "csv_sha256": "96d8f461bc98bc8ca57008d8d922c8eba0f33079ca9caa273a17a67a2f142ed2"
+    },
+    {
+      "file": "block03.csv.gz",
+      "first": 24576,
+      "count": 8192,
+      "wall": 34.21023745799903,
+      "cpu": 304.32818499999996,
+      "csv_sha256": "bde89eb7054501a8ad0f25d6732d590ab71ff181a429f08cbf6ec2b713bf0938"
+    },
+    {
+      "file": "block04.csv.gz",
+      "first": 32768,
+      "count": 8192,
+      "wall": 33.8686289160396,
+      "cpu": 304.202863,
+      "csv_sha256": "f54508214a6e3bcd2d36aa203394efbf8ff8556730f198c49f4d6b15d1e7feee"
+    },
+    {
+      "file": "block05.csv.gz",
+      "first": 40960,
+      "count": 8192,
+      "wall": 34.029250958003104,
+      "cpu": 306.1222660000001,
+      "csv_sha256": "2bc0e2b016fb4a163bb4608c5cf02b6799e2a5e00923b88f24a23eaae5789636"
+    },
+    {
+      "file": "block06.csv.gz",
+      "first": 49152,
+      "count": 8192,
+      "wall": 33.52086591604166,
+      "cpu": 306.50968600000033,
+      "csv_sha256": "7d9409486f283b9e98fe7cbbc21b8ce892d84a0728d56817a1222f747e3f13cb"
+    },
+    {
+      "file": "block07.csv.gz",
+      "first": 57344,
+      "count": 8192,
+      "wall": 34.408454291988164,
+      "cpu": 306.5114429999999,
+      "csv_sha256": "e212a129b1b93557b5ac270ec799c791b6282f6ad53742a68c038b671c66bc8a"
+    },
+    {
+      "file": "block08.csv.gz",
+      "first": 65536,
+      "count": 8192,
+      "wall": 35.05280170898186,
+      "cpu": 307.88713800000005,
+      "csv_sha256": "cd3cbf7b9293fd719bebe1b814f8c04bfd3a9c00def4c5d183be02189c80838f"
+    }
+  ],
+  "solver_seconds": 304.7497902089963,
+  "updated": "2026-12-15T02:48:27+00:00"
+}

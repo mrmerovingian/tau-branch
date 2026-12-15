@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Атлас инфракрасного эха — Ветвь τ</title>
+  <meta name="description" content="Для 478 активных ядер сравниваем оптическое излучение и отклик в инфракрасном диапазоне. В обеих полосах доступно 373 полных сравнения.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/echoatlas-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/echoatlas.js"></script>
+  <link rel="alternate" hreflang="en" href="echoatlas.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="echoatlas.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Наблюдения · Mandal и соавт., 2024 &nbsp; / &nbsp; 0.40</p>
+      <h1>Атлас инфракрасного эха</h1>
+      <p class="lead">Для 478 активных ядер сравниваем оптическое излучение и отклик в инфракрасном диапазоне. В обеих полосах доступно 373 полных сравнения.</p>
+      <div class="jump"><a href="#sample40">Выборка</a><a href="#object40">Объект</a><a href="#contrast40">Шесть целей</a><a href="#direction40">До и после</a><a href="#series40">Потоки</a><a href="clockwork.ru.html">Поиск периода ↗</a><a href="six.ru.html">Шесть ядер ↗</a></div>
+    </section>
+    <section class="paper-row" id="sample40">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Сравнение методов</p>
+        <h2>Какая полоса позже?</h2>
+        <p class="fine">В каждой точке отложены две задержки относительно оптического света. W1 соответствует 3,4 мкм, W2 — 4,6 мкм.</p>
+        <div class="field"><label for="group40">Группа</label></div>
+        <select id="group40"><option value="all">Полная выборка</option><option value="sample1">Группа 1</option><option value="sample2">Stripe 82</option><option value="analog">Аналоги J1028 и J1053</option></select>
+        <div class="field"><label for="method40">Метод</label></div>
+        <select id="method40"><option value="raw">ICCF · исходный поток</option><option value="adc" selected>ICCF · вычтен диск</option><option value="jav">JAVELIN · вычтен диск</option></select>
+        <div class="measure"><span>W2 позже W1</span><output id="sample40Value"></output></div>
+        <p class="fine">При всех трёх методах W2 позже W1 у 237 из 373 ядер. При неперекрывающихся интервалах всех трёх методов остаётся 12.</p>
+        <div class="work-links"><a href="notes/echo-sample.md">Анализ</a><a href="data/echo-sample-order.csv" download>CSV</a><a href="https://doi.org/10.3847/1538-4357/ad414d">Статья ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Задержка W2 по вертикали, W1 по горизонтали, сутки</span></div>
+          <canvas id="sample40Plot" role="img" aria-label="Задержка W2 по вертикали, W1 по горизонтали, сутки"></canvas>
+          <figcaption>Шкалы логарифмические. Выше диагонали W2 запаздывает сильнее. Яркие точки отмечают неперекрывающиеся интервалы.</figcaption></figure>
+        <dl class="numbers"><div><dt>W2 раньше</dt><dd id="sample40N0"></dd></div><div><dt>Позже с запасом</dt><dd id="sample40N1"></dd></div><div><dt>Медиана W2/W1</dt><dd id="sample40N2"></dd></div></dl>
+        <p class="fine" id="sample40Note"></p>
+        <p class="fine">Объекты отобраны по наличию отклика. Частоты в этой выборке нельзя переносить на все квазары.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="object40">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Каталог</p>
+        <h2>Отдельное ядро</h2>
+        <p class="fine">Показаны оценки задержек в сутках наблюдателя. Выберите один из 478 каталожных номеров.</p>
+        <div class="field"><label for="id40">Номер и имя SDSS</label></div>
+        <select id="id40"></select>
+        <div class="field"><label for="pick40">Метод</label></div>
+        <select id="pick40"><option value="raw">ICCF · исходный поток</option><option value="adc" selected>ICCF · вычтен диск</option><option value="jav">JAVELIN · вычтен диск</option></select>
+        <div class="measure"><span>Задержки W1 / W2, сутки</span><output id="object40Value"></output></div>
+        <p class="fine">Пропуск означает отсутствие оценки. Обозначения и красные смещения приведены по таблице 4.</p>
+        <div class="work-links"><a href="data/echo-sample.csv" download>Каталог · CSV</a><a href="data/echo-sample-lag.csv" download>Задержки · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Задержки и опубликованные ошибки, сутки</span></div>
+          <canvas id="object40Plot" role="img" aria-label="Задержки и опубликованные ошибки, сутки"></canvas>
+          <figcaption>Зелёный — W1, фиолетовый — W2. I — ICCF до вычитания диска, II — после, III — JAVELIN после вычитания.</figcaption></figure>
+        <dl class="numbers"><div><dt>z</dt><dd id="object40N0"></dd></div><div><dt>log₁₀ L</dt><dd id="object40N1"></dd></div><div><dt>Оптика · точек</dt><dd id="object40N2"></dd></div></dl>
+        <p class="fine" id="object40Note"></p>
+        <p class="fine">Светимость в эрг/с. Каталог адаптирован по Mandal и соавт. (2024), CC BY 4.0.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="contrast40">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Повторное измерение</p>
+        <h2>Шесть целей</h2>
+        <p class="fine">У шести ядер W2 позже даже при независимом выборе метода для каждой полосы. При удвоении ошибок эта гарантия исчезает у всех шести.</p>
+        <div class="field"><label for="short40">Номер в каталоге</label></div>
+        <select id="short40"><option value="2578827">2578827</option><option value="1561676">1561676</option><option value="1716222">1716222</option><option value="36047">36047</option><option value="1413956">1413956</option><option value="1666630">1666630</option></select>
+        <div class="field"><label for="cap40">Предел задержки B, сутки</label><output id="cap40Out" for="cap40"></output></div>
+        <input type="range" min="125" max="500" value="200" id="cap40">
+        <div class="measure"><span>Минимальный контраст откликов</span><output id="contrast40Value"></output></div>
+        <p class="fine">Предположим, что оценки ограничивают среднее время двух положительных откликов. Контраст — отношение максимума к минимуму относительного веса W2 к W1.</p>
+        <div class="work-links"><a href="notes/echo-contrast.md">Теорема</a><a href="data/echo-contrast.csv" download>CSV</a><a href="https://arxiv.org/abs/2611.13181">Wang et al. ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Нижняя граница контраста при разных B, сутки</span></div>
+          <canvas id="contrast40Plot" role="img" aria-label="Нижняя граница контраста при разных B, сутки"></canvas>
+          <figcaption>Зелёный — точная граница при заданном B. Пунктир — предел при B → ∞. Само B в каталоге не измерено.</figcaption></figure>
+        <dl class="numbers"><div><dt>Зазор, сутки</dt><dd id="contrast40N0"></dd></div><div><dt>Предел ошибок k*</dt><dd id="contrast40N1"></dd></div><div><dt>Минимум TV</dt><dd id="contrast40N2"></dd></div></dl>
+        <p class="fine" id="contrast40Note"></p>
+        <p class="fine">ICCF и JAVELIN не гарантируют измерения первого момента. Это условная граница. В работе Wang и соавт. для 65 менее массивных ядер медиана W2/W1 равна 1,24.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="direction40">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Проверка по датам</p>
+        <h2>До или после?</h2>
+        <p class="fine">Для каждой ИК-даты берём оптический поток в двух окнах с одинаковым отступом. Сравниваем ранговые корреляции Спирмена при шести и более парах.</p>
+        <div class="field"><label for="leadBand40">Полоса</label></div>
+        <select id="leadBand40"><option value="W1">W1</option><option value="W2">W2</option></select>
+        <div class="field"><label for="offset40">Отступ, сутки</label></div>
+        <select id="offset40"><option value="90">90</option><option value="180" selected>180</option><option value="270">270</option><option value="365">365</option></select>
+        <div class="field"><label for="width40">Полуширина, сутки</label></div>
+        <select id="width40"><option value="30" selected>30</option><option value="60">60</option></select>
+        <div class="measure"><span>Сильнее связь с ранней оптикой</span><output id="direction40Value"></output></div>
+        <p class="fine">При 180 ± 30 сутках подошли 83 ядра первой группы и лишь 8 из 395 второй. Время наблюдений ограничивает сравнение.</p>
+        <div class="work-links"><a href="data/echo-sample-scan.csv" download>Сводка · CSV</a><a href="data/echo-sample-direction.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Корреляция до (вертикаль) и после (горизонталь)</span></div>
+          <canvas id="direction40Plot" role="img" aria-label="Корреляция до (вертикаль) и после (горизонталь)"></canvas>
+          <figcaption>Выше диагонали инфракрасный поток лучше согласуется с более ранней оптикой. Отступ выбран для сравнения, он не измеряет задержку.</figcaption></figure>
+        <dl class="numbers"><div><dt>Медиана до</dt><dd id="direction40N0"></dd></div><div><dt>Медиана после</dt><dd id="direction40N1"></dd></div><div><dt>Пары при ±1σ</dt><dd id="direction40N2"></dd></div></dl>
+        <p class="fine" id="direction40Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="series40">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Наблюдаемые потоки</p>
+        <h2>Один ряд во времени</h2>
+        <p class="fine">Выберите ядро с покрытиями обоих окон 180 ± 30 суток. Сравните ИК-наблюдение с медианой оптического потока в каждом окне.</p>
+        <div class="field"><label for="seriesBand40">Полоса</label></div>
+        <select id="seriesBand40"><option value="W1">W1</option><option value="W2">W2</option></select>
+        <div class="field"><label for="seriesId40">Объект</label></div>
+        <select id="seriesId40"></select>
+        <div class="field"><label for="visit40">Дата ИК · MJD</label><output id="visit40Out" for="visit40"></output></div>
+        <input type="range" min="0" max="6" value="3" id="visit40">
+        <div class="measure"><span>ИК-поток, мЯн</span><output id="series40Value"></output></div>
+        <p class="fine">Потоки приведены до вычитания света диска. Номера визитов идут по времени. Интервалы между визитами неодинаковы.</p>
+        <div class="work-links"><a href="data/echo-sample-windows.csv" download>Измерения · CSV</a><a href="analysis/echo_sample.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Поток относительно среднего и разброса каждой серии</span></div>
+          <canvas id="series40Plot" role="img" aria-label="Поток относительно среднего и разброса каждой серии"></canvas>
+          <figcaption>Белый — ИК. Зелёный — более ранняя оптика. Фиолетовый — более поздняя. По горизонтали номер визита.</figcaption></figure>
+        <dl class="numbers"><div><dt>До, мЯн</dt><dd id="series40N0"></dd></div><div><dt>После, мЯн</dt><dd id="series40N1"></dd></div><div><dt>Ошибка ИК</dt><dd id="series40N2"></dd></div></dl>
+        <p class="fine" id="series40Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

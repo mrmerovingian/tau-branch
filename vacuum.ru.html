@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Источник отскока — Ветвь τ</title>
+  <meta name="description" content="При фиксированной геометрии отскока одних конформных квантовых полей недостаточно. Противоречие видно уже в четырёх событиях на центральной линии.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/vacuum-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/vacuum.js"></script>
+  <link rel="alternate" hreflang="en" href="vacuum.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="vacuum.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Геометрия · Квантовые ограничения &nbsp; / &nbsp; 0.38</p>
+      <h1>Источник отскока</h1>
+      <p class="lead">При фиксированной геометрии отскока одних конформных квантовых полей недостаточно. Противоречие видно уже в четырёх событиях на центральной линии.</p>
+      <div class="jump"><a href="#trace38">След</a><a href="#fields38">Число полей</a><a href="difference.ru.html">Чтение бита ↗</a><a href="quantum.ru.html">Другая геометрия ↗</a><a href="barrier.ru.html">Граница скалярной модели ↗</a></div>
+    </section>
+    <section class="paper-row" id="trace38">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Уравнение Эйнштейна</p>
+        <h2>Что нельзя согласовать</h2>
+        <p class="fine">Для точного решения невязка следа должна исчезать всюду. Подберём постоянные коэффициенты так, чтобы на отмеченных точках наибольшая ошибка была минимальна.</p>
+        <div class="field"><label for="traceKind38">Состав источника</label></div>
+        <select id="traceKind38"><option value="conformal">Конформные поля</option><option value="kinetic">С кинетическим членом часов</option><option value="K">С исходным членом K</option></select>
+        <div class="field"><label for="moment38">Конформное время η</label><output id="moment38Out" for="moment38"></output></div>
+        <input type="range" min="-199" max="500" value="245" id="moment38">
+        <div class="measure"><span>Нижняя граница ошибки × L²</span><output id="trace38Value"></output></div>
+        <p class="fine">L — минимальный масштаб однородной области. Вариации квадрата кривизны и космологическая постоянная учтены.</p>
+        <div class="work-links"><a href="notes/cubic-trace.md">Доказательство ↗</a><a href="data/cubic-trace-certificate.csv" download>Точки · CSV</a><a href="data/cubic-trace.csv" download>Фон · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Невязка следа в единицах 1/L²</span></div>
+          <canvas id="trace38Plot" role="img" aria-label="Невязка следа в единицах 1/L²"></canvas>
+          <figcaption>Белые точки — события, на которых построена оценка. Зелёным отмечен выбранный момент. За пределами этих точек ошибка может быть больше.</figcaption></figure>
+        <dl class="numbers"><div><dt>Кривизна × L²</dt><dd id="trace38N0"></dd></div><div><dt>Невязка × L²</dt><dd id="trace38N1"></dd></div><div><dt>Число точек</dt><dd id="trace38N2"></dd></div></dl>
+        <p class="fine" id="trace38Note"></p>
+        <p class="fine">Результат относится к заданному профилю в версиях 0.36 и 0.37. Другие законы отскока остаются открытым вопросом.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="fields38">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Отрицательная энергия</p>
+        <h2>Если добавить материю</h2>
+        <p class="fine">Разрешим остальной материи любой след при неотрицательной средней по направлениям нулевой свёртке. Два усреднения по времени дают необходимое число свободных полей.</p>
+        <div class="field"><label for="species38">Свободные поля</label></div>
+        <select id="species38"><option value="M">Максвелла</option><option value="D">Безмассовые поля Дирака</option></select>
+        <div class="field"><label for="scale38">Масштаб L</label><output id="scale38Out" for="scale38"></output></div>
+        <input type="range" min="0" max="48" value="35" id="scale38">
+        <div class="measure"><span>Строгая нижняя граница числа полей</span><output id="fields38Value"></output></div>
+        <p class="fine">Nᴍ + ⅔ Nᴅ &gt; 0,003 (L / ℓₚ)². При уменьшении L до планковских масштабов применимость полуклассического описания требует проверки.</p>
+        <div class="work-links"><a href="notes/vacuum.md">Доказательство ↗</a><a href="data/vacuum.csv" download>Границы · CSV</a><a href="analysis/vacuum.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Десятичный логарифм границы числа полей</span></div>
+          <canvas id="fields38Plot" role="img" aria-label="Десятичный логарифм границы числа полей"></canvas>
+          <figcaption>По горизонтали — log₁₀(L / ℓₚ). Зелёная линия показывает нижнюю границу. Белая точка — выбранный масштаб.</figcaption></figure>
+        <dl class="numbers"><div><dt>L / ℓₚ</dt><dd id="fields38N0"></dd></div><div><dt>L в метрах</dt><dd id="fields38N1"></dd></div><div><dt>Коэффициент</dt><dd id="fields38N2"></dd></div></dl>
+        <p class="fine" id="fields38Note"></p>
+        <p class="fine">Здесь указатели до включения однородны, как в основном варианте 0.37. Выполнение неравенства не гарантирует существования решения.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

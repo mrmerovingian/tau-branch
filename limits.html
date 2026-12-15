@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Limits on models of growth — Branch τ</title>
+  <meta name="description" content="Can a contracting bubble expand beyond a black hole throat? We test the conditions for a bounce, then examine two separate questions about smooth walls and the orbital signature of mass growth.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/limits.js"></script>
+  <link rel="alternate" hreflang="ru" href="limits.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="limits.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Geometry and observations &nbsp; / &nbsp; 0.47</p>
+      <h1>Limits on models of growth</h1>
+      <p class="lead">Can a contracting bubble expand beyond a black hole throat? We test the conditions for a bounce, then examine two separate questions about smooth walls and the orbital signature of mass growth.</p>
+      <div class="jump"><a data-phases href="papers/conformal-phases.en.pdf">Phase separation · PDF</a><a href="#shell47">Bubble radius</a><a href="#modes47">Negative modes</a><a href="#orbit47">Gaia BH3</a><a href="futures.html">Two futures ↗</a><a href="notes/cosmic-boundary.md">Research overview (RU)</a></div>
+    </section>
+    <section class="paper-row" id="shell47">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Thin wall</p>
+        <h2>Where a bounce is possible</h2>
+        <p class="fine">The bubble has a de Sitter interior and a Schwarzschild exterior. A wall contracting in the ordinary exterior cannot bounce into unbounded growth. Such a bounce requires an existing throat.</p>
+        <div class="field"><label for="mass47">Mass parameter μ = 2GMH</label></div>
+        <select id="mass47">
+          <option value="low">0.50 · ordinary exterior</option>
+          <option value="horizon">0.707107 · at rest on the horizon</option>
+          <option value="split">0.74 · sign reversal</option>
+          <option value="critical">0.769800 · critical mass</option>
+          <option value="high">0.85 · unbounded expansion</option>
+        </select>
+        <div class="field"><label for="radius47">Radius x = HR</label><output id="radius47Out" for="radius47"></output></div>
+        <input type="range" min="0.45" max="1.35" step="0.0001" value="0.525" id="radius47">
+        <div class="ticks"><button type="button" id="horizon47">Horizon</button><button type="button" id="sign47">β₊ = 0</button><button type="button" id="stop47" aria-label="Jump to the next zero of the velocity">v = 0</button></div>
+        <div class="measure"><span>Speed |v|</span><output id="speed47" for="mass47 radius47"></output></div>
+        <p class="fine">H is the interior expansion rate and R the areal radius. We set c = 1, fix the tension at 4πGσ/H = 1 and take the exterior cosmological constant to be zero.</p>
+        <div class="work-links"><a href="notes/bubble-branch.md">Proof (RU)</a><a href="analysis/bubble_branch.py">Calculation</a><a href="tests/check_bubble_branch.py">Test</a><a href="data/bubble-branch.csv">Thresholds</a><a href="data/bubble-branch-paths.csv">Paths</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Wall velocity v in proper time</span><span class="key"><i class="mint"></i>Expansion<i class="violet"></i>Contraction</span></div>
+          <canvas id="shell47Plot" role="img" aria-label="Radial velocity against radius. Allowed branches and the horizon."></canvas>
+          <figcaption>The horizontal axis gives the radius x. Pink dashes mark the Schwarzschild horizon and grey dots mark β₊ = 0. A gap between branches has no allowed velocities.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Normal derivative β₊</dt><dd id="beta47"></dd></div><div><dt>x at β₊ = 0</dt><dd id="zero47"></dd></div><div><dt>x at v = 0</dt><dd id="roots47"></dd></div></dl>
+        <p class="fine" id="region47" aria-live="polite"></p>
+        <p class="fine" id="outcome47"></p>
+        <p class="fine">For a positive exterior cosmological constant a bounce can cross a cosmological horizon. The smooth model matching the two vacuum energies has zero Weyl curvature.</p>
+        <div class="work-links"><a href="notes/phase-match.md">Comparing the walls · RU</a></div>
+        <p class="fine">The sign of β₊ tells whether the radius increases or decreases along the outward normal. A positive exterior cosmological constant can allow a different bounce across a cosmological horizon. Section 4 of the proof gives the conditions.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="modes47">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Euclidean action</p>
+        <h2>How many directions lower the action?</h2>
+        <p class="fine">Here we consider the <a href="futures.html#vacua46">smooth wall</a> in a scalar field model. We count independent perturbations for which the second variation of the action is negative.</p>
+        <div class="work-links"><a href="notes/wall-modes.md">Derivation (RU)</a><a href="data/wall-modes.csv">Profiles</a><a href="analysis/wall_modes.py">Calculation</a><a href="tests/check_wall_modes.py">SymPy</a></div>
+      </div>
+      <div class="scope">
+        <dl class="numbers"><div><dt>Wall, KLT</dt><dd>1</dd></div><div><dt>Hawking–Moss</dt><dd>6</dd></div><div><dt>Wall, Lee–Weinberg</dt><dd>∞</dd></div></dl>
+        <p class="fine">After the constrained variables are eliminated using the Khvedelidze, Lavrelashvili and Tanaka (KLT) method, the wall has one negative mode with −3 &lt; λ₀ &lt; −2.7. The homogeneous field at the top of the same barrier has six negative scalar modes.</p>
+        <p class="fine">In the real Lee–Weinberg formulation the kinetic coefficient changes sign. The same wall has infinitely many negative directions. <strong>The vacuum decay rate remains undetermined.</strong> A quantum calculation also needs an integration contour.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="orbit47">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Gaia BH3</p>
+        <h2>If mass grows with cosmic expansion</h2>
+        <p class="fine">We test the separate hypothesis M ∝ a³, where a is the cosmic scale factor. The orbital period can stay constant. Measuring both the period and the physical semimajor axis of the star gives a stronger test.</p>
+        <div class="work-links"><a href="notes/orbit-coupling.md">Derivation (RU)</a><a href="notes/coupling-check.md">Mass budget (RU)</a><a href="data/orbit-coupling.csv">Orbits</a><a href="data/orbit-coupling-span.csv">Sensitivity</a><a href="tests/check_orbit_coupling.py">Test</a></div>
+      </div>
+      <div class="scope">
+        <p class="equation">max(|A|, |D|) ≥ 4.34 × 10⁻¹¹ yr⁻¹</p>
+        <p class="fine">A and D are the fractional rates of change of the semimajor axis and period. The bound follows from Kepler’s law for a slowly varying orbit at fixed G and stellar mass. It uses central estimates from <a href="https://arxiv.org/pdf/2612.04279#page=7">Gaia DR4</a> and H₀ = 67.4 km/s/Mpc.</p>
+        <dl class="numbers"><div><dt>Black hole mass</dt><dd>31.11 M☉</dd></div><div><dt>Stellar mass</dt><dd>0.81 M☉</dd></div><div><dt>Period</dt><dd>4,399.63 days</dd></div></dl>
+        <p class="fine">With total orbital angular momentum conserved, the model predicts a period change of −0.159 s per year. Transverse motion alone gives an apparent change of about +0.423 s per year. <strong>These are sensitivity estimates.</strong> We have no measurement of mass drift from Gaia here.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

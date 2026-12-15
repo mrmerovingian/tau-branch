@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Предел связи при коллапсе · Ветвь τ</title>
+  <meta name="description" content="В модели короткого импульса один приёмник может получить сигналы менее чем с 83 % площади захваченной сферы. Ни одна её точка не может передать сигнал на регулярную будущую границу этого решения.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/reach.js"></script>
+  <link rel="alternate" hreflang="en" href="reach.html">
+  <script src="assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .observatory .scope svg{height:auto;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .reach-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} .scope .legend74{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#ccc}.legend74 span:before{content:"";display:inline-block;height:2px;width:14px;margin:0 6px 4px 0;background:currentColor} .observatory .ticks button[aria-pressed=true]{color:var(--mint);border-color:currentColor}.observatory .scope svg{cursor:default}.observatory .scope dl.numbers.pair{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:600px){.observatory .scope dl.numbers.pair{grid-template-columns:1fr}.observatory .scope .numbers div{display:flex;align-items:center;justify-content:space-between}.observatory .scope .numbers dd{white-space:nowrap}} .observatory .ticks.modes{gap:10px 22px}.observatory .modes button{font-size:15px}.observatory .scope .numbers dd{font-size:clamp(15px,1.4vw,19px)} .observatory .paper-row .inputs .ticks{margin:0 0 22px} .observatory .scope .numbers+.numbers{border-top:1px solid #333}.observatory .scope .legend74{margin-bottom:21px}.observatory .inputs .fine+.field{margin-top:18px}.observatory .paper-row .inputs .ticks{margin-bottom:12px;gap:8px 16px}.observatory .scope .numbers dt{max-width:100%} .observatory .paper-row .inputs .ticks button{padding:5px 0}.observatory .scope .fine{max-width:66ch}</style>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="reach.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.74 &nbsp; / &nbsp; Сферическая динамика</p>
+      <h1>Предел связи при коллапсе</h1>
+      <p class="lead">В модели короткого импульса один приёмник может получить сигналы менее чем с 83 % площади захваченной сферы. Ни одна её точка не может передать сигнал на регулярную будущую границу этого решения.</p>
+      <div class="jump"><a href="#sphere74">Сфера</a><a href="#clocks74">Часы</a><a href="#limit74">Порог</a><a href="#end74">Два наблюдателя</a><a href="notes/reach.ru.html">Доказательства ↗</a></div>
+    </section>
+    <section class="paper-row" id="sphere74">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; B1 &nbsp; · &nbsp; ΛM² = 1/72</p>
+        <h2>С какой площади успеет прийти свет?</h2>
+        <p class="fine">Отправители расположены на исходной сфере. Пока идёт сигнал, радиус уменьшается. Выберите радиус приёма x в долях начального r₀. При x = 0 показан предел возможной связи.</p>
+        <div class="field"><label for="radius74">Радиус приёма x</label><output id="radiusOut74" for="radius74"></output></div><input id="radius74" type="range" min="0" max="200" step="1" value="0">
+        <div class="ticks"><button type="button" data-radius="0">0</button><button type="button" data-radius="10">0,05</button><button type="button" data-radius="50">0,25</button><button type="button" data-radius="100">0,5</button><button type="button" data-radius="200">1</button></div>
+        <div class="field"><label for="tilt74">Наклон сферы</label><output id="tiltOut74" for="tilt74"></output></div><input id="tilt74" type="range" min="-90" max="90" step="1" value="-15">
+        <div class="ticks"><button type="button" data-tilt="-90">-90°</button><button type="button" data-tilt="-45">-45°</button><button type="button" data-tilt="0">0°</button><button type="button" data-tilt="45">45°</button><button type="button" data-tilt="90">90°</button></div>
+        <div class="work-links"><a href="notes/reach.ru.html#collection-eq-C11">Строгие границы</a><a href="data/reach.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Исходная сфера</span><span id="angle74"></span></div>
+        <svg id="plot74" style="touch-action:pan-y;cursor:grab" role="img" viewBox="0 0 560 330" aria-label="Вращаемая сфера с пределом доступности"></svg></figure>
+        <div class="legend74"><span style="color:#8ce5bd">В пределах угла</span><span style="color:#ff8cbb">Вне связи</span></div>
+        <dl class="numbers pair"><div><dt>Не более, % площади</dt><dd id="area74"></dd></div><div><dt>Остаток времени, GM/c³</dt><dd id="left74"></dd></div></dl>
+        <p class="fine" id="hint74" aria-live="polite"></p>
+        <p class="fine">Даны верхние оценки в пределе узкого импульса. Доступная площадь не определяет вероятность чтения одного бита. Для двух знаков все геометрические оценки совпадают.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="clocks74">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; τ + ℓ r₀ L</p>
+        <h2>Поворот и время</h2>
+        <p class="fine">Чем больший угол проходит одна траектория, тем меньше времени могут отсчитать движущиеся по ней часы. Параметр ℓ выбирает точку на границе. Оба предела взяты до r → 0.</p>
+        <div class="field"><label for="moment74">Параметр ℓ</label><output id="momentOut74" for="moment74"></output></div><input id="moment74" type="range" min="0" max="100" step="1" value="50">
+        <div class="ticks"><button type="button" data-moment="0">0</button><button type="button" data-moment="25">0,33</button><button type="button" data-moment="50">1</button><button type="button" data-moment="75">3</button><button type="button" data-moment="100">∞</button></div>
+        <p class="fine">Каждую точку кривой можно приблизить в вакуумной метрике Коттлера. В динамическом решении с полем доступная область может быть меньше.</p>
+        <div class="work-links"><a href="notes/reach.ru.html#reach-eq-D7">Неравенство</a><a href="notes/reach.ru.html#reach-eq-D10">Вклад поля</a><a href="data/reach-joint.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Собственное время τ / r₀</span><span>Угол L, рад</span></div>
+        <svg id="trade74" role="img" viewBox="0 0 560 274" aria-label="Граница угла и собственного времени"></svg></figure>
+        <dl class="numbers pair"><div><dt>Угол, рад</dt><dd id="turn74"></dd></div><div><dt>Время, GM/c³</dt><dd id="lifetime74"></dd></div></dl>
+        <p class="fine">Для исходных данных B1 собственное время любой цепочки сигналов и ожидания ограничено сверху. В регулярной расширяющейся области можно жить сколь угодно долго. Поэтому такая цепочка не достигает ни одной из этих областей.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="limit74">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; λ = Λr₀² &nbsp; · &nbsp; d = −(∇r)²</p>
+        <h2>Когда доступна вся сфера?</h2>
+        <p class="fine">Теперь меняем исходную сферу. Величина d характеризует скорость сжатия. На пороге d∗ свет из противоположной точки исчерпывает весь доступный угол лишь при r → 0.</p>
+        <div class="field"><label for="lambda74">λ</label><output id="lambdaOut74" for="lambda74"></output></div><input id="lambda74" type="range" min="1" max="100" step="1" value="50">
+        <div class="ticks"><button type="button" data-lambda="1">0,01</button><button type="button" data-lambda="10">0,1</button><button type="button" data-lambda="50">0,5</button><button type="button" data-lambda="75">0,75</button><button type="button" data-lambda="100">1</button></div>
+        <div class="field"><label for="fraction74">d / d∗</label><output id="fractionOut74" for="fraction74"></output></div><input id="fraction74" type="range" min="5" max="150" step="1" value="25">
+        <div class="ticks"><button type="button" data-fraction="5">0,05</button><button type="button" data-fraction="25">0,25</button><button type="button" data-fraction="75">0,75</button><button type="button" data-fraction="100">1</button><button type="button" data-fraction="150">1,5</button></div>
+        <p class="fine">При малом положительном избытке угла Δ над π предельное время после общего сбора пропорционально Δ³. Минимальная требуемая угловая кривизна растёт как Δ⁻⁶.</p>
+        <div class="work-links"><a href="notes/reach.ru.html#collection-eq-C5">Порог</a><a href="notes/reach.ru.html#collection-eq-C8">Время</a><a href="data/reach-threshold.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Сжатие d</span><span id="crit74"></span></div>
+        <svg id="threshold74" role="img" viewBox="0 0 560 280" aria-label="Порог общего приёма как функция λ"></svg></figure>
+        <div class="legend74"><span style="color:#8ce5bd">Допускается в вакуумном примере</span><span style="color:#ff8cbb">Сбор исключён</span></div>
+        <dl class="numbers pair"><div><dt>Δ = W − π</dt><dd id="excess74"></dd></div><div><dt>После сбора, τ / r₀</dt><dd id="after74"></dd></div></dl>
+        <p class="fine" id="status74" aria-live="polite"></p>
+        <p class="fine">Сравнение предполагает сферическую геометрию и радиальное давление не меньше модуля потока в системе отсчёта (D3). У вакуумного примера статическая внешняя область существует только при условии (C6).</p>
+      </div>
+    </section>
+    <section class="paper-row" id="end74">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; X = e⁻ᵀ r</p>
+        <h2>Одна точка, два наблюдателя</h2>
+        <p class="fine">В отдельном примере с отрицательным радиальным давлением два свободных наблюдателя сближаются на конформной диаграмме. Только внутренний может получить сигнал. Оба располагают бесконечным собственным временем.</p>
+        <div class="field"><label for="epoch74">Координатное время T</label><output id="epochOut74" for="epoch74"></output></div><input id="epoch74" type="range" min="0" max="500" step="1" value="100">
+        <div class="ticks"><button type="button" data-epoch="0">0</button><button type="button" data-epoch="10">0,1</button><button type="button" data-epoch="100">1</button><button type="button" data-epoch="300">3</button><button type="button" data-epoch="500">5</button></div>
+        <div class="work-links"><a href="notes/reach.ru.html#null-dichotomy-7">Пример</a><a href="notes/reach.ru.html#null-dichotomy-eq-10">Критерий</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Площадной радиус r</span><span>Координата X</span></div>
+        <svg id="observers74" role="img" viewBox="0 0 560 200" aria-label="Один и тот же предел координаты X при разных радиусах"></svg></figure>
+        <div class="legend74"><span style="color:#8ce5bd">Внутренний</span><span style="color:#ff8cbb">Внешний</span></div>
+        <dl class="numbers pair"><div><dt>Внутренний r</dt><dd id="inner74"></dd></div><div><dt>Внешний r</dt><dd id="outer74"></dd></div></dl>
+        <p class="fine">При T → ∞ обе координаты X стремятся к нулю. В этой добавленной точке конформная метрика разрывна. Совпадение координат не даёт физического канала связи.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="scope74">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Область вывода</p>
+        <h2>Другой будущий конец</h2>
+        <div class="work-links"><a href="notes/reach.ru.html#second-end-eq-S1">Теорема</a><a href="notes/reach.md">Markdown · RU</a><a href="analysis/reach.py">Python</a><a href="tests/check_reach.py">Проверки</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine">В модели B1 с двумя регулярными центрами вывод распространяется на компактные строго захваченные поверхности любой формы после начального среза. Площадной радиус орбит в их будущем меньше 2,04 M. Сигнал с такой поверхности не достигает ни одной регулярной пространственноподобной компоненты будущей границы.</p>
+        <p class="fine">Этот запрет относится к гладкому развитию заданных данных. Число будущих компонент, продолжение через сингулярность и физика другой материи остаются открытыми вопросами. Проверка внутренняя с участием ИИ. Приоритет не установлен.</p>
+        <div class="work-links"><a href="visibility.ru.html#vacuum73">Результат 0.73</a><a href="https://arxiv.org/abs/1406.6043">Freivogel et al.</a><a href="https://arxiv.org/abs/1803.02339">Chruściel et al.</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

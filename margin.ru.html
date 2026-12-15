@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Цена чтения бита — Ветвь τ</title>
+  <meta name="description" content="В идеальном расчёте знак отличает два входа. При конечном числе отсчётов решающими становятся контраст, калибровка и число передач между поколениями.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/margin-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/margin.js"></script>
+  <link rel="alternate" hreflang="en" href="margin.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="margin.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Передача после отскока &nbsp; / &nbsp; 0.43</p>
+      <h1>Цена чтения бита</h1>
+      <p class="lead">В идеальном расчёте знак отличает два входа. При конечном числе отсчётов решающими становятся контраст, калибровка и число передач между поколениями.</p>
+      <div class="jump"><a href="#finite43">Контраст</a><a href="#counts43">Прибор</a><a href="#lineage43">Потомок</a><a href="#tree43">Ветви</a><a href="comoving.ru.html">Свободные датчики ↗</a><a href="multiverse.ru.html">Дерево вселенных ↗</a><a href="meter.ru.html">Модель прибора ↗</a></div>
+    </section>
+    <section class="paper-row" id="finite43">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Геометрия</p>
+        <h2>Как мала разница энергий</h2>
+        <p class="fine">Контраст z — модуль разности энергий двух каналов, делённый на их сумму. Чем он меньше, тем труднее отличить знак от шума.</p>
+        <div class="field"><label for="x43">Центр сигнальной полосы X</label><output id="x43Out" for="x43"></output></div>
+        <input type="range" min="96" max="232" value="232" id="x43">
+        <div class="measure"><span>Нижняя оценка z / (A/b)</span><output id="finite43Value"></output></div>
+        <p class="fine">A — амплитуда записи, b — настройка датчика. Оценки условны при конечном A. Для всей эволюции порог A пока неизвестен.</p>
+        <div class="work-links"><a href="notes/comoving-finite.md">Условия и вывод</a><a href="data/comoving-finite.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Гарантированный контраст · 10⁻⁹ A/b</span></div>
+          <canvas id="finite43Plot" role="img" aria-label="Гарантированный контраст · 10⁻⁹ A/b"></canvas>
+          <figcaption>По горизонтали — положение X. Линия показывает нижнюю границу при выполнении условий на геометрию, часы и обе точки.</figcaption></figure>
+        <dl class="numbers"><div><dt>Коэффициент N</dt><dd id="finite43N0"></dd></div><div><dt>Полоса X</dt><dd id="finite43N1"></dd></div><div><dt>Опора · z</dt><dd id="finite43N2"></dd></div></dl>
+        <p class="fine" id="finite43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="counts43">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Счёт меток</p>
+        <h2>Сколько проб нужно</h2>
+        <p class="fine">Пусть каждая независимая проба даёт метку канала с вероятностью, пропорциональной его энергии. Здесь X = 29/32.</p>
+        <div class="field"><label for="amp43">Амплитуда A/b = 10⁻ᵏ</label><output id="amp43Out" for="amp43"></output></div>
+        <input type="range" min="0" max="12" value="0" id="amp43">
+        <div class="field"><label for="error43">Требуемая точность</label></div>
+        <select id="error43"><option value="0.05" selected>95 %</option><option value="0.01">99 %</option><option value="0.001">99,9 %</option></select>
+        <div class="field"><label for="gain43">Допуск общего перекоса</label></div>
+        <select id="gain43"><option value="0">0 %</option><option value="0.2" selected>20 %</option><option value="0.8">80 %</option></select>
+        <div class="measure"><span>Нижняя граница числа проб</span><output id="counts43Value"></output></div>
+        <p class="fine">Числа зависят от способа регистрации. При A/b = 1 проверены начальные условия. Выполнение всех условий при чтении остаётся открытым.</p>
+        <div class="work-links"><a href="notes/comoving-counts.md">Счёт</a><a href="notes/counts-minimax.md">Калибровка</a><a href="data/comoving-counts.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Порядок числа проб · log₁₀ n</span></div>
+          <canvas id="counts43Plot" role="img" aria-label="Порядок числа проб · log₁₀ n"></canvas>
+          <figcaption>По горизонтали k. Розовая линия — необходимый минимум. Зелёная — достаточное число пар при общем перекосе. Между ними остаётся неопределённость.</figcaption></figure>
+        <dl class="numbers"><div><dt>Квантовый</dt><dd id="counts43N0"></dd></div><div><dt>Прямой счёт</dt><dd id="counts43N1"></dd></div><div><dt>Пары</dt><dd id="counts43N2"></dd></div></dl>
+        <p class="fine" id="counts43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="lineage43">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Один путь</p>
+        <h2>Память одного потомка</h2>
+        <p class="fine">На каждом переходе сигнал измеряют заново с независимым гауссовым шумом. Выбираем число повторов для точности 95 % при условии существования потомка.</p>
+        <div class="field"><label for="n43">Поколение n</label><output id="n43Out" for="n43"></output></div>
+        <input type="range" min="1" max="261" value="20" id="n43">
+        <div class="field"><label for="snr43">Сигнал / шум d</label></div>
+        <select id="snr43"><option value="0.5">0,5</option><option value="1" selected>1</option><option value="2">2</option></select>
+        <div class="measure"><span>Всего считываний</span><output id="lineage43Value"></output></div>
+        <p class="fine">Это отдельный закон шума. Один отсчёт здесь объединяет четыре измерения энергии. Число относится к одному пути.</p>
+        <div class="work-links"><a href="notes/lineage-channel.md">Вывод</a><a href="data/lineage-channel.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Суммарные считывания · log₁₀</span></div>
+          <canvas id="lineage43Plot" role="img" aria-label="Суммарные считывания · log₁₀"></canvas>
+          <figcaption>По горизонтали — log₁₀ n. При постоянном d необходимый бюджет для фиксированной точности растёт как n ln n в модели ограниченной амплитуды.</figcaption></figure>
+        <dl class="numbers"><div><dt>Без повторов</dt><dd id="lineage43N0"></dd></div><div><dt>С повторами</dt><dd id="lineage43N1"></dd></div><div><dt>На шаг</dt><dd id="lineage43N2"></dd></div></dl>
+        <p class="fine" id="lineage43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="tree43">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Совместное чтение</p>
+        <h2>Если собрать все ветви</h2>
+        <p class="fine">Три возможных потомка на узел. Каждая ветвь возникает с вероятностью 0,8. Меняем точность перехода по закону λᵢ = 1 + α/(i+1).</p>
+        <div class="field"><label for="generation43">Поколение n</label><output id="generation43Out" for="generation43"></output></div>
+        <input type="range" min="1" max="261" value="20" id="generation43">
+        <div class="field"><label for="alpha43">α</label></div>
+        <select id="alpha43"><option value="1">1</option><option value="2" selected>2</option></select>
+        <div class="measure"><span>Совместная точность от</span><output id="tree43Value"></output></div>
+        <p class="fine">Для совместного чтения все показания должны достичь одной точки. Для разных вселенных такая связь не установлена.</p>
+        <div class="work-links"><a href="notes/lineage-channel.md">Теорема</a><a href="data/lineage-channel-tree.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Точность, % · log₁₀ n</span></div>
+          <canvas id="tree43Plot" role="img" aria-label="Точность, % · log₁₀ n"></canvas>
+          <figcaption>Полоса ограничивает точность совместного чтения. Розовая линия — один выбранный потомок. При исчезновении всех ветвей ответ случаен.</figcaption></figure>
+        <dl class="numbers"><div><dt>Один узел</dt><dd id="tree43N0"></dd></div><div><dt>Верхний предел</dt><dd id="tree43N1"></dd></div><div><dt>Выживание</dt><dd id="tree43N2"></dd></div></dl>
+        <p class="fine" id="tree43Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

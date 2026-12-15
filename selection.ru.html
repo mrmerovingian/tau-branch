@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Какие квазары пропустил отбор? — Ветвь τ</title>
+  <meta name="description" content="У J0209 все 18 поздних измерений выше ранних медиан. В новой обработке нашлось второе ядро с таким же свойством. Прежний фильтр оставил у него всего две ранние эпохи.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/selection-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/selection.js"></script>
+  <link rel="alternate" hreflang="en" href="selection.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.ru.html"><img src="assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="selection.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Квазары · 41 объект &nbsp; / &nbsp; 0.45</p>
+      <h1>Какие квазары пропустил отбор?</h1>
+      <p class="lead">У J0209 все 18 поздних измерений выше ранних медиан. В новой обработке нашлось второе ядро с таким же свойством. Прежний фильтр оставил у него всего две ранние эпохи.</p>
+      <div class="jump"><a href="#forced45">DR11</a><a href="#signed45">Отбор</a><a href="#visits45">По датам</a><a href="#robust45">Ошибки</a><a href="#predict45">Нагрев</a><a href="peers.ru.html">Исходный тест ↗</a><a href="predictive.ru.html">Снимки ↗</a><a href="blends.ru.html">Карты NEOWISE ↗</a></div>
+    </section>
+    <section class="paper-row" id="forced45">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Измерение по координатам</p>
+        <h2>Та же группа, все 40 ядер</h2>
+        <p class="fine">В Legacy Surveys DR11 поток измерен по оптической позиции, включая слабые состояния. Сравним меньший прирост G из двух ИК-полос с J0209.</p>
+        <div class="field"><label for="method45">Обработка DR11</label></div>
+        <select id="method45"><option value="plain">Основная компонента</option><option value="season">Раздельно по сезонам</option><option value="group">Сумма в пределах 6″</option></select>
+        <div class="measure"><span>Контроли с G не ниже J0209</span><output id="forced45Value"></output></div>
+        <p class="fine">В обработке 880 пар потоков с тех же снимков WISE. Цель выбиралась после просмотра её данных. Место в группе не определяет значимость.</p>
+        <div class="work-links"><a href="notes/peers-forced.md">Метод</a><a href="data/peers-forced-rise.csv" download>CSV</a><a href="https://www.legacysurvey.org/dr11/catalogs/">Legacy Surveys</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Прирост по убыванию, %</span></div>
+          <canvas id="forced45Plot" role="img" aria-label="Прирост по убыванию, %"></canvas>
+          <figcaption>Розовый — J0209, фиолетовый — объект 25819, зелёный — другие ядра. Для сезонной оценки взят минимум по двум полосам и двум сезонам.</figcaption></figure>
+        <dl class="numbers"><div><dt>G · J0209</dt><dd id="forced45N0"></dd></div><div><dt>G · 25819</dt><dd id="forced45N1"></dd></div><div><dt>Выше во все даты</dt><dd id="forced45N2"></dd></div></dl>
+        <p class="fine" id="forced45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="signed45">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Отдельные экспозиции</p>
+        <h2>Слабые состояния</h2>
+        <p class="fine">В архиве NEOWISE сохранились исходные потоки, в том числе отрицательные оценки. Проверим, что меняется, когда снимаем порог по сигналу и возвращаем визиты.</p>
+        <div class="field"><label for="cut45">Правило отбора</label></div>
+        <select id="cut45"><option value="primary">Исходный фильтр A/B</option><option value="same">Все потоки в тех же визитах</option><option value="all" selected>Все пригодные визиты</option></select>
+        <div class="measure"><span>Место J0209 с учётом цели</span><output id="signed45Value"></output></div>
+        <p class="fine">Из 859 пар DR11 у контролей прежний фильтр исключил 204. В W2 пропущенные визиты были слабее у 25 из 32 ядер, допускающих сравнение.</p>
+        <div class="work-links"><a href="notes/peers-signed.md">Калибровка</a><a href="data/peers-signed-rise.csv" download>CSV</a><a href="data/peers-forced-selection.csv" download>Пропуски</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Прирост W1 и W2, %</span></div>
+          <canvas id="signed45Plot" role="img" aria-label="Прирост W1 и W2, %"></canvas>
+          <figcaption>Каждая точка — одно ядро. Правее и выше излома пунктира оба прироста превышают G цели. Даже без порога потока здесь требуется наличие источника в каталоге.</figcaption></figure>
+        <dl class="numbers"><div><dt>G цели</dt><dd id="signed45N0"></dd></div><div><dt>Не ниже цели</dt><dd id="signed45N1"></dd></div><div><dt>Выше во все даты</dt><dd id="signed45N2"></dd></div></dl>
+        <p class="fine" id="signed45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="visits45">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Две обработки</p>
+        <h2>Откуда разница</h2>
+        <p class="fine">Сопоставлены даты отдельных кадров и суммарных изображений. У J0209 есть три оптические компоненты в пределах 6″. Разделение света меняет оценку роста.</p>
+        <div class="field"><label for="obj45">Ядро · DBID</label></div>
+        <select id="obj45"><option value="1716222">J0209 · 1716222</option></select>
+        <div class="field"><label for="band45">Полоса</label></div>
+        <select id="band45"><option value="W1">W1</option><option value="W2">W2</option></select>
+        <div class="measure"><span>Прирост основной компоненты</span><output id="visits45Value"></output></div>
+        <p class="fine">Чередование расхождений двух обработок требует проверки направления сканирования. Оно не устанавливает периодичность квазара.</p>
+        <div class="work-links"><a href="data/peers-forced.csv" download>DR11 · CSV</a><a href="data/peers-signed-visits.csv" download>L1b · CSV</a><a href="data/peers-forced-match.csv" download>Даты</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Поток по датам MJD, мЯн</span></div>
+          <canvas id="visits45Plot" role="img" aria-label="Поток по датам MJD, мЯн"></canvas>
+          <figcaption>Зелёный — основная компонента DR11, фиолетовый — сумма компонент в 6″. Розовые точки — отдельные кадры NEOWISE, усреднённые по визиту. Граница — MJD 58847.</figcaption></figure>
+        <dl class="numbers"><div><dt>Ранние даты</dt><dd id="visits45N0"></dd></div><div><dt>Поздние даты</dt><dd id="visits45N1"></dd></div><div><dt>В пределах 6″</dt><dd id="visits45N2"></dd></div></dl>
+        <p class="fine" id="visits45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="robust45">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Чувствительность</p>
+        <h2>Все 18 выше медианы?</h2>
+        <p class="fine">Разрешим каждому потоку сдвиг до k каталожных ошибок в любую сторону. Для каждого k берём минимальный поздний поток и максимально допустимую раннюю медиану.</p>
+        <div class="field"><label for="objErr45">Ядро</label></div>
+        <select id="objErr45"><option value="1716222">J0209</option><option value="25819">25819</option></select>
+        <div class="field"><label for="split45">Ранняя медиана</label></div>
+        <select id="split45"><option value="0">Одна на полосу</option><option value="1">По полосам и сезонам</option></select>
+        <div class="field"><label for="error45">Допуск k</label><output id="error45Out" for="error45"></output></div>
+        <input type="range" min="0" max="300" value="100" id="error45">
+        <div class="measure"><span>Все точки гарантированно выше</span><output id="robust45Value"></output></div>
+        <p class="fine">Порог k не является числом стандартных отклонений обнаружения. Ошибки могут одновременно сдвигаться в неблагоприятную сторону.</p>
+        <div class="work-links"><a href="notes/peers-forced.md">Граница</a><a href="data/peers-forced-tolerance.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Минимальный запас, мЯн</span></div>
+          <canvas id="robust45Plot" role="img" aria-label="Минимальный запас, мЯн"></canvas>
+          <figcaption>Зелёный — W1, фиолетовый — W2. Любое касание нуля снимает гарантию. Здесь учтены только ошибки, указанные в каталоге.</figcaption></figure>
+        <dl class="numbers"><div><dt>Порог k</dt><dd id="robust45N0"></dd></div><div><dt>W1</dt><dd id="robust45N1"></dd></div><div><dt>W2</dt><dd id="robust45N2"></dd></div></dl>
+        <p class="fine" id="robust45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="predict45">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Проверка эха</p>
+        <h2>Насколько надёжен прогноз?</h2>
+        <p class="fine">По ранним данным прогнозируем поздние ИК-потоки при жёсткой связи нагрева с оптикой. Смените способ учёта сезонов и сравните два ядра.</p>
+        <div class="field"><label for="fitObj45">Ядро · DBID</label></div>
+        <select id="fitObj45"><option value="1716222">J0209 · 1716222</option></select>
+        <div class="field"><label for="model45">Уровни фона и ошибка</label></div>
+        <select id="model45"><option value="season">Два сезона · 1 %</option><option value="constant">Общий уровень · 1 %</option><option value="wide">Два сезона · 5 %</option></select>
+        <div class="field"><label for="fitBand45">Полоса</label></div>
+        <select id="fitBand45"><option value="W1">W1</option><option value="W2">W2</option></select>
+        <div class="measure"><span>Средняя ошибка в двух полосах</span><output id="predict45Value"></output></div>
+        <p class="fine">Положительное Δ означает выигрыш относительно независимого нагрева. У J0209 знак Δ зависит от учёта сезонов. Признаков управления излучением не установлено.</p>
+        <div class="work-links"><a href="notes/peers-signed.md">Расчёт</a><a href="data/peers-season.csv" download>CSV</a><a href="data/peers-season-curves.csv" download>Кривые</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Поздние потоки DR11, мЯн</span></div>
+          <canvas id="predict45Plot" role="img" aria-label="Поздние потоки DR11, мЯн"></canvas>
+          <figcaption>Зелёный — наблюдения. Фиолетовый — средний прогноз и одно стандартное отклонение. Хвост — вероятность столь же большой по модулю ошибки среднего по выбранной модели.</figcaption></figure>
+        <dl class="numbers"><div><dt>Выше прогноза</dt><dd id="predict45N0"></dd></div><div><dt>Δ ln p</dt><dd id="predict45N1"></dd></div><div><dt>Хвост</dt><dd id="predict45N2"></dd></div></dl>
+        <p class="fine" id="predict45Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.ru.html">← К модели</a><a href="materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

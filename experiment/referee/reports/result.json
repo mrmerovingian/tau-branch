@@ -1,0 +1,475 @@
+{
+  "cases": 73728,
+  "seconds": 304.7497902089963,
+  "cpu_seconds": 2748.9766170000003,
+  "blocks": 9,
+  "grids": [
+    {
+      "inputs": 73728,
+      "stops": 10,
+      "signs": 47702,
+      "failedR1": 0,
+      "failedR2": 10,
+      "failedJ": 71,
+      "gap": {
+        "minimum": -0.004033627865569267,
+        "id": 1190
+      },
+      "strong": {
+        "minimum": -0.02535430389794091,
+        "id": 12560
+      }
+    },
+    {
+      "inputs": 73728,
+      "stops": 0,
+      "signs": 51483,
+      "failedR1": 0,
+      "failedR2": 1,
+      "failedJ": 19,
+      "gap": {
+        "minimum": -0.0018165433554133692,
+        "id": 65252
+      },
+      "strong": {
+        "minimum": -0.006939302740938902,
+        "id": 53552
+      }
+    },
+    {
+      "inputs": 73728,
+      "stops": 0,
+      "signs": 54629,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 3,
+      "gap": {
+        "minimum": 0.0003232838443940622,
+        "id": 52098
+      },
+      "strong": {
+        "minimum": -0.0020359349341735333,
+        "id": 64334
+      }
+    },
+    {
+      "inputs": 73728,
+      "stops": 0,
+      "signs": 56527,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.00032333810810292185,
+        "id": 52098
+      },
+      "strong": {
+        "minimum": 3.4776953148463186e-05,
+        "id": 52098
+      }
+    }
+  ],
+  "gates": [
+    46944,
+    45114,
+    42236,
+    42147
+  ],
+  "final": {
+    "inputs": 42147,
+    "stops": 0,
+    "signs": 42147,
+    "failedR1": 0,
+    "failedR2": 0,
+    "failedJ": 0,
+    "gap": {
+      "minimum": 0.00032333810810292185,
+      "id": 52098
+    },
+    "strong": {
+      "minimum": 3.4776953148463186e-05,
+      "id": 52098
+    }
+  },
+  "kind": {
+    "0": {
+      "inputs": 10112,
+      "stops": 0,
+      "signs": 10112,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.00032333810810292185,
+        "id": 52098
+      },
+      "strong": {
+        "minimum": 3.4776953148463186e-05,
+        "id": 52098
+      }
+    },
+    "1": {
+      "inputs": 8559,
+      "stops": 0,
+      "signs": 8559,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0016276183780935538,
+        "id": 47287
+      },
+      "strong": {
+        "minimum": 0.00041270767902013006,
+        "id": 9991
+      }
+    },
+    "2": {
+      "inputs": 7100,
+      "stops": 0,
+      "signs": 7100,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0015821489445416725,
+        "id": 70574
+      },
+      "strong": {
+        "minimum": 0.0005675116368615285,
+        "id": 49640
+      }
+    },
+    "3": {
+      "inputs": 5384,
+      "stops": 0,
+      "signs": 5384,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.003358104705354803,
+        "id": 68973
+      },
+      "strong": {
+        "minimum": 0.0036049341756899667,
+        "id": 9153
+      }
+    },
+    "4": {
+      "inputs": 9062,
+      "stops": 0,
+      "signs": 9062,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0005793513716179088,
+        "id": 15418
+      },
+      "strong": {
+        "minimum": 0.00041988176186258386,
+        "id": 43288
+      }
+    },
+    "5": {
+      "inputs": 1930,
+      "stops": 0,
+      "signs": 1930,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0036399037575263193,
+        "id": 48833
+      },
+      "strong": {
+        "minimum": 0.004172284777304802,
+        "id": 72149
+      }
+    }
+  },
+  "probe8": {
+    "1": {
+      "inputs": 6813,
+      "stops": 0,
+      "signs": 6813,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0004220562987828913,
+        "id": 37248
+      },
+      "strong": {
+        "minimum": 3.4947317479661066e-05,
+        "id": 14514
+      }
+    },
+    "2": {
+      "inputs": 6360,
+      "stops": 0,
+      "signs": 6360,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.00038220922186349426,
+        "id": 49500
+      },
+      "strong": {
+        "minimum": 0.00011123961486947387,
+        "id": 60588
+      }
+    },
+    "3": {
+      "inputs": 6161,
+      "stops": 0,
+      "signs": 6161,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.00043571855513091506,
+        "id": 60672
+      },
+      "strong": {
+        "minimum": 4.3024946473679826e-05,
+        "id": 59766
+      }
+    },
+    "4": {
+      "inputs": 5849,
+      "stops": 0,
+      "signs": 5849,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.00032333810810292185,
+        "id": 52098
+      },
+      "strong": {
+        "minimum": 3.4776953148463186e-05,
+        "id": 52098
+      }
+    },
+    "5": {
+      "inputs": 5735,
+      "stops": 0,
+      "signs": 5735,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0003813700928816388,
+        "id": 9576
+      },
+      "strong": {
+        "minimum": 0.00010997830434733569,
+        "id": 29442
+      }
+    },
+    "6": {
+      "inputs": 5622,
+      "stops": 0,
+      "signs": 5622,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0004192525387956003,
+        "id": 20616
+      },
+      "strong": {
+        "minimum": 0.00010689449043066457,
+        "id": 59022
+      }
+    },
+    "7": {
+      "inputs": 5607,
+      "stops": 0,
+      "signs": 5607,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.00041889717279630645,
+        "id": 66396
+      },
+      "strong": {
+        "minimum": 6.822430332897866e-05,
+        "id": 31452
+      }
+    }
+  },
+  "start8": {
+    "2": {
+      "inputs": 5924,
+      "stops": 0,
+      "signs": 5924,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0010362002233053058,
+        "id": 33354
+      },
+      "strong": {
+        "minimum": 0.00039002556740574956,
+        "id": 33354
+      }
+    },
+    "4": {
+      "inputs": 5799,
+      "stops": 0,
+      "signs": 5799,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0010361610572919844,
+        "id": 22470
+      },
+      "strong": {
+        "minimum": 0.0004279847000920878,
+        "id": 19470
+      }
+    },
+    "6": {
+      "inputs": 5747,
+      "stops": 0,
+      "signs": 5747,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.000494241464485512,
+        "id": 750
+      },
+      "strong": {
+        "minimum": 0.00040297346483475494,
+        "id": 46638
+      }
+    },
+    "8": {
+      "inputs": 5809,
+      "stops": 0,
+      "signs": 5809,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0005294237897228715,
+        "id": 59034
+      },
+      "strong": {
+        "minimum": 0.00026862393919313554,
+        "id": 18006
+      }
+    },
+    "10": {
+      "inputs": 5495,
+      "stops": 0,
+      "signs": 5495,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0006551472084190824,
+        "id": 31314
+      },
+      "strong": {
+        "minimum": 0.0001621381750600559,
+        "id": 17706
+      }
+    },
+    "12": {
+      "inputs": 5267,
+      "stops": 0,
+      "signs": 5267,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.00038220922186349426,
+        "id": 49500
+      },
+      "strong": {
+        "minimum": 0.00013423887761698783,
+        "id": 58140
+      }
+    },
+    "14": {
+      "inputs": 4535,
+      "stops": 0,
+      "signs": 4535,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.0003813700928816388,
+        "id": 9576
+      },
+      "strong": {
+        "minimum": 0.00010689449043066457,
+        "id": 59022
+      }
+    },
+    "15": {
+      "inputs": 3571,
+      "stops": 0,
+      "signs": 3571,
+      "failedR1": 0,
+      "failedR2": 0,
+      "failedJ": 0,
+      "gap": {
+        "minimum": 0.00032333810810292185,
+        "id": 52098
+      },
+      "strong": {
+        "minimum": 3.4776953148463186e-05,
+        "id": 52098
+      }
+    }
+  },
+  "ranges": {
+    "x": [
+      0.12037067758389,
+      0.499916880501292,
+      0.937499884536023
+    ],
+    "G": [
+      0.003227670417728,
+      1.73195404592756,
+      818.35542073686
+    ],
+    "b": [
+      0.650133067830736,
+      1.00411062172978,
+      1.56148904810366
+    ],
+    "gap": [
+      0.00032333810810292185,
+      0.11210046815044783,
+      0.9123279274794537
+    ],
+    "deltaG": [
+      1.0208488637802284e-12,
+      5.767336185493086e-05,
+      0.011450787382220008
+    ],
+    "balance": [
+      1.60982338570648e-14,
+      8.92143925401712e-09,
+      2.41773691844749e-07
+    ]
+  },
+  "above1": 22867,
+  "sign_issue": 0,
+  "attempted_cells": 51338280960,
+  "adjusted_input": 20488,
+  "flagged_unique": 90,
+  "flagged_and_kept": 4,
+  "flagged_finest": 0
+}

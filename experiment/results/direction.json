@@ -1,0 +1,173 @@
+{
+  "purpose": "post hoc local direction control",
+  "threads": 10,
+  "flags": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra"
+  ],
+  "seed_main": 20261215,
+  "seed_direction": 20261216,
+  "sources": {
+    "sign.cpp": "a2b7bb9e022ac6a6c59ec015ac55851bf7d0e6933799997d6349ff81633de9a8",
+    "sign.py": "5d8dfc054b9fee2f534965fcca9bab4966540db2a1dd5ad8acab100b4d58240c",
+    "evolve.cpp": "acfa49d9b003a025ea27dc6b169dd0554a94e87f894454a930715d1f072f6ea1",
+    "differences.hpp": "3a303195a6309676e3c0cf12ee21cf4ca2e092d814057ee9d42fb23c284ba5dc",
+    "score.py": "7bfe9c7587a8d97f81a98da016c416316bcd5b6779ab76c29ede70bd371255db"
+  },
+  "runs": [
+    {
+      "name": "above",
+      "N": 128,
+      "wall_seconds": 0.6957371670287102,
+      "cpu_seconds": 0.8045719999999998,
+      "csv_sha256": "31559e7b7614d7a96896e46110cc7ae8c3c140ade12e2e7e10f9e3ca5084d1b4",
+      "total": 1607,
+      "stopped": 0,
+      "rejected": {
+        "initial": 0,
+        "transverse": 0,
+        "incoming": 0
+      },
+      "signs": 1607,
+      "gap_nonpositive": 0,
+      "min_gap": 0.029113506580583648,
+      "strong_nonpositive": 0,
+      "min_strong": 0.00239743297033701
+    },
+    {
+      "name": "above",
+      "N": 256,
+      "wall_seconds": 0.30455383303342387,
+      "cpu_seconds": 2.7896590000000003,
+      "csv_sha256": "44bb976c262ae1b0607a40cfa0c2a34667985298c19b0551cd52d79be38482e2",
+      "total": 1607,
+      "stopped": 0,
+      "rejected": {
+        "initial": 0,
+        "transverse": 0,
+        "incoming": 0
+      },
+      "signs": 1607,
+      "gap_nonpositive": 0,
+      "min_gap": 0.029111136806251325,
+      "strong_nonpositive": 0,
+      "min_strong": 0.0024006259360860316
+    },
+    {
+      "name": "above",
+      "N": 512,
+      "wall_seconds": 1.388285375025589,
+      "cpu_seconds": 11.168813,
+      "csv_sha256": "a146cfbd3edb86114c1d8cef377663ebe5674b8c67cdc0b04c3c3f60865f9ea5",
+      "total": 1607,
+      "stopped": 0,
+      "rejected": {
+        "initial": 0,
+        "transverse": 0,
+        "incoming": 0
+      },
+      "signs": 1607,
+      "gap_nonpositive": 0,
+      "min_gap": 0.029110541363135845,
+      "strong_nonpositive": 0,
+      "min_strong": 0.0024014240787882946
+    },
+    {
+      "name": "direction",
+      "N": 128,
+      "wall_seconds": 0.21755629201652482,
+      "cpu_seconds": 1.8205909999999985,
+      "csv_sha256": "78240427e1bf51e3d61de91d254e6533d84fe3ca1218e5f77714b15ff29611cf",
+      "total": 4096,
+      "stopped": 10,
+      "rejected": {
+        "initial": 67,
+        "transverse": 0,
+        "incoming": 0
+      },
+      "signs": 4019,
+      "gap_nonpositive": 0,
+      "min_gap": 0.05275138651134004,
+      "strong_nonpositive": 0,
+      "min_strong": 0.0070667887508460425
+    },
+    {
+      "name": "direction",
+      "N": 256,
+      "wall_seconds": 0.7904895840329118,
+      "cpu_seconds": 7.167203000000001,
+      "csv_sha256": "f9a494fa48ad1b2d44bf7fd7f368f2a18940a81f3d36cc5c4a32affcdc401a7f",
+      "total": 4096,
+      "stopped": 10,
+      "rejected": {
+        "initial": 67,
+        "transverse": 0,
+        "incoming": 0
+      },
+      "signs": 4019,
+      "gap_nonpositive": 0,
+      "min_gap": 0.052758504596109534,
+      "strong_nonpositive": 0,
+      "min_strong": 0.007067309462026883
+    },
+    {
+      "name": "direction",
+      "N": 512,
+      "wall_seconds": 3.196789124980569,
+      "cpu_seconds": 28.323107000000004,
+      "csv_sha256": "f9302cd7785e0dbd73f16ad9c55d8c5946eed5002f9bd0ec9c386d436f1cb789",
+      "total": 4096,
+      "stopped": 10,
+      "rejected": {
+        "initial": 67,
+        "transverse": 0,
+        "incoming": 0
+      },
+      "signs": 4019,
+      "gap_nonpositive": 0,
+      "min_gap": 0.05276038146468531,
+      "strong_nonpositive": 0,
+      "min_strong": 0.007067500918207181
+    }
+  ],
+  "above": {
+    "gates": [
+      1607,
+      1607,
+      1607,
+      1607
+    ],
+    "stable_slope": 1607,
+    "contracting": 0,
+    "min_slope": 0.141625646378354,
+    "max_slope": 0.687442103249324,
+    "min_b": 1.00001659947881,
+    "max_b": 1.18565179099437,
+    "above_one": 1607,
+    "min_slope_gap": 0.11942885121162966,
+    "min_integral_gap": 0.07157577948205152,
+    "min_J_gap": 0.01786928429424728
+  },
+  "direction": {
+    "gates": [
+      4019,
+      4017,
+      4017,
+      4017
+    ],
+    "stable_slope": 4017,
+    "contracting": 4017,
+    "min_slope": -0.294550060147103,
+    "max_slope": -0.00253650947792542,
+    "min_b": 0.122575476125792,
+    "max_b": 0.957102809995859,
+    "above_one": 0,
+    "min_slope_gap": 0.07544962413011325,
+    "min_integral_gap": 0.06816837631401451,
+    "min_J_gap": 4.5683698796372685e-06
+  }
+}

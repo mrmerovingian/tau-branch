@@ -1,0 +1,33 @@
+{
+  "status": "synthetic only",
+  "python": "3.14.8",
+  "seed": 20261215,
+  "pairs": 32,
+  "limit": 0.0070710678118654745,
+  "corners_per_mode": 64,
+  "rk4_steps_per_phase": 256,
+  "minimum_signed_margins": [
+    0.020468367,
+    0.016828759
+  ],
+  "wrong_sign_or_boundary_controls": 5,
+  "invalid_files_rejected": 9,
+  "draws_per_case": 200000,
+  "tests": {
+    "worst_common_margin": {
+      "accepted": 198856,
+      "simulated": 0.99428,
+      "analytic": 0.994222518437952
+    },
+    "one_zero": {
+      "accepted": 4543,
+      "simulated": 0.022715,
+      "analytic": 0.02268431751612939
+    },
+    "both_zero": {
+      "accepted": 97,
+      "simulated": 0.000485,
+      "analytic": 0.0005175685036595646
+    }
+  }
+}

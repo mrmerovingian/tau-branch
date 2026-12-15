@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A bounce from field equations — Branch τ</title>
+  <meta name="description" content="A weak signal crosses a minimum in volume. A detector switched on during expansion can read its sign. Curvature diverges later in this model.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/braiding-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/braiding.js"></script>
+  <link rel="alternate" hreflang="ru" href="braiding.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="braiding.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Gravity · Scalar field &nbsp; / &nbsp; 0.26</p>
+      <h1>A bounce from field equations</h1>
+      <p class="lead">A weak signal crosses a minimum in volume. A detector switched on during expansion can read its sign. Curvature diverges later in this model.</p>
+      <div class="jump"><a href="exterior.html">A bounce behind the horizon ↗</a><a href="expansion.html">Unbounded expansion ↗</a><a href="#path">Signal path</a><a href="#readout">One bit</a><a href="#end">Endpoint</a><a href="quantum.html">Quantum source ↗</a></div>
+    </section>
+    <section class="paper-row" id="path">
+      <div class="inputs">
+        <p class="kicker">01 · Ingoing ray</p>
+        <h2>How a sphere of light evolves</h2>
+        <div class="field"><label for="epoch">Field parameter s</label><output id="epochOut"></output></div>
+        <input type="range" id="epoch" min="10" max="1300" step="1" value="500"><div class="ticks"><button type="button" data-s="10">Start</button><button type="button" data-s="500">Trapped</button><button type="button" data-s="1000">Bounce</button><button type="button" data-s="1300">Readout</button></div><div class="measure"><span>Sphere</span><output id="phase"></output></div><p class="fine">Emit light inward and outward from a sphere. Below HR = −1 both wavefronts shrink. Above HR = 1 both grow.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Expansion rate · HR</span></div>
+          <canvas id="spherePlot" role="img" aria-label="Expansion rate · HR"></canvas>
+          <figcaption>The curve follows an ingoing ray on the homogeneous background. Pink marks trapped spheres and green marks anti-trapped spheres. These local tests cannot establish an event horizon.</figcaption></figure><dl class="numbers"><div><dt>Time t</dt><dd id="clock"></dd></div><div><dt>Radius R</dt><dd id="radius"></dd></div><div><dt>HR</dt><dd id="expansion"></dd></div></dl>
+      </div>
+    </section>
+    <section class="paper-row" id="readout">
+      <div class="inputs">
+        <p class="kicker">02 · Equal-energy signals</p>
+        <h2>What the detector can read</h2>
+        <label class="pick" for="word">Shell encoding</label>
+        <select id="word"><option value="1">1 · Positive pulse</option><option value="-1">0 · Negative pulse</option></select><div class="field"><label for="uncertainty">Error in units of εℓ</label><output id="uncertaintyOut"></output></div>
+        <input type="range" id="uncertainty" min="0" max="5" step="0.1" value="1"><div class="measure"><span>Guaranteed readout</span><output id="verdict"></output></div><p class="fine">The amplitude ε is sufficiently small and the shell width is ℓ = 10⁻⁴. The admissible range of ε and actual detector noise are unknown.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Allowed readings · I / (εℓ)</span></div>
+          <canvas id="bitPlot" role="img" aria-label="Allowed readings · I / (εℓ)"></canvas>
+          <figcaption>Rays show bounds including the selected error. Overlap leaves the test inconclusive. The actual signal may be larger.</figcaption></figure><p class="fine">The detector integrates the change in χ after the bounce. Both signs produce identical geometry. The full classical equations give σI > 3εℓ. This experiment has no imposed exterior radiation.</p><div class="work-links"><a href="notes/braiding-signal.md">Small-signal proof · RU</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="end">
+      <div class="inputs">
+        <p class="kicker">03 · Limits of the solution</p>
+        <h2>How long expansion lasts</h2>
+        <div class="measure"><span>Readout time</span><output id="readTime"></output></div><div class="measure secondary"><span>Curvature divergence</span><output id="limitTime"></output></div><p class="fine">Times are in model units from the bounce. The scale factor grows by just 4.51% before the singularity. The model does not establish an independent daughter universe.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Scalar speed squared · cₛ²</span></div>
+          <canvas id="conePlot" role="img" aria-label="Scalar speed squared · cₛ²"></canvas>
+          <figcaption>The scalar mode stays slower than light through readout. On the continuation the cones meet at s ≈ 1.34954, outside the range of the transmission proof.</figcaption></figure><p class="fine">The initial constraints admit a ball with one Schwarzschild exterior. Evolution of the transition layer through readout remains open.</p><div class="work-links"><a href="notes/braiding.md">Derivation and matching · RU</a><a href="notes/braiding-limit.md">Duration bound · RU</a><a href="data/braiding.csv" download>Ray · CSV</a><a href="https://arxiv.org/abs/1109.1047">G-Bounce ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

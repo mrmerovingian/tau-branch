@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3C 273 polarisation — Branch τ</title>
+  <meta name="description" content="If disc and jet polarisations are fixed and only their light fractions change, every measurement should lie on one line. We test this prediction on 389 spectra.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/nonlinear.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/observatory.css">
+  <script defer src="assets/stokes-data.js"></script>
+  <script defer src="assets/axes.js"></script>
+  <script defer src="assets/stokes.js"></script>
+  <link rel="alternate" hreflang="ru" href="stokes.ru.html">
+  <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="stokes.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Steward Observatory &nbsp; / &nbsp; 2008–2018 &nbsp; / &nbsp; 0.23</p>
+      <h1>3C 273 polarisation</h1>
+      <p class="lead">If disc and jet polarisations are fixed and only their light fractions change, every measurement should lie on one line. We test this prediction on 389 spectra.</p>
+      <div class="jump"><a href="chromatic.html">Five bands of 3C 273 ↗</a><a href="#line">Line test</a><a href="#triples">Outliers</a><a href="#scope">Interpretation</a><a href="quasar.html">Quasar atlas ↗</a><a href="lag.html">Optical and X-ray data ↗</a></div>
+    </section>
+    <section class="paper-row" id="line">
+      <div class="inputs">
+        <p class="kicker">01 / Stokes parameters</p>
+        <h2>Narrowest strip</h2>
+        <label class="pick" for="sample">Observations at 5000–7000 Å</label>
+        <select id="sample"><option value="all">All spectra</option><option value="daily">First spectrum per UT date</option><option value="march">15–21 March 2010</option><option value="late">Cycles 3–10 only</option><option value="precise">P error up to 0.05 pp</option><option value="quiet">Raw P ≤ 0.5%, σP ≤ 0.05</option><option value="cycle1">Cycle 1</option><option value="cycle2">Cycle 2</option><option value="cycle3">Cycle 3</option><option value="cycle4">Cycle 4</option><option value="cycle5">Cycle 5</option><option value="cycle6">Cycle 6</option><option value="cycle7">Cycle 7</option><option value="cycle8">Cycle 8</option><option value="cycle9">Cycle 9</option><option value="cycle10">Cycle 10</option><option value="omit1">Omit cycle 1</option><option value="omit2">Omit cycle 2</option><option value="omit3">Omit cycle 3</option><option value="omit4">Omit cycle 4</option><option value="omit5">Omit cycle 5</option><option value="omit6">Omit cycle 6</option><option value="omit7">Omit cycle 7</option><option value="omit8">Omit cycle 8</option><option value="omit9">Omit cycle 9</option><option value="omit10">Omit cycle 10</option></select><div class="measure"><span>Minimum half-width, pp</span><output id="widthResult"></output></div><div class="measure secondary"><span>Spectra</span><output id="specN"></output></div><p class="fine">Green points define the edges of the narrowest strip. Its half-width is the smallest common error allowance that can place all measurements on a line.</p><div class="work-links"><a href="notes/stokes.md">Proof (RU)</a><a href="data/stokes.csv" download>Bounds · CSV ↓</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Polarisation plane · 100Q/I, 100U/I</span></div>
+          <canvas id="stokesPlane" role="img" aria-label="Polarisation plane · 100Q/I, 100U/I"></canvas>
+          <figcaption>Each point represents one spectrum. Both axes use percentage points. Choose a point to inspect its date and components.</figcaption></figure><div class="field"><label for="exposure">Spectrum in sample</label><output id="exposureOut"></output></div>
+        <input type="range" id="exposure" min="1" max="389" step="1" value="56"><dl class="numbers"><div><dt>UT date</dt><dd id="when"></dd></div><div><dt>100Q/I</dt><dd id="q"></dd></div><div><dt>100U/I</dt><dd id="u"></dd></div></dl>
+      </div>
+    </section>
+    <section class="paper-row" id="triples">
+      <div class="inputs">
+        <p class="kicker">02 / Robustness</p>
+        <h2>Just a few outliers?</h2>
+        <label class="pick" for="tolerance">Allowed displacement per point</label>
+        <select id="tolerance"><option value="0.0375">0.0375 pp</option><option value="0.05" selected>0.05 pp</option><option value="0.1">0.10 pp</option><option value="0.2">0.20 pp</option><option value="2">2 × σP</option><option value="3">3 × σP</option><option value="5">5 × σP</option><option value="10">10 × σP</option><option value="a0">Per cycle · 0.05 pp + 0°</option><option value="a1">Per cycle · 0.05 pp + 1°</option><option value="a2">Per cycle · 0.05 pp + 2°</option><option value="a5">Per cycle · 0.05 pp + 5°</option></select><div class="measure"><span>Outside tolerance for any line</span><output id="violations"></output></div><p class="fine" id="convention"></p><div class="field"><label for="triple">Select a triple</label><output id="tripleOut"></output></div>
+        <input type="range" id="triple" min="1" max="108" step="1" value="1"><p class="fine">This test uses all 389 spectra. The triples share no points. No line meets all three discs, so at least one observation per triple must fall outside tolerance.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Three measurements and their error discs</span></div>
+          <canvas id="triPlane" role="img" aria-label="Three measurements and their error discs"></canvas>
+          <figcaption>This is a lower bound on the number of discrepancies. Each triple was checked using exact arithmetic.</figcaption></figure><dl class="numbers"><div><dt>Date A</dt><dd id="dateA"></dd></div><div><dt>Date B</dt><dd id="dateB"></dd></div><div><dt>Date C</dt><dd id="dateC"></dd></div></dl><p class="fine">Even with a separate line for each cycle and up to 2° of angle error per spectrum, at least 57 observations exceed the 0.05 percentage point allowance.</p><div class="work-links"><a href="data/stokes-rotation.csv" download>Rotation · CSV ↓</a><a href="data/stokes-outliers.csv" download>Triples · CSV ↓</a><a href="tests/check_stokes_outliers.py">Verifier</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="scope">
+      <div class="inputs">
+        <p class="kicker">03 / Scope</p>
+        <h2>What varies in the source?</h2>
+        <p class="fine">The published σP refers to polarisation degree. The full covariance of Q/I and U/I is unavailable. A multiple of σP is not a statistical significance.</p>
+      </div>
+      <div class="scope">
+        <p>At a tolerance of 0.05 percentage points, at least 108 measurements disagree with any one line. Possible causes include a changing jet magnetic field, varying spectral lines and calibration errors.</p><p class="fine">The measurements establish neither a source count nor intelligence. A further test needs separate wavelength windows, standard stars and observations of Hβ.</p><small class="credit">Data from the Steward Observatory spectropolarimetric monitoring project were used. This program is supported by Fermi Guest Investigator grants NNX08AW56G, NNX09AU10G, NNX12AO93G, and NNX15AU81G.</small><div class="work-links"><a href="https://james.as.arizona.edu/~psmith/Fermi/DATA/Objects/3c273.html">Steward Observatory ↗</a><a href="notes/stokes-observed.md">Selection (RU)</a><a href="data/stokes-observed.csv" download>396 · CSV ↓</a><a href="analysis/stokes.py">Python</a><a href="tests/check_stokes.py">Verifier</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Model</a><a href="materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

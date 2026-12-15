@@ -1,0 +1,610 @@
+[
+ [
+  "Идея и космология",
+  "Idea and cosmology",
+  [
+   [
+    "review",
+    "Обзор исследований",
+    "Research review"
+   ],
+   [
+    "multiverse",
+    "Дерево вселенных",
+    "Tree of universes"
+   ],
+   [
+    "assembly",
+    "Порог коллапса",
+    "Collapse threshold"
+   ],
+   [
+    "memory",
+    "Память поколений",
+    "Memory across generations"
+   ],
+   [
+    "limits",
+    "Пределы моделей роста",
+    "Limits on models of growth"
+   ],
+   [
+    "evidence",
+    "Проверка гипотезы",
+    "Testing the hypothesis"
+   ],
+   [
+    "sky",
+    "Замкнутая Вселенная",
+    "Closed universe"
+   ],
+   [
+    "bounce",
+    "Модель отскока",
+    "Bounce model"
+   ]
+  ]
+ ],
+ [
+  "Коллапс и отскок",
+  "Collapse and bounce",
+  [
+   [
+    "pocket",
+    "Расширяющееся ядро",
+    "Expanding core"
+   ],
+   [
+    "balance",
+    "Энергия расширения",
+    "Energy of expansion"
+   ],
+   [
+    "quantum",
+    "Квантовый источник",
+    "Quantum source"
+   ],
+   [
+    "braiding",
+    "Отскок из уравнений поля",
+    "A bounce from field equations"
+   ],
+   [
+    "expansion",
+    "Расширение без конца",
+    "Unbounded expansion"
+   ],
+   [
+    "exterior",
+    "Отскок за горизонтом",
+    "A bounce behind the horizon"
+   ],
+   [
+    "transition",
+    "Свет через отскок",
+    "Light through a bounce"
+   ],
+   [
+    "parent",
+    "Шар и внешняя область",
+    "The ball and its exterior"
+   ],
+   [
+    "precursor",
+    "Прошлое начального шара",
+    "The past of the initial ball"
+   ],
+   [
+    "wall",
+    "Динамика границы шара",
+    "Dynamics at the edge"
+   ],
+   [
+    "shear",
+    "Устойчивость после отскока",
+    "Stability after the bounce"
+   ],
+   [
+    "vacuum",
+    "Источник отскока",
+    "What powers the bounce?"
+   ],
+   [
+    "barrier",
+    "Граница скалярной модели",
+    "A limit on scalar fields"
+   ],
+   [
+    "futures",
+    "Два будущих одной истории",
+    "Two futures, one history"
+   ]
+  ]
+ ],
+ [
+  "Внутренний горизонт",
+  "Inner horizon",
+  [
+   [
+    "stability",
+    "Устойчивость горизонта",
+    "Horizon stability"
+   ],
+   [
+    "coupled",
+    "Встречный поток",
+    "Opposing flux"
+   ],
+   [
+    "tails",
+    "Позднее излучение",
+    "Late-time radiation"
+   ],
+   [
+    "nonlinear",
+    "Нелинейная динамика",
+    "Nonlinear dynamics"
+   ],
+   [
+    "weak",
+    "Чтение за горизонтом",
+    "Beyond the horizon"
+   ],
+   [
+    "relay",
+    "Путь сквозь горизонт",
+    "Across the horizon"
+   ],
+   [
+    "charge",
+    "Заряд и коллапс",
+    "Charge and collapse"
+   ],
+   [
+    "bridge",
+    "Бит в чёрной дыре",
+    "A bit inside a black hole"
+   ]
+  ]
+ ],
+ [
+  "Сигнал и приёмник",
+  "Signal and detector",
+  [
+   [
+    "bit",
+    "Сигнал через отскок",
+    "Signal through the bounce"
+   ],
+   [
+    "transit",
+    "От записи до приёма",
+    "From source to detector"
+   ],
+   [
+    "branch",
+    "Окно чтения",
+    "Readout window"
+   ],
+   [
+    "pulse",
+    "Запись в кривизне",
+    "A record in curvature"
+   ],
+   [
+    "energy",
+    "Условия на энергию",
+    "Energy conditions"
+   ],
+   [
+    "channel",
+    "Квантовый приём",
+    "Quantum detection"
+   ],
+   [
+    "proof",
+    "Пределы передачи",
+    "Transmission limits"
+   ],
+   [
+    "loaded",
+    "Гравитация сигнала",
+    "Gravity of the signal"
+   ],
+   [
+    "freeze",
+    "Позднее чтение",
+    "Late readout"
+   ],
+   [
+    "kinetic",
+    "Энергия записи",
+    "Energy along the signal path"
+   ],
+   [
+    "writer",
+    "Бит с видимого среза",
+    "A bit from a visible region"
+   ],
+   [
+    "receiver",
+    "Чтение после отскока",
+    "Reading after the bounce"
+   ],
+   [
+    "difference",
+    "Два отсчёта одного бита",
+    "Two readings of one bit"
+   ],
+   [
+    "raycone",
+    "Сигнал и часы",
+    "Signal and clock"
+   ],
+   [
+    "comoving",
+    "Свободные датчики",
+    "Free-falling sensors"
+   ],
+   [
+    "margin",
+    "Цена чтения бита",
+    "The cost of reading a bit"
+   ],
+   [
+    "meter",
+    "От волны до показания",
+    "From wave to readout"
+   ],
+   [
+    "budget",
+    "Энергия одного бита",
+    "Energy for one bit"
+   ],
+   [
+    "sharing",
+    "Кто прочтёт бит",
+    "Who can read the bit?"
+   ],
+   [
+    "signs",
+    "Сигнал и гравитация",
+    "Signal and gravity"
+   ],
+   [
+    "clocks",
+    "Скрытый бит",
+    "Hidden bit"
+   ],
+   [
+    "readout",
+    "Бит у горизонта",
+    "A bit at the horizon"
+   ],
+   [
+    "silent",
+    "Волна и эхо",
+    "Pulse and echo"
+   ]
+  ]
+ ],
+ [
+  "Свет квазаров",
+  "Quasar light",
+  [
+   [
+    "quasar",
+    "Атлас квазаров",
+    "Quasar atlas"
+   ],
+   [
+    "lag",
+    "Оптика и рентген",
+    "Optical and X-ray data"
+   ],
+   [
+    "stokes",
+    "Поляризация 3C 273",
+    "3C 273 polarisation"
+   ],
+   [
+    "chromatic",
+    "Пять полос 3C 273",
+    "Five bands of 3C 273"
+   ],
+   [
+    "colours",
+    "Калибровка 3C 273",
+    "Calibrating 3C 273"
+   ],
+   [
+    "calibration",
+    "3C 273 по сериям наблюдений",
+    "3C 273 by observing run"
+   ],
+   [
+    "rapid",
+    "83 секунды у 3C 273",
+    "83 seconds at 3C 273"
+   ],
+   [
+    "palette",
+    "Пределы сигнала 3C 273",
+    "Signal limits for 3C 273"
+   ],
+   [
+    "sectors",
+    "Суточный ритм 3C 273",
+    "A daily cycle in 3C 273"
+   ],
+   [
+    "pixels",
+    "Снимки 3C 273",
+    "Images of 3C 273"
+   ],
+   [
+    "controls",
+    "Соседи 3C 273",
+    "Neighbours of 3C 273"
+   ],
+   [
+    "holdout",
+    "Проверка фазы",
+    "Testing the phase"
+   ],
+   [
+    "forecast",
+    "Пределы модуляции 3C 273",
+    "Modulation limits for 3C 273"
+   ],
+   [
+    "codeword",
+    "Код в свете 3C 273",
+    "A code in the light of 3C 273"
+   ],
+   [
+    "continuous",
+    "Любая фаза кода",
+    "Any code phase"
+   ],
+   [
+    "robust",
+    "3C 273. Проверка по знакам",
+    "3C 273 sign test"
+   ],
+   [
+    "reactivation",
+    "Возврат широких линий",
+    "Broad lines return"
+   ],
+   [
+    "dawn",
+    "Рост первых квазаров",
+    "How early quasars grew"
+   ],
+   [
+    "feeding",
+    "До видимой вспышки",
+    "Before the visible episode"
+   ],
+   [
+    "epochs",
+    "После третьего спектра",
+    "After the third spectrum"
+   ],
+   [
+    "dust",
+    "Один проход облака?",
+    "A single passing cloud?"
+   ],
+   [
+    "infrared",
+    "Четыре полосы света",
+    "Four bands of light"
+   ],
+   [
+    "reverb",
+    "Эхо в инфракрасном свете",
+    "An infrared echo"
+   ],
+   [
+    "clockwork",
+    "Поиск общего периода",
+    "A search for a common period"
+   ],
+   [
+    "echoatlas",
+    "Атлас инфракрасного эха",
+    "Infrared echo atlas"
+   ],
+   [
+    "six",
+    "Шесть активных ядер",
+    "Six active nuclei"
+   ],
+   [
+    "response",
+    "Проверка эха J0209",
+    "Testing the echo of J0209"
+   ],
+   [
+    "predictive",
+    "Снимки J0209",
+    "J0209 in the original frames"
+   ],
+   [
+    "peers",
+    "J0209 и 40 ядер",
+    "J0209 and 40 nuclei"
+   ],
+   [
+    "selection",
+    "Слабые состояния квазаров",
+    "Faint quasar states"
+   ],
+   [
+    "blends",
+    "Где выросла яркость",
+    "Where did the light increase?"
+   ]
+  ]
+ ],
+ [
+  "Пределы поля",
+  "Field limits",
+  [
+   [
+    "endpoints",
+    "Что остаётся на границе",
+    "What survives at the boundary"
+   ],
+   [
+    "conformal-phases/index",
+    "Разделение фаз на границе",
+    "Phase separation at the boundary"
+   ],
+   [
+    "strata",
+    "Три порога поля",
+    "Three field thresholds"
+   ],
+   [
+    "exchange",
+    "Запись в поле",
+    "Field memory"
+   ],
+   [
+    "visibility",
+    "Видимость сигнала",
+    "Signal visibility"
+   ],
+   [
+    "sensing",
+    "Чтение знака",
+    "Reading the sign"
+   ],
+   [
+    "scales",
+    "Площадь и поле",
+    "Area and field"
+   ]
+  ]
+ ],
+ [
+  "Геометрия коллапса",
+  "Geometry of collapse",
+  [
+   [
+    "formation",
+    "Рождение чёрной дыры",
+    "Black hole formation"
+   ],
+   [
+    "cosmic",
+    "Коллапс и расширение",
+    "Collapse and expansion"
+   ],
+   [
+    "interior",
+    "Поле в ловушке",
+    "Inside a trapped sphere"
+   ],
+   [
+    "radar",
+    "Размер и сигнал",
+    "Size and signal"
+   ],
+   [
+    "origin",
+    "Поле при коллапсе",
+    "Field variation in collapse"
+   ],
+   [
+    "nariai",
+    "Энергия коллапса",
+    "Energy in collapse"
+   ],
+   [
+    "finite",
+    "Порог энергии",
+    "Energy threshold"
+   ],
+   [
+    "bending",
+    "Кривизна среза",
+    "Initial curvature"
+   ],
+   [
+    "coefficient",
+    "Вариация поля",
+    "Field variation"
+   ],
+   [
+    "sharp",
+    "Профиль энергии",
+    "Energy profile"
+   ],
+   [
+    "dual",
+    "Тонкая оболочка",
+    "Thin shell"
+   ],
+   [
+    "critical",
+    "Порог приливов",
+    "Tidal threshold"
+   ],
+   [
+    "kottler",
+    "Коллапс при Λ > 0",
+    "Collapse with Λ > 0"
+   ],
+   [
+    "simultaneous",
+    "Два предела коллапса",
+    "Two limits in collapse"
+   ],
+   [
+    "oscillations",
+    "Геометрия на пределе",
+    "Geometry at the limit"
+   ],
+   [
+    "logarithm",
+    "Сближение горизонтов",
+    "Converging horizons"
+   ],
+   [
+    "reach",
+    "Предел связи",
+    "Communication limits"
+   ]
+  ]
+ ],
+ [
+  "Пределы передачи",
+  "Limits on transmission",
+  [
+   [
+    "tension",
+    "Условия передачи знака",
+    "Conditions for sign transmission"
+   ],
+   [
+    "neck",
+    "Образование горловины",
+    "Formation of a neck"
+   ],
+   [
+    "affine",
+    "Радиус захваченной сферы",
+    "Radius of a trapped sphere"
+   ],
+   [
+    "threshold",
+    "Порог начальной массы",
+    "Initial mass threshold"
+   ]
+  ]
+ ]
+]
