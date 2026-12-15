@@ -49,7 +49,11 @@ for lang,suffix in [('en','.html'),('ru','.ru.html')]:
     page=(root/('index'+suffix)).read_text()
     assert page.count('data-counts=')==17 and duration in page and 'r2'+suffix in page
     assert 'b²I &lt; J &lt; 1' in (root/('r2'+suffix)).read_text()
-    assert all(v in page for v in ['id="applications"','id="route"','GPT-6.3 Astra · Ultra','MacBook Pro','Apple M5','0.81'])
+    assert all(v in page for v in ['id="applications"','id="route"','GPT-6.3 Astra · Ultra','MacBook Pro','Apple M5','0.82','id="nonlinear"','experiment/nonlinear/index'+suffix])
+    note=(root/'experiment'/'nonlinear'/('index'+suffix)).read_text()
+    assert 'experiment/nonlinear/index'+suffix in (root/('r2'+suffix)).read_text()
+    assert note.count('data-show=')==66 and note.count('<math ')>200
+    assert '<merror' not in note and 'results/evolution.csv' in note
     sources=(root/('sources'+suffix)).read_text()
     assert sources.count('class="citation"')>=900 and '1407.6995' in sources
     atlas=(root/('atlas'+suffix)).read_text()

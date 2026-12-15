@@ -1,0 +1,21 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "flags": [
+    "-O3",
+    "-std=c++17",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-pedantic"
+  ],
+  "machine": "arm64",
+  "solver_seconds": 6.005922957963776,
+  "sha256": {
+    "lobatto.cpp": "94b746de14f6533ee52e89e4ebc1c1aa77a3a78358f885b7598ddc3103927444",
+    "protocol.md": "845d24918b2ed9085ffabf0a0015cb2f823b58621c1beca6dd7d92b35c86d559",
+    "spectral.csv": "59bf649f0750f4be5a9b63f481103d8278aa28ffa27c84d83f4fef112ab92dc6",
+    "certificates.csv": "e334962eedd57ee216b46148db125785dc8179e790a5a33e7cc427ea936eb930",
+    "evolution.csv": "f5bfaedbfe889f3b82b806f010c07925343c149a64eb7bfc682de8258adb1f6c",
+    "static.csv": "4b8d300cf06631e2ccf05c7c5b37c039c07cb448258c2f01807f93763113c585"
+  }
+}

@@ -1,0 +1,6 @@
+Python 3.14.8, NumPy 2.5.5, platform Darwin arm64
+SHA-256 input e334962eedd57ee216b46148db125785dc8179e790a5a33e7cc427ea936eb930
+Original and updated runs agree in all 12 rows for case, degree, panels, r, phi, h, ru, K, phiu, rv, phiv, Cu, Cv, defect, steps
+Maximal degree-18 constraint residual 1.0323439585712838e-11
+Maximal degree-18 mixed residual 5.2956534834594335e-11
+Maximal degree-18 naive Ruv residual 2.9684402630403284e-08

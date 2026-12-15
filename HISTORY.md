@@ -6,13 +6,17 @@
   <a href="index.html"><img src="assets/open-study.svg" alt="Open the study" width="202" height="48"></a>
 </p>
 
-Research log · Edition 0.81, 15 December 2026. Earlier sections reflect the assumptions at each step.
+Research log · Edition 0.82, 15 December 2026. Earlier sections reflect the assumptions at each step.
 
 Could a record created during collapse still be read in an expanding region after a bounce? The study separates the existence of a causal path, the accuracy of a detector and the emergence of an independent region. The full hypothesis remains open.
 
 [Model directory](models/cosmology/bounce.html#models) · [Hypothesis in Russian](THEORY.md) · [Collapse](models/cosmology/assembly.html) · [Tree of universes](models/cosmology/multiverse.html) · [Literature review](models/cosmology/review.html)
 
 The website and README are available in English and Russian. The linked mathematical notes are in Russian. Numerical data and source code are shared by both editions.
+
+## From one ray to the coupled field and geometry · 0.82
+
+After [deriving two coefficients](experiment/stability/README.md), we asked if the coupled field and geometry admit both. The [local argument and two numerical methods](experiment/nonlinear/README.md) explain how the limiting radius is compatible with rapid loss of trapping. The initial expansion restriction remains.
 
 ## From one bit to the radius bound · 0.81
 

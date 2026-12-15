@@ -3,7 +3,15 @@
 <p align="center"><a href="README.md">English</a> &nbsp; / &nbsp; <strong>Русский</strong></p>
 <p align="center"><a href="https://mrmerovingian.github.io/tau-branch/index.ru.html"><img src="assets/open-study-ru.svg" width="260" height="48" alt="Открыть исследование"></a></p>
 
-**Рабочая версия 0.81 от 15 декабря 2026 года.** [Кейс](https://mrmerovingian.github.io/tau-branch/index.ru.html) · [112 эссе](https://mrmerovingian.github.io/tau-branch/atlas.ru.html) · [Книга PDF](output/pdf/branch-tau.ru.pdf) · [Файлы](https://mrmerovingian.github.io/tau-branch/library.ru.html) · [Хронология](HISTORY.ru.md)
+**Рабочая версия 0.82 от 15 декабря 2026 года.** [Кейс](https://mrmerovingian.github.io/tau-branch/index.ru.html) · [112 эссе](https://mrmerovingian.github.io/tau-branch/atlas.ru.html) · [Книга PDF](output/pdf/branch-tau.ru.pdf) · [Файлы](https://mrmerovingian.github.io/tau-branch/library.ru.html) · [Хронология](HISTORY.ru.md)
+
+## Поле и геометрия · 0.82
+
+**К границе R2 можно подойти сколь угодно близко в точных локальных решениях сферических уравнений Эйнштейна со скалярным полем.** При строгом захвате равенство исключено. Оба ведущих коэффициента сохраняются на выбранном луче. На исходящем луче от сферы участок захвата при радиусе не ниже единицы сокращается до нуля в пределе.
+
+В начальной точке оба световых пучка уже расширяются. Мы восстановили специально подготовленные данные в 90 расчётах на шести сетках. При начальном сжатии входящего пучка доказан строгий разрыв до границы. Перенос на полный начальный срез остаётся условным.
+
+[График и доказательство](https://mrmerovingian.github.io/tau-branch/experiment/nonlinear/index.ru.html) · [Рукопись](experiment/nonlinear/README.ru.md) · [66 интервалов](experiment/nonlinear/results/crossing.csv) · [Воспроизведение](VERIFICATION.md)
 
 ## Что выдержало проверку · 0.80
 

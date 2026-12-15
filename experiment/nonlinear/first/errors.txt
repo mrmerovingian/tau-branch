@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "spectral.py", line 208, in <module>
+    main()
+    ~~~~^^
+  File "spectral.py", line 204, in main
+    raise ArithmeticError('Thresholds exceeded: '+str(failures))
+ArithmeticError: Thresholds exceeded: ['half', 'endpoint']

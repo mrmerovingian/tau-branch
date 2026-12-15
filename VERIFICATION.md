@@ -2,6 +2,23 @@
 
 [English overview](README.md) · [Русская версия](README.ru.md) · [Session counters](data/session.json)
 
+## R2 · Nonlinear evolution / Нелинейная эволюция · 0.82
+
+[Proof](experiment/nonlinear/README.md) · [Доказательство](experiment/nonlinear/README.ru.md) · [Local protocol](experiment/nonlinear/protocol.md) · [First failure](experiment/nonlinear/first/errors.txt) · [Revised diagnostic](experiment/nonlinear/diagnostics-update.txt)
+
+Use Python 3.10+, a C++17 compiler (default clang++, override CXX) and NumPy for the spectral solver. The original run used Python 3.14.8, Apple clang 21.0.0 and NumPy 2.5.5 on arm64. No random inputs. Run from the repository root. The first two commands check archived results, the next two recompute with no change to the archive.
+
+~~~sh
+python3 -B experiment/nonlinear/run.py --check
+python3 -B experiment/nonlinear/enclose.py
+python3 -B experiment/nonlinear/run.py
+python3 -B experiment/nonlinear/spectral.py experiment/stability/certificates.csv
+~~~
+
+For the interactive plot and formulas run `python3 -B experiment/nonlinear/render.py` with mistune 3.4.0 and latex2mathml 3.81.1 before `python3 -B analysis/edition.py`. The site uses local files only.
+
+Первые две команды проверяют сохранённые результаты и интервалы. Следующие две повторяют расчёт Лобатто и спектральную проверку. Исходные данные специально подобраны для восстановления луча. Численные тесты дополняют аналитическое доказательство. В статистику основного сеанса дополнение не входит.
+
 ## R2 · Profile stability / Устойчивость профиля · 15 December 2026
 
 [Proof](experiment/stability/README.md) · [Доказательство](experiment/stability/README.ru.md) · [Protocol](experiment/stability/protocol.md) · [Intervals](experiment/stability/certificates.csv)

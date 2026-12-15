@@ -3,7 +3,15 @@
 <p align="center"><strong>English</strong> &nbsp; / &nbsp; <a href="README.ru.md">Русский</a></p>
 <p align="center"><a href="https://mrmerovingian.github.io/tau-branch/index.html"><img src="assets/open-study.svg" width="202" height="48" alt="Open the study"></a></p>
 
-**Research draft 0.81 · 15 December 2026.** [Case study](https://mrmerovingian.github.io/tau-branch/index.html) · [112 essays](https://mrmerovingian.github.io/tau-branch/atlas.html) · [PDF book](output/pdf/branch-tau.en.pdf) · [Library](https://mrmerovingian.github.io/tau-branch/library.html) · [Research history](HISTORY.md)
+**Research draft 0.82 · 15 December 2026.** [Case study](https://mrmerovingian.github.io/tau-branch/index.html) · [112 essays](https://mrmerovingian.github.io/tau-branch/atlas.html) · [PDF book](output/pdf/branch-tau.en.pdf) · [Library](https://mrmerovingian.github.io/tau-branch/library.html) · [Research history](HISTORY.md)
+
+## Field and geometry · 0.82
+
+**Exact local solutions of the spherical Einstein–scalar system can approach R2 arbitrarily closely.** Strict trapping excludes equality. Both leading coefficients remain sharp on the selected ray. Along the outgoing ray from the sphere the trapped interval at radius at least one shrinks to zero in the limit.
+
+Both light bundles already expand at the start. We recovered specially prepared data in 90 runs on six grids. A converging ingoing bundle at the starting sphere forces a strict gap to the bound. Extension to a complete initial slice remains conditional.
+
+[Plot and proof](https://mrmerovingian.github.io/tau-branch/experiment/nonlinear/index.html) · [Manuscript](experiment/nonlinear/README.md) · [66 brackets](experiment/nonlinear/results/crossing.csv) · [Reproduction](VERIFICATION.md)
 
 ## What survived review · 0.80
 
