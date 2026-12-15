@@ -38,11 +38,38 @@ def section(id,k,title,body):
  return f'<section id="{id}" class="chapter"><div class="label">{k}</div><div class="body"><h2>{title}</h2>{body}</div></section>'
 def credits():
  return f'<dl class="by"><div><dt>{s[5]}</dt><dd><a href="https://github.com/mrmerovingian">@mrmerovingian ↗</a></dd></div><div><dt>{s[6]}</dt><dd>GPT-6.3 Astra · Ultra</dd></div></dl>'
+def share_card(title):
+ base='https://mrmerovingian.github.io/tau-branch/'
+ image=base+'assets/banner-'+lang+'.png'
+ name=esc(title+' · Branch τ')
+ desc=esc(T('Какой фокусировки света требует захваченная сфера? Исследование с ИИ, интерактивные модели, математические выводы и код.',
+            'How much light focusing does a trapped sphere require? An AI-assisted study with interactive models, mathematical arguments and code.'))
+ alt=esc(T('Branch τ. Профиль радиуса вдоль светового луча до захваченной сферы.',
+           'Branch τ. The radius profile along a light ray ending at a trapped sphere.'))
+ return f"""
+<meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Branch τ">
+<meta property="og:locale" content="{T('ru_RU','en_US')}">
+<meta property="og:url" content="{base}index{suffix}">
+<meta property="og:title" content="{name}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{name}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{image}">
+<meta name="twitter:image:alt" content="{alt}">
+"""
 def home():
  from statistics_view import statistics
  from presentation import presentation
  title=T('Предел радиуса захваченной сферы','The radius limit of a trapped sphere')
- h=head('index',title,'<link rel="stylesheet" href="assets/presentation.css"><link rel="stylesheet" href="assets/statistics.css"><script src="assets/statistics.js" defer></script><script src="assets/measured.js" defer></script><script src="assets/presentation.js" defer></script>')
+ h=head('index',title,share_card(title)+'<link rel="stylesheet" href="assets/presentation.css"><link rel="stylesheet" href="assets/statistics.css"><script src="assets/statistics.js" defer></script><script src="assets/measured.js" defer></script><script src="assets/presentation.js" defer></script>')
  h+=presentation(L,suffix,model)
  h+=section('case',T('04 / Эксперимент','04 / Experiment'),T('Может ли ИИ сделать открытие в физике?','Can AI make a discovery in physics?'),f'<p class="lead">{s[1]}</p><p>{s[2]}</p><p class="signed">{T("Постановка эксперимента в пересказе модели","The organiser’s brief, as retold by the model")}</p>'+credits()+'<div class="links">'+ref('origins/THEORY.md',T("Первый текст","Original notes · RU"))+ref('origins/cosmos.html',T("Исходная модель","Initial model · RU"))+nav('review')+'</div>')
  steps=''
