@@ -15,6 +15,8 @@ A 304.75 s stress test covered 73,728 new configurations on four grids. Of these
 
 [Short proof in English](https://mrmerovingian.github.io/tau-branch/r2.html) · [Objections](https://mrmerovingian.github.io/tau-branch/index.html#critique) · [Proof checks and sources](experiment/referee/README.md) · [Second calculation](experiment/referee/reports/crosscheck.txt)
 
+**[Addendum on profile stability](experiment/stability/README.md).** Near the R2 limit, the least possible deficit in inverse squared radius is quadratic in the integrated focusing error for an interior switch and cubic at the endpoint. The proof gives sharp leading coefficients for one ray. [Interval checks](experiment/stability/certificates.csv) cover 66 examples.
+
 ## Radius and focusing · 0.79
 
 At a fixed past affine fraction x = ½, the necessary focusing threshold rises **12.86×** as the dimensionless radius increases from 1.20 to 1.30. This is a conditional result for two ray equations. In the spherical spacetime problem it gives a necessary condition. The main simulation retained 35,857 of 100,000 configurations and found no violation. In a separate control all 4,017 qualifying cases with initially converging ingoing light had b < 1, as required by concavity and the transverse equation.

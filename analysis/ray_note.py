@@ -44,7 +44,11 @@ def handout(t,ref,suffix,md):
     note+=eq('bₙ = (1 − 1/n)/√(∫₀¹ fₙ² dz), &nbsp; rₙ(t) = bₙ fₙ(1 − t).')
     note+=p('Тогда Jₙ = (1 − 1/n)². Взяв K(0) = (1 − Jₙ)/2, получаем K(1) = −K(0) и rₙ′(1) = −bₙ/n. Все знаки строгие при n > 1, а bₙ → 1/√I. Равенство невозможно.',
             'Then Jₙ = (1 − 1/n)². Set K(0) = (1 − Jₙ)/2 to obtain K(1) = −K(0) and rₙ′(1) = −bₙ/n. Both terminal signs are strict for n > 1, while bₙ → 1/√I. Equality is excluded.')
-    note+=title('4. Что проверить','4. Questions for review')
+    note+=title('4. Устойчивость профиля','4. Stability of the focusing profile')
+    note+=p('Как сильно форма фокусировки может отличаться от предельной при почти максимальном радиусе? Пусть E — интеграл абсолютного отклонения T(1 − z)/2 от ступени высоты G/2 на [0, δ]. При фиксированных x и G > 0 наименьший возможный дефицит D = 1/b² − I в ведущем порядке пропорционален E² при δ &lt; 1 и E³ при δ = 1.',
+            'How different can the focusing profile be near the largest possible radius? Let E be the integrated absolute deviation of T(1 − z)/2 from a step of height G/2 on [0, δ]. At fixed x and G > 0 the least possible deficit D = 1/b² − I scales as E² for δ &lt; 1 and E³ for δ = 1.')
+    note+='<div class="links">'+ref('experiment/stability/index'+suffix,t('Доказательство и точные коэффициенты','Proof and sharp coefficients'))+ref('experiment/stability/certificates.csv',t('66 примеров · CSV','66 examples · CSV'))+'</div>'
+    note+=title('5. Что проверить','5. Questions for review')
     note+=p('Следует ли эта граница сразу из известной теоремы сравнения? Какие условия помешают перенести последовательность на полные начальные данные? Для b ≥ 1 требуется r′(0) > 0, иначе вогнутость дала бы r ≥ b на всём отрезке и J ≥ 1. Поэтому для примеров с b > 1 вначале расширяются оба световых направления.',
             'Does a published comparison theorem already imply this precise bound? What obstructs extending the sequence to complete initial data? For b ≥ 1 we need r′(0) > 0. Otherwise concavity gives r ≥ b throughout the segment and J ≥ 1. Both null directions therefore expand initially in the examples with b > 1.')
     note+='<div class="links">'+ref('experiment/review/ray.html',t('Полный вывод','Full derivation · RU'))+ref('experiment/referee/README'+md,t('Критика и литература','Objections and prior work'))+ref('experiment/ray/inverse.csv',t('Интервалы','Certified intervals'))+ref('index'+suffix+'#case',t('Роль ИИ','AI disclosure'))+'</div>'

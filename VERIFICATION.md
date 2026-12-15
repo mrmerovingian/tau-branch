@@ -2,6 +2,19 @@
 
 [English overview](README.md) · [Русская версия](README.ru.md) · [Session counters](data/session.json)
 
+## R2 · Profile stability / Устойчивость профиля · 15 December 2026
+
+[Proof](experiment/stability/README.md) · [Доказательство](experiment/stability/README.ru.md) · [Protocol](experiment/stability/protocol.md) · [Intervals](experiment/stability/certificates.csv)
+
+Run from the repository root. The first check uses the Python standard library. The second uses mpmath 1.3.0. To rebuild the two local MathML pages use `python3 -B experiment/stability/render.py` with mistune 3.4.0 and latex2mathml 3.81.1 before building the edition.
+
+~~~sh
+python3 -B experiment/stability/check.py
+python3 -B experiment/stability/crosscheck.py
+~~~
+
+Проверки относятся к примерам на одном луче. Строгость численных интервалов основана на арифметике с округлением наружу. Матричные экспоненты дают дополнительное численное сравнение. В счётчики основного сеанса это дополнение не входит.
+
 ## Edition 0.81 · 15 December 2026
 
 [Sources](sources.html) · [Источники](sources.ru.html) · [Applications](index.html#applications) · [Как возник вопрос](index.ru.html#route) · [Session counters](data/metrics.json)
