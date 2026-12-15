@@ -29,12 +29,26 @@ for i,row in enumerate(points):
     if i>0:
         assert row['utc']>points[i-1]['utc']
         for k in row.keys()-{'utc'}:assert row[k]>=points[i-1][k]
-assert points[-1]['total_tokens']==1109157821 and points[-1]['followup_task_calls']==630
-assert (datetime.fromisoformat(points[-1]['utc'])-datetime.fromisoformat(snap['first_record_utc'])).total_seconds()==115650
+assert points[-1]['followup_task_calls']==630 and len(snap['subagents'])==3
+combined=snap['combined_points']
+assert len(combined)==len(points)
+for i,p in enumerate(combined):
+    assert p['utc']==points[i]['utc'] and p['input_tokens']+p['output_tokens']==p['total_tokens']
+    assert p['cached_input_tokens']<=p['input_tokens']
+    if i>0:assert p['total_tokens']>=combined[i-1]['total_tokens']
+for k in ('input_tokens','cached_input_tokens','output_tokens','total_tokens'):
+    assert combined[-1][k]==sum(a[k] for a in [points[-1],*snap['subagents']])
+span=int((datetime.fromisoformat(points[-1]['utc'])-datetime.fromisoformat(snap['first_record_utc'])).total_seconds())
+duration=f'{span//3600:02}:{span//60%60:02}:{span%60:02}'
+assert snap['environment']['reasoning_effort']=='ultra'
+assert snap['goals'][-1]['tokens_used']==169788 and snap['goals'][-1]['active_seconds']==1141
 for lang,suffix in [('en','.html'),('ru','.ru.html')]:
     page=(root/('index'+suffix)).read_text()
-    assert page.count('data-counts=')==17 and '32:07:30' in page and 'r2'+suffix in page
+    assert page.count('data-counts=')==17 and duration in page and 'r2'+suffix in page
     assert 'b²I &lt; J &lt; 1' in (root/('r2'+suffix)).read_text()
+    assert all(v in page for v in ['id="applications"','id="route"','GPT-6.3 Astra · Ultra','MacBook Pro','Apple M5','0.81'])
+    sources=(root/('sources'+suffix)).read_text()
+    assert sources.count('class="citation"')>=900 and '1407.6995' in sources
     atlas=(root/('atlas'+suffix)).read_text()
     assert atlas.count('<details ')==len(keys)
     guide=PdfReader(root/'output'/'pdf'/f'branch-tau.{lang}.pdf')

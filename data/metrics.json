@@ -1,143 +1,143 @@
 {
   "first_record_utc": "2026-12-13T19:06:55Z",
-  "scope": "Cumulative main-thread usage only. Last recorded sample at or before each UTC cut, starting with the first event. Cached input is part of input. Follow-ups count distinct calls to the three reused subagents. No transcript, cost, all-agent total or live updates. Goal counters cover separate active intervals and overlap chat usage.",
+  "scope": "points: main thread. combined_points: main thread plus three direct subagent threads. Token counters are cumulative, include cache hits, and may count the same content many times. Each time is a UTC cut, rounded down to seconds. Task counts are recorded on the main thread only. Separate goal counters overlap these totals and are excluded from the sum. No transcript or costs.",
   "spawn_agent_calls": 3,
   "points": [
     {
       "utc": "2026-12-13T21:06:55Z",
+      "followup_task_calls": 17,
       "input_tokens": 43715114,
       "cached_input_tokens": 43314560,
       "output_tokens": 191340,
-      "total_tokens": 43906454,
-      "followup_task_calls": 18
+      "total_tokens": 43906454
     },
     {
       "utc": "2026-12-13T23:06:55Z",
+      "followup_task_calls": 41,
       "input_tokens": 110074952,
       "cached_input_tokens": 109196160,
       "output_tokens": 411302,
-      "total_tokens": 110486254,
-      "followup_task_calls": 41
+      "total_tokens": 110486254
     },
     {
       "utc": "2026-12-14T01:06:55Z",
+      "followup_task_calls": 80,
       "input_tokens": 190189353,
       "cached_input_tokens": 188774656,
       "output_tokens": 669424,
-      "total_tokens": 190858777,
-      "followup_task_calls": 80
+      "total_tokens": 190858777
     },
     {
       "utc": "2026-12-14T03:06:55Z",
+      "followup_task_calls": 111,
       "input_tokens": 259541030,
       "cached_input_tokens": 257303168,
       "output_tokens": 909161,
-      "total_tokens": 260450191,
-      "followup_task_calls": 111
+      "total_tokens": 260450191
     },
     {
       "utc": "2026-12-14T05:06:55Z",
+      "followup_task_calls": 156,
       "input_tokens": 336131741,
       "cached_input_tokens": 333392384,
       "output_tokens": 1163838,
-      "total_tokens": 337295579,
-      "followup_task_calls": 156
+      "total_tokens": 337295579
     },
     {
       "utc": "2026-12-14T07:06:55Z",
+      "followup_task_calls": 215,
       "input_tokens": 414565540,
       "cached_input_tokens": 410919936,
       "output_tokens": 1407273,
-      "total_tokens": 415972813,
-      "followup_task_calls": 215
+      "total_tokens": 415972813
     },
     {
       "utc": "2026-12-14T09:06:55Z",
+      "followup_task_calls": 252,
       "input_tokens": 475239926,
       "cached_input_tokens": 470364416,
       "output_tokens": 1619543,
-      "total_tokens": 476859469,
-      "followup_task_calls": 252
+      "total_tokens": 476859469
     },
     {
       "utc": "2026-12-14T11:06:55Z",
+      "followup_task_calls": 276,
       "input_tokens": 538895063,
       "cached_input_tokens": 533465344,
       "output_tokens": 1834738,
-      "total_tokens": 540729801,
-      "followup_task_calls": 276
+      "total_tokens": 540729801
     },
     {
       "utc": "2026-12-14T13:06:55Z",
+      "followup_task_calls": 302,
       "input_tokens": 611384114,
       "cached_input_tokens": 605440896,
       "output_tokens": 2083249,
-      "total_tokens": 613467363,
-      "followup_task_calls": 302
+      "total_tokens": 613467363
     },
     {
       "utc": "2026-12-14T15:06:55Z",
+      "followup_task_calls": 364,
       "input_tokens": 681564022,
       "cached_input_tokens": 674819328,
       "output_tokens": 2349321,
-      "total_tokens": 683913343,
-      "followup_task_calls": 364
+      "total_tokens": 683913343
     },
     {
       "utc": "2026-12-14T17:06:55Z",
+      "followup_task_calls": 443,
       "input_tokens": 751379208,
       "cached_input_tokens": 744094848,
       "output_tokens": 2617001,
-      "total_tokens": 753996209,
-      "followup_task_calls": 443
+      "total_tokens": 753996209
     },
     {
       "utc": "2026-12-14T19:06:55Z",
+      "followup_task_calls": 501,
       "input_tokens": 831501552,
       "cached_input_tokens": 823502208,
       "output_tokens": 2877005,
-      "total_tokens": 834378557,
-      "followup_task_calls": 501
+      "total_tokens": 834378557
     },
     {
       "utc": "2026-12-14T21:06:55Z",
+      "followup_task_calls": 533,
       "input_tokens": 894806231,
       "cached_input_tokens": 886350688,
       "output_tokens": 3021349,
-      "total_tokens": 897827580,
-      "followup_task_calls": 533
+      "total_tokens": 897827580
     },
     {
       "utc": "2026-12-14T23:06:55Z",
+      "followup_task_calls": 578,
       "input_tokens": 970355036,
       "cached_input_tokens": 960932831,
       "output_tokens": 3276720,
-      "total_tokens": 973631756,
-      "followup_task_calls": 578
+      "total_tokens": 973631756
     },
     {
       "utc": "2026-12-15T01:06:55Z",
+      "followup_task_calls": 608,
       "input_tokens": 1039139986,
       "cached_input_tokens": 1028900449,
       "output_tokens": 3532331,
-      "total_tokens": 1042672317,
-      "followup_task_calls": 608
+      "total_tokens": 1042672317
     },
     {
       "utc": "2026-12-15T03:06:55Z",
+      "followup_task_calls": 630,
       "input_tokens": 1101255617,
       "cached_input_tokens": 1090369263,
       "output_tokens": 3733923,
-      "total_tokens": 1104989540,
-      "followup_task_calls": 630
+      "total_tokens": 1104989540
     },
     {
-      "utc": "2026-12-15T03:14:25Z",
-      "input_tokens": 1105416360,
-      "cached_input_tokens": 1094457016,
-      "output_tokens": 3741461,
-      "total_tokens": 1109157821,
-      "followup_task_calls": 630
+      "utc": "2026-12-15T03:52:21Z",
+      "followup_task_calls": 630,
+      "input_tokens": 1120937377,
+      "cached_input_tokens": 1109841471,
+      "output_tokens": 3795349,
+      "total_tokens": 1124732726
     }
   ],
   "goals": [
@@ -155,6 +155,185 @@
       "stage": "0.80",
       "active_seconds": 712,
       "tokens_used": 106048
+    },
+    {
+      "stage": "0.81",
+      "active_seconds": 1141,
+      "tokens_used": 169788
     }
-  ]
+  ],
+  "combined_points": [
+    {
+      "utc": "2026-12-13T21:06:55Z",
+      "followup_task_calls": 17,
+      "input_tokens": 94887309,
+      "cached_input_tokens": 93468544,
+      "output_tokens": 319112,
+      "total_tokens": 95206421
+    },
+    {
+      "utc": "2026-12-13T23:06:55Z",
+      "followup_task_calls": 41,
+      "input_tokens": 224978209,
+      "cached_input_tokens": 222581760,
+      "output_tokens": 788474,
+      "total_tokens": 225766683
+    },
+    {
+      "utc": "2026-12-14T01:06:55Z",
+      "followup_task_calls": 80,
+      "input_tokens": 379182816,
+      "cached_input_tokens": 375591168,
+      "output_tokens": 1342252,
+      "total_tokens": 380525068
+    },
+    {
+      "utc": "2026-12-14T03:06:55Z",
+      "followup_task_calls": 111,
+      "input_tokens": 566693368,
+      "cached_input_tokens": 560895232,
+      "output_tokens": 1945783,
+      "total_tokens": 568639151
+    },
+    {
+      "utc": "2026-12-14T05:06:55Z",
+      "followup_task_calls": 156,
+      "input_tokens": 783550331,
+      "cached_input_tokens": 776429184,
+      "output_tokens": 2643076,
+      "total_tokens": 786193407
+    },
+    {
+      "utc": "2026-12-14T07:06:55Z",
+      "followup_task_calls": 215,
+      "input_tokens": 1012410935,
+      "cached_input_tokens": 1003263104,
+      "output_tokens": 3389468,
+      "total_tokens": 1015800403
+    },
+    {
+      "utc": "2026-12-14T09:06:55Z",
+      "followup_task_calls": 252,
+      "input_tokens": 1191793061,
+      "cached_input_tokens": 1180381440,
+      "output_tokens": 3992206,
+      "total_tokens": 1195785267
+    },
+    {
+      "utc": "2026-12-14T11:06:55Z",
+      "followup_task_calls": 276,
+      "input_tokens": 1361183832,
+      "cached_input_tokens": 1348455296,
+      "output_tokens": 4606795,
+      "total_tokens": 1365790627
+    },
+    {
+      "utc": "2026-12-14T13:06:55Z",
+      "followup_task_calls": 302,
+      "input_tokens": 1553503916,
+      "cached_input_tokens": 1539274240,
+      "output_tokens": 5230474,
+      "total_tokens": 1558734390
+    },
+    {
+      "utc": "2026-12-14T15:06:55Z",
+      "followup_task_calls": 364,
+      "input_tokens": 1731461732,
+      "cached_input_tokens": 1715139072,
+      "output_tokens": 5813588,
+      "total_tokens": 1737275320
+    },
+    {
+      "utc": "2026-12-14T17:06:55Z",
+      "followup_task_calls": 443,
+      "input_tokens": 1920187087,
+      "cached_input_tokens": 1902175744,
+      "output_tokens": 6434553,
+      "total_tokens": 1926621640
+    },
+    {
+      "utc": "2026-12-14T19:06:55Z",
+      "followup_task_calls": 501,
+      "input_tokens": 2100947866,
+      "cached_input_tokens": 2080406528,
+      "output_tokens": 7151025,
+      "total_tokens": 2108098891
+    },
+    {
+      "utc": "2026-12-14T21:06:55Z",
+      "followup_task_calls": 533,
+      "input_tokens": 2211623233,
+      "cached_input_tokens": 2189793834,
+      "output_tokens": 7481514,
+      "total_tokens": 2219104747
+    },
+    {
+      "utc": "2026-12-14T23:06:55Z",
+      "followup_task_calls": 578,
+      "input_tokens": 2368612418,
+      "cached_input_tokens": 2343673464,
+      "output_tokens": 8180837,
+      "total_tokens": 2376793255
+    },
+    {
+      "utc": "2026-12-15T01:06:55Z",
+      "followup_task_calls": 608,
+      "input_tokens": 2504753969,
+      "cached_input_tokens": 2477239972,
+      "output_tokens": 8807830,
+      "total_tokens": 2513561799
+    },
+    {
+      "utc": "2026-12-15T03:06:55Z",
+      "followup_task_calls": 630,
+      "input_tokens": 2631081592,
+      "cached_input_tokens": 2601811526,
+      "output_tokens": 9161904,
+      "total_tokens": 2640243496
+    },
+    {
+      "utc": "2026-12-15T03:52:21Z",
+      "followup_task_calls": 630,
+      "input_tokens": 2650763352,
+      "cached_input_tokens": 2621283734,
+      "output_tokens": 9223330,
+      "total_tokens": 2659986682
+    }
+  ],
+  "subagents": [
+    {
+      "agent": 1,
+      "input_tokens": 557212064,
+      "cached_input_tokens": 550440440,
+      "output_tokens": 1903888,
+      "total_tokens": 559115952
+    },
+    {
+      "agent": 2,
+      "input_tokens": 438821683,
+      "cached_input_tokens": 433202072,
+      "output_tokens": 1760895,
+      "total_tokens": 440582578
+    },
+    {
+      "agent": 3,
+      "input_tokens": 533792228,
+      "cached_input_tokens": 527799751,
+      "output_tokens": 1763198,
+      "total_tokens": 535555426
+    }
+  ],
+  "environment": {
+    "main_model": "gpt-6.3-astra",
+    "reasoning_effort": "ultra",
+    "numerical_solver": {
+      "device": "MacBook Pro",
+      "chip": "Apple M5",
+      "cpu_cores": 10,
+      "threads": 10,
+      "memory_GB": 16,
+      "macOS": "27.0.1",
+      "compiler": "Apple Clang 21.0.0"
+    }
+  }
 }

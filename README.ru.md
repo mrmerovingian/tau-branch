@@ -3,7 +3,7 @@
 <p align="center"><a href="README.md">English</a> &nbsp; / &nbsp; <strong>Русский</strong></p>
 <p align="center"><a href="https://mrmerovingian.github.io/tau-branch/index.ru.html"><img src="assets/open-study-ru.svg" width="260" height="48" alt="Открыть исследование"></a></p>
 
-**Рабочая версия 0.80 от 15 декабря 2026 года.** [Кейс](https://mrmerovingian.github.io/tau-branch/index.ru.html) · [112 эссе](https://mrmerovingian.github.io/tau-branch/atlas.ru.html) · [Книга PDF](output/pdf/branch-tau.ru.pdf) · [Файлы](https://mrmerovingian.github.io/tau-branch/library.ru.html) · [Хронология](HISTORY.ru.md)
+**Рабочая версия 0.81 от 15 декабря 2026 года.** [Кейс](https://mrmerovingian.github.io/tau-branch/index.ru.html) · [112 эссе](https://mrmerovingian.github.io/tau-branch/atlas.ru.html) · [Книга PDF](output/pdf/branch-tau.ru.pdf) · [Файлы](https://mrmerovingian.github.io/tau-branch/library.ru.html) · [Хронология](HISTORY.ru.md)
 
 ## Что выдержало проверку · 0.80
 
@@ -28,7 +28,7 @@
 | Вклад | Участник |
 |---|---|
 | Идея, исходные гипотезы, постановка эксперимента и выбор направлений | [@mrmerovingian](https://github.com/mrmerovingian) |
-| Автор текстов, кода, математических моделей и проектов доказательств | ChatGPT · GPT-6.3 Astra |
+| Автор текстов, кода, математических моделей и проектов доказательств | ChatGPT · GPT-6.3 Astra · Ultra |
 | Параллельные расчёты и поиск контрпримеров | Три субагента той же системы ИИ |
 
 ## Эксперимент
@@ -59,6 +59,12 @@
 - [Рукописи](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-1), [формулы](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-2), [код](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-3), [проверки](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-4), [таблицы](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-5) и [материалы статьи](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-6) объединены в одном поиске.
 - [Состав и воспроизведение](VERIFICATION.md) описывают границы тестов и сборку издания. Подробные доказательства преимущественно на русском языке.
 
+## Зачем проверять радиус
+
+Вопрос о передаче бита потребовал проследить путь света. [A3](notes/affine.md) ограничила радиус, а [J2](notes/affine-flux.md) связала приближение к границе с ростом пика фокусировки. [R2](https://mrmerovingian.github.io/tau-branch/r2.ru.html) отвечает на обратный вопрос при заданном пределе пика. Это способ проверки численных моделей гравитации. Возможную пользу для оптики и управления ещё предстоит измерить.
+
+[Ход исследования](https://mrmerovingian.github.io/tau-branch/index.ru.html#route) · [Возможные применения](https://mrmerovingian.github.io/tau-branch/index.ru.html#applications) · [Все источники](https://mrmerovingian.github.io/tau-branch/sources.ru.html) · [Исходники и данные R2](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-10)
+
 ## Лабораторный аналог
 
 [План 32 пар](experiment/lab/bench.md) · [Обработка данных](experiment/lab/bench.py) · [Проверка программы](experiment/lab/dry_run.py) · [Результаты моделирования](experiment/lab/synthetic.json)
@@ -69,15 +75,18 @@
 
 [Графики](https://mrmerovingian.github.io/tau-branch/index.ru.html#numbers) · [17 срезов](data/metrics.json) · [Первая пауза](data/session.json)
 
-С 13 декабря 2026 года 19:06:55 UTC по 15 декабря 03:14:25 UTC прошло **32 ч 07 мин 30 с** с учётом перерывов. Три субагента получили 630 повторных поручений. Вызовы одной системы не дают независимых рецензий.
+Основной диалог — **GPT-6.3 Astra · Ultra**. Численный решатель работал на MacBook Pro с Apple M5, 10 ядрами CPU и 16 ГБ памяти, macOS 27.0.1.
 
-| Счётчик основного чата | Токены |
-|---|---:|
-| Вход из кэша | 1 094 457 016 |
-| Вход без кэша | 10 959 344 |
-| Выход | 3 741 461 |
-| Всего с кэшем | 1 109 157 821 |
+С 13 декабря 19:06:55 до 15 декабря 03:52:21 UTC прошло **32 ч 45 мин 26 с** с учётом перерывов. Три субагента получили 630 повторных поручений.
 
-На повторное чтение контекста приходится 98,7% токенов. До первой паузы счётчик исследовательской цели зарегистрировал **24 ч 56 мин 51 с** и **33 372 680 токенов**. Счётчики целей перекрываются со счётчиком чата. Время решателя показано отдельно. Стоимость и общий расход по всем агентам неизвестны.
+| Сессия | Без кэша на входе | Кэш | Выход | Всего |
+|---|---:|---:|---:|---:|
+| Основной чат | 11 095 906 | 1 109 841 471 | 3 795 349 | 1 124 732 726 |
+| Агент 1 | 6 771 624 | 550 440 440 | 1 903 888 | 559 115 952 |
+| Агент 2 | 5 619 611 | 433 202 072 | 1 760 895 | 440 582 578 |
+| Агент 3 | 5 992 477 | 527 799 751 | 1 763 198 | 535 555 426 |
+| **Сумма** | 29 479 618 | 2 621 283 734 | 9 223 330 | 2 659 986 682 |
+
+На кэш приходится 98,5% токенов. Сумма включает повторную обработку контекста в четырёх диалогах. Показания отдельных целей перекрываются с этими счётчиками. Последняя цель проверки выпуска заняла 19 мин 01 с и 169 788 токенов. Стоимость неизвестна.
 
 Внешней рецензии нет. [Критерии проверки](https://mrmerovingian.github.io/tau-branch/index.ru.html#review) включены в издание.

@@ -32,11 +32,11 @@ def pageof(q):
  p,_,frag=q.partition('#')
  return p+suffix+('#'+frag if frag else '')
 def end():
- return f"""</main><footer class="wrap"><a href="index{suffix}">Branch τ &nbsp; / &nbsp; 0.80</a><span>{T("До внешней рецензии","Awaiting independent review")}</span><a href="#">{T("Наверх","Back to top")} ↑</a></footer></body></html>"""
+ return f"""</main><footer class="wrap"><a href="index{suffix}">Branch τ &nbsp; / &nbsp; 0.81</a><span>{T("До внешней рецензии","Awaiting independent review")}</span><a href="#">{T("Наверх","Back to top")} ↑</a></footer></body></html>"""
 def section(id,k,title,body):
  return f'<section id="{id}" class="chapter"><div class="label">{k}</div><div class="body"><h2>{title}</h2>{body}</div></section>'
 def credits():
- return f'<dl class="by"><div><dt>{s[5]}</dt><dd><a href="https://github.com/mrmerovingian">@mrmerovingian ↗</a></dd></div><div><dt>{s[6]}</dt><dd>ChatGPT · GPT-6.3 Astra</dd></div></dl>'
+ return f'<dl class="by"><div><dt>{s[5]}</dt><dd><a href="https://github.com/mrmerovingian">@mrmerovingian ↗</a></dd></div><div><dt>{s[6]}</dt><dd>GPT-6.3 Astra · Ultra</dd></div></dl>'
 def home():
  from statistics_view import statistics
  from presentation import presentation
@@ -49,6 +49,7 @@ def home():
   steps+=f'<article class="step"><small>0.{v}</small><div><h3>{T(r,e)}</h3><p>{T(a,b)}</p><div class="links">' + ''.join(nav(i) for i in ids)+'</div></div></article>'
  steps+='<article class="step"><small>0.79</small><div><h3>'+T('Сколько фокусировки нужно','How much focusing is required')+'</h3><p>'+T('После проверки доказательств появилась оценка R2. Затем мы провели пилот, основную серию и повторный расчёт с контролем точности.','The proof review led to bound R2, followed by a pilot, a main sweep and a higher-resolution check.')+'</p><div class="links">'+ref('#runs',T('Симуляции','Simulations'))+ref('experiment/review/index.html' if not L else 'experiment/review/EN.html',T('Разбор доказательств','Review'))+'</div></div></article>'
  steps+='<article class="step"><small>0.80</small><div><h3>'+T('Проверка возражений','Testing objections')+'</h3><p>'+T('Нашли классические аналоги формул, повторили вывод другим способом, проверили сеточные артефакты и уточнили 90 спорных случаев.','We traced classical precedents, derived the result a second way, tested sampling artefacts and refined 90 disputed cases.')+'</p><div class="links">'+ref('#critique',T('Что возразил критик','What the reviewer challenged'))+'</div></div></article>'
+ steps+='<article class="step"><small>0.81</small><div><h3>'+T('Возможные применения','Potential applications')+'</h3><p>'+T('Разделили проверку расчётов в общей теории относительности и опыты с управляемой фокусировкой. Собрали ссылки на публикации и исходные данные.', 'We separated numerical tests in general relativity from proposed experiments in controlled focusing and indexed the references and source files.')+'</p><div class="links">'+ref('#applications',T('Применения','Applications'))+ref('sources'+suffix,T('Источники','Sources'))+'</div></div></article>'
  h+=section('timeline',T("05 / История","05 / Timeline"),T('Как менялся вопрос','How the question changed'),f'<p class="lead">{s[4]}</p>'+steps+ref(history,T("Подробная хронология","Detailed history")))
  results=''
  for j,(r,e,a,b,c,d,key,notes) in enumerate(info['findings']):
@@ -99,7 +100,7 @@ def sourceentry(p):
 def searchlayout(h,segments):
  return h+'<div class="shelf"><aside><input type="search" id="search" aria-label="'+T('Поиск','Search')+'" placeholder="'+T('Найти в разделе…','Search this section…')+'"><span class="count" id="count" role="status"></span><nav>'+''.join(f'<a href="#g-{i}">{n} <span>{l}</span></a>' for i,(n,l,_) in enumerate(segments,1))+'</nav></aside><div><button hidden id="empty">'+T("Ничего не найдено. Сбросить поиск","No matches. Clear search")+'</button>'+''.join(f'<section class="group" id="g-{i}"><h2>{n}</h2>{content}</section>' for i,(n,l,content) in enumerate(segments,1))+'</div></div>'+end()
 def front(key,t,d):
- return head(key,t)+f'<div class="front"><div class="label">Branch τ &nbsp; / &nbsp; 0.80</div><h1>{t}</h1><p>{d}</p><div class="links">'+ref(book,T("Сборник · PDF","Collected essays · PDF"))+ref('materials.zip',T('Архив · ZIP','Archive · ZIP'))+ref("index"+suffix+"#results",T('Итоги','Results'))+'</div></div>'
+ return head(key,t)+f'<div class="front"><div class="label">Branch τ &nbsp; / &nbsp; 0.81</div><h1>{t}</h1><p>{d}</p><div class="links">'+ref(book,T("Сборник · PDF","Collected essays · PDF"))+ref('materials.zip',T('Архив · ZIP','Archive · ZIP'))+ref("index"+suffix+"#results",T('Итоги','Results'))+(ref("sources"+suffix,T('Источники','Sources')) if key!='sources' else ref("library"+suffix,T('Код и данные','Code and data')))+'</div></div>'
 def atlas():
  h=front('atlas',T('Атлас моделей','Model atlas'),T('112 эссе по восьми темам. Откройте строку, чтобы увидеть постановку, результат, ключевую формулу или число и материалы проверки.','112 essays across eight topics. Open an entry for the question, finding, a key equation or number, and supporting files.'))
  segments=[]
@@ -163,6 +164,7 @@ def model_themes():
    file.write_text(body.replace('</head>', '<link rel="stylesheet" href="assets/theme.css">\n  <script src="assets/theme.js" data-model></script>\n</head>'))
 
 if __name__=='__main__':
+ from source_index import references, index
  from ray_note import handout
  model_themes()
  for L in [0,1]:
@@ -177,3 +179,11 @@ if __name__=='__main__':
   save("threshold"+suffix,threshold())
   save("atlas"+suffix,atlas())
   save("library"+suffix,library())
+
+ entries=references(ROOT)
+ for L in [0,1]:
+  lang=T('ru','en')
+  suffix=T('.ru.html','.html')
+  book=f'output/pdf/branch-tau.{lang}.pdf'
+  landing=front('sources',T('Источники','Sources'),T(f'{len(entries)} внешних ссылок в текстах и таблицах. Каждая запись ведёт к публикации или данным и указывает файл, где встречается ссылка. Ищите по автору, адресу или имени файла.', f'{len(entries)} external links from documents and data tables. Each entry pairs a source with a document citing it. Search by author, URL or filename.'))
+  save("sources"+suffix,searchlayout(landing,index(entries,T,suffix)))

@@ -22,3 +22,10 @@ a,button{color:inherit;text-decoration:none;transition:color .18s,background .18
 .ray-note .identity{font:clamp(17px,1.62vw,23px)/1.65 Georgia,serif;border-left:2px solid var(--mint);padding:4px 0 4px clamp(12px,2vw,25px);margin:24px 0;color:inherit;overflow-wrap:anywhere}
 .ray-note .identity strong{color:var(--mint);font-weight:normal}
 .ray-note .links+p{font-size:14px;color:var(--f);margin-top:25px}
+.citation:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,28%);align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--l);overflow-wrap:anywhere}
+.citation a:first-child{font-size:17px;line-height:1.35}
+.citation span,.citation .where{display:block;color:var(--f);font:12px/1.6 ui-monospace,monospace}
+.citation span{margin-top:6px}
+.citation .where{text-align:right}
+.citation .where:hover{color:var(--mint)}
+@media(max-width:720px){.citation:not([hidden]){grid-template-columns:1fr;gap:6px}.citation .where{text-align:left;color:var(--mint)}}

@@ -6,13 +6,19 @@
   <a href="index.html"><img src="assets/open-study.svg" alt="Open the study" width="202" height="48"></a>
 </p>
 
-Research log · Local edition 0.80, 15 December 2026. Earlier sections reflect the assumptions at each step.
+Research log · Edition 0.81, 15 December 2026. Earlier sections reflect the assumptions at each step.
 
 Could a record created during collapse still be read in an expanding region after a bounce? The study separates the existence of a causal path, the accuracy of a detector and the emergence of an independent region. The full hypothesis remains open.
 
 [Model directory](bounce.html#models) · [Hypothesis in Russian](THEORY.md) · [Collapse](assembly.html) · [Tree of universes](multiverse.html) · [Literature review](review.html)
 
 The website and README are available in English and Russian. The linked mathematical notes are in Russian. Numerical data and source code are shared by both editions.
+
+## From one bit to the radius bound · 0.81
+
+A record requires a signal path. Tracing a light ray led to the radius bound A3 and then to the peak estimate J2. R2 asks how close the radius can get to its limit when the peak is capped. Parallels with Krein's vibrating string and optics emerged during the subsequent literature review.
+
+[Research path](index.html#route) · [Applications](index.html#applications) · [Source index](sources.html) · [Calculations](library.html#g-3) · [Statistics](index.html#numbers)
 
 ## Critical review · 0.80
 

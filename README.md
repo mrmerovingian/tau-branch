@@ -3,7 +3,7 @@
 <p align="center"><strong>English</strong> &nbsp; / &nbsp; <a href="README.ru.md">Русский</a></p>
 <p align="center"><a href="https://mrmerovingian.github.io/tau-branch/index.html"><img src="assets/open-study.svg" width="202" height="48" alt="Open the study"></a></p>
 
-**Research draft 0.80 · 15 December 2026.** [Case study](https://mrmerovingian.github.io/tau-branch/index.html) · [112 essays](https://mrmerovingian.github.io/tau-branch/atlas.html) · [PDF book](output/pdf/branch-tau.en.pdf) · [Library](https://mrmerovingian.github.io/tau-branch/library.html) · [Research history](HISTORY.md)
+**Research draft 0.81 · 15 December 2026.** [Case study](https://mrmerovingian.github.io/tau-branch/index.html) · [112 essays](https://mrmerovingian.github.io/tau-branch/atlas.html) · [PDF book](output/pdf/branch-tau.en.pdf) · [Library](https://mrmerovingian.github.io/tau-branch/library.html) · [Research history](HISTORY.md)
 
 ## What survived review · 0.80
 
@@ -26,7 +26,7 @@ The earlier PDF guides cover edition 0.78. Edition 0.79 adds computational evide
 | Contribution | Contributor |
 |---|---|
 | Idea, initial conjectures, experimental design and research direction | [@mrmerovingian](https://github.com/mrmerovingian) |
-| Author of the texts, code, models and proposed proofs | ChatGPT · GPT-6.3 Astra |
+| Author of the texts, code, models and proposed proofs | ChatGPT · GPT-6.3 Astra · Ultra |
 | Parallel calculations and counterexample searches | Three subagents within the same AI system |
 
 ## The experiment
@@ -57,6 +57,12 @@ The [atlas](https://mrmerovingian.github.io/tau-branch/atlas.html) has eight top
 - The searchable library contains [manuscripts](https://mrmerovingian.github.io/tau-branch/library.html#g-1), [notes and equations](https://mrmerovingian.github.io/tau-branch/library.html#g-2), [code](https://mrmerovingian.github.io/tau-branch/library.html#g-3), [checks](https://mrmerovingian.github.io/tau-branch/library.html#g-4), [data](https://mrmerovingian.github.io/tau-branch/library.html#g-5) and the [boundary paper](https://mrmerovingian.github.io/tau-branch/library.html#g-6).
 - [Verification and reproduction](VERIFICATION.md) describes the checks and build process. Detailed mathematical manuscripts are mostly in Russian.
 
+## Why examine the radius?
+
+A signal needs a path to its receiver. Tracing light led to the [radius bound A3](notes/affine.md) and [the growth estimate J2](notes/affine-flux.md). [R2](https://mrmerovingian.github.io/tau-branch/r2.html) asks the inverse question under a finite cap on focusing. This offers a check on numerical gravity models. Practical benefits in optics and control remain untested.
+
+[Research path](https://mrmerovingian.github.io/tau-branch/index.html#route) · [Potential applications](https://mrmerovingian.github.io/tau-branch/index.html#applications) · [Source index](https://mrmerovingian.github.io/tau-branch/sources.html) · [R2 code and data](https://mrmerovingian.github.io/tau-branch/library.html#g-10)
+
 ## The laboratory analogue
 
 [32-pair plan](experiment/lab/bench.md) · [Score a calibrated run](experiment/lab/bench.py) · [Rehearsal](experiment/lab/dry_run.py) · [Numerical controls](experiment/lab/synthetic.json)
@@ -67,15 +73,18 @@ In the proposed test a particle is released from a harmonic trap at one of two t
 
 [Interactive charts](https://mrmerovingian.github.io/tau-branch/index.html#numbers) · [17 aggregate samples](data/metrics.json) · [First research pause](data/session.json)
 
-The main chat snapshot spans **32 h 07 min 30 s**, including breaks, from 13 December 2026 at 19:06:55 UTC to 15 December at 03:14:25 UTC. Three subagents received 630 follow-up calls. Repeated calls to the same system do not constitute independent reviews.
+Main conversation with **GPT-6.3 Astra · Ultra**. The numerical solver ran on a MacBook Pro with Apple M5, 10 CPU cores, 16 GB memory and macOS 27.0.1.
 
-| Main chat counter | Tokens |
-|---|---:|
-| Cached input | 1,094,457,016 |
-| Uncached input | 10,959,344 |
-| Output | 3,741,461 |
-| Total including cache | 1,109,157,821 |
+From 13 December at 19:06:55 to 15 December at 03:52:21 UTC the session spanned **32 h 45 min 26 s** including breaks. Three subagents received 630 follow-up calls.
 
-Cached context accounts for 98.7% of the total. The first research goal recorded **24 h 56 min 51 s** and **33,372,680 tokens** through the original pause. Goal usage overlaps the main chat. The site separates these counters from solver time. Cost and combined usage across all agents are unknown.
+| Session | Uncached input | Cached input | Output | Total |
+|---|---:|---:|---:|---:|
+| Main thread | 11,095,906 | 1,109,841,471 | 3,795,349 | 1,124,732,726 |
+| Agent 1 | 6,771,624 | 550,440,440 | 1,903,888 | 559,115,952 |
+| Agent 2 | 5,619,611 | 433,202,072 | 1,760,895 | 440,582,578 |
+| Agent 3 | 5,992,477 | 527,799,751 | 1,763,198 | 535,555,426 |
+| **Total** | 29,479,618 | 2,621,283,734 | 9,223,330 | 2,659,986,682 |
+
+Cached input accounts for 98.5% of the total. The four thread counters include repeated context. Separate goal counters overlap the usage above. The final release readiness goal recorded 19 min 01 s and 169,788 tokens. Cost is unknown.
 
 The material awaits independent review. [Review criteria](https://mrmerovingian.github.io/tau-branch/index.html#review) are included in the study.

@@ -20,7 +20,7 @@ def statistics(root,t,ref,book):
         return f'<div><strong>{n}</strong><span>{k}</span></div>'
     log=read('data/metrics.json')
     first=time(log['first_record_utc'])
-    samples=log['points']
+    samples=log['combined_points']
     last=samples[-1]
     span=int((time(last['utc'])-first).total_seconds())
     fraction=100*last['cached_input_tokens']/last['total_tokens']
@@ -38,6 +38,12 @@ def statistics(root,t,ref,book):
     switches=''.join(f'<button type="button" data-series="{i}" aria-pressed="{str(i==0).lower()}">{name}</button>' for i,(k,name) in enumerate(fields))
     axis=''.join('<span>'+dt.strftime('%d · %H:%M')+'</span>' for dt in [first,time(samples[7]['utc']),time(last['utc'])])
     rows=''.join(f'<tr><th scope="row">{g["stage"]}</th><td>{clock(g["active_seconds"])}</td><td>{number(g["tokens_used"])}</td></tr>' for g in log['goals'])
+    contributors=[log['points'][-1],*log['subagents']]
+    participants=''
+    for i,person in enumerate(contributors):
+        caption=(t('Агент ','Agent ')+str(i)) if i else t('Основной чат','Main thread')
+        share=100*person['total_tokens']/last['total_tokens']
+        participants+=f'<div class="usage-row"><span>{caption}</span><div class="track"><i style="width:{share:.4f}%"></i></div><b>{number(person["total_tokens"])}</b><span>{fmt(share,1)}%</span></div>'
     result=f"""
 <section class="feature ledger" id="numbers">
 <div class="ledger-heading"><div class="label">08 / {t('Статистика','Statistics')}</div>
@@ -45,7 +51,7 @@ def statistics(root,t,ref,book):
 <p class="micro">13–15 {t('декабря','December')} 2026 · UTC</p></div>
 <div class="readings">
 {metric(clock(span),t('Время с начала чата, включая перерывы','Elapsed time, including breaks'))}
-{metric(number(last['output_tokens']),t('Выходных токенов основного чата','Main chat output tokens'))}
+{metric(number(last['output_tokens']),t('Выходных токенов за сессию','Session output tokens'))}
 {metric(log['spawn_agent_calls'],t('Субагента одной модели','Subagents in one AI system'))}
 {metric(last['followup_task_calls'],t('Повторных поручений','Follow-up task calls'))}</div>
 <div class="ledger-grid">
@@ -62,17 +68,18 @@ def statistics(root,t,ref,book):
 <div class="trace-axis">{axis}</div>
 <p class="micro">{t('Итог с начала чата. Выберите точку на графике или используйте стрелки.','Cumulative totals. Select a point or use the arrow keys.')}</p>
 </div>
-<div class="tokens graph-card"><div class="label">{t('Все токены чата','All main chat tokens')}</div>
+<div class="tokens graph-card"><div class="label">{t('Чат и три агента · токены','Main thread and three agents · tokens')}</div>
 <strong>{number(last['total_tokens'])}</strong>
 <div class="composition" aria-hidden="true"><i style="width:{fraction:.6f}%"></i><i style="width:{100*unique/last['total_tokens']:.6f}%"></i><i style="flex:1"></i></div>
 <dl><div><dt>{t('Кэш','Cached')} · {fmt(fraction,1)}%</dt><dd>{number(last['cached_input_tokens'])}</dd></div>
 <div><dt>{t('Новый вход','Fresh input')}</dt><dd>{number(unique)}</dd></div>
 <div><dt>{t('Выход','Output')}</dt><dd>{number(last['output_tokens'])}</dd></div></dl>
 <p class="micro">{t('Кэш учитывает повторное чтение контекста. Счётчик включает работу над оформлением до среза.','The cache counts reused context. The snapshot includes editing up to the cutoff.')}</p></div></div>
+<div class="usage"><h3>{t('Токены с учётом кэша','Tokens including cache')}</h3><p class="micro">GPT-6.3 Astra · Ultra &nbsp; / &nbsp; {t('Срез','Snapshot')} {stamp(time(last['utc']))} UTC</p>{participants}</div>
 <details><summary>{t('Время и токены отдельных этапов','Time and tokens by tracked goal')}</summary>
-<p>{t('Срез основного чата','Main chat snapshot')} · {stamp(first)} — {stamp(time(last['utc']))} UTC. {t('Счётчики целей ниже частично перекрываются со счётчиком чата. Сумма и стоимость по всем агентам неизвестны.','The goal counters below overlap the chat totals. Total usage and cost across all agents are unknown.')}</p>
+<p>{t('Интервал сессии','Session window')} · {stamp(first)} — {stamp(time(last['utc']))} UTC. {t('В общую сумму входят четыре потока диалога с повторным чтением контекста. Счётчики целей ниже перекрываются с ней. Стоимость неизвестна.','Usage sums four conversation threads with repeated context. Goal counters below overlap these totals. Cost is unknown.')}</p>
 <table><thead><tr><th>{t('Версия','Version')}</th><th>{t('Активное время','Active time')}</th><th>{t('Токены','Tokens')}</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="micro">{t('0.78 — исследование до первой паузы. 0.79 — проверка доказательств и поиск литературы. 0.80 — разбор возражений. Поручения включают повторные вызовы тех же агентов.','0.78 covers research through the first pause, 0.79 proof and literature review, and 0.80 objections. The same three agents received repeated assignments.')}</p>
+<p class="micro">{t('0.78 — исследование до первой паузы. 0.79 — проверка доказательств и поиск литературы. 0.80 — разбор возражений. 0.81 — проверка готовности выпуска и плана лабораторного опыта.','0.78 covers research through the first pause, 0.79 proof and literature review, and 0.80 objections. 0.81 covers the release and laboratory readiness review.')}</p>
 {links(('data/metrics.json',t('Срезы · JSON','Snapshots · JSON')),('data/session.json',t('Первая пауза','First pause')))}</details>
 """
     main=read('experiment/results/main.json')['runs']
@@ -92,7 +99,7 @@ def statistics(root,t,ref,book):
     for title,scale,wall,cpu in stages:
         bars+=f'<div class="bench"><div><b>{title}</b><span>{scale}</span></div><div class="track"><i style="width:{100*wall/stages[-1][2]:.4f}%"></i></div><b>{fmt(wall)} {t("с","s")}</b><span>{fmt(cpu)} {t("с","s")}</span></div>'
     return result+f"""
-<div id="runtime"><h3>{t('Время расчётов на Mac','Computation time on Mac')}</h3><p class="micro">Apple M5 · {t('10 потоков CPU · без архивации','10 CPU threads · excludes compression')}</p>
+<div id="runtime"><h3>{t('Время расчётов на Mac','Computation time on Mac')}</h3><p class="micro">MacBook Pro · Apple M5 · {t('10 ядер CPU · 16 ГБ памяти','10 CPU cores · 16 GB memory')} · macOS 27.0.1</p><p class="micro">{t('Численный решатель · 10 потоков · без архивации','Numerical solver · 10 threads · excludes compression')}</p>
 <div class="bench bench-head"><span>{t('Серия','Run')}</span><span></span><span>{t('Прошло','Elapsed')}</span><span>CPU</span></div>
 {bars}</div>
 <p id="stress">{t('На четырёх сетках получено','Four grids produced')} {number(count*4)} {t('строк для','rows for')} {number(count)} {t('новых конфигураций. Отбор прошли','new configurations. The filter retained')} {number(kept)}. {t('Время CPU суммируется по потокам.','CPU time sums the work of parallel threads.')}</p>

@@ -102,3 +102,12 @@ html{scroll-behavior:smooth}
 @media(max-width:420px){#critique .levels,#critique .levels th{font-size:12px}}
 .feature .lab-check{max-width:750px;margin-top:26px}
 @media(min-width:701px) and (max-width:902px){.begin .top{font-size:10px;letter-spacing:.05em}}
+.use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,68px)}
+.use-grid article{display:flex;flex-direction:column;border-top:1px solid var(--l);padding-top:18px}
+.use-grid h3{font-size:clamp(22px,2vw,31px);line-height:1.17;margin:18px 0 14px}
+.use-grid p{flex:1;font-size:16px}
+.use-grid .links{margin-top:17px}
+.route-copy{margin-left:26%;max-width:800px}
+.route-copy p+p{margin-top:17px}
+@media(max-width:1050px){.route-copy{margin-left:22%}}
+@media(max-width:800px){.use-grid{grid-template-columns:1fr}.route-copy{margin:0}.use-grid h3{margin:9px 0}.use-grid p{font-size:15px}}

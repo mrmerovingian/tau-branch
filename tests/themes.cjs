@@ -4,6 +4,7 @@ const { pathToFileURL } = require("node:url");
 const { resolve } = require("node:path");
 const assert = require("node:assert/strict");
 const fs=require("node:fs");
+const last=JSON.parse(fs.readFileSync('data/metrics.json','utf8')).combined_points.at(-1);
 const url=f=>pathToFileURL(resolve(f)).href;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.BRANCH_BROWSER||undefined,headless:true,chromiumSandbox:true,args:['--disable-background-networking','--disable-component-update']});
@@ -53,7 +54,7 @@ const url=f=>pathToFileURL(resolve(f)).href;
         await slider.press('Home');assert.equal(await slider.inputValue(),'0');
         await slider.press('End');assert.equal(await slider.inputValue(),'16');
         const digits=(await p.innerText('#traceCount')).replace(/\D/g,'');
-        assert.equal(digits,['3741461','10959344','1094457016','630'][i]);
+        assert.equal(digits,String([last.output_tokens,last.input_tokens-last.cached_input_tokens,last.cached_input_tokens,last.followup_task_calls][i]));
       }
       await p.click('[data-series="0"]');
       const plot=await p.locator('#traceTime').boundingBox();
@@ -64,16 +65,21 @@ const url=f=>pathToFileURL(resolve(f)).href;
       await p.locator('#numbers details summary').click();
     }
     if([1440,390].includes(width)){
-      for(const id of ['limit','runs','direction','labtest','runtime']){await jump(id);await shot(name+'Light'+id)}
+      for(const id of ['applications','route','limit','runs','direction','labtest','runtime']){await jump(id);await shot(name+'Light'+id)}
     }
     if(width<=800){await p.click('.menu');await p.click('#menu a[href$="#numbers"]');assert.equal(await p.getAttribute('.menu','aria-expanded'),'false')}
     await p.evaluate(()=>location.hash='numbers');
     await p.locator('.langs a[lang='+(lang==='ru'?'en':'ru')+']').click();
     await p.waitForURL('**#numbers');assert.equal(await theme(),'light');
-    for(const model of ['r2','atlas','library','threshold','bounce','bit','affine','multiverse']){
+    for(const model of ['sources','r2','atlas','library','threshold','bounce','bit','affine','multiverse']){
       if(!fs.existsSync(model+suffix))continue;
       await p.goto(url(model+suffix));assert.equal(await theme(),'light');await fit(name+model);
       if([1440,390].includes(width)&&['r2','bit','atlas','bounce','threshold'].includes(model))await shot(name+'Light'+model);
+      if(model==='sources'){
+        assert(await p.locator('.citation').count()>900);
+        await p.fill('#search','1407.6995');assert(await p.locator('.citation:visible').count()>=1);
+        await p.fill('#search','');if([390,1440].includes(width))await shot(name+'Sources');
+      }
       if(model==='bit'){
         await p.click('.model-switch');assert.equal(await p.locator('#model-picker .picker-groups a').count(),112);
         if(width===1440)await shot('lightPicker');await p.keyboard.press('Escape');

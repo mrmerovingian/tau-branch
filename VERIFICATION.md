@@ -2,13 +2,21 @@
 
 [English overview](README.md) · [Русская версия](README.ru.md) · [Session counters](data/session.json)
 
+## Edition 0.81 · 15 December 2026
+
+[Sources](sources.html) · [Источники](sources.ru.html) · [Applications](index.html#applications) · [Как возник вопрос](index.ru.html#route) · [Session counters](data/metrics.json)
+
+The main session used GPT-6.3 Astra with Ultra reasoning effort. Local numerical work ran on a MacBook Pro with Apple M5, 10 CPU cores, 16 GB of memory and macOS 27.0.1. Hardware details refer to the local solver. At 03:52:21 UTC the three direct child threads and the main thread together recorded 2,659,986,682 processed tokens. The four counters include cached input and repeated context. They measure neither unique words nor research quality. The 17 cumulative points use the last recorded usage at each two-hour cut and at the final snapshot. The last interval is shorter. Times are shown to the second. Main-thread samples remain under `points`, all-thread samples under `combined_points`. The fourth goal entry covers the release readiness check, including the laboratory rehearsal. No goal count enters the thread totals. Publication and deployment checks after this cut are outside the snapshot.
+
+В журнале указаны только агрегаты основного чата и трёх его субагентов. Сумма включает повторные чтения. Время сессии включает перерывы, вычислительные потоки решателя могут работать параллельно. Индекс объединяет явные внешние ссылки из файлов HTML, Markdown, Typst и полных полей URL в таблицах CSV и JSON данных и эксперимента. Переходы на разные страницы одной статьи сохранены отдельно. Внутренние пути и структура ссылок проверяются при сборке. Доступность всех внешних сайтов и научная приоритетность не установлены.
+
 ## Edition 0.80 · 15 December 2026
 
 [Short proof](r2.html) · [Краткий вывод](r2.ru.html) · [Charts](index.html#numbers) · [Срезы](data/metrics.json) · [Laboratory plan](experiment/lab/bench.md)
 
 ### Release checks · Проверка перед публикацией
 
-The chart covers the main conversation from 13 December at 19:06:55 UTC to 15 December at 03:14:25 UTC. The 17 cumulative observations use the latest recorded chat counter at two-hour intervals plus the last available sample at the cutoff. Lines connect samples. The final interval is shorter than the others. Cached input is included in total input. The three goal counters cover specific active intervals. They cannot be added to chat usage. Time includes breaks. Output tokens, follow-up calls and CPU seconds measure different quantities. The archived 0.78 PDFs retain the original cutoff.
+The 0.80 chart covered the main conversation from 13 December at 19:06:55 UTC to 15 December at 03:14:25 UTC. The 17 cumulative observations use the latest recorded chat counter at two-hour intervals plus the last available sample at the cutoff. Lines connect samples. The final interval is shorter than the others. Cached input is included in total input. The original three goal counters cover specific active intervals. They cannot be added to chat usage. Time includes breaks. Output tokens, follow-up calls and CPU seconds measure different quantities. The archived 0.78 PDFs retain the original cutoff.
 
 Проверены контрольные суммы 11 рукописей, рациональные интервалы, тождества SymPy и ответы Z3. На Python 3.9.6 контрольная таблица A5 совпала побайтно. На Python 3.14.8 расхождения были только в строках flat_scalar. Максимальная абсолютная разность напечатанных значений около 10⁻¹⁴, знаки и порядок сходимости сохранились. В основной серии исходный отбор оставил 35 857 случаев. Более строгая проверка на дополнительной сетке оставила бы 35 856. Этот результат и отдельно уточнённый случай № 81837 отражены в разделе критики. Девять дополнительных блоков содержат 294 912 строк, 42 147 конфигураций прошли отбор.
 
