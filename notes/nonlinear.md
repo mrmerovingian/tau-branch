@@ -2,7 +2,7 @@
 
 **Результат.** На конечной сетке знаки обеих записей различаются, кривизна растёт. Измерения после пересечения нет. Уничтожение информации и её передача через горизонт не доказаны.
 
-[Графики](../nonlinear.ru.html) · [Уравнения](nonlinear-equations.md) · [Условная асимптотика](nonlinear-context.md) · [Часы приёмника](horizon-readout.md) · [Серия](../data/nonlinear.csv)
+[Графики](../models/horizon/nonlinear.ru.html) · [Уравнения](nonlinear-equations.md) · [Условная асимптотика](nonlinear-context.md) · [Часы приёмника](horizon-readout.md) · [Серия](../data/nonlinear.csv)
 
 ## 1. Область решения
 

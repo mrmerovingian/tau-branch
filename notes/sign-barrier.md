@@ -1,6 +1,6 @@
 # Время в захваченной области при нескольких полях
 
-[На сайт](../signs.ru.html#read49) · [Два приёмника](sign-read.md) · [Проверка](../tests/check_sign_barrier.py)
+[На сайт](../models/signal/signs.ru.html#read49) · [Два приёмника](sign-read.md) · [Проверка](../tests/check_sign_barrier.py)
 
 ## Лемма
 

@@ -1,6 +1,6 @@
 # Единственность порога причинной тени
 
-[На сайт](../clocks.ru.html#shadow50) · [Причинный вывод](clock-shadow.md) · [Расчёт](../tests/check_clock_shadow.py)
+[На сайт](../models/signal/clocks.ru.html#shadow50) · [Причинный вывод](clock-shadow.md) · [Расчёт](../tests/check_clock_shadow.py)
 
 Для одиночного импульса из [начальных данных](sign-data.md) и [фиксированного запуска](clock-orbits.md) внешний приёмник имеет единственный порог
 $$

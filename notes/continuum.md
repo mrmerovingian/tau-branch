@@ -1,6 +1,6 @@
 # 3C 273 · Спектральные окна и маски
 
-[Страница](../colours.ru.html) · [Минимакс](masking.md) · [Интегралы](../data/continuum.csv) · [Расчёт](../analysis/continuum.py) · [Проверка](../tests/check_continuum.py)
+[Страница](../models/quasars/colours.ru.html) · [Минимакс](masking.md) · [Интегралы](../data/continuum.csv) · [Расчёт](../analysis/continuum.py) · [Проверка](../tests/check_continuum.py)
 
 Один и тот же набор из [298 согласованных спектров полной интенсивности](stokes-flux.md) пересчитан для десяти определений полос. Исходные файлы `fc.spec` взяты из [десяти циклов наблюдений Steward Observatory](https://james.as.arizona.edu/~psmith/Fermi/DATA/Objects/3c273.html). Поле `idx` сохраняет индекс наблюдения от 0 до 388 в [выборке 5000–7000 Å](stokes-observed.md), с пропусками. В вычислениях используются только спектры потока. Параметры поляризации не участвуют.
 

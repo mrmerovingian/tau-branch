@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Бит через коллапс — Ветвь τ</title>
+  <meta name="description" content="Сквозной расчёт сигнала на сжатии, при отскоке и в другой внешней области. Динамическая геометрия, конечный входящий поток и пороговый приёмник.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/transit.css">
+  <script defer src="../../assets/transit-data.js"></script>
+  <script defer src="../../assets/receiver.js"></script>
+  <script defer src="../../assets/transit.js"></script>
+  <link rel="alternate" hreflang="en" href="transit.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal transit">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="transit.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Сквозной расчёт &nbsp; / &nbsp; 0.8</p>
+      <h1>Бит через коллапс</h1>
+      <p class="lead">Передатчик включается один раз, до захвата поверхности. После отскока знак поля считывает прибор во второй внешней области модели.</p>
+    </section>
+    <noscript>Включите JavaScript для просмотра расчёта. <a href="../../notes/transit.md">Вывод и данные</a></noscript>
+    <section class="paper-row lab" aria-label="Путь сигнала">
+      <div class="inputs">
+        <fieldset>
+          <legend>Записанный бит</legend>
+          <div class="choices">
+            <label><input type="radio" name="bit" value="0">0</label>
+            <label><input type="radio" name="bit" value="1" checked>1</label>
+            <label><input type="radio" name="bit" value="off">Нет записи</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Длительность внешнего потока ΔV</legend>
+          <div class="choices">
+            <label><input type="radio" name="duration" value="0.04">0,04</label>
+            <label><input type="radio" name="duration" value="0.08" checked>0,08</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="dose">Сила потока Λ</label><output for="dose" id="doseRead"></output></div>
+        <input id="dose" type="range" min="0" max="5" value="5" step="1">
+        <div class="endpoints"><span>0</span><span>0,24</span></div>
+        <div class="verdict8" aria-live="polite">
+          <span>Приёмник на r = 4R<sub>b</sub></span>
+          <output id="received"></output>
+          <div id="peak"></div>
+        </div>
+      </div>
+      <figure>
+        <div class="fig-head"><span>Радиус r / R<sub>b</sub></span><span class="keys"><i></i>− поле <i></i>+ поле <i></i>Поток</span></div>
+        <canvas id="map" role="img" aria-label="Пространственно-временная карта расходящегося и сходящегося импульса"></canvas>
+        <div class="scrubber">
+          <button id="run" type="button">Пуск</button>
+          <input type="range" id="cursor" min="0" max="1024" step="1" value="752" aria-label="Момент на карте">
+          <output id="moment" for="cursor"></output>
+        </div>
+        <div class="events">
+          <button data-event="input">Запись</button>
+          <button data-event="turn">Отскок</button>
+          <button data-event="cross">Встреча</button>
+          <button data-event="read">Приём</button>
+        </div>
+        <figcaption id="focus"></figcaption>
+      </figure>
+    </section>
+    <section class="paper-row">
+      <div>
+        <h2>Как читается бит</h2>
+        <p class="intro">Прибор проверяет поле каждые 0,005 единицы собственного времени. Первый выход за порог ±0,5 задаёт ответ.</p>
+        <div class="field"><label for="phase">Сдвиг выборки</label><output for="phase" id="phaseRead"></output></div>
+        <input type="range" id="phase" value="0" min="0" max="99" step="1">
+        <div class="endpoints"><span>0</span><span>0,00495</span></div>
+        <button type="button" class="small" id="reset">Сбросить параметры</button>
+      </div>
+      <div>
+        <figure>
+          <div class="fig-head"><span>Поле на детекторе, Y</span><span class="keys"><i class="sample"></i>Отсчёты</span></div>
+          <canvas id="trace" role="img" aria-label="Показания прибора и пороги чтения"></canvas>
+          <figcaption id="reading"></figcaption>
+        </figure>
+        <p id="guarantee" class="fine"></p>
+        <p class="fine">Y = 4φ / α. Амплитуда записи α = 10⁻⁶. Ошибка поля до 10⁻⁷ означает сдвиг Y не более 0,4. Тогда при |Y| > 0,9 прибор определит знак верно. Оценка относится к линейной интерполяции рассчитанных профилей. T измеряется в R<sub>b</sub>/c.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>Откуда приходит поток</h2>
+      <div>
+        <p>Излучение входит через поверхность расширяющегося шара. Подача из родительской области рассчитана в приближении одностороннего потока. Вблизи внутреннего горизонта малый интервал на поверхности может требовать очень долгой подачи извне.</p>
+        <dl class="numbers">
+          <div><dt>Конец подачи v</dt><dd id="vend"></dd></div>
+          <div><dt>Добавка массы ΔM</dt><dd id="mass"></dd></div>
+          <div><dt>Предел Λ</dt><dd id="cut"></dd></div>
+        </dl>
+        <p class="fine">В независимом расчёте с входящим излучением при достижении предела Λ время подачи расходится. Это граница доступности профиля из родительской области. Судьбу самого бита она не определяет.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>Что установлено</h2>
+      <div>
+        <p>Приёмник различил оба знака для десяти конечных потоков и без облучения. Для каждого режима проверены 100 сдвигов выборки. Без записи выходное поле равно нулю.</p>
+        <p>Цвет на карте показывает знак поля rφ / α. До подключения внешней области рассчитана только внутренняя часть шара. Белая линия обозначает поверхность шара, розовая — центральный луч внешнего потока. Горизонтальная ось η задаёт время по невозмущённому фону. Смена знака при прохождении центра следует из регулярности сферической волны.</p>
+        <p>Приняты эффективный закон давления, отсутствие дополнительного позднего излучения и регулярное продолжение в другую внешнюю область. Продолжение расчёта с бесконечным хвостом излучения представлено <a href="../horizon/tails.ru.html">в следующем опыте</a>. Рождение самостоятельной дочерней вселенной остаётся гипотезой.</p>
+        <p class="fine">Внешняя область приёмника подключена до выхода основной волны. На этом участке проверена чувствительность к начальным данным. При принятой планковской плотности отскока ширина импульса меньше планковской длины. Применимость классического описания на этом масштабе не установлена.</p>
+        <div class="work-links">
+          <a href="../../notes/transit.md" download>Вывод · MD ↓</a>
+          <a href="../../notes/parent-flux.md" download>Поток · MD ↓</a>
+          <a href="../../data/transit.csv" download>Результаты · CSV ↓</a>
+          <a href="../../data/transit-wave.csv" download>Отсчёты · CSV ↓</a>
+          <a href="../../data/transit-checks.csv" download>Проверки · CSV ↓</a>
+          <a href="../../analysis/transit.cpp" download>Решатель · C++ ↓</a>
+          <a href="../horizon/coupled.ru.html">Опыт после отскока →</a>
+          <a href="../horizon/stability.ru.html">Устойчивость горизонта →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

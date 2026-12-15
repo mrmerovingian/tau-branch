@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>83 seconds at 3C 273 — Branch τ</title>
+  <meta name="description" content="On 3 March 2022 the quasar dimmed by 8.6% in 83 seconds. All 12 nearby comparison sources dimmed in the same exposures.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/rapid-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/rapid.js"></script>
+  <link rel="alternate" hreflang="ru" href="rapid.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="rapid.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Quasars · ZTF photometry &nbsp; / &nbsp; 0.27</p>
+      <h1>83 seconds at 3C 273</h1>
+      <p class="lead">On 3 March 2022 the quasar dimmed by 8.6% in 83 seconds. All 12 nearby comparison sources dimmed in the same exposures.</p>
+      <div class="jump"><a href="palette.html">Signal limits for 3C 273 ↗</a><a href="#field">Frames</a><a href="#pairs">632 pairs</a><a href="#drift">Gradient</a><a href="#nights">By night</a><a href="quasar.html">Atlas ↗</a></div>
+    </section>
+    <section class="paper-row" id="field">
+      <div class="inputs">
+        <p class="kicker">01 · Two r-band frames</p>
+        <h2>What changed nearby</h2>
+        <label class="pick" for="fieldScale">Field of view</label>
+        <select id="fieldScale"><option value="chip">Full quadrant</option><option value="near">Quasar and 12 neighbours</option></select><div class="measure"><span>Quasar dimming · mag</span><output id="rawChange"></output></div><div class="measure secondary"><span>After local correction · mag</span><output id="corrected"></output></div><p class="fine">Subtracting the mean change of nearby sources reduces the deviation from 4.67 to 0.66 σ using catalogue errors. An intrinsic change in the quasar remains unconfirmed.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Detector map · pixel coordinates</span></div>
+          <canvas id="chipPlot" role="img" aria-label="Detector map · pixel coordinates"></canvas>
+          <figcaption>The ring marks 3C 273. Pink sources dimmed and blue sources brightened. Size encodes the absolute change. The map uses single-frame photometry. The estimates use DR24 light curves.</figcaption></figure><dl class="numbers"><div><dt>Other sources</dt><dd id="objects"></dd></div><div><dt>Dimmed</dt><dd id="dimmed"></dd></div><div><dt>Interval</dt><dd id="dt"></dd></div></dl><div class="work-links"><a href="../../notes/rapid.md">Method · RU</a><a href="../../data/rapid-frames.csv" download>Neighbours · CSV</a><a href="../../data/rapid-chip.csv" download>Map · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="pairs">
+      <div class="inputs">
+        <p class="kicker">02 · 210 dates</p>
+        <h2>Short intervals</h2>
+        <label class="pick" for="correction">Photometry</label>
+        <select id="correction"><option value="corrected">Subtract nearby mean</option><option value="raw">Catalogue values</option></select><div class="measure"><span>Largest deviation</span><output id="maxZ"></output></div><div class="measure secondary"><span>Pairs above 3 σ</span><output id="outliers"></output></div><p class="fine">Some pairs share exposures. After correction the scatter is smaller than predicted by independent errors. The σ values are indicative.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Deviation versus time between frames</span></div>
+          <canvas id="pairsPlot" role="img" aria-label="Deviation versus time between frames"></canvas>
+          <figcaption>Green shows g and pink shows r. White marks the 83-second pair. The horizontal axis shows seconds on a log scale.</figcaption></figure><div class="work-links"><a href="../../data/rapid.csv" download>All pairs · CSV</a><a href="../../data/rapid-controls.csv" download>Controls · CSV</a><a href="lag.html">Time lags ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="drift">
+      <div class="inputs">
+        <p class="kicker">03 · Spatial drift</p>
+        <h2>Could the brightness be constant?</h2>
+        <label class="pick" for="budget">Tolerance per difference · mag</label>
+        <select id="budget"><option value="10">0.010</option><option value="15">0.015</option><option value="20" selected>0.020</option><option value="25">0.025</option><option value="30">0.030</option><option value="40">0.040</option><option value="50">0.050</option></select><div class="measure"><span>3 March pair</span><output id="canStay"></output></div><p class="fine">Each pair allows a linear brightness gradient across the field. The selected tolerance is an assumption with no independent calibration.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Change in 3C 273 over 83 s · mag</span></div>
+          <canvas id="windowPlot" role="img" aria-label="Change in 3C 273 over 83 s · mag"></canvas>
+          <figcaption>Green spans all changes compatible with the selected error. A blank means the comparison sources fail the test. Counts below refer to all pairs.</figcaption></figure><dl class="numbers"><div><dt>Zero allowed</dt><dd id="accept"></dd></div><div><dt>Zero excluded</dt><dd id="reject"></dd></div><div><dt>Controls fail</dt><dd id="fail"></dd></div></dl><div class="work-links"><a href="../../notes/gradient.md">Exact bound · RU</a><a href="../../data/gradient.csv" download>Tolerances · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="nights">
+      <div class="inputs">
+        <p class="kicker">04 · One correction for each frame</p>
+        <h2>Whole nights</h2>
+        <label class="pick" for="filter">Band</label>
+        <select id="filter"><option value="g">g</option><option value="r">r</option></select><label class="pick" for="weight">Tolerance scale</label>
+        <select id="weight"><option value="mag">Uniform · mag</option><option value="catalogue">Catalogue error multiplier</option></select><div class="measure"><span>Comparison threshold</span><output id="controlsOnly"></output></div><div class="measure secondary"><span>With 3C 273</span><output id="withTarget"></output></div><p class="fine">We report the largest of the nightly minimum tolerances. This is an exact bound for the model. It does not determine a detection probability.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Minimum tolerance by night</span></div>
+          <canvas id="nightPlot" role="img" aria-label="Minimum tolerance by night"></canvas>
+          <figcaption>The horizontal axis orders nights in the selected band. Vertical segments show the increase when 3C 273 is added. The dashed line is the highest threshold among comparison sources.</figcaption></figure><p class="fine">Three g-band nights exceed the comparison maximum. For 29 April 2018 a colour correction based on estimated colours lowers the minimum from 0.01758 to 0.00827 mag. This provides no evidence for an artificial signal.</p><div class="work-links"><a href="../../notes/rapid-colour.md">Source colours · RU</a><a href="../../data/night-plane.csv" download>Nights · CSV</a><a href="../../data/night-proof.csv" download>Certificates · CSV</a><a href="https://doi.org/10.26131/IRSA598">ZTF DR24 ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

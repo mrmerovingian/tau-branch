@@ -22,7 +22,7 @@ class Links(HTMLParser):
 
 def collect():
     files={}
-    dirs={'experiment','analysis','data','notes','output','assets','papers','tests','origins','conformal-phases'}
+    dirs={'models','history','experiment','analysis','data','notes','output','assets','papers','tests','origins','conformal-phases'}
     for p in ROOT.rglob('*'):
         rel=p.relative_to(ROOT)
         if p.is_symlink() or not p.is_file() or any(k in ['.git','.serena','.venv','tmp','__pycache__','node_modules','.DS_Store'] for k in rel.parts):continue
@@ -46,6 +46,7 @@ def check(files):
             ids[n]=page.ids;links[n]=page.links
         elif n.endswith('.md'):
             links[n]=re.findall(r'\]\(((?:\.\.?/)*[\w/.+-]+\.[a-zA-Z0-9]{1,9}(?:#[^\s)]*)?)\)',s)
+            links[n]+=re.findall(r'(?:href|src)="((?:\.\.?/)*[\w/.+-]+\.[a-zA-Z0-9]{1,9}(?:#[^"]*)?)"',s)
         elif n.endswith('.css'):
             links[n]=re.findall(r'url\([\'"]?([^\s\'")]+)',s)
     count=0
@@ -54,6 +55,8 @@ def check(files):
             url=urlsplit(ref)
             if url.scheme in ('https','http','data','mailto','tel'):continue
             target=posixpath.normpath(posixpath.join(posixpath.dirname(n),unquote(url.path))) if url.path else n
+            if target in files and target in ids and url.fragment and b'data-moved-to="' in files[target]:
+                target=re.search(rb'data-moved-to="([^"]+)"',files[target])[1].decode()
             if target not in files or (url.fragment and target in ids and unquote(url.fragment) not in ids[target]):
                 errors.add(n+' -> '+ref)
             count+=1
@@ -73,15 +76,19 @@ def main():
         if n in ('README.md','README.ru.md'):
             # Preserve clickable GitHub Pages links in the repo and relative targets offline.
             dist[n]=b.replace(b'https://mrmerovingian.github.io/tau-branch/',b'')
-        if n.endswith('.html') and (b'href="materials.zip"' in b or b'href="stress-data.zip"' in b):
+        if n.endswith('.html') and (b'materials.zip"' in b or b'stress-data.zip"' in b):
             ru=n.endswith('.ru.html')
             s=b.decode()
             if n.startswith(('index.','library.','atlas.','threshold.')):
                 s=re.sub(r'<a href="(?:materials|stress-data)\.zip">.*?</a>','',s)
             else:
-                s=re.sub(r'<a class="button download" href="materials.zip".*?</a>',('<a class="button download" href="library.ru.html">Архив ↗</a>' if ru else '<a class="button download" href="library.html">Archive ↗</a>'),s,flags=re.S)
-                s=re.sub(r'<a[^>]*href="materials\.zip"[^>]*>.*?</a>',('<a href="library.ru.html">Библиотека ↗</a>' if ru else '<a href="library.html">Library ↗</a>'),s,flags=re.S)
-                assert 'href="materials.zip"' not in s,n
+                relative=posixpath.relpath('library.ru.html' if ru else 'library.html',posixpath.dirname(n) or '.')
+                def local_link(match):
+                    button='class="button download"' in match[0]
+                    cls=' class="button download"' if button else ''
+                    label=('Архив' if button else 'Библиотека') if ru else ('Archive' if button else 'Library')
+                    return f'<a{cls} href="{relative}">{label} ↗</a>'
+                s=re.sub(r'<a\b[^>]*href="(?:\.\./)*materials\.zip"[^>]*>.*?</a>',local_link,s,flags=re.S)
             dist[n]=s.encode()
     check(dist)
     dist['SHA256SUMS']=seal(dist)

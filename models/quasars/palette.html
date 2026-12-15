@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Signal limits for 3C 273 — Branch τ</title>
+  <meta name="description" content="Could a regular switch between two brightness levels go unseen? At a one-hour period the model limits the contrast to 3.05%. A daily cycle can be missed entirely.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/palette-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/palette.js"></script>
+  <link rel="alternate" hreflang="ru" href="palette.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="palette.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Quasars · ZTF photometry &nbsp; / &nbsp; 0.28</p>
+      <h1>Signal limits for 3C 273</h1>
+      <p class="lead">Could a regular switch between two brightness levels go unseen? At a one-hour period the model limits the contrast to 3.05%. A daily cycle can be missed entirely.</p>
+      <div class="jump"><a href="sectors.html">A daily cycle in 3C 273 ↗</a><a href="#limits">Contrast</a><a href="#day">Blind spot</a><a href="#colour">Colour</a><a href="rapid.html">Original pairs ↗</a></div>
+    </section>
+    <section class="paper-row" id="limits">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; 632 pairs</p>
+        <h2>Two brightness levels</h2>
+        <div class="field"><label for="period">Period</label><output id="periodOut"></output></div>
+        <input type="range" id="period" min="0" max="20" step="1" value="13"><label class="pick" for="jitter">Timing allowance</label>
+        <select id="jitter"><option value="5">± 5 s</option><option value="1">± 1 s</option><option value="0">Exact times</option></select><div class="measure"><span>Upper limit</span><output id="fluxLimit"></output></div><dl class="numbers"><div><dt>Phase intervals</dt><dd id="nCells"></dd></div><div><dt>Whole states only</dt><dd id="whole"></dd></div></dl><p class="fine">Both filters share one period and contrast. Each bright phase lasts half a cycle. Flux is averaged over 30 seconds.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Upper bound on total flux contrast, %</span></div>
+          <canvas id="fluxPlot" role="img" aria-label="Upper bound on total flux contrast, %"></canvas>
+          <figcaption>Period in seconds on a logarithmic axis. Green dots bound all phases. A red cross marks a gap. The test covers 21 periods.</figcaption></figure><p class="fine">These limits assume errors up to 0.016 mag in g and 0.029 mag in r, colour uncertainty up to 0.10 mag and a constant baseline within each group. Thresholds were chosen after inspecting the data.</p><div class="work-links"><a href="../../notes/palette.md">Proof · RU</a><a href="../../data/integrated.csv" download>Limits · CSV</a><a href="../../data/integrated-cover.csv" download>Intervals · CSV</a><a href="../../data/beacon-pairs.csv" download>Pairs · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="day">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; 24 hours</p>
+        <h2>When the signal is invisible</h2>
+        <div class="field"><label for="phase">Bright phase starts</label><output id="phaseOut"></output></div>
+        <input type="range" id="phase" min="0" max="1439" step="1" value="180"><div class="measure"><span>Exposures reached</span><output id="hits"></output></div><dl class="numbers"><div><dt>Entirely bright</dt><dd id="full"></dd></div><div><dt>Partial</dt><dd id="mixed"></dd></div></dl><p class="fine">Time since HJD 2458000 modulo one day. Counts use nominal exposure times.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>All 1,190 exposures by phase and date</span></div>
+          <canvas id="dayPlot" role="img" aria-label="All 1,190 exposures by phase and date"></canvas>
+          <figcaption>Horizontal axis in hours within the cycle. Vertical axis in HJD − 2458000. The shaded area marks the bright half of the cycle.</figcaption></figure><p class="fine">With a 03:00 start the entire bright half is missed even with a ±5 s allowance. Every contrast predicts the same measurements. Observations at another longitude could cover the gap.</p><div class="work-links"><a href="../../data/dense-observed.csv" download>All exposures · CSV</a><a href="../../notes/dense-observed.md">ZTF sample · RU</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="colour">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; 279 groups</p>
+        <h2>Colour correction</h2>
+        <label class="pick" for="band">Filter</label>
+        <select id="band"><option value="g">g</option><option value="r">r</option></select><label class="pick" for="policy">Colour estimate</label>
+        <select id="policy"><option value="ps1">Prefer Pan-STARRS</option><option value="global">Other ZTF dates</option><option value="annual">Same year</option><option value="repeat">Repeated exposures</option><option value="raw">No correction</option></select><label class="pick" for="unit">Error scale</label>
+        <select id="unit"><option value="mag">mag</option><option value="catalogue">Catalogue errors</option></select><dl class="numbers"><div><dt>Neighbours</dt><dd id="controls"></dd></div><div><dt>Including quasar</dt><dd id="withQ"></dd></div></dl><div class="measure secondary"><span>Groups with an increase</span><output id="raised"></output></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Minimum tolerance by group</span></div>
+          <canvas id="colourPlot" role="img" aria-label="Minimum tolerance by group"></canvas>
+          <figcaption>Groups in observing order. Green marks comparison sources. Pink marks any increase after adding the quasar. The dashed line is the comparison maximum.</figcaption></figure><p class="fine">Fourteen of 18 neighbours have usable Pan-STARRS colours. The colour of 3C 273 comes from other ZTF dates. Comparison sources set the maximum for all four corrections. These data provide no evidence of an artificial signal.</p><div class="work-links"><a href="../../notes/field-colour.md">Selection · RU</a><a href="../../data/field-colour.csv" download>Colours · CSV</a><a href="../../data/palette.csv" download>4,464 fits · CSV</a><a href="quasar.html">Quasar atlas ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

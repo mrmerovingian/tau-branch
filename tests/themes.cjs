@@ -5,7 +5,8 @@ const { resolve } = require("node:path");
 const assert = require("node:assert/strict");
 const fs=require("node:fs");
 const last=JSON.parse(fs.readFileSync('data/metrics.json','utf8')).combined_points.at(-1);
-const url=f=>pathToFileURL(resolve(f)).href;
+const modelPath=require('./model-path.cjs');
+const url=f=>pathToFileURL(resolve(modelPath(f))).href;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.BRANCH_BROWSER||undefined,headless:true,chromiumSandbox:true,args:['--disable-background-networking','--disable-component-update']});
  try{
@@ -72,7 +73,7 @@ const url=f=>pathToFileURL(resolve(f)).href;
     await p.locator('.langs a[lang='+(lang==='ru'?'en':'ru')+']').click();
     await p.waitForURL('**#numbers');assert.equal(await theme(),'light');
     for(const model of ['sources','r2','atlas','library','threshold','bounce','bit','affine','multiverse']){
-      if(!fs.existsSync(model+suffix))continue;
+      if(!fs.existsSync(modelPath(model+suffix)))continue;
       await p.goto(url(model+suffix));assert.equal(await theme(),'light');await fit(name+model);
       if([1440,390].includes(width)&&['r2','bit','atlas','bounce','threshold'].includes(model))await shot(name+'Light'+model);
       if(model==='sources'){

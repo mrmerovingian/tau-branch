@@ -1,6 +1,6 @@
 # Нижняя оценка при переменном наклоне у внешнего края
 
-[Модель](../oscillations.ru.html) · [Верхняя граница](edge-upper.md) · [Совместный предел](simultaneous.md)
+[Модель](../models/geometry/oscillations.ru.html) · [Верхняя граница](edge-upper.md) · [Совместный предел](simultaneous.md)
 
 Используем постановку [совместного предела](simultaneous.md), далее С, а также [Кт](kottler.md) и [Д](dual.md). Пусть $N=3M>1$, $0<\rho<1$, $E>0$, $\Lambda\uparrow N^{-2}$, $\kappa\downarrow0$. Требуем условие С (5) на край. Положим
 $$

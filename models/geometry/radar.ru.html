@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Как размер приёмника влияет на сигнал? · Ветвь τ</title>
+  <meta name="description" content="Падающий наблюдатель измеряет поле и обменивается световыми сигналами с краями области. Насколько успеет измениться поле, пока вся область остаётся захваченной?">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/radar-data.js"></script>
+  <script defer src="../../assets/radar.js"></script>
+  <link rel="alternate" hreflang="en" href="radar.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C57"] {color:var(--mint)} .pair dd[id$="A57"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.57vw,22px)} .observatory .scope svg {cursor:default} .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .radar-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="radar.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.57 &nbsp; / &nbsp; Радиальные измерения</p>
+      <h1>Как размер приёмника влияет на сигнал?</h1>
+      <p class="lead">Падающий наблюдатель измеряет поле и обменивается световыми сигналами с краями области. Насколько успеет измениться поле, пока вся область остаётся захваченной?</p>
+      <div class="jump"><a href="#width57">Два решения</a><a href="#radii57">Радиус</a><a href="#strain57">Растяжение</a><a href="#limits57">Что установлено</a><a href="../../notes/radar-limit.ru.html">Доказательство ↗</a></div>
+    </section>
+    <section class="paper-row" id="width57">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Сравнение решений</p>
+        <h2>Насколько изменится поле?</h2>
+        <div class="ticks"><button type="button" data-case="0">Без заряда</button><button type="button" data-case="1">Критический заряд</button></div>
+        <div class="field"><label for="step57">Полуширина L</label><output id="stepOut57" for="step57"></output></div><input id="step57" type="range" min="5" max="13" step="1" value="9">
+        <p class="fine" id="setup57"></p>
+        <p class="fine">L — половина времени прохождения света до края и обратно. Скорость света принята за единицу. Масса и прочность прибора в расчёт не входят.</p>
+        <div class="work-links"><a href="../../notes/radar-limit.ru.html#radar-1">Две теоремы</a><a href="../../data/radar-axis.csv">CSV</a><a href="../../analysis/radar.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="metric57"></span><span class="key"><i class="mint"></i>Расчёт<i class="violet"></i>Выбор</span></div>
+        <svg role="img" aria-label="Девять решений для выбранного семейства" id="series57" viewBox="0 0 560 253"></svg>
+        <figcaption id="xaxis57"></figcaption></figure>
+        <dl class="numbers pair"><div><dt>Изменение |Δφ|</dt><dd id="fieldC57"></dd></div><div><dt>Собственное время T</dt><dd id="timeA57"></dd></div><div><dt>Полуширина L</dt><dd id="size57"></dd></div><div><dt>Растяжение J</dt><dd id="stretch57"></dd></div></dl>
+        <p class="fine radar-note" id="finding57" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="radii57">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Вдоль траектории</p>
+        <h2>Где меняется поле?</h2>
+        <div class="ticks"><button type="button" data-view="0">Вклад в сигнал</button><button type="button" data-view="1">Скорость поля</button><button type="button" data-view="2">Сжатие</button></div>
+        <p class="fine" id="profileHint57"></p>
+        <p class="fine" id="params57"></p>
+        <div class="work-links"><a href="#width57">Изменить параметры</a><a href="../../notes/radar-limit.ru.html#radar-9">Метод</a><a href="../../data/radar-strip.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="ylabel57"></span><span class="key" id="paramLabel57"></span></div>
+        <svg role="img" aria-label="Профиль по убывающему площадному радиусу" id="profile57" viewBox="0 0 560 252"></svg>
+        <figcaption>Слева направо радиус r уменьшается. График показывает выборку из 151 точки. Интеграл вычисляется на отдельной сетке.</figcaption></figure>
+        <dl class="numbers pair"><div><dt>Запас захвата на сетке</dt><dd id="trapC57"></dd></div><div><dt>Пик приливов на сетке</dt><dd id="peakA57"></dd></div></dl>
+        <p class="fine">Положительный запас означает, что площадь сфер уменьшается в обоих будущих световых направлениях. Знак между узлами проверен аналитически.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="strain57">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Λ = 1 &nbsp; · &nbsp; Q = 0</p>
+        <h2>Сколько растяжения допустимо?</h2>
+        <div class="field"><label for="budget57">Предел H</label><output id="budgetOut57" for="budget57"></output></div><input id="budget57" type="range" min="0" max="32" step="1" value="12">
+        <p class="fine">Сравним две свободно падающие частицы с нулевой начальной относительной скоростью. J показывает, во сколько раз меняется их малое поперечное расстояние.</p>
+        <p class="fine">H ограничивает растяжение с учётом L. Для этого отдельного опыта считаем, что допустимое растяжение растёт обратно пропорционально полуширине.</p>
+        <div class="work-links"><a href="../../notes/radar-limit.ru.html#radar-eq-2">Как задан H</a><a href="../../notes/radar-limit.ru.html#radar-eq-15">Формула</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Точная граница в пределе L → 0</span><span class="key">C(H)</span></div>
+        <svg role="img" aria-label="Зависимость предельного коэффициента от допустимого растяжения" id="curve57" viewBox="0 0 560 252"></svg>
+        <figcaption>По вертикали — предел произведения L на наибольшее изменение поля. После порога дальнейшее увеличение H уже не помогает.</figcaption></figure>
+        <dl class="numbers pair"><div><dt>Коэффициент C(H)</dt><dd id="limitC57"></dd></div><div><dt>Выбранные радиусы</dt><dd id="rangeA57"></dd></div></dl>
+        <p class="fine" id="limitHint57"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="limits57">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Интерпретация</p>
+        <h2>Что установлено</h2>
+        <div class="work-links"><a href="interior.ru.html">Точечный предел</a><a href="../../notes/radar-limit.ru.html#radar-8">Космология</a><a href="../../notes/radar-limit.md">Markdown</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine"><b>Обычный случай.</b> При фиксированных начальных данных сферы, конечной ширине и ограниченных приливах изменение поля ограничено, если все нули функции Λr² + Q²/r² − 1 простые или их нет.</p>
+        <p class="fine"><b>Исключение.</b> При доступном двойном нуле изменение может расти без предела. Растёт и время наблюдения. Фиксированный предел растяжения первоначально покоящейся пары исключает эту расходимость.</p>
+        <p class="fine">Проверены локальные сферические решения. Формирование из регулярного центра, передача через отскок и выживание материального прибора остаются открытыми. Внешней рецензии нет.</p>
+        <div class="work-links"><a href="../../notes/radar-limit.ru.html#radar-10">Литература</a><a href="../../tests/check_radar.py">Проверки</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

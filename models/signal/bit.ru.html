@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Один бит через отскок — Ветвь τ</title>
+  <meta name="description" content="Условная передача бита во вторую внешнюю область на фоне квантовой модели Оппенгеймера — Снайдера. Точное решение внутри шара и численное рассеяние снаружи.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/trace.js"></script>
+  <script defer src="../../assets/bit.js"></script>
+  <link rel="alternate" hreflang="en" href="bit.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="bit.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#idea">← К гипотезе</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Численный эксперимент &nbsp; / &nbsp; qOS</p>
+      <h1>Один бит через отскок</h1>
+      <p class="lead">В выбранной геометрии волна проходит через сжимающийся шар и достигает другой внешней области. Сохраняется ли знак сигнала?</p>
+    </section>
+    <section class="paper-row" aria-label="Передача бита">
+      <div class="inputs">
+        <fieldset>
+          <legend>Исходная запись</legend>
+          <div class="choices">
+            <label><input type="radio" name="bit" value="-1">0</label>
+            <label><input type="radio" name="bit" value="1" checked>1</label>
+            <label><input type="radio" name="bit" value="0">Нет сигнала</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Измеряемая величина</legend>
+          <div class="choices">
+            <label><input type="radio" name="read" value="linear" checked>Поле</label>
+            <label><input type="radio" name="read" value="square">Квадрат поля</label>
+          </div>
+        </fieldset>
+        <div class="reading" aria-live="polite">
+          <div>На детекторе при U = 0</div>
+          <output id="amplitude">—</output>
+          <strong id="decoded"></strong>
+        </div>
+        <div class="work-links"><a href="../horizon/stability.ru.html">Проверить устойчивость →</a><a href="transit.ru.html">Весь путь бита →</a><a href="../horizon/coupled.ru.html">Включить встречный поток →</a></div>
+      </div>
+      <figure class="trace">
+        <div class="fig-head"><span id="legend">Нормированное поле</span><a class="text-link" href="../../data/bit-wave.csv" download>CSV ↓</a></div>
+        <svg id="scope" role="img" aria-labelledby="legend"></svg>
+        <figcaption id="caption"></figcaption>
+      </figure>
+    </section>
+    <section class="paper-row">
+      <h2>Как проходит сигнал</h2>
+      <div>
+        <h3>01 &nbsp; Запись в пыли</h3>
+        <p>Начальное состояние — сферический импульс безмассового скалярного поля. Нулю и единице соответствуют противоположные знаки при одинаковой энергии. Волна движется внутрь ещё до того, как поверхность пересечёт внешний горизонт.</p>
+        <h3>02 &nbsp; Минимум радиуса</h3>
+        <p>В точке отскока поле на всём срезе равно нулю. Бит остаётся в знаке производной поля по времени. В расширяющейся пыли импульс снова имеет ненулевую амплитуду.</p>
+        <h3>03 &nbsp; Выход из шара</h3>
+        <p>Поверхность переходит в другую внешнюю область пространства-времени. Волна пересекает границу вслед за ней. Детектор расположен на радиусе r = 4R<sub>b</sub>, где R<sub>b</sub> — минимальный радиус шара. Дополнительного источника на выходе нет.</p>
+        <p class="fine">На графике показано 641 значение численного решения. U — безразмерная метка исходящих световых лучей. Величина Y = rφ/A₀ учитывает геометрическое ослабление волны. Для обоих входов выбран одинаковый внешний фон.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>Гарантия знака</h2>
+      <div>
+        <p>Пусть b — исходный бит, s = 2b − 1. Интегрирование волнового уравнения на выходящих лучах ограничивает вклад рассеяния. При κ = 2,13 и полуширине импульса δ = 0,04 получаем в момент чтения</p>
+        <p class="inequality">|Y − s| &lt; 0,009678.</p>
+        <p>Оба значения отделены от нуля. Если прибор различает знак и согласована полярность, результат однозначен. При измерении Y² распределения выходов для двух входов совпадают. Вероятность правильной догадки при равновероятных битах тогда равна ½.</p>
+        <p>На сетках с 320 и 640 интервалами максимальное изменение профиля на общих узлах составило 1,43 × 10⁻⁸. Аналитическая оценка получена независимо от численного расчёта.</p>
+        <div class="work-links">
+          <a href="../../notes/one-bit.md" download>Полный вывод · MD ↓</a>
+          <a href="../../analysis/bit.py" download>Расчёт · Python ↓</a>
+          <a href="../../data/bit-convergence.csv" download>Сходимость · CSV ↓</a>
+        </div>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>Условия и пределы</h2>
+      <div>
+        <p>Мы приняли <a href="https://arxiv.org/pdf/2210.02253#page=3">продолжение модели Оппенгеймера — Снайдера с квантовой поправкой</a> (qOS). Две внешние области принадлежат одному пространству-времени. Возникновение самостоятельной дочерней вселенной не доказано.</p>
+        <p>Поле пробное. Его влияние на метрику не учтено. При критической плотности 0,41 планковской плотности полуширина импульса в минимуме составляет лишь 0,032 планковской длины. Физическая применимость классического расчёта на таком масштабе неизвестна.</p>
+        <p>В <a href="../horizon/stability.ru.html">расширенной модели</a> рассчитаны сдвиг горизонта от энергии сигнала и усиление входящего потока. У <a href="https://arxiv.org/abs/2308.10746">внутреннего горизонта возможна неустойчивость</a>, способная разрушить выбранное продолжение.</p>
+        <div class="work-links">
+          <a href="../../notes/geometry.md" download>Геометрия · MD ↓</a>
+          <a href="../../notes/carrier.md" download>Альтернативный носитель · MD ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../cosmology/review.ru.html">Обзор работ →</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

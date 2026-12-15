@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Эхо в инфракрасном свете — Ветвь τ</title>
+  <meta name="description" content="У двух ядер яркость меняется в нескольких полосах. На 13 инфракрасных визитах каждого объекта обе модели допускают нулевую задержку.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/reverb-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/reverb.js"></script>
+  <link rel="alternate" hreflang="en" href="reverb.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="reverb.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Два активных ядра · ZTF и NEOWISE &nbsp; / &nbsp; 0.39</p>
+      <h1>Эхо в инфракрасном свете</h1>
+      <p class="lead">У двух ядер яркость меняется в нескольких полосах. На 13 инфракрасных визитах каждого объекта обе модели допускают нулевую задержку.</p>
+      <div class="jump"><a href="#lag39">Задержка</a><a href="#samples39">Ошибки</a><a href="#decision39">Различимость</a><a href="#heat39">Нагрев пыли</a><a href="infrared.ru.html">Наблюдения ↗</a><a href="echoatlas.ru.html">Атлас эха ↗</a></div>
+    </section>
+    <section class="paper-row" id="lag39">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Реальные измерения</p>
+        <h2>Когда приходит отклик?</h2>
+        <p class="fine">Сравниваем измеренный ИК-свет с откликом на изменения в оптике. Положительный сдвиг означает, что ИК-свет приходит позже. Все сроки даны для наблюдателя.</p>
+        <div class="field"><label for="lagName39">Активное ядро</label></div>
+        <select id="lagName39"><option value="J1028+2351">J1028+2351</option><option value="J1053+3024" selected>J1053+3024</option></select>
+        <div class="field"><label for="lagPair39">Оптика · ИК</label></div>
+        <select id="lagPair39"><option value="gW1">g · W1</option><option value="gW2">g · W2</option><option value="rW1">r · W1</option><option value="rW2" selected>r · W2</option></select>
+        <div class="field"><label for="lagMode39">Модель переменности</label></div>
+        <select id="lagMode39"><option value="0">Только сдвиг</option><option value="1">Прямой отклик + сдвиг</option></select>
+        <div class="field"><label for="delay39">Пробный сдвиг, сутки</label><output id="delay39Out" for="delay39"></output></div>
+        <input type="range" min="-60" max="60" value="24" id="delay39">
+        <div class="measure"><span>Максимум согласия, сутки</span><output id="lag39Value"></output></div>
+        <p class="fine">Учитываем ошибки, пропуски и случайную переменность с характерным временем 300 суток. Параметры шума заданы моделью.</p>
+        <div class="work-links"><a href="../../notes/reverb.md">Метод ↗</a><a href="../../data/reverb.csv" download>Сдвиг · CSV</a><a href="../../data/reverb-mix.csv" download>Смесь · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Логарифм отношения правдоподобий к независимым рядам</span></div>
+          <canvas id="lag39Plot" role="img" aria-label="Логарифм отношения правдоподобий к независимым рядам"></canvas>
+          <figcaption>Зелёный — один сдвиг. Фиолетовый — смесь прямого и сдвинутого сигналов с равными коэффициентами. Кольцо — максимум выбранной кривой.</figcaption></figure>
+        <dl class="numbers"><div><dt>p для нуля</dt><dd id="lag39N0"></dd></div><div><dt>p для сдвига</dt><dd id="lag39N1"></dd></div><div><dt>Визиты ±30 сут</dt><dd id="lag39N2"></dd></div></dl>
+        <p class="fine" id="lag39Note"></p>
+        <p class="fine">Значения p учитывают поиск по 121 сдвигу. Для проверки 16 сочетаний полос и моделей порог равен 0,003125. Выбор самих объектов по переменности в модель не входит.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="samples39">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Искусственные сигналы</p>
+        <h2>Можно ли найти задержку?</h2>
+        <p class="fine">Задайте истинный сдвиг. Для каждой точки смоделированы 32 767 наборов инфракрасных измерений на реальных датах с фиксированным рядом оптики.</p>
+        <div class="field"><label for="simName39">Активное ядро</label></div>
+        <select id="simName39"><option value="J1028+2351" selected>J1028+2351</option><option value="J1053+3024">J1053+3024</option></select>
+        <div class="field"><label for="simPair39">Оптика · ИК</label></div>
+        <select id="simPair39"><option value="gW1" selected>g · W1</option><option value="gW2">g · W2</option><option value="rW1">r · W1</option><option value="rW2">r · W2</option></select>
+        <div class="field"><label for="simMode39">Модель переменности</label></div>
+        <select id="simMode39"><option value="0">Только сдвиг</option><option value="1">Прямой отклик + сдвиг</option></select>
+        <div class="field"><label for="true39">Истинный сдвиг, сутки</label><output id="true39Out" for="true39"></output></div>
+        <input type="range" min="-60" max="60" value="18" id="true39">
+        <div class="measure"><span>Найден с точностью ±30 суток</span><output id="samples39Value"></output></div>
+        <p class="fine">Мощность — доля случаев, когда нулевой сдвиг отвергается при пороге 0,05 / 8 для одной заранее выбранной модели.</p>
+        <div class="work-links"><a href="../../data/reverb-summary.csv" download>Итоги · CSV</a><a href="../../analysis/reverb.py">Python</a><a href="../../tests/check_reverb.py">Тест ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Частота исходов по заданной задержке, %</span></div>
+          <canvas id="samples39Plot" role="img" aria-label="Частота исходов по заданной задержке, %"></canvas>
+          <figcaption>Зелёный — точность до 30 суток. Розовый — промах от 180 суток. Серая полоса — разброс популяционной оценки для светимости первого спектра.</figcaption></figure>
+        <dl class="numbers"><div><dt>Промах ≥180</dt><dd id="samples39N0"></dd></div><div><dt>Мощность</dt><dd id="samples39N1"></dd></div><div><dt>При нуле ≥180</dt><dd id="samples39N2"></dd></div></dl>
+        <p class="fine" id="samples39Note"></p>
+        <p class="fine">Оценка по светимости даёт ориентир для пылевого эха. Длительность задержки у этих объектов по ней не измерена.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="decision39">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Различимость моделей</p>
+        <h2>Два возможных ответа</h2>
+        <p class="fine">Пусть есть только два равновероятных варианта — мгновенный отклик или заданная задержка. Как часто оптимальное правило даст верный ответ по 13 визитам?</p>
+        <div class="field"><label for="testName39">Активное ядро</label></div>
+        <select id="testName39"><option value="J1028+2351">J1028+2351</option><option value="J1053+3024" selected>J1053+3024</option></select>
+        <div class="field"><label for="testPair39">Оптика · ИК</label></div>
+        <select id="testPair39"><option value="gW1" selected>g · W1</option><option value="gW2">g · W2</option><option value="rW1">r · W1</option><option value="rW2">r · W2</option></select>
+        <div class="field"><label for="testMode39">Модель переменности</label></div>
+        <select id="testMode39"><option value="0">Только сдвиг</option><option value="1">Прямой отклик + сдвиг</option></select>
+        <div class="measure"><span>Оптимальная точность</span><output id="decision39Value"></output></div>
+        <p class="fine">Точность равна (1 + TV) / 2. TV — расстояние полной вариации между двумя распределениями данных.</p>
+        <div class="work-links"><a href="../../notes/echo-test.md">Расчёт ↗</a><a href="../../data/echo-test.csv" download>TV · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Точность выбора одного из двух вариантов, %</span></div>
+          <canvas id="decision39Plot" role="img" aria-label="Точность выбора одного из двух вариантов, %"></canvas>
+          <figcaption>Зелёный — один сдвиг, фиолетовый — с прямым компонентом. Пунктир — 95 %. Случайный выбор даёт 50 %.</figcaption></figure>
+        <dl class="numbers"><div><dt>Сдвиг, сутки</dt><dd id="decision39N0"></dd></div><div><dt>TV</dt><dd id="decision39N1"></dd></div><div><dt>Ошибка</dt><dd id="decision39N2"></dd></div></dl>
+        <p class="fine" id="decision39Note"></p>
+        <p class="fine">Два заданных варианта различать проще, чем искать неизвестную задержку. Эти числа характеризуют наблюдения в выбранной модели.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="heat39">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Энергетическая проверка</p>
+        <h2>Хватит ли нагрева?</h2>
+        <p class="fine">Допустим, что яркость источника во все нужные дни лежала в диапазоне оценок по спектрам. Какая доля света должна попасть на пыль для наблюдаемого спада?</p>
+        <div class="field"><label for="heatName39">Активное ядро</label></div>
+        <select id="heatName39"><option value="J1028+2351">J1028+2351</option><option value="J1053+3024" selected>J1053+3024</option></select>
+        <div class="field"><label for="heatBand39">Полоса</label></div>
+        <select id="heatBand39"><option value="W1">W1</option><option value="W2">W2</option></select>
+        <div class="field"><label for="history39">Диапазон нагрева</label></div>
+        <select id="history39"><option value="recent">Спектры 2 и 3</option><option value="recent1" selected>2 и 3 · ±1 ошибка</option><option value="recent2">2 и 3 · ±2 ошибки</option><option value="all">Все три спектра</option></select>
+        <div class="field"><label for="tolerance39">ИК-медианы</label></div>
+        <select id="tolerance39"><option value="raw">Центральные значения</option><option value="0">Пропуски и контроль</option><option value="0.02" selected>Сверх этого ±0,02 mag</option><option value="0.05">Сверх этого ±0,05 mag</option></select>
+        <div class="measure"><span>Требуемая доля · нижняя граница</span><output id="heat39Value"></output></div>
+        <p class="fine">Оценка допускает любое распределение задержек для стационарных зёрен в тепловом равновесии. Излучение источника изотропно, форма спектра постоянна.</p>
+        <div class="work-links"><a href="../../notes/echo-physics.md">Вывод ↗</a><a href="../../data/echo-physics.csv" download>Границы · CSV</a><a href="../../data/echo-physics-fit.csv" download>Пример · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Нижняя граница покрытия по четырём сценариям, %</span></div>
+          <canvas id="heat39Plot" role="img" aria-label="Минимальное покрытие по четырём сценариям, %"></canvas>
+          <figcaption>Порядок совпадает со списком диапазонов. Выше 100 % одного теплового отклика недостаточно. Столбцы обрезаны на 200 %.</figcaption></figure>
+        <dl class="numbers"><div><dt>Размах, dex</dt><dd id="heat39N0"></dd></div><div><dt>Прямая примесь ≥</dt><dd id="heat39N1"></dd></div><div><dt>Тёплая пыль, К</dt><dd id="heat39N2"></dd></div></dl>
+        <p class="fine" id="heat39Note"></p>
+        <p class="fine">Три спектра не задают всю историю нагрева. Показанная температура относится к отдельному примеру для двух визитов и всех трёх спектров.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

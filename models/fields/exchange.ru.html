@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Запись в поле · Ветвь τ</title>
+  <meta name="description" content="Во время коллапса третье поле передаёт знак второму. Оба знака создают одинаковую геометрию. Что останется после прохождения сигнала?">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/exchange.js"></script>
+  <link rel="alternate" hreflang="en" href="exchange.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .observatory .scope svg{height:auto;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .exchange-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} .scope .legend72{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#ccc}.legend72 span:before{content:"";display:inline-block;height:2px;width:14px;margin:0 6px 4px 0;background:currentColor} .observatory .ticks button[aria-pressed=true]{color:var(--mint);border-color:currentColor}.observatory .scope svg{cursor:default}.observatory .scope dl.numbers.pair{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:600px){.observatory .scope dl.numbers.pair{grid-template-columns:1fr}.observatory .scope .numbers div{display:flex;align-items:center;justify-content:space-between}.observatory .scope .numbers dd{white-space:nowrap}} .observatory .ticks.modes{gap:10px 22px}.observatory .modes button{font-size:15px}.observatory .scope .numbers dd{font-size:clamp(15px,1.4vw,19px)} .observatory .paper-row .inputs .ticks{margin:0 0 22px} .observatory .scope .numbers+.numbers{border-top:1px solid #333}.observatory .scope .legend72{margin-bottom:21px}.observatory .inputs .fine+.field{margin-top:18px}.observatory .paper-row .inputs .ticks{margin-bottom:12px;gap:8px 16px}.observatory .scope .numbers dt{max-width:100%} .observatory .paper-row .inputs .ticks button{padding:5px 0}.observatory .scope .fine{max-width:66ch}</style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="exchange.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.72 &nbsp; / &nbsp; Сферический коллапс · Рукопись</p>
+      <h1>Запись в поле</h1>
+      <p class="lead">Во время коллапса третье поле передаёт знак второму. Оба знака создают одинаковую геометрию. Что останется после прохождения сигнала?</p>
+      <div class="jump"><a href="#gate72">Запись</a><a href="#outer72">Расширение</a><a href="#turn72">Возврат</a><a href="#tail72">Порог ¾</a><a href="../../notes/exchange.ru.html">Доказательство ↗</a></div>
+    </section>
+    <section class="paper-row" id="gate72">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; N = 2 &nbsp; · &nbsp; ρ = ½</p>
+        <h2>Из нуля в два состояния</h2>
+        <p class="fine">На начальном срезе поле Y и его скорость равны нулю. Знак хранится в Z. Когда X проходит от 0 до 1, связь полей меняет Y. В конце скорость Y снова равна нулю.</p>
+        <div class="field"><label for="amplitude72">Сила связи m</label><output id="amplitudeOut72" for="amplitude72"></output></div><input id="amplitude72" type="range" min="0" max="95" step="1" value="50">
+        <div class="ticks"><button type="button" data-amplitude="0">0</button><button type="button" data-amplitude="25">0,25</button><button type="button" data-amplitude="50">0,5</button><button type="button" data-amplitude="80">0,8</button><button type="button" data-amplitude="95">0,95</button></div>
+        <p class="fine">Для чтения нужен прибор с заданным нулём, чувствительный к знаку Y. На плато датчик скорости выдаст нуль для обоих состояний.</p>
+        <div class="work-links"><a href="../../notes/exchange.ru.html#exchange-eq-C6">Условия записи</a><a href="../../data/exchange.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Значение Y</span><span id="amp72"></span></div>
+        <svg id="plot72" role="img" viewBox="0 0 560 272" aria-label="Два знака Y для одного и того же X"></svg></figure>
+        <div class="legend72"><span style="color:#8ce5bd">Z′ &gt; 0 &nbsp; · &nbsp; X &lt; 0</span><span style="color:#ff8cbb">Z′ &lt; 0 &nbsp; · &nbsp; X &lt; 0</span></div>
+        <dl class="numbers pair"><div><dt>Разность отсчётов</dt><dd id="gap72"></dd></div><div><dt>Пиковая доля энергии Y</dt><dd id="share72"></dd></div></dl>
+        <p class="fine">По горизонтали отложено поле X. Кривые получены интегрированием (C4) при a = k = 1/√2. Суммарный тензор энергии-импульса трёх полей совпадает с исходным.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="outer72">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; M = 1 &nbsp; · &nbsp; Λ = 1/72</p>
+        <h2>След в расширяющейся области</h2>
+        <p class="fine">В этом решении одна волна создаёт захваченную сферу и оставляет след снаружи. Его источник — передний край волны. Поле Y изначально пусто. На одном участке будущей границы оно остаётся нулевым, на другом хранит знак.</p>
+        <div class="field"><label for="width72">Порог включения плато s* / S</label><output id="widthOut72" for="width72"></output></div><input id="width72" type="range" min="5" max="95" step="1" value="50">
+        <div class="ticks"><button type="button" data-width="10">0,1</button><button type="button" data-width="25">0,25</button><button type="button" data-width="50">0,5</button><button type="button" data-width="75">0,75</button><button type="button" data-width="95">0,95</button></div>
+        <p class="fine">S — минимум сигнала −φ на выбранном внешнем участке в пределе расширения. Расчёт нормирован на S. Силу связи m задаёт первый график.</p>
+        <div class="work-links"><a href="../../notes/exchange.ru.html#cosmic-record-eq-B3">Внешний след</a><a href="../../notes/exchange.ru.html#cosmic-record-3">Пределы полей</a><a href="../geometry/cosmic.ru.html">Исходная волна</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Запись на внешнем участке</span><span id="mark72"></span></div>
+        <svg id="branch72" role="img" viewBox="0 0 560 210" aria-label="От исходной волны к захваченной сфере и внешней записи по разным путям">
+          <g fill="none" stroke-width="2">
+            <path stroke="#a1a1a9" d="M38 106H165"/>
+            <path stroke="#8ce5bd" d="M165 106C236 106 220 43 300 43H514l-10 -6 M514 43l-10 6"/>
+            <path stroke="#bd9aff" d="M165 106C236 106 220 169 300 169H514l-10 -6 M514 169l-10 6"/>
+          </g>
+          <circle cx="165" cy="106" r="5" fill="white"/>
+          <g font-family="monospace" font-size="14" fill="#cccdd5">
+            <text x="38" y="85">Волна</text><text x="38" y="135">Y = 0</text>
+            <text x="294" y="25">Внешнее расширение</text>
+            <text fill="#8ce5bd" x="294" y="72" id="memory72"></text>
+            <text x="294" y="151">Захваченная сфера</text>
+            <text fill="#bd9aff" x="294" y="197">r* ≈ 1,657</text>
+          </g>
+        </svg></figure>
+        <dl class="numbers pair"><div><dt>Отсчёт +Y / S</dt><dd id="upper72"></dd></div><div><dt>Отсчёт −Y / S</dt><dd id="lower72"></dd></div></dl>
+        <p class="fine">Схема показывает происхождение двух эффектов. Выбранный внешний наблюдатель может оставаться на плато бесконечно долго по своим часам. Выход сигнала из захваченной области не установлен.</p>
+        <p class="fine" id="revision72"><a href="visibility.ru.html#vacuum73">0.73 · Для этой компоненты будущей границы путь с захваченной поверхности исключён.</a></p>
+      </div>
+    </section>
+    <section class="paper-row" id="turn72">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; N = 2 &nbsp; · &nbsp; ρ = ¾</p>
+        <h2>Если поле вернулось</h2>
+        <p class="fine">Другой пример. Исходный скаляр возвращается к прежнему значению. При точно той же метрике все поля из класса (C10) тоже возвращаются. Теперь меняем направление потока двух полей на одном световом луче, сохраняя его энергию.</p>
+        <div class="field"><label for="fraction72">Доля записи d</label><output id="fractionOut72" for="fraction72"></output></div><input id="fraction72" type="range" min="0" max="100" step="1" value="80">
+        <div class="ticks"><button type="button" data-fraction="0">0</button><button type="button" data-fraction="25">0,25</button><button type="button" data-fraction="50">0,5</button><button type="button" data-fraction="80">0,8</button><button type="button" data-fraction="100">1</button></div>
+        <div class="work-links"><a href="../../notes/exchange.ru.html#return-cost-eq-J4">Оценка возврата</a><a href="../../notes/exchange.ru.html#return-cost-eq-J10">Точная грань</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Минимальное изменение направления</span><span>g(d)</span></div>
+        <svg id="angle72" role="img" viewBox="0 0 560 272" aria-label="Минимальная нормированная цена поворота потока"></svg></figure>
+        <dl class="numbers pair"><div><dt>Доля вариации |ΔY| / F</dt><dd id="part72"></dd></div><div><dt>Грань χ₁ / F</dt><dd id="price72"></dd></div></dl>
+        <p class="fine">F — полная вариация исходного поля на луче. Зелёная кривая задаёт нижнюю грань изменения производных относительно исходного направления. Для сравнения через кривизну та же граница точна в пределе. Изменённые данные уже содержат входящий сигнал Y.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="tail72">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; G = L₋ &nbsp; · &nbsp; ε ∼ 3κ</p>
+        <h2>Порог сохранения знака</h2>
+        <p class="fine">Для исходного скаляра выбрана граница двух режимов из предыдущей работы. λ — последняя доля убыли площади в одном световом направлении. Условие близости к максимальной вариации задано в (E1).</p>
+        <div class="field"><label for="lambda72">Доля λ</label><output id="lambdaOut72" for="lambda72"></output></div><input id="lambda72" type="range" min="5" max="95" step="1" value="75">
+        <div class="ticks"><button type="button" data-lambda="25">0,25</button><button type="button" data-lambda="50">0,5</button><button type="button" data-lambda="70">0,7</button><button type="button" data-lambda="75">0,75</button><button type="button" data-lambda="85">0,85</button></div>
+        <div class="work-links"><a href="sensing.ru.html">Чтение знака</a><a href="../../notes/exchange.ru.html#equal-tail">Доказательство порога</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Предельные режимы</span><span>n = κ⁻¹ᐟ² → ∞</span></div>
+        <svg id="bar72" role="img" viewBox="0 0 560 135" aria-label="Порог роста вариации в одной второй и знака в трёх четвертях"></svg></figure>
+        <dl class="numbers pair"><div><dt>Порядок вариации</dt><dd id="power72"></dd></div><div><dt>Показатель λ − ¾</dt><dd id="ratio72"></dd></div></dl>
+        <p class="fine" id="state72" aria-live="polite"></p>
+        <p class="fine">Порог относится к двум знаковым интегралам в специальном пределе. При λ = ¾ компенсация возможна. Полная история поля содержит больше данных.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Границы результата</p>
+        <h2>До отскока</h2>
+        <div class="work-links"><a href="../../notes/exchange.md">Markdown · RU</a><a href="../../analysis/exchange.py">Python</a><a href="../../tests/check_exchange.py">Формулы</a><a href="../../tests/check_exchange_null.py">Эволюция</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine">Рассмотрены классические поля в сферическом коллапсе с положительной космологической постоянной. В первой модели интеграл плотности энергии Y вдоль пути растёт как минимум экспоненциально по 1/κ. В модели возврата заданы местные данные на двух световых лучах.</p>
+        <p class="fine">Приёмник с собственной динамикой и переход в расширяющуюся область остаются открытыми задачами. Проверка внутренняя с участием ИИ. Приоритет не установлен.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

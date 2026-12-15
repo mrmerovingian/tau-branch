@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A limit on scalar fields — Branch τ</title>
+  <meta name="description" content="For this geometry, a conventional scalar field coupled to curvature cannot replace the source of the bounce. The obstruction occurs along the signal path before readout.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/barrier-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/barrier.js"></script>
+  <link rel="alternate" hreflang="ru" href="barrier.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="barrier.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">One bit · Geometry &nbsp; / &nbsp; 0.39</p>
+      <h1>A limit on scalar fields</h1>
+      <p class="lead">For this geometry, a conventional scalar field coupled to curvature cannot replace the source of the bounce. The obstruction occurs along the signal path before readout.</p>
+      <div class="jump"><a href="#arc39">Ray path</a><a href="#counter39">Two tests</a><a href="#frame39">Other theories</a><a href="../signal/difference.html">Readout ↗</a><a href="shear.html">Stability ↗</a></div>
+    </section>
+    <section class="paper-row" id="arc39">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Finite segment</p>
+        <h2>Two zeros on one ray</h2>
+        <p class="fine">Suppose the coupling F to curvature is positive. Under the stated energy assumptions, the null equation then forbids consecutive zeros of the test function y. This ray has both.</p>
+        <div class="field"><label for="case39">Test · starting η</label></div>
+        <select id="case39"><option value="A">A · −0.130</option><option value="B">B · −0.050</option><option value="C">C · −0.199</option></select>
+        <div class="field"><label for="arcTime39">Conformal time η</label><output id="arcTime39Out" for="arcTime39"></output></div>
+        <input type="range" min="0" max="1000" value="600" id="arcTime39">
+        <div class="measure"><span>Second zero · rigorous bounds</span><output id="arc39Value"></output></div>
+        <p class="fine">A and B assume a nonnegative null kinetic contribution. C allows it to fall to −0.45 (dF/dλ)²/F. Other matter has nonnegative null stress.</p>
+        <div class="work-links"><a href="../../notes/barrier.md">Proof ↗</a><a href="../../data/barrier-bounds.csv" download>Bounds · CSV</a><a href="../../analysis/barrier.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Test function y along the signal path</span></div>
+          <canvas id="arc39Plot" role="img" aria-label="Test function y along the signal path"></canvas>
+          <figcaption>The white vertical line marks the bounce. Violet marks the positive part of y. Green marks the selected time. A zero of y does not indicate signal loss.</figcaption></figure>
+        <dl class="numbers"><div><dt>y</dt><dd id="arc39N0"></dd></div><div><dt>dy / dη</dt><dd id="arc39N1"></dd></div><div><dt>Radius / L</dt><dd id="arc39N2"></dd></div></dl>
+        <p class="fine" id="arc39Note"></p>
+        <p class="fine">Lengths are in units of the minimum scale L. For sufficiently weak signals the second zero persists along the perturbed path, though its timing may shift.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="counter39">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Curvature corrections</p>
+        <h2>One coefficient for both tests</h2>
+        <p class="fine">In the homogeneous region, quadratic corrections leave one free coefficient q. With nonnegative kinetic terms, both bounds must be at or below zero at the same time.</p>
+        <div class="field"><label for="beta39">Coefficient q × 10³</label><output id="beta39Out" for="beta39"></output></div>
+        <input type="range" min="-90" max="90" value="0" id="beta39">
+        <div class="measure"><span>At least one residual exceeds</span><output id="counter39Value"></output></div>
+        <p class="fine">q is normalised by the minimum F at the four endpoints. A bound of 1.56 holds for every choice.</p>
+        <div class="work-links"><a href="../../notes/barrier.md">Derivation ↗</a><a href="../../notes/barrier-quantum.md">Quantum fields ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Lower bounds on normalised residuals</span></div>
+          <canvas id="counter39Plot" role="img" aria-label="Lower bounds on normalised residuals"></canvas>
+          <figcaption>Green shows A and violet shows B. Reducing one raises the other. Grey shading marks values below zero.</figcaption></figure>
+        <dl class="numbers"><div><dt>Test A</dt><dd id="counter39N0"></dd></div><div><dt>Test B</dt><dd id="counter39N1"></dd></div><div><dt>Compatible</dt><dd id="counter39N2"></dd></div></dl>
+        <p class="fine" id="counter39Note"></p>
+        <p class="fine">A separate quantum argument excludes arbitrarily large L for fixed free massless scalar content, fixed couplings and nonnegative effective F. No numerical cutoff for L is known.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="frame39">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Einstein frame</p>
+        <h2>Where the bound ends</h2>
+        <p class="fine">More general kinetic terms can meet the Einstein-frame positivity condition. Compare two reconstructions of the homogeneous background without the pulse.</p>
+        <div class="field"><label for="frameTime39">Conformal time η</label><output id="frameTime39Out" for="frameTime39"></output></div>
+        <input type="range" min="0" max="973" value="973" id="frameTime39">
+        <div class="measure"><span>Upper bound on F for a stationary start</span><output id="frame39Value"></output></div>
+        <p class="fine">Both curves begin at F = 1. The dashed bound applies only when the initial derivative of F along the ray vanishes.</p>
+        <div class="work-links"><a href="../../notes/einstein-frame.md">Derivation ↗</a><a href="../../data/einstein-frame.csv" download>Histories · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Base-10 logarithm of F versus η</span></div>
+          <canvas id="frame39Plot" role="img" aria-label="Base-10 logarithm of F versus η"></canvas>
+          <figcaption>Green tends to zero. Violet stays positive at the future boundary, but the initial sphere is already expanding in both null directions in the Einstein frame.</figcaption></figure>
+        <dl class="numbers"><div><dt>To zero</dt><dd id="frame39N0"></dd></div><div><dt>To constant</dt><dd id="frame39N1"></dd></div><div><dt>Radius / L</dt><dd id="frame39N2"></dd></div></dl>
+        <p class="fine" id="frame39Note"></p>
+        <p class="fine"><strong>Retaining both detector fields</strong> and positive Einstein-frame kinetic energy requires √F R to increase along the entire ray because a field gradient persists. This rules out kF = 0 at a normal emission sphere. The argument uses the free 0.37 detector fields and a future-complete ray.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

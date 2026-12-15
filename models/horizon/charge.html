@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Charge and collapse — Branch τ</title>
+  <meta name="description" content="Local readout survives a weak electric field, but every future path of the signal ends at divergent curvature.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <script defer src="../../assets/charge-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/charge.js"></script>
+  <link rel="alternate" hreflang="ru" href="charge.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="charge.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Gravitation and information &nbsp; / &nbsp; 0.20</p>
+      <h1>Charge and collapse</h1>
+      <p class="lead">Can an electric field open a route to another region? In this family a nearby receiver can still read the bit. Every future path from the message reaches zero radius and divergent curvature.</p>
+      <div class="jump"><a href="#pulse">Bit</a><a href="#collapse">Geometry</a><a href="#proof">Proof</a><a href="../cosmology/memory.html">Memory across generations ↗</a></div>
+    </section>
+    <section class="paper-row" id="pulse">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Numerical solution</p>
+        <h2>Reading the sign</h2>
+        <label for="charge" class="pick">Electric charge q = Q/R₀</label>
+        <select id="charge"><option value="0">0</option><option value="0.005">0.005</option><option selected value="0.01">0.01</option></select>
+        <label for="sign" class="pick">Input bit</label>
+        <select id="sign"><option value="1">0 &nbsp; · &nbsp; +φ₂</option><option value="-1">1 &nbsp; · &nbsp; −φ₂</option></select>
+        <div class="field"><label for="clock">Conformal time t</label><output id="t"></output></div>
+        <input id="clock" type="range" min="0" max="450" value="130">
+        <div class="ticks"><button data-frame="0">Start</button><button data-frame="130">Read</button><button data-frame="450">Last sample</button></div>
+        <div class="measure"><span>10³ φ₂</span><output id="field"></output></div>
+        <div class="measure secondary"><span>Radius r/R₀</span><output id="radius"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Local reading &nbsp; · &nbsp; 10³ φ₂</span><span class="key"><i class="mint"></i>Field<i class="pink"></i>Read window</span></div>
+          <canvas id="wave" role="img" aria-label="A sign-encoded pulse arrives at a receiver across the middle of the neck after trapping."></canvas>
+          <figcaption>In the shaded interval a calibrated receiver distinguishes both signs. The input states have equal energy and identical geometry. The simulation includes gravitational backreaction from both scalar fields and the electric field.</figcaption>
+        </figure>
+        <p class="fine">The signal starts inside the neck. Both light expansions are negative by t = 0.05. Readout assumes a detector with negligible gravity. The plot uses 3,840 points, b = −0.5 and α = 0.35. The charge effect is small. At t = 0.26 the change from q = 0 to 0.01 is about 3.2 × 10⁻⁷ in the field.</p>
+        <div class="work-links"><a href="../../notes/charge-signal.md">Equations (RU)</a><a href="../../data/charge.csv" download>Four grids · CSV ↓</a><a href="../../analysis/collar.cpp">C++</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="collapse">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Interval proof</p>
+        <h2>Does the neck reopen?</h2>
+        <label class="pick" for="axis">Initial longitudinal rate b</label>
+        <select id="axis"><option value="all">Full range</option><option value="initial">+0.02 · isotropic</option><option value="narrow">−0.50 · contracting</option></select>
+        <div class="measure"><span>Proper duration Δτ / R₀</span><output id="duration"></output></div>
+        <div class="measure secondary"><span>Conformal end time</span><output id="end"></output></div>
+        <p class="fine">Upper bounds from the initial slice. Units have c = 1.</p>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Bound on the invariant F±</span><span class="key"><i class="mint"></i>Below zero</span></div>
+          <canvas id="bandPlot" role="img" aria-label="The upper bound on the invariant is strictly negative on all 16 initial intervals."></canvas>
+          <figcaption>Each segment bounds every initial rate within one interval. The highest bound stays below −0.04. The evolution equations then prevent either light expansion from returning to zero at positive radius.</figcaption>
+        </figure>
+        <p class="fine">The same sign guarantee holds for −0.50 ≤ b ≤ 0.02, 0 ≤ q ≤ 0.01 and 0 &lt; α ≤ 0.35. Absolute error up to 0.008α is allowed in the proper-time interval 0.252…0.260 in units of R₀.</p>
+        <div class="work-links"><a href="../../notes/charge-future.md">Proof (RU)</a><a href="../../analysis/charge_bounds.py">Python</a><a href="../../data/charge-band.csv" download>16 intervals · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="proof">
+      <div><p class="kicker">03 &nbsp; / &nbsp; Scope</p><h2>Why this is a local result</h2></div>
+      <div>
+        <p>Two opposite charges support an electric field across a neck between two existing regions. The signal remains causally isolated from both outer layers. Its future has no Cauchy horizon at positive radius. Diverging curvature rules out a twice continuously differentiable continuation through the endpoint.</p>
+        <p>Other charged collapse solutions can have a regular segment of a Cauchy horizon. The next question is whether an incoming message can reach that segment from an initially regular exterior and be read beyond it without relying on freely chosen continuation data.</p>
+        <div class="work-links"><a href="../../notes/charge.md">Full argument (RU)</a><a href="../../notes/charge-constraints.md">Initial data (RU)</a><a href="../../notes/charge-literature.md">Literature (RU)</a><a href="bridge.html">Neutral case</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

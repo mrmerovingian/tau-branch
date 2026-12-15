@@ -1,6 +1,6 @@
 # Приёмник, выпущенный из покоя после отскока
 
-[Модель](../transition.ru.html#station) · [Волна, §§ 1–4](transition-signal.md) · [Полнота](transition-ends.md) · [Таблица](../data/transition-station.csv) · [Расчёт](../analysis/transition_station.py) · [Проверка](../tests/check_transition_station.py)
+[Модель](../models/bounce/transition.ru.html#station) · [Волна, §§ 1–4](transition-signal.md) · [Полнота](transition-ends.md) · [Таблица](../data/transition-station.csv) · [Расчёт](../analysis/transition_station.py) · [Проверка](../tests/check_transition_station.py)
 
 **Утверждение.** Для достаточно малой записи в модели 0.31 есть целый интервал стартовых положений пробного приёмника, который начинает измерение при $\eta_0=1{,}20$ и далее свободно падает с нулевой начальной скоростью относительно нормали. Пусть $\ell=1/512$, $X=\xi_i-(T+0{,}70)$, $h$ — остаток конформного времени при позднем чтении. Если
 $$

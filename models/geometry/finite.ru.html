@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Что ограничивает рост поля при коллапсе? · Ветвь τ</title>
+  <meta name="description" content="При одной и той же массе и начальной энергии вещества изменение поля внутри чёрной дыры может быть сколь угодно большим. Для этого примера нужны всё более сильные приливы и всё большая внешняя кривизна начального среза.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/finite-data.js"></script>
+  <script defer src="../../assets/finite.js"></script>
+  <link rel="alternate" hreflang="en" href="finite.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C60"] {color:var(--mint)} .pair dd[id$="A60"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.60vw,22px)} .observatory .scope svg {cursor:default} .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .finite-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="finite.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.60 &nbsp; / &nbsp; Сферический коллапс</p>
+      <h1>Что ограничивает рост поля при коллапсе?</h1>
+      <p class="lead">При одной и той же массе и начальной энергии вещества изменение поля внутри чёрной дыры может быть сколь угодно большим. Для этого примера нужны всё более сильные приливы и всё большая внешняя кривизна начального среза.</p>
+      <div class="jump"><a href="#data60">Измерение</a><a href="#cost60">Начальный срез</a><a href="#mass60">Порог энергии</a><a href="../../notes/finite-energy.ru.html">Доказательство ↗</a></div>
+    </section>
+    <section class="paper-row" id="data60">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Λ = 0</p>
+        <h2>Как меняется поле</h2>
+        <div class="ticks"><button type="button" data-branch="0">E → const</button><button type="button" data-branch="1">E → 0</button></div>
+        <div class="field"><label for="power60">Параметр семейства n</label><output id="powerOut60" for="power60"></output></div><input id="power60" type="range" min="2" max="12" step="1" value="8">
+        <p class="fine" id="explain60"></p>
+        <p class="fine">Каждая точка задаёт отдельный набор параметров. Масса ADM равна 1. Наблюдатель падает от r = 1 до r = 0,5. Параметр S = 1,44. Показаны главные члены формул при больших n.</p>
+        <div class="work-links"><a href="../../notes/finite-energy.ru.html#finite-eq-4">Формулы</a><a href="../../data/finite-cell.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Асимптотика ℒ</span><span class="key"><i class="mint"></i>E → const<i class="violet"></i>E → 0</span></div>
+        <svg role="img" aria-label="Рост поля при двух законах начальной энергии" id="series60" viewBox="0 0 560 255"></svg>
+        <figcaption>Обе оси логарифмические. При удвоении n ведущий член ln b возрастает вчетверо.</figcaption></figure>
+        <dl class="numbers pair"><div><dt>Изменение поля ℒ</dt><dd id="field60"></dd></div><div><dt>Начальная энергия E</dt><dd id="budget60"></dd></div><div><dt>Главный член ln b</dt><dd id="tide60"></dd></div><div><dt>Поправка к ln b</dt><dd id="shift60"></dd></div></dl>
+        <p class="fine finite-note">Величина b измеряет пиковый прилив. Здесь приведён его натуральный логарифм. Поправку даёт обратное влияние поля на геометрию. Остаток имеет порядок O(ln n).</p>
+      </div>
+    </section>
+    <section class="paper-row" id="cost60">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Численный расчёт</p>
+        <h2>Один период начальных данных</h2>
+        <p class="fine">Поле на срезе везде равно нулю. Его производная по нормали ненулевая. Короткие участки среза почти совпадают со световыми направлениями. Их собственная длина мала, поэтому вклад в интеграл энергии невелик.</p>
+        <div class="ticks"><button type="button" data-view="0">Наклон</button><button type="button" data-view="1">Плотность</button></div>
+        <div class="work-links"><a href="#data60">Выбрать n</a><a href="../../analysis/finite.py">Python</a><a href="../../tests/check_finite.py">Проверка</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="axis60"></span><span id="number60"></span></div>
+        <svg role="img" aria-label="Наклон среза или плотность в зависимости от положения в периоде" id="profile60" viewBox="0 0 560 255"></svg>
+        <figcaption id="caption60"></figcaption></figure>
+        <dl class="numbers pair"><div><dt>Максимум плотности на сетке</dt><dd id="peak60"></dd></div><div><dt>Энергия периода / d</dt><dd id="period60"></dd></div></dl>
+        <p class="fine">Решены уравнения связей на первом периоде с шагом d / 4000. Повторные расчёты использовали 2000 и 8000 шагов. Эволюция до конечного радиуса обоснована аналитически.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="mass60">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Доказательство</p>
+        <h2>Как быстро может убывать энергия?</h2>
+        <p class="fine">Здесь b — допустимый максимум приливов. Для каждого b рассматриваются все допустимые решения с этим бюджетом.</p>
+        <div class="work-links"><a href="../../notes/finite-energy.ru.html">Пример</a><a href="../../notes/finite-bound.ru.html">Верхняя оценка</a><a href="../../notes/finite-energy.md">Markdown I</a><a href="../../notes/finite-energy.ru.html#finite-10">Источники</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine finite-note">При фиксированных массе и положительной энергии верхняя и нижняя оценки совпали по степени. Максимальная вариация растёт как (ln b)¹⁄⁴ с точностью до постоянных множителей. Точный коэффициент открыт.</p>
+        <p class="fine">При ограниченном бюджете E(b) супремум стремится к бесконечности тогда и только тогда, когда E(b) √ln b → ∞. Выберите скорость убывания энергии.</p>
+        <div class="field"><label for="alpha60">Показатель α в E = (ln b)⁻ᵅ</label><output id="alphaOut60" for="alpha60"></output></div><input id="alpha60" type="range" min="0" max="1" step="0.05" value="0.25">
+        <p class="fine" id="threshold60" aria-live="polite"></p>
+        <div class="work-links"><a href="../../notes/finite-bound.ru.html#envelope-eq-22">Две границы</a><a href="../../notes/finite-bound.ru.html#envelope-eq-23">Критерий</a><a href="../../notes/finite-bound.md">Markdown II</a></div>
+        <p class="fine"><b>Массу и энергию можно задать точно.</b> В первом режиме достаточно слегка менять амплитуду c для каждого n. При этом ℒ растёт как (ln b)¹⁄⁴. Максимальная начальная плотность энергии остаётся ограниченной.</p>
+        <p class="fine">Энергия E зависит от среза. Во втором режиме она стремится к нулю при неизменной массе на бесконечности. Ни в одном из режимов нет общей границы на внешнюю кривизну среза.</p>
+        <p class="fine finite-note">При фиксированном пределе приливов вариация поля конечна. Из теоремы не следует, что прибор переживёт падение или передаст бит через отскок. Независимой рецензии нет.</p>
+        <div class="work-links"><a href="../../notes/finite-energy.ru.html#finite-8">Точная настройка энергии</a><a href="origin.ru.html">Ограничение приливов</a><a href="nariai.ru.html">Λ &gt; 0</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Проверка гипотезы — Ветвь τ</title>
+  <meta name="description" content="Рассеяние сигнала при коллапсе, фокусировка у внутреннего горизонта, различимость записей и измерения JWST для V404 Cygni.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <script defer src="../../assets/evidence-data.js"></script>
+  <script defer src="../../assets/evidence.js"></script>
+  <link rel="alternate" hreflang="en" href="evidence.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="evidence.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Результаты &nbsp; / &nbsp; 0.10</p>
+      <h1>Проверка гипотезы</h1>
+      <p class="lead">Передача бита при собственном рассеянии сигнала остаётся недоказанной. Расчёт выявил медленно затухающий хвост и сильную фокусировку у внутреннего горизонта.</p>
+      <div class="jump"><a href="#scatter">Рассеяние</a><a href="#pressure">Геометрия</a><a href="#detector">Приёмник</a><a href="#thermal">Наблюдения</a><a href="../horizon/nonlinear.ru.html">Внутренний горизонт →</a></div>
+    </section>
+    <noscript>Для работы графиков включите JavaScript. <a href="../../THEORY.md">Текст гипотезы</a></noscript>
+    <section id="scatter" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Сигнал</p>
+        <h2>Хвост излучения</h2>
+        <fieldset>
+          <legend>Как записан бит</legend>
+          <div class="choices">
+            <label><input name="source" type="radio" value="directed" checked>Внутрь</label>
+            <label><input name="source" type="radio" value="sheet">В обе стороны</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Величина на графике</legend>
+          <div class="choices">
+            <label><input name="plot" type="radio" value="wave" checked>Поле</label>
+            <label><input name="plot" type="radio" value="focus">Фокусировка</label>
+          </div>
+        </fieldset>
+        <div class="measure" aria-live="polite"><span id="fitName"></span><output id="fit"></output></div>
+      </div>
+      <div>
+        <figure>
+          <div class="fig-head"><span id="waveTitle"></span><span class="key" id="waveKey"></span></div>
+          <canvas id="tailplot" role="img" aria-label="Убывание модуля поля у внешнего горизонта"></canvas>
+          <figcaption id="waveNote"></figcaption>
+        </figure>
+        <p class="fine" id="sourceNote"></p>
+        <p class="fine">Без записи в сферической модели поле равно нулю. Рассеяние рассчитано на заданной внешней метрике. Обратное влияние волны учтено при записи и затем на одном световом луче. В <a href="../horizon/nonlinear.ru.html">следующей модели</a> поле и геометрия рассчитаны в двух световых направлениях.</p>
+        <div class="work-links">
+          <a href="../../notes/scatter.md" download>Метод ↓</a>
+          <a href="../../notes/ray-limit.md" download>Условная теорема ↓</a>
+          <a href="../../data/scatter.csv" download>Сетки · CSV ↓</a>
+          <a href="../horizon/tails.ru.html">Заданный поток →</a>
+        </div>
+      </div>
+    </section>
+    <section id="pressure" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Геометрия</p>
+        <h2>Закон давления</h2>
+        <fieldset>
+          <legend>Показатель поправки s</legend>
+          <div class="choices">
+            <label><input type="radio" name="law" value="2">2</label>
+            <label><input type="radio" name="law" value="3" checked>3</label>
+            <label><input type="radio" name="law" value="4">4</label>
+            <label><input type="radio" name="law" value="6">6</label>
+          </div>
+        </fieldset>
+        <p class="equation">f(y) = 1 − κ/y + κ/y<sup id="degree">4</sup></p>
+        <div class="measure" aria-live="polite"><span>Радиусы горизонтов, R<sub>b</sub></span><output id="roots"></output></div>
+      </div>
+      <div>
+        <figure>
+          <div class="fig-head"><span>Внешняя метрика f(y)</span><span>κ = 2,13</span></div>
+          <canvas id="metricplot" role="img" aria-label="Нули внешней метрической функции до подачи излучения"></canvas>
+          <figcaption id="metricNote"></figcaption>
+        </figure>
+        <p class="fine">Все четыре закона дают отскок. При s = 3 исходная модель близка к порогу образования горизонтов. Даже при s = 2,95 на статическом фоне оба корня исчезают.</p>
+        <p class="fine">Для проверки взят один и тот же внешний поток со спадом v⁻⁴. В отдельном опыте без хвоста одно прошлое допускает два гладких локальных продолжения. Физического правила выбора пока нет.</p>
+        <div class="work-links"><a href="../../notes/pressure.md" download>Уравнения ↓</a><a href="../../data/pressure.csv" download>Сравнение · CSV ↓</a><a href="../../data/pressure-extensions.csv" download>Продолжения · CSV ↓</a></div>
+      </div>
+    </section>
+    <section id="detector" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Приёмник</p>
+        <h2>Ошибка чтения</h2>
+        <label class="pick" for="case">Расчётный сигнал</label>
+        <select id="case"></select>
+        <fieldset>
+          <legend>Отсчёт прибора</legend>
+          <div class="choices triple">
+            <label><input name="clockMode" type="radio" value="sync" checked>По приходу</label>
+            <label><input name="clockMode" type="radio" value="fixed">Без сдвига</label>
+            <label><input name="clockMode" type="radio" value="square">Квадрат</label>
+          </div>
+        </fieldset>
+        <div class="measure" aria-live="polite"><span>Минимальная вероятность ошибки</span><output id="risk"></output></div>
+      </div>
+      <div>
+        <figure>
+          <div class="fig-head"><span id="instrument">Плотность вероятности</span><span class="key"><i class="violet"></i>0 <i class="mint"></i>1</span></div>
+          <canvas id="noiseplot" role="img" aria-label="Распределение показаний при записи нуля и единицы"></canvas>
+          <figcaption id="noiseNote"></figcaption>
+        </figure>
+        <p class="fine">Использованы 20 пар сигналов из опытов с заданным потоком, в которых волна достигла приёмника. Окно длится 0,02. Время прихода в первом режиме известно из расчёта, во втором взято из случая без облучения.</p>
+        <p class="fine">Гауссовский шум с σ<sub>φ</sub> = 10⁻⁷ задан как свойство прибора. При равновероятных входах оптимальная ошибка равна (1 − TV)/2. Полное совпадение распределений даёт TV = 0.</p>
+        <div class="work-links"><a href="../../notes/detector.md" download>Модель прибора ↓</a><a href="../../data/detector.csv" download>20 пар · CSV ↓</a><a href="../../data/detector-controls.csv" download>Контроли · CSV ↓</a></div>
+      </div>
+    </section>
+    <section id="thermal" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; JWST · MIRI</p>
+        <h2>V404 Cygni</h2>
+        <p class="descriptor">15 октября 2023 года · 2,226 кпк</p>
+        <div class="field"><label for="light">Источник при 300 К</label><output id="lightRead" for="light"></output></div>
+        <input id="light" type="range" min="0" max="4" step="1" value="4">
+        <div class="ticks"><span>0,005 L☉</span><span>1 L☉</span></div>
+        <div class="measure" aria-live="polite"><span>Верхняя граница при 95 %</span><output id="limit"></output></div>
+      </div>
+      <div>
+        <figure>
+          <div class="fig-head"><span>Поток, мЯн</span><span class="key"><i class="mint"></i>JWST <i class="pink"></i>Модель</span></div>
+          <canvas id="fluxplot" role="img" aria-label="Наблюдения JWST и расчётный поток дополнительного источника в пяти полосах"></canvas>
+          <figcaption id="fluxNote"></figcaption>
+        </figure>
+        <p class="fine">Для видимого изотропного источника при 300 К и 1 L☉ расчётный поток у 20,795 мкм в 57 раз выше измеренного потока всей системы. Оценка фиксирует расстояние и поправку за поглощение. Учтены статистические ошибки пяти полос.</p>
+        <p class="fine" id="injected"></p>
+        <p class="fine">Звезда, аккреционный диск, пыль и джет могут вносить вклад в спектр. Пыль той же температуры и светимости даёт идентичный сигнал. По одной системе нельзя оценить долю таких источников или установить происхождение Вселенной.</p>
+        <div class="work-links"><a href="https://arxiv.org/pdf/2506.20536#page=4">Измерения · Таблица 1 ↗</a><a href="../../notes/thermal.md" download>Расчёт ↓</a><a href="../../data/thermal.csv" download>Фотометрия · CSV ↓</a><a href="../../data/thermal-injections.csv" download>Симуляция · CSV ↓</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="review.ru.html">Обзор исследований →</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

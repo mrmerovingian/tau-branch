@@ -1,6 +1,6 @@
 # Конечная запись и погрешность энергетического отклика
 
-[На сайт](../margin.ru.html#finite43) · [Геодезические датчики](comoving.md) · [Первая вариация](comoving-bound.md) · [Таблица](../data/comoving-finite.csv) · [Проверка](../tests/check_comoving_finite.py)
+[На сайт](../models/signal/margin.ru.html#finite43) · [Геодезические датчики](comoving.md) · [Первая вариация](comoving-bound.md) · [Таблица](../data/comoving-finite.csv) · [Проверка](../tests/check_comoving_finite.py)
 
 Берём $162\le10^{12}b\le280$, $(p_0,d_0)=(1,0)$ и $0<A\le b$. Величина $\epsilon=\varsigma A$ содержит знак. Используем $h=1/512$, $\mu=H_\infty$, $1{,}014<\mu<1{,}015$.
 

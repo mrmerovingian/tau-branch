@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Два предела коллапса · Ветвь τ</title>
+  <meta name="description" content="Когда горизонт чёрной дыры и космологический горизонт сближаются, сужается выбор начальных данных. Насколько близко можно подойти к захвату и что измерит падающий наблюдатель?">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/simultaneous-data.js"></script>
+  <script defer src="../../assets/simultaneous.js"></script>
+  <link rel="alternate" hreflang="en" href="simultaneous.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .observatory .scope svg{height:auto;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .simultaneous-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} .scope .legend67{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#ccc}.legend67 span:before{content:"";display:inline-block;height:2px;width:14px;margin:0 6px 4px 0;background:currentColor} .observatory .ticks button[aria-pressed=true]{color:var(--mint);border-color:currentColor}.observatory .scope svg{cursor:default}.observatory .scope dl.numbers.pair{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:600px){.observatory .scope dl.numbers.pair{grid-template-columns:1fr}.observatory .scope .numbers div{display:flex;align-items:center;justify-content:space-between}.observatory .scope .numbers dd{white-space:nowrap}} </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="simultaneous.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.67 &nbsp; / &nbsp; Предел Нариаи · Рукопись</p>
+      <h1>Два предела коллапса</h1>
+      <p class="lead">Когда горизонт чёрной дыры и космологический горизонт сближаются, сужается выбор начальных данных. Насколько близко можно подойти к захвату и что измерит падающий наблюдатель?</p>
+      <div class="jump"><a href="#edge67">Начальные данные</a><a href="#rate67">Точность оценки</a><a href="../../notes/simultaneous.ru.html">Доказательство ↗</a><a href="kottler.ru.html">Порог приливов</a></div>
+    </section>
+    <section class="paper-row" id="edge67">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; M = ⅔ &nbsp; N = 3M</p>
+        <h2>Где провести границу шара?</h2>
+        <p class="fine">Снаружи шара задаём вакуумную геометрию Коттлера с массой M. Внутри требуем зазор до захвата не меньше κ. При сближении двух вакуумных горизонтов величина ε = 1 − 9M²Λ стремится к нулю.</p>
+        <p class="fine">При достаточно малых κ и ε подходящая граница существует ровно при ε > εc, где εc = 1 − (1 − κ)³. Меняйте отступ от порога в единицах κ².</p>
+        <p class="fine">Начальный зазор κ</p>
+        <div class="ticks"><button type="button" data-level="2">10⁻²</button><button type="button" data-level="3">10⁻³</button><button type="button" data-level="4">10⁻⁴</button><button type="button" data-level="5">10⁻⁵</button><button type="button" data-level="6">10⁻⁶</button></div>
+        <div class="field"><label for="offset67">Отступ t = (ε − εc)/κ²</label><output id="offsetOut67" for="offset67"></output></div><input id="offset67" type="range" min="-100" max="400" step="1" value="25">
+        <div class="ticks"><button type="button" data-offset="-50">Ниже</button><button type="button" data-offset="0">Порог</button><button type="button" data-offset="25">Окно</button><button type="button" data-offset="300">Предел радиуса</button></div>
+        <div class="work-links"><a href="../../notes/simultaneous.ru.html#simultaneous-eq-5">Критерий</a><a href="../../notes/simultaneous.ru.html#simultaneous-eq-45">Масштаб</a><a href="../../data/simultaneous.csv">CSV ↓</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>(F<sub>M</sub> − κ) / κ²</span><span>x = (r / N − 1) / κ</span></div>
+        <svg role="img" id="windowPlot67" viewBox="0 0 560 272" aria-label="Запас над порогом и допустимые радиусы края шара"></svg></figure>
+        <div class="legend67"><span style="color:#8ce5bd">Допустимый край</span><span style="color:#bd9aff">r = 1 / √Λ</span></div>
+        <dl class="numbers pair"><div><dt>Интервал x</dt><dd id="interval67"></dd></div><div><dt>Ширина по x</dt><dd id="width67"></dd></div></dl>
+        <p class="fine simultaneous-note" id="why67" aria-live="polite"></p>
+        <p class="fine">F<sub>M</sub> = 1 − 2M/r − Λr²/3. Граница должна лежать левее фиолетовой линии. При F<sub>M</sub> = κ гладкая сшивка возможна лишь на убывающей части кривой. Числа округлены.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="rate67">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; κ → 0 &nbsp; ε = κ<sup>a</sup></p>
+        <h2>Когда видна поправка?</h2>
+        <p class="fine">Наблюдатель падает внутри захваченной области. Рассмотрим супремум S полной вариации поля вдоль падения от радиуса 1 до ρ. Измеряем её квадрат в нормировке J = ρ²√κ S²/E, где E — собственная энергия поля на начальном срезе.</p>
+        <p class="fine">При фиксированном λ = κ ln b > 0 верхний предел приливов b растёт. На плато дальнейшее увеличение λ уже не меняет ведущий результат. Выберите скорость сближения горизонтов.</p>
+        <div class="field"><label for="power67">Показатель a</label><output id="powerOut67" for="power67"></output></div><input id="power67" type="range" min="1" max="1100" step="1" value="180">
+        <div class="ticks"><button type="button" data-power="60">0,06</button><button type="button" data-power="125">⅛</button><button type="button" data-power="250">¼</button><button type="button" data-power="500">½</button><button type="button" data-power="1000">1</button></div>
+        <div class="work-links"><a href="../../notes/simultaneous.ru.html#simultaneous-eq-3">Оценки</a><a href="../../notes/simultaneous.ru.html#simultaneous-eq-43">Поправка</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Проверяемая поправка</span><span>J<sub>N</sub> − J ≈ 2N√(ε / 3)</span></div>
+        <svg role="img" id="ratePlot67" viewBox="0 0 560 272" aria-label="Диапазоны показателя для общей оценки и плато"></svg></figure>
+        <div class="legend67"><span style="color:#8ce5bd">Предел и поправка</span><span style="color:#bd9aff">Только предел</span><span style="color:#ff8cbb">Пустой класс</span></div>
+        <p class="fine simultaneous-note" id="verdict67" aria-live="polite"></p>
+        <p class="fine" id="revision67">На плато уточнённая оценка даёт a &lt; 1. В общем случае сохраняется условие a &lt; 1/8. <a href="oscillations.ru.html#edge68">0.68 ↗</a></p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Проверка</p>
+        <h2>Границы вывода</h2>
+        <div class="work-links"><a href="../../notes/simultaneous.md">Markdown · RU</a><a href="../../analysis/simultaneous.py">Расчёт</a><a href="../../tests/check_simultaneous.py">Проверки</a><a href="../../notes/simultaneous.ru.html#simultaneous-12">Источники</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine">Модель предполагает сферическую симметрию, безмассовое скалярное поле и Λ > 0. Графики показывают условия на начальные данные и точность асимптотических оценок. Динамические горизонты отдельного коллапса здесь не вычисляются.</p>
+        <p class="fine">Рабочее доказательство прошло внутреннюю проверку с участием ИИ. Внешней рецензии пока нет. Существование отскока и возможность прочитать бит после коллапса остаются открытыми вопросами.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

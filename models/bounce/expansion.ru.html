@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Расширение без конца — Ветвь τ</title>
+  <meta name="description" content="В этой модели один бит переживает отскок. Позднее отправитель и приёмник теряют общее причинное будущее, хотя пространство остаётся связным.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/expansion-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/expansion.js"></script>
+  <link rel="alternate" hreflang="en" href="expansion.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="expansion.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Гравитация · Динамика ядра &nbsp; / &nbsp; 0.27</p>
+      <h1>Расширение без конца</h1>
+      <p class="lead">В этой модели один бит переживает отскок. Позднее отправитель и приёмник теряют общее причинное будущее, хотя пространство остаётся связным.</p>
+      <div class="jump"><a href="exterior.ru.html">Отскок за горизонтом ↗</a><a href="#evolve">Отскок</a><a href="#future">Причинная связь</a><a href="#device">Приёмник</a><a href="braiding.ru.html">Конечная ветвь ↗</a></div>
+    </section>
+    <section class="paper-row" id="evolve">
+      <div class="inputs">
+        <p class="kicker">01 · Динамика поля</p>
+        <h2>Как продолжается рост</h2>
+        <div class="field"><label for="stage">Время модели t</label><output id="stageOut"></output></div>
+        <input type="range" id="stage" min="0" max="832" step="1" value="512"><div class="ticks"><button type="button" data-phase="0">Старт</button><button type="button" data-phase="256">Захват</button><button type="button" data-phase="512">Отскок</button><button type="button" data-phase="832">Рост</button></div><div class="measure"><span>Масштаб a</span><output id="scale"></output></div><p class="fine">В начале сжатия a = 1. Минимум объёма требует нарушения нулевого условия энергии. Позже остаются два обычных поля и положительная космологическая постоянная.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Темп расширения H · ранняя стадия</span></div>
+          <canvas id="evolvePlot" role="img" aria-label="Темп расширения H · ранняя стадия"></canvas>
+          <figcaption>У нуля H сжатие сменяется расширением. На зелёном участке уравнения уже совпадают с общей теорией относительности для двух свободных полей. При t → ∞ величина H стремится к 1.</figcaption></figure><dl class="numbers"><div><dt>H</dt><dd id="rate"></dd></div><div><dt>Скорость поля cₛ</dt><dd id="sound"></dd></div><div><dt>Сфера на луче · HR</dt><dd id="round"></dd></div></dl><div class="work-links"><a href="../../notes/expansion.md">Модель поля</a><a href="../../data/expansion.csv" download>Траектория · CSV</a><a href="../../notes/expansion-future.md">Устойчивость</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="future">
+      <div class="inputs">
+        <p class="kicker">02 · После записи</p>
+        <h2>Смогут ли они встретиться?</h2>
+        <div class="field"><label for="meeting">Конформное время η</label><output id="meetingOut"></output></div>
+        <input type="range" id="meeting" min="0" max="1344" step="1" value="1344"><div class="measure"><span>Для двух неподвижных меток</span><output id="common"></output></div><p class="fine">Проверяем два новых сообщения, отправленных одновременно с мест записи и чтения. Каждое успевает пройти лишь конечное расстояние, даже за бесконечное собственное время.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Сопутствующая координата r и время η</span></div>
+          <canvas id="coneDiagram" role="img" aria-label="Сопутствующая координата r и время η"></canvas>
+          <figcaption>Белая линия — первый сигнал. Цветные области показывают, куда могут попасть новые сообщения на фоне. Правая граница соответствует бесконечному времени.</figcaption></figure><dl class="numbers"><div><dt>Расстояние</dt><dd id="distance"></dd></div><div><dt>Сумма путей</dt><dd id="reach"></dd></div><div><dt>Приём при η</dt><dd id="receiveEta"></dd></div></dl><p class="fine">Вывод о разобщении после чтения сохраняется при достаточно слабом сигнале с собственной гравитацией. Граница будущего остаётся одной связной областью.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="device">
+      <div class="inputs">
+        <p class="kicker">03 · Свободный полёт</p>
+        <h2>Сохранится ли отсчёт?</h2>
+        <div class="field"><label for="momentum">Параметр импульса P</label><output id="momentumOut"></output></div>
+        <input type="range" id="momentum" min="40" max="60" step="0.1" value="49"><div class="measure"><span>Гарантия знака</span><output id="retention"></output></div><p class="fine">В момент приёма прибор получает один толчок к центру. Локальный импульс равен Pmc / 5. Дальше прибор движется свободно. Энергия указана без потерь и отдачи.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Предельная метка приёмника r∞</span></div>
+          <canvas id="coastPlot" role="img" aria-label="Предельная метка приёмника r∞"></canvas>
+          <figcaption>Зелёная полоса отмечает область доказанного позднего отклика. Выход из полосы означает, что данной оценки недостаточно.</figcaption></figure><dl class="numbers"><div><dt>Скорость v / c</dt><dd id="initialSpeed"></dd></div><div><dt>ΔE / mc²</dt><dd id="cost"></dd></div><div><dt>r∞</dt><dd id="limitR"></dd></div></dl><p class="fine">При P = 49 гарантирован отклик свыше 0,0025 εℓ с момента чтения. Прибор включён после отскока до прихода волны и хранит опорный отсчёт. Амплитуда ε достаточно мала, ℓ = 10⁻⁴. Порог ε и реальный шум неизвестны.</p><div class="work-links"><a href="../../notes/expansion-signal.md">Доказательство</a><a href="../../notes/expansion-geodesic.md">Цена разгона</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="exterior">
+      <div class="inputs">
+        <p class="kicker">04 · Предел доказательства</p>
+        <h2>Где заканчивается модель</h2>
+        <p class="fine">Расширение доказано для ядра в пространстве с периодическими границами. Внешний поток здесь не задан.</p>
+      </div>
+      <div class="scope">
+        <p class="fine">В исходном слое 0.27 пересечение конусов нарушает применимость выбранной редукции. В следующей модели построен другой слой и добавлен входящий поток. Горизонт охватывает отправителя уже в начале.</p><div class="work-links"><a href="../../notes/expansion-end.md">Внешний слой</a><a href="../cosmology/sky.ru.html">Замкнутая модель ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Что успеет измерить наблюдатель? · Ветвь τ</title>
+  <meta name="description" content="Внутри захваченной сферы поле меняется, пока радиус убывает. При заданном пределе угловой кривизны самый сильный импульс может дать меньший сигнал.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/interior-data.js"></script>
+  <script defer src="../../assets/interior.js"></script>
+  <link rel="alternate" hreflang="en" href="interior.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C56"] {color:var(--mint)} .pair dd[id$="A56"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.56vw,22px)} .observatory .scope svg {cursor:default} .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope #peakPlot56 {cursor:crosshair} </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="interior.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.56 &nbsp; / &nbsp; Внутри захваченной сферы</p>
+      <h1>Что успеет измерить наблюдатель?</h1>
+      <p class="lead">Внутри захваченной сферы поле меняется, пока радиус убывает. При заданном пределе угловой кривизны самый сильный импульс может дать меньший сигнал.</p>
+      <div class="jump"><a href="#opt56">Максимум</a><a href="#cap56">Порог</a><a href="#field56">Две записи</a><a href="#past56">Ранняя утечка</a><a href="../../notes/interior-bound.ru.html">Доказательство ↗</a></div>
+    </section>
+    <section class="paper-row" id="opt56">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; r₀ = A₀ = 1</p>
+        <h2>Какой импульс лучше?</h2>
+        <div class="ticks"><button type="button" data-lambda="0">Λ = 0</button><button type="button" data-lambda="1">Λ = 0,5</button><button type="button" data-lambda="2">Λ = 1</button></div>
+        <div class="field"><label for="level56">Рост кривизны K</label><output id="levelOut56" for="level56"></output></div><input id="level56" type="range" min="0" max="5" step="1" value="2">
+        <div class="field"><label for="speed56">Начальная скорость поля b</label><output id="speedOut56" for="speed56"></output></div><input id="speed56" type="range" min="0" max="80" step="1" value="60">
+        <p class="fine">Кривая показывает, насколько изменится поле до достижения выбранного предела K. В вершине достигается точная граница для всех сферических решений этого класса.</p>
+        <div class="work-links"><a href="../../notes/interior-bound.ru.html#interior-2">Вывод</a><a href="../../notes/interior-bound.ru.html#interior-eq-8">Сертификат для 100×</a><a href="../../data/interior-optimum.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Изменение поля |Δφ|</span><span class="key"><i class="mint"></i>Максимум<i class="violet"></i>Выбор</span></div>
+        <svg role="img" aria-label="Изменение поля в зависимости от начальной скорости" id="peakPlot56" viewBox="0 0 560 266"></svg>
+        <figcaption>По горизонтали — b. Метки показывают решение в вершине и выбранный опыт. Скорость измеряется по параметру t = ln(r₀/r).</figcaption></figure>
+        <dl class="numbers pair"><div><dt>Точная граница</dt><dd id="maxC56"></dd></div><div><dt>Выбранное поле</dt><dd id="actualA56"></dd></div><div><dt>Оптимум b</dt><dd id="bestC56"></dd></div><div><dt>Конечный радиус</dt><dd id="endA56"></dd></div></dl>
+        <p class="fine" id="desc56" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="cap56">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Λ = 1</p>
+        <h2>Когда граница исчезает</h2>
+        <div class="ticks"><button type="button" data-mass="0">m₀ = 3/16</button><button type="button" data-mass="1">m₀ = 1/3</button></div>
+        <div class="ticks"><button type="button" data-cap="0">K ≤ 4/9</button><button type="button" data-cap="1">K ≤ 1/2</button><button type="button" data-cap="2">K ≤ 2</button></div>
+        <p class="fine">Сжимающаяся космологическая область. При r₀ = 2 проверяем знак вакуумной функции V = 2m₀ − r + r³/3 между начальным радиусом и 1/√Kₘₐₓ.</p>
+        <div class="work-links"><a href="../../notes/interior-bound.ru.html#interior-4">Почему важен знак</a><a href="../../notes/interior-bound.ru.html#interior-eq-9">Оценка для заряда</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>V(r)</span><span class="key">r₀ → 1/√Kₘₐₓ</span></div>
+        <svg role="img" aria-label="Вакуумная функция на допустимом интервале" id="capPlot56" viewBox="0 0 560 245"></svg>
+        <figcaption>Серый участок лежит за пределом расчёта. Отрицательная часть показана розовым.</figcaption></figure>
+        <dl class="numbers pair"><div><dt>Минимум V</dt><dd id="min56"></dd></div><div><dt>Изменение поля</dt><dd id="verdict56"></dd></div></dl>
+        <p class="fine" id="meaning56" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="field56">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Два поля · 512 узлов</p>
+        <h2>Где читается знак?</h2>
+        <div class="ticks"><button type="button" data-display="0">Поле χ</button><button type="button" data-display="1">Скорость</button><button type="button" data-display="2">Геометрия</button></div>
+        <div class="field"><label for="time56">Сжатие t = ln(r₀/r)</label><output id="timeOut56" for="time56"></output></div><input id="time56" type="range" min="0" max="48" step="1" value="16">
+        <p class="fine">Две записи отличаются знаком начальной скорости второго поля. Гравитация реагирует одинаково. В центре знак сохраняется на всём пути до любого положительного радиуса.</p>
+        <div class="work-links"><a href="../../notes/interior-bound.ru.html#interior-5">Уравнения</a><a href="../../data/interior-flow.csv">CSV</a><a href="../../analysis/interior.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="mode56"></span><span class="key"><i class="mint"></i>+<i class="violet"></i>−</span></div>
+        <svg role="img" aria-label="Профили двух записей на одной геометрии" id="fieldPlot56" viewBox="0 0 560 252"></svg>
+        <figcaption>По горизонтали — координата x на периодическом цилиндре. Эволюция двух полей с обратным влиянием на геометрию. Λ = 1/2.</figcaption></figure>
+        <dl class="numbers pair"><div><dt>В центре, знак +</dt><dd id="plusC56"></dd></div><div><dt>В центре, знак −</dt><dd id="minusA56"></dd></div><div><dt>Радиус r/r₀</dt><dd id="rad56"></dd></div><div><dt>Разность ln A</dt><dd id="change56"></dd></div></dl>
+        <p class="fine">Это отдельная проверка внутренних уравнений. При r → 0 кривизна расходится. Ни один отсчёт не сделан за сингулярностью.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="past56">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Коллапс из регулярных данных</p>
+        <h2>Кто уже видел запись?</h2>
+        <p class="fine">В аналитическом примере из двух ранних состояний получаются одна геометрия и разные записи внутри ловушки.</p>
+        <div class="work-links"><a href="cosmic.ru.html">Коллапс и расширение</a><a href="../../notes/interior-bound.ru.html#interior-7">Доказательство</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine"><b>До выбранного среза.</b> Внешний датчик может определить знак по двум измерениям и сохранить результат.</p>
+        <p class="fine"><b>После среза.</b> Снаружи новые показания одинаковы. При равных шансах без ранней памяти точность равна 50 %. Внутри поля различимы по знаку.</p>
+        <p class="fine"><b>Предел вывода.</b> Не доказаны перенос через отскок и работа реального прибора в предельной кривизне. Внешней рецензии нет.</p>
+        <div class="work-links"><a href="../../notes/interior-bound.ru.html#interior-8">Космологический пример</a><a href="../../notes/interior-bound.ru.html#interior-9">Проверка</a><a href="../../notes/interior-bound.md">Markdown · RU</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

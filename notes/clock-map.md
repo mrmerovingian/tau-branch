@@ -1,6 +1,6 @@
 # Восстановление импульса по часам одного свободного приёмника
 
-[Модель](../clocks.ru.html#theorem50) · [Окна](clock-orbits.md) · [Исходные оценки](sign-map.md) · [Конечные отсчёты](clock-sampling.md)
+[Модель](../models/signal/clocks.ru.html#theorem50) · [Окна](clock-orbits.md) · [Исходные оценки](sign-map.md) · [Конечные отсчёты](clock-sampling.md)
 
 ## Теорема для малых данных
 

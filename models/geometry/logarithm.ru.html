@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Сближение горизонтов · Ветвь τ</title>
+  <meta name="description" content="Сколько может измениться поле при падении в чёрную дыру? Когда два вакуумных горизонта сближаются, перенос поля уменьшает достижимый максимум. В критическом режиме эта потеря больше сдвига от изменения радиуса горизонта.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/logarithm-data.js"></script>
+  <script defer src="../../assets/logarithm.js"></script>
+  <link rel="alternate" hreflang="en" href="logarithm.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .observatory .scope svg{height:auto;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .logarithm-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} .scope .legend69{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#ccc}.legend69 span:before{content:"";display:inline-block;height:2px;width:14px;margin:0 6px 4px 0;background:currentColor} .observatory .ticks button[aria-pressed=true]{color:var(--mint);border-color:currentColor}.observatory .scope svg{cursor:default}.observatory .scope dl.numbers.pair{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:600px){.observatory .scope dl.numbers.pair{grid-template-columns:1fr}.observatory .scope .numbers div{display:flex;align-items:center;justify-content:space-between}.observatory .scope .numbers dd{white-space:nowrap}} .observatory .ticks.modes{gap:10px 22px}.observatory .modes button{font-size:15px}.observatory .scope .numbers dd{font-size:clamp(15px,1.4vw,19px)} .observatory .paper-row .inputs .ticks{margin:0 0 22px} .observatory .scope .numbers+.numbers{border-top:1px solid #333}.observatory .scope .legend69{margin-bottom:21px}</style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="logarithm.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.69 &nbsp; / &nbsp; Сферический коллапс · Рукопись</p>
+      <h1>Сближение горизонтов</h1>
+      <p class="lead">Сколько может измениться поле при падении в чёрную дыру? Когда два вакуумных горизонта сближаются, перенос поля уменьшает достижимый максимум. В критическом режиме эта потеря больше сдвига от изменения радиуса горизонта.</p>
+      <div class="jump"><a href="#terms69">Три режима</a><a href="#claim69">Что доказано</a><a href="../../notes/logarithm.ru.html">Доказательство ↗</a></div>
+    </section>
+    <section class="paper-row" id="terms69">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; 3M = 2 &nbsp; E = ¼ &nbsp; ρ = ½</p>
+        <h2>Две поправки</h2>
+        <p class="fine">Наблюдатель падает от радиуса 1 до ½. Зазор κ показывает, насколько близки начальные данные к захвату. Величина ε = 1 − 9M²Λ стремится к нулю при сближении вакуумных горизонтов.</p>
+        <p class="fine">Закон сближения</p>
+        <div class="ticks modes" role="group" aria-label="Закон сближения"><button type="button" data-mode="critical">ε = 3κ</button><button type="button" data-mode="balance">ε = κ ln²(1/κ)</button><button type="button" data-mode="power">ε = √κ</button></div>
+        <div class="field"><label for="gap69">Зазор κ = 10⁻ᵖ</label><output id="gapOut69" for="gap69"></output></div><input id="gap69" type="range" min="6" max="96" step="1" value="24">
+        <div class="ticks"><button type="button" data-preset="6">p = 6</button><button type="button" data-preset="12">p = 12</button><button type="button" data-preset="24">p = 24</button><button type="button" data-preset="48">p = 48</button><button type="button" data-preset="96">p = 96</button></div>
+        <p class="fine logarithm-note" id="text69" aria-live="polite"></p>
+        <div class="work-links"><a href="../../notes/logarithm.ru.html#logarithm-eq-3">Формула (3)</a><a href="../../data/logarithm.csv" download>CSV ↓</a><a href="oscillations.ru.html">Начальные данные</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="regime69"></span><span id="unit69"></span></div>
+        <svg id="plot69" role="img" viewBox="0 0 560 272" aria-label="Две нормированные поправки и их сумма в зависимости от показателя p"></svg></figure>
+        <div class="legend69"><span style="color:#bd9aff">Геометрия</span><span style="color:#8ce5bd">Перенос поля</span><span style="color:#fff">Сумма</span><span style="color:#999">Предел</span></div>
+        <dl class="numbers pair"><div><dt>Сумма после деления</dt><dd id="value69"></dd></div><div><dt>Предел при κ → 0</dt><dd id="limit69"></dd></div></dl>
+        <dl class="numbers pair"><div><dt>Геометрия до деления</dt><dd id="geo69"></dd></div><div><dt>Перенос до деления</dt><dd id="transfer69"></dd></div></dl>
+        <p class="fine">Линии показывают два явных члена асимптотической формулы, разделённые на общий масштаб. При конечном κ остаётся погрешность. Точное значение максимума на графике не вычисляется.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="claim69">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; ε ∼ 3κ</p>
+        <h2>Откуда логарифм</h2>
+        <p class="fine">Для большого изменения поля требуется входящий поток из внешних слоёв. Фокусировка ограничивает, насколько его можно сжать. При сближении горизонтов вклад каждого следующего слоя убывает слишком медленно.</p>
+        <div class="work-links"><a href="../../notes/logarithm.ru.html#logarithm-3">Ширина потока</a><a href="../../notes/logarithm.ru.html#log-profile">Достижимость</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine">Пусть S — супремум полной вариации скалярного поля вдоль падения при фиксированных массе M и собственной энергии E. Оцениваем J = ρ²√κ S²/E. В выбранном примере предел A = 4 − 2 ln 2.</p>
+        <p class="equation">(A − J) / (√κ ln(1/κ)) → 4,4868906…</p>
+        <p class="fine" id="revision69">Два измерения на одной траектории · <a href="../fields/scales.ru.html">0.70 ↗</a></p>
+        <p class="fine">Оценка для всех допустимых траекторий и конструкция с падающим наблюдателем дают одинаковый главный коэффициент. После вычитания логарифмического члена коэффициент при √κ пока неизвестен.</p>
+        <p class="fine">Приняты сферическая симметрия, безмассовое поле, положительная Λ и достаточно слабое ограничение приливов. Передача бита и отскок этой теоремой не установлены. Рукопись прошла внутреннюю проверку с участием ИИ. Внешней рецензии нет.</p>
+        <div class="work-links"><a href="../../notes/logarithm.md">Markdown · RU</a><a href="../../analysis/logarithm.py">Расчёт</a><a href="../../tests/check_logarithm.py">Проверка</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

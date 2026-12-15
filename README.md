@@ -31,7 +31,7 @@ The earlier PDF guides cover edition 0.78. Edition 0.79 adds computational evide
 
 ## The experiment
 
-The organiser combined personal conjectures about collective intelligence, black holes and the origin of the universe with ideas encountered in lectures and papers on theoretical physics. The original reading list is incomplete. The [initial text](origins/THEORY.md) and [first model](https://mrmerovingian.github.io/tau-branch/origins/cosmos.html) are preserved in Russian. The [literature review](https://mrmerovingian.github.io/tau-branch/review.html) records the subsequent search.
+The organiser combined personal conjectures about collective intelligence, black holes and the origin of the universe with ideas encountered in lectures and papers on theoretical physics. The original reading list is incomplete. The [initial text](origins/THEORY.md) and [first model](https://mrmerovingian.github.io/tau-branch/origins/cosmos.html) are preserved in Russian. The [literature review](https://mrmerovingian.github.io/tau-branch/models/cosmology/review.html) records the subsequent search.
 
 The model was asked to find claims that could be tested independently of the starting conjecture. It compared ideas with the literature, developed examples, sought obstructions and checked calculations. The manuscripts state the assumptions at each stage. Different entries in this history can describe different systems of equations.
 
@@ -41,11 +41,11 @@ The model was asked to find claims that could be tested independently of the sta
 
 | Question | Result and scope |
 |---|---|
-| [Does a record survive a bounce?](https://mrmerovingian.github.io/tau-branch/receiver.html) | A minimum in volume alone does not imply distinguishable signals. A [specially constructed two-field case](https://mrmerovingian.github.io/tau-branch/neck.html) permits sign readout with bounded error. Anti-trapping is already present initially. |
+| [Does a record survive a bounce?](https://mrmerovingian.github.io/tau-branch/models/signal/receiver.html) | A minimum in volume alone does not imply distinguishable signals. A [specially constructed two-field case](https://mrmerovingian.github.io/tau-branch/models/transmission/neck.html) permits sign readout with bounded error. Anti-trapping is already present initially. |
 | [Can different phases coexist?](https://mrmerovingian.github.io/tau-branch/conformal-phases/index.html) | Under Theorem A, square-integrable first derivatives of the conformal metric imply a single averaged phase trace per connected boundary component. No spherical symmetry is needed. See the [paper](papers/conformal-phases.en.pdf) and [checks](conformal-phases/REVIEW.md). |
-| [How large can a trapped sphere be?](https://mrmerovingian.github.io/tau-branch/affine.html) | In the spherical system (A1)–(A2), b < √[3/(1+x+x²)]. The areal radius b is in units of 1/√Λ. The quantity x is the past fraction of an affine interval. See the [derivation](https://mrmerovingian.github.io/tau-branch/index.html#argument). |
+| [How large can a trapped sphere be?](https://mrmerovingian.github.io/tau-branch/models/transmission/affine.html) | In the spherical system (A1)–(A2), b < √[3/(1+x+x²)]. The areal radius b is in units of 1/√Λ. The quantity x is the past fraction of an affine interval. See the [derivation](https://mrmerovingian.github.io/tau-branch/index.html#argument). |
 | [What does a mass cap imply?](https://mrmerovingian.github.io/tau-branch/threshold.html) | In that system, access from a strictly trapped sphere to unbounded expansion requires m√Λ > 1/3 somewhere on the initial slice. The [sharpness and density arguments](https://mrmerovingian.github.io/tau-branch/notes/threshold.ru.html) require separate review. |
-| [What do quasars show?](https://mrmerovingian.github.io/tau-branch/selection.html) | In nine of forty controls, the smaller of two infrared increases reached the level of J0209. The comparison did not establish an artificial source. See [images and methods](https://mrmerovingian.github.io/tau-branch/blends.html). |
+| [What do quasars show?](https://mrmerovingian.github.io/tau-branch/models/quasars/selection.html) | In nine of forty controls, the smaller of two infrared increases reached the level of J0209. The comparison did not establish an artificial source. See [images and methods](https://mrmerovingian.github.io/tau-branch/models/quasars/blends.html). |
 
 A bit travelling between universes, quasar intelligence and the birth of our universe inside a black hole remain conjectural. The radius estimate concerns a strictly trapped sphere. The known [horizon area result](https://arxiv.org/abs/gr-qc/9309004) addresses a different surface.
 
@@ -53,6 +53,7 @@ A bit travelling between universes, quasar intelligence and the birth of our uni
 
 The [atlas](https://mrmerovingian.github.io/tau-branch/atlas.html) has eight topics. Each entry opens an essay with a key equation or numerical result, a model, evidence and a direct link to its PDF page. The [book](output/pdf/branch-tau.en.pdf) covers the experiment and findings on pages 1–4, a linked index on 5–6, the essays on 7–118, and a derivation and review criteria on 119–120.
 
+- [Model pages by topic](models/) · [Earlier versions of this README](history/)
 - The [evolving hypothesis](THEORY.md) and [research log](HISTORY.md) preserve earlier formulations in their original context.
 - The searchable library contains [manuscripts](https://mrmerovingian.github.io/tau-branch/library.html#g-1), [notes and equations](https://mrmerovingian.github.io/tau-branch/library.html#g-2), [code](https://mrmerovingian.github.io/tau-branch/library.html#g-3), [checks](https://mrmerovingian.github.io/tau-branch/library.html#g-4), [data](https://mrmerovingian.github.io/tau-branch/library.html#g-5) and the [boundary paper](https://mrmerovingian.github.io/tau-branch/library.html#g-6).
 - [Verification and reproduction](VERIFICATION.md) describes the checks and build process. Detailed mathematical manuscripts are mostly in Russian.

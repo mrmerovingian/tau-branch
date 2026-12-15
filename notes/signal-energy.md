@@ -1,6 +1,6 @@
 # Энергия сигнала в конечной области чтения
 
-[На сайт](../budget.ru.html#energy45) · [Существование классического решения](initial-evolution.md) · [Связь измерителя](meter-cost.md) · [Проверка](../tests/check_signal_energy.py)
+[На сайт](../models/signal/budget.ru.html#energy45) · [Существование классического решения](initial-evolution.md) · [Связь измерителя](meter-cost.md) · [Проверка](../tests/check_signal_energy.py)
 
 В единицах $8\pi G=1$ берём $h=1/512$, $162\le10^{12}b\le280$, $(p_0,d_0)=(1,0)$, $0<A\le A_{\rm suff}$ из [0.44](initial-evolution.md). На плато $W_1=0$, $W_2=1$ разность указателей $u=(Q_+-Q_-)/\sqrt2$ подчиняется свободному уравнению Клейна — Гордона с $1{,}014<\mu<1{,}015$. Перестановка указателей при смене знака записи сохраняет метрику. Пишем $\epsilon=\varsigma A$, $D=(Q_+-Q_-)/(2\epsilon)$, $u=\varsigma d$, $d=\sqrt2 A D$.
 

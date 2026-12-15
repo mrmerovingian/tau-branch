@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Two futures, one history — Branch τ</title>
+  <meta name="description" content="In an exact solution two observers receive signals from a common source. Later no station can collect replies from both. Expansion and a transition between two field states suffice.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/futures.js"></script>
+  <link rel="alternate" hreflang="ru" href="futures.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="futures.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Geometry and cosmology &nbsp; / &nbsp; 0.46</p>
+      <h1>Two futures, one history</h1>
+      <p class="lead">In an exact solution two observers receive signals from a common source. Later no station can collect replies from both. Expansion and a transition between two field states suffice.</p>
+      <div class="jump"><a data-phases href="../../papers/conformal-phases.en.pdf">Phase separation · PDF</a><a href="../cosmology/limits.html">Growth limits ↗</a><a href="#causal46">Causal contact</a><a href="#vacua46">Two limits</a><a href="../../notes/cosmic-boundary.md">Research overview (RU) ↗</a><a href="../signal/sharing.html">Who can read the bit? ↗</a><a href="../quasars/blends.html">Quasar maps ↗</a></div>
+    </section>
+    <section class="paper-row" id="causal46">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Causal diagram</p>
+        <h2>Where light can meet</h2>
+        <p class="fine">Two observers leave O. At events P and Q they send light towards one another. Move the slider to test whether the rays can meet.</p>
+        <div class="field"><label for="send46">Emission parameter λ</label><output id="send46Out" for="send46"></output></div>
+        <input type="range" min="10" max="100" value="100" id="send46">
+        <div class="measure"><span>Joint reception</span><output id="causal46Value"></output></div>
+        <p class="fine">λ locates each event on its path. At λ = 0.80 the projected meeting is on the boundary. It cannot occur in the spacetime.</p>
+        <div class="work-links"><a href="../../notes/wall-futures.md">Exact solution</a><a href="../../notes/boundary-test.md">Theorem</a><a href="../../tests/check_cosmic_boundary.py">SymPy</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Time runs upwards, light at 45°</span></div>
+          <canvas id="causal46Plot" role="img" aria-label="Time runs upwards, light at 45°"></canvas>
+          <figcaption>The white line bounds spacetime. Green and violet paths start at a common source. Dashes beyond the boundary are projected rays only.</figcaption></figure>
+        <dl class="numbers"><div><dt>Meet time*</dt><dd id="causal46N0"></dd></div><div><dt>Position x*</dt><dd id="causal46N1"></dd></div><div><dt>t* + x*</dt><dd id="causal46N2"></dd></div></dl>
+        <p class="fine" id="causal46Note"></p>
+        <p class="fine">Asterisks mark projected intersection coordinates. The lack of a shared future does not imply that a spatial slice split in two.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="vacua46">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Source of the geometry</p>
+        <h2>One field, two minima</h2>
+        <p class="fine">The field potential has two minima. On the right of the diagram expansion becomes exponential. On the left the scale grows almost linearly in proper time. Both futures last indefinitely.</p>
+        <div class="field"><label for="angle46">Angle θ, degrees</label><output id="angle46Out" for="angle46"></output></div>
+        <input type="range" min="90" max="315" value="180" id="angle46">
+        <div class="measure"><span>Potential V</span><output id="vacua46Value"></output></div>
+        <p class="fine">θ is measured from the time axis towards positive x on the diagram. This curve does not trace the history of a single observer.</p>
+        <div class="work-links"><a href="../../notes/wall-futures.md">Equations</a><a href="../../tests/check_wall_action.py">Check</a><a href="https://arxiv.org/pdf/1109.0011#page=12">Dong &amp; Harlow</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Field potential in model units</span></div>
+          <canvas id="vacua46Plot" role="img" aria-label="Field potential in model units"></canvas>
+          <figcaption>Violet marks the open region tending to de Sitter, white the transition, green the open region tending to Milne. The axis shows θ.</figcaption></figure>
+        <dl class="numbers"><div><dt>V₁</dt><dd id="vacua46N0"></dd></div><div><dt>V₂</dt><dd id="vacua46N1"></dd></div><div><dt>Barrier top</dt><dd id="vacua46N2"></dd></div></dl>
+        <p class="fine" id="vacua46Note"></p>
+        <p class="fine">This example has a null boundary with planar cross sections. It does not establish the birth of a universe in an astrophysical black hole.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

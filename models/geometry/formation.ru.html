@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Что излучает рождающаяся чёрная дыра? · Ветвь τ</title>
+  <meta name="description" content="В начале свет из центра ещё может уйти. Сферическая волна сжимается и образует чёрную дыру. При одинаковой полной массе форма волны определяет, сколько энергии вернётся наружу и насколько легко прочитать знак поля.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/formation-data.js"></script>
+  <script defer src="../../assets/formation.js"></script>
+  <link rel="alternate" hreflang="en" href="formation.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C54"] {color:var(--mint)} .pair dd[id$="A54"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.55vw,22px)} .observatory .scope svg {cursor:default} .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope #samplePlot54 {cursor:crosshair} </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="formation.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.54 &nbsp; / &nbsp; Коллапс скалярного поля</p>
+      <h1>Что излучает рождающаяся чёрная дыра?</h1>
+      <p class="lead">В начале свет из центра ещё может уйти. Сферическая волна сжимается и образует чёрную дыру. При одинаковой полной массе форма волны определяет, сколько энергии вернётся наружу и насколько легко прочитать знак поля.</p>
+      <div class="jump"><a href="#shape54">Форма волны</a><a href="#runs54">20 решений</a><a href="#energy54">Поглощение</a><a href="../../notes/regular-collapse.ru.html">Доказательство ↗</a></div>
+    </section>
+    <section class="paper-row" id="shape54">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Начальные данные</p>
+        <h2>Две части одной волны</h2>
+        <div class="field"><label for="split54">Доля первой части a</label><output id="splitOut54" for="split54"></output></div><input id="split54" type="range" min="0" max="1000" step="1" value="500">
+        <div class="ticks"><button type="button" data-split="500">Поровну</button><button type="button" data-split="root">Компенсация</button><button type="button" data-split="1000">Одна часть</button></div>
+        <p class="fine">Доля a задаёт, какая часть интеграла квадрата производной профиля приходится на первую половину волны. Вторая часть приходит позже и встречает более сильное поле тяготения.</p>
+        <p class="fine">При равных амплитудах площади двух частей взаимно уничтожаются. Для компенсации главного члена рассеяния нужно сильнее увеличить первую часть.</p>
+        <div class="work-links"><a href="../../notes/regular-collapse.ru.html#collapse-8">Единственность корня</a><a href="../../tests/certify_split.py">Проверка</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Профиль и накопленный вклад</span><span class="key"><i class="mint"></i>f(t)<i class="violet"></i>10 C(t)</span></div>
+          <svg role="img" aria-label="Начальная волна и интеграл с поправкой на гравитацию" id="shapePlot54" viewBox="0 0 560 280"></svg>
+          <figcaption>t — положение внутри начальной оболочки от 0 до 1. Фиолетовая кривая показывает накопленный интеграл из формулы (2), увеличенный в десять раз. Важна её высота на правом краю.</figcaption>
+        </figure>
+        <dl class="numbers pair"><div><dt>Коэффициент C</dt><dd id="momentA54"></dd></div><div><dt>Порядок излучения</dt><dd id="powerC54"></dd></div></dl>
+        <p class="fine" id="shapeHint54" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="runs54">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Нелинейный расчёт</p>
+        <h2>После прохода волны</h2>
+        <div class="field"><label for="size54">Ширина w</label><output id="sizeOut54" for="size54"></output></div><input id="size54" type="range" min="0" max="9" step="1" value="5">
+        <div class="ticks"><button type="button" data-measure="dm">Остаток массы</button><button type="button" data-measure="maxphi">Максимум поля</button></div>
+        <p class="fine">Два фиксированных профиля, десять значений ширины и масса M = 1. Расчёт поля и геометрии начинается с оболочки между r = 6 и r = 6 + w.</p>
+        <p class="fine">Во всех 20 расчётах обе световые производные радиуса становятся отрицательными. Это признак захваченной сферы.</p>
+        <div class="work-links"><a href="../../data/pulse-collapse.csv">CSV</a><a href="../../analysis/pulse_collapse.py">Python</a><a href="../../notes/regular-collapse.ru.html#collapse-4">Вывод</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="quantity54"></span><span class="key"><i class="mint"></i>a = ½<i class="violet"></i>a ≈ a*</span></div>
+          <svg role="img" aria-label="Два ряда численных решений для десяти значений ширины" id="samplePlot54" viewBox="0 0 560 280"></svg>
+          <figcaption>По горизонтали k, где w = 2⁻ᵏ. Каждый шаг вправо вдвое сужает волну. По вертикали десятичная логарифмическая шкала. Точки рассчитаны на двух сетках.</figcaption>
+        </figure>
+        <dl class="numbers pair"><div><dt>Поровну</dt><dd id="halfC54"></dd></div><div><dt>Компенсация</dt><dd id="tuneA54"></dd></div></dl>
+        <p class="fine" id="runsHint54"></p>
+        <p class="fine">На сечении сразу за волной берём радиусы от первой внешней сферы с F = 0. Глобальный горизонт событий в таблице не вычисляется.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="energy54">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Предельная задача</p>
+        <h2>Куда уходит энергия</h2>
+        <div class="field"><label for="time54">Время s</label><output id="timeOut54" for="time54"></output></div><input id="time54" type="range" min="0" max="8" step="1" value="8">
+        <div class="ticks"><button type="button" data-time="0">0</button><button type="button" data-time="2">8</button><button type="button" data-time="4">32</button><button type="button" data-time="6">128</button><button type="button" data-time="8">512</button></div>
+        <p class="fine">Здесь 100 % — малая энергия, оставшаяся снаружи после импульса. Для C ≠ 0 при уменьшении ширины её дальнейшее движение описывает линейное уравнение на геометрии Шварцшильда.</p>
+        <div class="work-links"><a href="../../data/formation-flux.csv">CSV</a><a href="../../analysis/formation_flux.py">Python</a><a href="../../notes/regular-collapse.ru.html#collapse-6">Предел</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Q(s) / J</span><span class="key"><i class="mint"></i>Поглощено<i class="violet"></i>Осталось</span></div>
+          <svg role="img" aria-label="Доли поглощённой и оставшейся энергии" id="fluxPlot54" viewBox="0 0 560 240"></svg>
+          <figcaption>Срезы по входящему времени. Между соседними отметками после 4 время удваивается. Оставшаяся энергия ещё может частично уйти за горизонт.</figcaption>
+        </figure>
+        <dl class="numbers pair"><div><dt>Поглощено</dt><dd id="absorbedC54"></dd></div><div><dt>Осталось</dt><dd id="leftA54"></dd></div></dl>
+        <p class="fine">При C ≠ 0 на бесконечность уходит около <b>35,47 %</b> остатка. При точной компенсации доля стремится к <b>100 %</b> гораздо меньшего остатка. В обоих случаях доля исходной массы, ушедшая наружу, стремится к нулю.</p>
+        <p class="fine">35,47 % — численное значение для предела. Без сетки доказаны более широкие границы от 14,68 % до 89,52 %. <a href="../../notes/regular-collapse.ru.html#collapse-eq-22">Формула (22)</a></p>
+      </div>
+    </section>
+    <section class="paper-row" id="read54">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Один приёмник</p>
+        <h2>Можно ли прочитать знак?</h2>
+        <p class="fine">При смене знака всего поля метрика остаётся прежней. Для чтения нужен прибор, который чувствителен к знаку самого поля.</p>
+      </div>
+      <div class="scope">
+        <p class="fine">При фиксированном шуме и интервале измерений преимущество над случайным угадыванием убывает как w³⁄². При точной компенсации оно убывает как w⁵⁄². Это оценка для одного внешнего прибора, начавшего работу после прохода входящей волны.</p>
+        <p class="fine">В этой постановке наружное излучение нельзя обнулить полностью. Передача через отскок и возникновение новой вселенной здесь не доказаны. Работа не прошла внешнюю рецензию.</p>
+        <div class="work-links"><a href="../../notes/regular-collapse.ru.html">Доказательство</a><a href="../../notes/regular-collapse.md">Markdown · RU</a><a href="../../tests/check_formation.py">Проверки</a><a href="../signal/silent.ru.html">Позднее чтение</a><a href="../fields/strata.ru.html#memory51">Космология</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

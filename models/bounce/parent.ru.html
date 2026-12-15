@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Шар и внешняя область — Ветвь τ</title>
+  <meta name="description" content="Можно ли прочесть запись после коллапса? На одних начальных данных сравниваем обычные скаляры и модель, где позже меняется взаимодействие полей.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/parent-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/parent.js"></script>
+  <link rel="alternate" hreflang="en" href="parent.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="parent.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Гравитация · Область зависимости &nbsp; / &nbsp; 0.32</p>
+      <h1>Шар и внешняя область</h1>
+      <p class="lead">Можно ли прочесть запись после коллапса? На одних начальных данных сравниваем обычные скаляры и модель, где позже меняется взаимодействие полей.</p>
+      <div class="jump"><a href="#paths">Два закона</a><a href="#layer">Начальный шар</a><a href="#station">Чтение</a><a href="#axis">Через центр</a><a href="transition.ru.html">Замкнутая модель ↗</a><a href="precursor.ru.html">Прошлое шара ↗</a></div>
+    </section>
+    <section class="paper-row" id="paths">
+      <div class="inputs">
+        <p class="kicker">01   /   Свет</p>
+        <h2>Одинаковый старт</h2>
+        <label class="pick" for="law">Закон материи</label>
+        <select id="law"><option value="mix">С последующим взаимодействием</option><option value="plain">Канонические поля</option></select><div class="field"><label for="instant">Конформное время η</label><output id="instantOut"></output></div>
+        <input type="range" id="instant" min="-200" max="700" step="1" value="450"><div class="measure"><span>Сфера на пути света</span><output id="statusRay"></output></div><p class="fine">Когда у обоих световых фронтов радиус убывает, сфера захвачена. Если у обоих растёт, она антизахвачена. В каноническом случае входящий фронт продолжает сжиматься даже после минимума масштаба.</p><div class="work-links"><a href="../../notes/parent.md">Действие ↗</a><a href="../../notes/parent-cone.md">Запрет ↗</a><a href="../../data/parent.csv" download>Фон · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Радиус светового фронта во времени</span></div>
+          <canvas id="worldtube" role="img" aria-label="Радиус светового фронта во времени"></canvas>
+          <figcaption>Время идёт слева направо. Кольца показывают радиус сферы на невозмущённом фоне. Белое кольцо отмечает выбранный срез.</figcaption></figure><dl class="numbers"><div><dt>Масштаб a</dt><dd id="factor"></dd></div><div><dt>Радиус R</dt><dd id="areaR"></dd></div><div><dt>H</dt><dd id="rateH"></dd></div></dl><figure><div class="fig-head"><span>Производные радиуса dR/dλ</span></div>
+          <canvas id="signPlot" role="img" aria-label="Производные радиуса dR/dλ"></canvas>
+          <figcaption>Зелёный — входящее направление, розовый — исходящее. Нормировка света одинакова на начальном срезе в обеих теориях.</figcaption></figure><dl class="numbers"><div><dt>dR / dλ₋</dt><dd id="rateIn"></dd></div><div><dt>dR / dλ₊</dt><dd id="rateOut"></dd></div><div><dt>Интеграл R Tₖₖ</dt><dd id="cost"></dd></div></dl><p class="fine">Интеграл взят от η = −0,10 до 0,45. Для выхода из захвата вдоль этого луча требуется отрицательный вклад энергии.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="layer">
+      <div class="inputs">
+        <p class="kicker">02   /   Начальные данные</p>
+        <h2>Один внешний конец</h2>
+        <div class="field"><label for="edge">Радиус R / Rᵦ</label><output id="edgeOut"></output></div>
+        <input type="range" id="edge" min="0" max="200" step="1" value="120"><div class="measure"><span>Компактность 2m / R</span><output id="compact"></output></div><p class="fine">На старте во всём шаре и переходном слое 2m/R меньше единицы. Радиус растёт от центра до внешней области. Показан слой шириной 2 % радиуса шара.</p><div class="work-links"><a href="../../data/parent-layer.csv" download>Слой · CSV</a><a href="exterior.ru.html">Внешний поток ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Переход к вакууму</span></div>
+          <canvas id="mass32" role="img" aria-label="Переход к вакууму"></canvas>
+          <figcaption>Пунктир — локальный порог 2m/R = 1. Горизонт событий зависит от будущего пространства-времени.</figcaption></figure><dl class="numbers"><div><dt>Rᵦ</dt><dd id="rb32"></dd></div><div><dt>2m</dt><dd id="mass2"></dd></div><div><dt>Плотность</dt><dd id="rho32"></dd></div></dl><p class="fine">Для доказательства полноты внешней световой бесконечности добавлен независимый поток излучения. В этом варианте отправитель уже за горизонтом событий. Подготовка записи снаружи остаётся открытой задачей.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="station">
+      <div class="inputs">
+        <p class="kicker">03   /   Взаимодействие</p>
+        <h2>Поздний приём</h2>
+        <div class="field"><label for="read32">Остаток времени 16h / ℓ</label><output id="read32Out"></output></div>
+        <input type="range" id="read32" min="0" max="100" step="1" value="50"><div class="measure"><span>Достаточный допуск в долях A</span><output id="tol32"></output></div><p class="fine">Прибор начинает из покоя после отскока, до прихода волны. Он накапливает изменение поля. Чем раньше требуется прочитать знак, тем уже интервал подходящих начальных положений.</p><div class="work-links"><a href="../../notes/parent-readout.md">Оценка ↗</a><a href="../../data/parent-station.csv" download>Положения · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Начальные координаты приёмника ξ</span></div>
+          <canvas id="starts32" role="img" aria-label="Начальные координаты приёмника ξ"></canvas>
+          <figcaption>Зелёная область — достаточный диапазон. По горизонтали — время до будущей границы в единицах ℓ/16.</figcaption></figure><dl class="numbers"><div><dt>Чтение η</dt><dd id="readEta"></dd></div><div><dt>Начало интервала</dt><dd id="startL"></dd></div><div><dt>Конец интервала</dt><dd id="startH"></dd></div></dl><p class="fine">Учитывается обратное влияние волны на геометрию при достаточно малой амплитуде A. Порог малости неизвестен. Собственная гравитация и шум прибора не рассчитаны.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="axis">
+      <div class="inputs">
+        <p class="kicker">04   /   Другие данные</p>
+        <h2>Путь через центр</h2>
+        <div class="field"><label for="cross32">Конформное время η</label><output id="cross32Out"></output></div>
+        <input type="range" id="cross32" min="0" max="1060" step="1" value="650"><div class="measure"><span>Встреча с осью</span><output id="axisMode"></output></div><p class="fine">В этом примере оба поля канонические. На начальном срезе уже есть горловина. У центра фронт сжимается в точку и снова расходится.</p><div class="work-links"><a href="../../notes/parent-axis.md">Доказательство ↗</a><a href="../../data/parent-axis.csv" download>Путь · CSV</a><a href="../../data/parent-pulse.csv" download>Импульс · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Радиус вдоль луча, R</span></div>
+          <canvas id="axisR" role="img" aria-label="Радиус вдоль луча, R"></canvas>
+          <figcaption>Входящий луч проходит через ось при η = 1,30 и становится исходящим. В самой точке фокусировки световые расширения не определены.</figcaption></figure><dl class="numbers"><div><dt>R</dt><dd id="radius32"></dd></div><div><dt>a</dt><dd id="scale32"></dd></div><div><dt>Сфера</dt><dd id="state32"></dd></div></dl><figure><div class="fig-head"><span>Два отсчёта после отскока</span></div>
+          <canvas id="shape32" role="img" aria-label="Два отсчёта после отскока"></canvas>
+          <figcaption>Линия — свободная часть нормированной волны. Полоса ограничивает вклад рассеяния. Розовые точки — выбранные фазы для сравнения.</figcaption></figure><p class="fine">Разность показаний имеет знак записи при ошибке меньше 0,85 Aε, ε = 1/16 384. У модели сингулярное прошлое. Ни один из примеров не выводит рождение отдельной вселенной.</p><div class="work-links"><a href="../../analysis/parent.py">Python</a><a href="../../analysis/parent_axis.py">Через ось ↗</a><a href="../../tests/check_parent_bounds.py">Проверка ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

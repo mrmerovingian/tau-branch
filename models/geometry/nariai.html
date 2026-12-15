@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How much energy must collapse start with? · Branch τ</title>
+  <meta name="description" content="Near the Nariai solution, the initial scalar energy can approach its lower bound. As the region contracts, the field can then change by an arbitrarily large amount. Tidal forces grow with it.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/nariai-data.js"></script>
+  <script defer src="../../assets/nariai.js"></script>
+  <link rel="alternate" hreflang="ru" href="nariai.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C59"] {color:var(--mint)} .pair dd[id$="A59"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.59vw,22px)} .observatory .scope svg {cursor:default} .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .nariai-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="nariai.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.59 &nbsp; / &nbsp; Contraction near the Nariai solution</p>
+      <h1>How much energy must collapse start with?</h1>
+      <p class="lead">Near the Nariai solution, the initial scalar energy can approach its lower bound. As the region contracts, the field can then change by an arbitrarily large amount. Tidal forces grow with it.</p>
+      <div class="jump"><a href="#data59">Measurement</a><a href="#cost59">Energy</a><a href="#mass59">Black hole</a><a href="../../notes/nariai-energy.ru.html">Proof · RU ↗</a></div>
+    </section>
+    <section class="paper-row" id="data59">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Λ &gt; 0</p>
+        <h2>How the field changes</h2>
+        <div class="ticks"><button type="button" data-radius="0">r₁ = 0.75</button><button type="button" data-radius="1">2 / 3</button><button type="button" data-radius="2">0.5</button></div>
+        <div class="field"><label for="step59">Proximity parameter L</label><output id="stepOut59" for="step59"></output></div><input id="step59" type="range" min="3" max="16" step="1" value="7">
+        <p class="fine">The starting cylinder has radius √(1 − e⁻ᴸ). Larger L places it closer to one. Measurement begins later at r₀ = 0.9. The unit of length is 1 / √Λ.</p>
+        <div class="ticks"><button type="button" data-view="0">Field</button><button type="button" data-view="1">Coefficient</button><button type="button" data-view="2">Correction</button></div>
+        <div class="work-links"><a href="../../notes/nariai-energy.ru.html#nariai-5">Derivation · RU</a><a href="../../data/nariai-critical.csv">CSV</a><a href="../../analysis/nariai.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="axis59"></span><span class="key"><i class="mint"></i>Solutions<i class="violet"></i>Asymptotics</span></div>
+        <svg role="img" aria-label="Field variation compared with the analytical prediction" id="series59" viewBox="0 0 560 255"></svg>
+        <figcaption id="explain59"></figcaption></figure>
+        <dl class="numbers pair"><div><dt>Field variation ℒ</dt><dd id="fieldC59"></dd></div><div><dt>Tidal value · ln b</dt><dd id="tide59"></dd></div><div><dt>ℒ / √ln b</dt><dd id="coef59"></dd></div><div><dt>Limiting ratio</dt><dd id="predA59"></dd></div></dl>
+        <p class="fine nariai-note">Each point is a homogeneous solution. The numbers describe a classical model at very high curvature.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="cost59">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Initial slice</p>
+        <h2>Where π / 4 comes from</h2>
+        <p class="fine">The slice has a regular centre and one infinite end. Radius increases with distance and its initial normal velocity vanishes. In this class the proper integral of matter energy is strictly greater than π / 4 in the chosen units.</p>
+        <p class="fine">The central region contributes nearly π / 4. The contribution of the growing cylinder tends to zero because its density decreases faster than its length increases.</p>
+        <div class="work-links"><a href="../../notes/nariai-energy.ru.html#nariai-2">Proof · RU</a><a href="../../notes/nariai-energy.ru.html#nariai-6">Full slice · RU</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Areal radius</span><span class="key">Schematic · not to scale</span></div>
+        <svg role="img" aria-label="Centre, nearly cylindrical region and complete outer end" id="slice59" viewBox="0 0 560 185"></svg>
+        <figcaption>At the selected L the green segment contributes E₍cyl₎ on the homogeneous initial slice. The total energy of the slice with a centre requires a separate calculation.</figcaption></figure>
+        <dl class="numbers pair"><div><dt>Half-length · ln η₁</dt><dd id="width59"></dd></div><div><dt>Contribution · ln E₍cyl₎</dt><dd id="priceC59"></dd></div></dl>
+        <p class="fine">Both numbers are natural logarithms. The integral excludes the energy of the cosmological constant.</p>
+        <div class="work-links"><a href="#data59">Change L</a><a href="../../notes/nariai-energy.ru.html#nariai-eq-24">Total energy · RU</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="mass59">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Λ = 0</p>
+        <h2>When mass matters</h2>
+        <p class="fine">Two separate drafts on asymptotically flat collapse. Mass measured at infinity and the proper integral of energy on the slice can behave differently.</p>
+        <div class="ticks"><button type="button" data-mass="0">Fixed mass</button><button type="button" data-mass="1">Growing mass</button></div>
+      </div>
+      <div class="scope">
+        <p class="fine nariai-note" id="massInfo59" aria-live="polite"></p>
+        <div class="work-links"><a href="../../notes/fixed-mass-draft.ru.html" id="draft59">Argument · RU</a><a href="origin.html">Previous bound</a><a href="finite.html" class="next60">Energy threshold</a><a href="../../tests/check_collapse_cost.py">Checks</a></div>
+        <p class="fine">The model concerns spherical collapse of a massless field. Field variation alone does not determine how many bits can be transmitted. These equations do not establish a second universe. External review is pending.</p>
+        <div class="work-links"><a href="../../notes/nariai-energy.ru.html#nariai-8">Computation · RU</a><a href="../../notes/nariai-energy.ru.html#nariai-9">Sources · RU</a><a href="../../notes/nariai-energy.md">Markdown</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

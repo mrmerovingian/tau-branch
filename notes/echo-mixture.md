@@ -1,6 +1,6 @@
 # J0209. Что меняется при неопределённых параметрах
 
-[График](../predictive.ru.html#mixture43) · [Протокол 0.42](echo-forecast.md) · [Первый результат](echo-future.md) · [Сводка](../data/dust-radii-mixture.csv) · [Узлы](../data/dust-radii-mixture-grid.csv) · [Код](../analysis/echo_mixture.py) · [Тест](../tests/check_echo_mixture.py)
+[График](../models/quasars/predictive.ru.html#mixture43) · [Протокол 0.42](echo-forecast.md) · [Первый результат](echo-future.md) · [Сводка](../data/dust-radii-mixture.csv) · [Узлы](../data/dust-radii-mixture-grid.csv) · [Код](../analysis/echo_mixture.py) · [Тест](../tests/check_echo_mixture.py)
 
 **Граница 5 % неустойчива.** При прежней ошибке 1 % и том же наблюдаемом $Q=29{,}8804$ вероятность попасть не ближе к исходному прогнозу равна 0,03863 для фиксированных параметров, 0,05592 для смеси с равномерным весом по логарифмам и 0,11350 для равномерного веса по самим параметрам. Это последующий анализ уже известной выборки. Исходный результат и критерий сохранены.
 

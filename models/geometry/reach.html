@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Communication during collapse · Branch τ</title>
+  <meta name="description" content="In the short-pulse model a receiver can collect signals from less than 83% of a trapped sphere. No point on that sphere can send a signal to any regular future boundary of this solution.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/reach.js"></script>
+  <link rel="alternate" hreflang="ru" href="reach.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .observatory .scope svg{height:auto;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .reach-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} .scope .legend74{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#ccc}.legend74 span:before{content:"";display:inline-block;height:2px;width:14px;margin:0 6px 4px 0;background:currentColor} .observatory .ticks button[aria-pressed=true]{color:var(--mint);border-color:currentColor}.observatory .scope svg{cursor:default}.observatory .scope dl.numbers.pair{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:600px){.observatory .scope dl.numbers.pair{grid-template-columns:1fr}.observatory .scope .numbers div{display:flex;align-items:center;justify-content:space-between}.observatory .scope .numbers dd{white-space:nowrap}} .observatory .ticks.modes{gap:10px 22px}.observatory .modes button{font-size:15px}.observatory .scope .numbers dd{font-size:clamp(15px,1.4vw,19px)} .observatory .paper-row .inputs .ticks{margin:0 0 22px} .observatory .scope .numbers+.numbers{border-top:1px solid #333}.observatory .scope .legend74{margin-bottom:21px}.observatory .inputs .fine+.field{margin-top:18px}.observatory .paper-row .inputs .ticks{margin-bottom:12px;gap:8px 16px}.observatory .scope .numbers dt{max-width:100%} .observatory .paper-row .inputs .ticks button{padding:5px 0}.observatory .scope .fine{max-width:66ch}</style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="reach.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.74 &nbsp; / &nbsp; Spherical dynamics</p>
+      <h1>Communication during collapse</h1>
+      <p class="lead">In the short-pulse model a receiver can collect signals from less than 83% of a trapped sphere. No point on that sphere can send a signal to any regular future boundary of this solution.</p>
+      <div class="jump"><a href="#sphere74">Sphere</a><a href="#clocks74">Clocks</a><a href="#limit74">Threshold</a><a href="#end74">Observers</a><a href="../../notes/reach.ru.html">Proofs · RU ↗</a></div>
+    </section>
+    <section class="paper-row" id="sphere74">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; B1 &nbsp; · &nbsp; ΛM² = 1/72</p>
+        <h2>How much of the sphere can be seen?</h2>
+        <p class="fine">Senders occupy the initial sphere. As light travels, the radius decreases. Choose the reception radius x as a fraction of the initial r₀. The value x = 0 shows the limiting reach.</p>
+        <div class="field"><label for="radius74">Reception radius x</label><output id="radiusOut74" for="radius74"></output></div><input id="radius74" type="range" min="0" max="200" step="1" value="0">
+        <div class="ticks"><button type="button" data-radius="0">0</button><button type="button" data-radius="10">0.05</button><button type="button" data-radius="50">0.25</button><button type="button" data-radius="100">0.5</button><button type="button" data-radius="200">1</button></div>
+        <div class="field"><label for="tilt74">Sphere tilt</label><output id="tiltOut74" for="tilt74"></output></div><input id="tilt74" type="range" min="-90" max="90" step="1" value="-15">
+        <div class="ticks"><button type="button" data-tilt="-90">-90°</button><button type="button" data-tilt="-45">-45°</button><button type="button" data-tilt="0">0°</button><button type="button" data-tilt="45">45°</button><button type="button" data-tilt="90">90°</button></div>
+        <div class="work-links"><a href="../../notes/reach.ru.html#collection-eq-C11">Certified limits · RU</a><a href="../../data/reach.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Initial sphere</span><span id="angle74"></span></div>
+        <svg id="plot74" style="touch-action:pan-y;cursor:grab" role="img" viewBox="0 0 560 330" aria-label="Rotatable sphere showing the bound on accessible area"></svg></figure>
+        <div class="legend74"><span style="color:#8ce5bd">Within angular bound</span><span style="color:#ff8cbb">Out of reach</span></div>
+        <dl class="numbers pair"><div><dt>Area limit, %</dt><dd id="area74"></dd></div><div><dt>Time left, GM/c³</dt><dd id="left74"></dd></div></dl>
+        <p class="fine" id="hint74" aria-live="polite"></p>
+        <p class="fine">These are upper bounds in the narrow-pulse limit. The area fraction alone gives no probability of reading a bit. The two signs have identical geometric bounds.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="clocks74">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; τ + ℓ r₀ L</p>
+        <h2>Angular travel and time</h2>
+        <p class="fine">The farther a single trajectory travels around the sphere, the less proper time can elapse on it. The parameter ℓ selects a point on the boundary. Both limits run to r → 0.</p>
+        <div class="field"><label for="moment74">Parameter ℓ</label><output id="momentOut74" for="moment74"></output></div><input id="moment74" type="range" min="0" max="100" step="1" value="50">
+        <div class="ticks"><button type="button" data-moment="0">0</button><button type="button" data-moment="25">0.33</button><button type="button" data-moment="50">1</button><button type="button" data-moment="75">3</button><button type="button" data-moment="100">∞</button></div>
+        <p class="fine">Each point on the curve can be approached in Kottler vacuum. The accessible region in the evolving matter solution can be smaller.</p>
+        <div class="work-links"><a href="../../notes/reach.ru.html#reach-eq-D7">Inequality · RU</a><a href="../../notes/reach.ru.html#reach-eq-D10">Field effect · RU</a><a href="../../data/reach-joint.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Proper time τ / r₀</span><span>Angle L, rad</span></div>
+        <svg id="trade74" role="img" viewBox="0 0 560 274" aria-label="Angular length and proper time frontier"></svg></figure>
+        <dl class="numbers pair"><div><dt>Angle, rad</dt><dd id="turn74"></dd></div><div><dt>Time, GM/c³</dt><dd id="lifetime74"></dd></div></dl>
+        <p class="fine">For initial data B1, total proper time along any chain of signals and waiting periods has a finite upper bound. An observer near a regular expanding future boundary can live arbitrarily long. The chain cannot reach any such end.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="limit74">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; λ = Λr₀² &nbsp; · &nbsp; d = −(∇r)²</p>
+        <h2>When is the whole sphere in reach?</h2>
+        <p class="fine">Now vary the initial sphere. The parameter d measures contraction. At the threshold d∗ light from the opposite point exhausts the available angle only as r → 0.</p>
+        <div class="field"><label for="lambda74">λ</label><output id="lambdaOut74" for="lambda74"></output></div><input id="lambda74" type="range" min="1" max="100" step="1" value="50">
+        <div class="ticks"><button type="button" data-lambda="1">0.01</button><button type="button" data-lambda="10">0.1</button><button type="button" data-lambda="50">0.5</button><button type="button" data-lambda="75">0.75</button><button type="button" data-lambda="100">1</button></div>
+        <div class="field"><label for="fraction74">d / d∗</label><output id="fractionOut74" for="fraction74"></output></div><input id="fraction74" type="range" min="5" max="150" step="1" value="25">
+        <div class="ticks"><button type="button" data-fraction="5">0.05</button><button type="button" data-fraction="25">0.25</button><button type="button" data-fraction="75">0.75</button><button type="button" data-fraction="100">1</button><button type="button" data-fraction="150">1.5</button></div>
+        <p class="fine">For a small positive angular excess Δ above π the time limit after collection scales as Δ³. The required angular sectional curvature grows as Δ⁻⁶.</p>
+        <div class="work-links"><a href="../../notes/reach.ru.html#collection-eq-C5">Threshold · RU</a><a href="../../notes/reach.ru.html#collection-eq-C8">Time · RU</a><a href="../../data/reach-threshold.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Contraction d</span><span id="crit74"></span></div>
+        <svg id="threshold74" role="img" viewBox="0 0 560 280" aria-label="Whole-sphere threshold versus λ"></svg></figure>
+        <div class="legend74"><span style="color:#8ce5bd">Allowed in vacuum example</span><span style="color:#ff8cbb">Collection excluded</span></div>
+        <dl class="numbers pair"><div><dt>Δ = W − π</dt><dd id="excess74"></dd></div><div><dt>After collection, τ / r₀</dt><dd id="after74"></dd></div></dl>
+        <p class="fine" id="status74" aria-live="polite"></p>
+        <p class="fine">The comparison assumes spherical symmetry and radial pressure at least as large as the absolute flux in frame (D3). The vacuum example has a static exterior only under (C6).</p>
+      </div>
+    </section>
+    <section class="paper-row" id="end74">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; X = e⁻ᵀ r</p>
+        <h2>One point, two observers</h2>
+        <p class="fine">In a separate example with negative radial pressure two freely falling observers approach each other in conformal coordinates. Only the inner one can receive the signal. Both have infinite proper time.</p>
+        <div class="field"><label for="epoch74">Coordinate time T</label><output id="epochOut74" for="epoch74"></output></div><input id="epoch74" type="range" min="0" max="500" step="1" value="100">
+        <div class="ticks"><button type="button" data-epoch="0">0</button><button type="button" data-epoch="10">0.1</button><button type="button" data-epoch="100">1</button><button type="button" data-epoch="300">3</button><button type="button" data-epoch="500">5</button></div>
+        <div class="work-links"><a href="../../notes/reach.ru.html#null-dichotomy-7">Example · RU</a><a href="../../notes/reach.ru.html#null-dichotomy-eq-10">Criterion · RU</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Areal radius r</span><span>Coordinate X</span></div>
+        <svg id="observers74" role="img" viewBox="0 0 560 200" aria-label="Different areal radii with the same limiting X"></svg></figure>
+        <div class="legend74"><span style="color:#8ce5bd">Inner</span><span style="color:#ff8cbb">Outer</span></div>
+        <dl class="numbers pair"><div><dt>Inner r</dt><dd id="inner74"></dd></div><div><dt>Outer r</dt><dd id="outer74"></dd></div></dl>
+        <p class="fine">Both X coordinates approach zero as T → ∞. The conformal metric is discontinuous at this added point. The shared coordinate limit gives no physical communication channel.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="scope74">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Scope</p>
+        <h2>Another future end</h2>
+        <div class="work-links"><a href="../../notes/reach.ru.html#second-end-eq-S1">Theorem · RU</a><a href="../../notes/reach.md">Markdown · RU</a><a href="../../analysis/reach.py">Python</a><a href="../../tests/check_reach.py">Checks</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine">In the two-centre model B1 the exclusion also holds for compact strictly trapped surfaces of any shape after the initial slice. The areal radius of symmetry orbits in their future stays below 2.04 M. No regular spacelike future end is accessible from these surfaces.</p>
+        <p class="fine">The exclusion applies to the smooth development of these data. The number of future components, extension through a singularity and other matter models remain open questions. Internal checks included AI assistance. Priority is unverified.</p>
+        <div class="work-links"><a href="../fields/visibility.html#vacuum73">Result 0.73</a><a href="https://arxiv.org/abs/1406.6043">Freivogel et al.</a><a href="https://arxiv.org/abs/1803.02339">Chruściel et al.</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

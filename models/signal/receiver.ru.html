@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Как прочитать бит после отскока — Ветвь τ</title>
+  <meta name="description" content="Сигнал действует на два поля с противоположными знаками. После размыкания этой связи разность их потенциальных энергий на короткое время показывает, какой знак был отправлен.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/receiver-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/receiver-pickup.js"></script>
+  <link rel="alternate" hreflang="en" href="receiver.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="receiver.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Геометрия · Классическая модель &nbsp; / &nbsp; 0.36</p>
+      <h1>Как прочитать бит после отскока</h1>
+      <p class="lead">Сигнал действует на два поля с противоположными знаками. После размыкания этой связи разность их потенциальных энергий на короткое время показывает, какой знак был отправлен.</p>
+      <div class="jump"><a href="difference.ru.html">Два отсчёта одного бита ↗</a><a href="#switch36">Два окна</a><a href="#read36">Ошибка</a><a href="#future36">Причинная связь</a><a href="writer.ru.html">Отправка ↗</a></div>
+    </section>
+    <section class="paper-row" id="switch36">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Действие поля</p>
+        <h2>Запись и чтение</h2>
+        <p class="fine">В первом окне часть сигнала переходит в два поля приёмника. Во втором поля получают одинаковую массу. По отдельности измеряем плотность и радиальное давление каждого поля.</p>
+        <div class="field"><label for="step36">До границы будущего · s</label><output id="step36Out" for="step36"></output></div>
+        <input type="range" min="0" max="576" value="448" id="step36">
+        <div class="ticks"><button id="write36">Запись</button><button id="wait36">Пауза</button><button id="readNow36">Чтение</button><button id="stop36">Конец</button></div>
+        <div class="field"><label for="bit36">Отправленное значение</label></div>
+        <select id="bit36"><option value="1" selected>1   (+)</option><option value="-1">0   (−)</option></select>
+        <div class="measure"><span>Знак отсчёта</span><output id="sign36" aria-live="polite"></output></div>
+        <div class="work-links"><a href="../../notes/pickup.md">Действие ↗</a><a href="../../data/pickup.csv" download>Отклик · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Сила связи в двух окнах</span></div>
+          <canvas id="gates36" role="img" aria-label="Сила связи в двух окнах"></canvas>
+          <figcaption>Время идёт вправо, s = (T − η) / h убывает. Фиолетовый — запись, зелёный — считывание. Полоса внутри второго окна выделяет область доказанной оценки.</figcaption></figure>
+        <dl class="numbers"><div><dt>W₁</dt><dd id="w136"></dd></div><div><dt>W₂</dt><dd id="w236"></dd></div><div><dt>Узел</dt><dd id="node36"></dd></div></dl>
+        <p class="fine">Окна задают сами поля среды. Энергия приёмника влияет на геометрию, а связь меняет входящий сигнал. При нулевом смещении суммарная гравитация одинакова для обоих знаков.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="read36">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Различимость</p>
+        <h2>Запас над ошибкой</h2>
+        <p class="fine">J — разность потенциальных энергий на единицу объёма. Внутри отмеченного участка |J| > J* = 9 × 10⁻¹² A b H∞³ при достаточно малом ε. Любая ошибка меньше J* по модулю сохраняет бит.</p>
+        <div class="field"><label for="biasPick36">Доля допустимого смещения</label><output id="biasPick36Out" for="biasPick36"></output></div>
+        <input type="range" min="0" max="100" value="100" id="biasPick36">
+        <div class="field"><label for="noise36">Условный шум · σ / J*</label><output id="noise36Out" for="noise36"></output></div>
+        <input type="range" min="0" max="200" value="25" id="noise36">
+        <div class="measure"><span>Ошибка чтения ≤</span><output id="risk36"></output></div>
+        <p class="fine">Пример для ошибки с нулевым средним и дисперсией до σ² при каждом бите. Неравенство Кантелли задаёт верхнюю границу. Шум реального прибора неизвестен.</p>
+        <div class="work-links"><a href="../../notes/pickup-bound.md">Доказательство ↗</a><a href="../../analysis/pickup.py">Python</a><a href="../../tests/check_pickup.py">Тест ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Нижняя оценка модуля J / (A b H∞³) × 10¹²</span></div>
+          <canvas id="margin36" role="img" aria-label="Нижняя оценка модуля J / (A b H∞³) × 10¹²"></canvas>
+          <figcaption>Линия — нижняя оценка в линейном пределе с выбранным смещением. Пунктир — запас 9 для нелинейной задачи только внутри полосы. Если положительная оценка отсутствует, показан ноль.</figcaption></figure>
+        <dl class="numbers"><div><dt>В узле</dt><dd id="local36"></dd></div><div><dt>N = 512</dt><dd id="min512"></dd></div><div><dt>N = 1024</dt><dd id="min1024"></dd></div></dl>
+        <p class="fine">Два числа справа — минимумы с полными смещениями между узлами на двух сетках. Они вычислены с округлением вниз. Указаны единицы фона. При b = ε² и A ≤ b абсолютный сигнал может быть очень мал.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="future36">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Причинная связь</p>
+        <h2>Общее прошлое</h2>
+        <p class="fine">Отправка ещё видна извне. После среза Σ будущее области приёмника отделено от будущего событий, которые всё ещё видны с исходной внешней бесконечности.</p>
+        <div class="work-links"><a href="../../notes/independence.md">Геометрия ↗</a><a href="../../tests/check_independence.py">Проверка ↗</a><a href="writer.ru.html">Путь бита ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Гарантированная область в поздних координатах</span></div>
+          <canvas id="cone36" role="img" aria-label="Гарантированная область в поздних координатах"></canvas>
+          <figcaption>Зелёная область лежит внутри доказанной границы по радиальной метке ξ. Точка — центр чтения. Справа T соответствует бесконечному собственному времени фона.</figcaption></figure>
+        <p class="fine">В этой конструкции сохраняется общий начальный срез. После выключения массы J исчезает, хотя поля остаются разными. Самостоятельная вселенная, практическая реализация приёмника и квантовая сохранность записи не установлены.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

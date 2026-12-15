@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Коллапс при положительной Λ · Ветвь τ</title>
+  <meta name="description" content="Как меняется поле при падении в чёрную дыру? В сферической модели есть порог, выше которого усиление допустимых приливов перестаёт влиять на предельный результат. Направление сдвига порога зависит от того, что мы фиксируем.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/kottler-data.js"></script>
+  <script defer src="../../assets/kottler.js"></script>
+  <link rel="alternate" hreflang="en" href="kottler.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C66"] {color:var(--mint)} .pair dd[id$="A66"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.66vw,22px)} .observatory .scope svg {cursor:default} .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .kottler-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} .scope .legend66{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#ccc}.legend66 span:before{content:"";display:inline-block;height:2px;width:14px;margin:0 6px 4px 0;background:currentColor} .observatory .ticks button[aria-pressed=true]{color:var(--mint);border-color:currentColor}.observatory .scope svg{cursor:crosshair}.observatory .scope dl.numbers.pair{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:600px){.observatory .scope dl.numbers.pair{grid-template-columns:1fr}.observatory .scope .numbers div{display:flex;align-items:center;justify-content:space-between}.observatory .scope .numbers dd{white-space:nowrap}} </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="kottler.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.66 &nbsp; / &nbsp; Сферический коллапс · На проверке</p>
+      <h1>Коллапс при положительной Λ</h1>
+      <p class="lead">Как меняется поле при падении в чёрную дыру? В сферической модели есть порог, выше которого усиление допустимых приливов перестаёт влиять на предельный результат. Направление сдвига порога зависит от того, что мы фиксируем.</p>
+      <div class="jump"><a href="#shift66">Сдвиг порога</a><a href="#value66">Вариация поля</a><a href="#merge66">Слияние горизонтов</a><a href="../../notes/kottler.ru.html">Доказательство ↗</a><a href="critical.ru.html">Λ = 0</a></div>
+    </section>
+    <section class="paper-row" id="shift66">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Падение &nbsp; 1 → ρ</p>
+        <h2>Что фиксируем?</h2>
+        <p class="fine">Выберите постоянный радиус B или массу M. Здесь B — радиус чёрной дыры в вакуумном решении Коттлера. При постоянной массе B растёт вместе с космологической постоянной Λ.</p>
+        <div class="ticks"><button type="button" data-case="0">B = 2</button><button type="button" data-case="1">M = ⅔</button><button type="button" data-case="2">M = 1</button></div>
+        <p id="param66" class="fine"></p>
+        <div class="field"><label for="cosmo66">Космологическая постоянная Λ</label><output id="cosmoOut66" for="cosmo66"></output></div><input id="cosmo66" type="range" min="0" max="999" step="1" value="800">
+        <p class="fine">Порог задаёт верхняя из двух кривых. P показывает предельную вариацию поля в единицах √E/κ¹⁄⁴. Правый край графика — предел слияния вакуумных горизонтов.</p>
+        <div class="work-links"><a href="../../notes/kottler.ru.html#kottler-13">Предел Нариаи</a><a href="../../notes/kottler.ru.html#kottler-eq-57">Производные</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Порог λ*</span><span>λ* = max(λL, λR)</span></div>
+        <svg role="img" id="shiftPlot66" viewBox="0 0 560 272" aria-label="Два ограничения при изменении Λ"></svg></figure>
+        <div class="legend66"><span style="color:#8ce5bd">λL &nbsp; ρ → 1</span><span style="color:#bd9aff">λR &nbsp; 1 → B</span></div>
+        <dl class="numbers pair"><div><dt>Порог λ*</dt><dd id="starC66"></dd></div><div><dt>Высота плато P</dt><dd id="heightA66"></dd></div><div><dt>Масса M</dt><dd id="mass66"></dd></div><div><dt>Радиус B</dt><dd id="radius66"></dd></div></dl>
+        <p class="fine kottler-note" id="explain66" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="value66">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; B = 2 &nbsp; ρ = ½ &nbsp; Λ = ⅕</p>
+        <h2>Выход на плато</h2>
+        <p class="fine">Отдельный расчёт для фиксированной геометрии. Наблюдатель падает от радиуса 1 до ½. Число b ограничивает приливы вдоль пути. Начальный зазор до захвата κ ограничивает компактность внутри шара.</p>
+        <div class="field"><label for="joint66">Предел λ = lim κ ln b</label><output id="jointOut66" for="joint66"></output></div><input id="joint66" type="range" min="0" max="272" step="1" value="111">
+        <div class="ticks"><button type="button" data-sample="0">Обе стороны</button><button type="button" data-sample="111">λ = ½</button><button type="button" data-sample="230">Порог</button><button type="button" data-sample="272">Плато</button></div>
+        <div class="work-links"><a href="../../notes/kottler.ru.html#kottler-eq-43">Формула</a><a href="../../data/kottler.csv">CSV ↓</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Предел при κ → 0</span><span>P = lim κ¹⁄⁴ sup ∫ |dΦ| / √E</span></div>
+        <svg role="img" id="valuePlot66" viewBox="0 0 560 272" aria-label="Рост вариации до насыщения"></svg></figure>
+        <div class="legend66"><span style="color:#8ce5bd">Коэффициент P</span><span style="color:#ff8cbb">Порог λ*</span></div>
+        <dl class="numbers pair"><div><dt>Значение P</dt><dd id="resultC66"></dd></div><div><dt>До плато</dt><dd id="lossA66"></dd></div></dl>
+        <p class="fine" id="status66" aria-live="polite"></p>
+        <p class="fine">Здесь E — собственная энергия поля на начальном срезе. Показан только диапазон, где получена явная формула. Масштаб по вертикали увеличен.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="merge66">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; M = ⅔ &nbsp; ρ = ½ &nbsp; λ = ⅒</p>
+        <h2>Слияние горизонтов</h2>
+        <p class="fine">Сначала получаем предельное значение J = (ρP)². Затем приближаем Λ к значению, при котором вакуумные горизонты совпадают. Расстояние до него измеряем числом ε = 1 − 9M²Λ.</p>
+        <div class="field"><label for="power66">Расстояние ε</label><output id="powerOut66" for="power66"></output></div><input id="power66" type="range" min="2" max="10" step="0.01" value="4">
+        <div class="ticks"><button type="button" data-zoom="2">10⁻²</button><button type="button" data-zoom="4">10⁻⁴</button><button type="button" data-zoom="6">10⁻⁶</button><button type="button" data-zoom="10">10⁻¹⁰</button></div>
+        <div class="work-links"><a href="../../notes/kottler.ru.html#kottler-eq-60">Закон квадратного корня</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Две оценки</span><span>(J<sub>N</sub> − J) / √ε</span></div>
+        <svg role="img" id="mergePlot66" viewBox="0 0 560 272" aria-label="Обе оценки сходятся к 4/√3"></svg></figure>
+        <div class="legend66"><span style="color:#8ce5bd">Снизу</span><span style="color:#bd9aff">Сверху</span><span style="color:#ff8cbb">4/√3</span></div>
+        <dl class="numbers pair"><div><dt>Снизу</dt><dd id="floorC66"></dd></div><div><dt>Сверху</dt><dd id="roofA66"></dd></div></dl>
+        <p class="fine kottler-note">Обе оценки сходятся к 4/√3 ≈ 2,309401. На этом участке точное значение J неизвестно. Полученный предел остаётся тем же при любом фиксированном λ > 0 и любом 0 < ρ < 1.</p>
+        <p class="fine">Индекс N обозначает предельную вариационную задачу. На самом двойном горизонте геометрическое доказательство неприменимо.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Проверка</p>
+        <h2>Область вывода</h2>
+        <div class="work-links"><a href="../../notes/kottler.md">Markdown · RU</a><a href="../../tests/check_kottler.py">Python ↓</a><a href="../../notes/kottler.ru.html#kottler-14">Источники</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine">Рассмотрены уравнения Эйнштейна с безмассовым скаляром. Граница относится к последовательности начальных данных и наблюдателей. Для отдельного коллапса при конечном b погрешность неизвестна.</p>
+        <p class="fine">Рабочее доказательство прошло внутреннюю проверку с участием ИИ. Внешней рецензии нет. Из вариации поля не следует, что запись можно прочитать после коллапса.</p>
+        <div class="work-links"><a href="../../notes/kottler.ru.html#kottler-12">Строгий рост</a><a href="../../notes/kottler.ru.html#kottler-eq-60">Слияние горизонтов</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

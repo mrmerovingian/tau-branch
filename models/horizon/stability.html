@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inner horizon — Branch τ</title>
+  <meta name="description" content="Signal backreaction on the qOS geometry, late-time radiation near the inner horizon and conditions for single-bit readout.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/stability.css">
+  <script defer src="../../assets/horizon-en.js"></script>
+  <script defer src="../../assets/stability-en.js"></script>
+  <link rel="alternate" hreflang="ru" href="stability.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal horizon">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="stability.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="tails.html">Late-time flux →</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Backreaction &nbsp; / &nbsp; qOS</p>
+      <h1>Inner horizon</h1>
+      <p class="lead">The energy of the encoded signal shifts the horizon. Even for a small shift, external radiation can undergo substantial amplification before it meets the signal.</p>
+    </section>
+    <noscript>Enable JavaScript to adjust the parameters. <a href="../../notes/stability.md">View calculation (RU)</a></noscript>
+    <section class="paper-row lab" aria-label="Flux at the inner horizon">
+      <div class="inputs">
+        <fieldset>
+          <legend>Late-time external flux</legend>
+          <div class="choices">
+            <label><input type="radio" name="tail" value="none">None</label>
+            <label><input type="radio" name="tail" value="power" checked>Power law</label>
+            <label><input type="radio" name="tail" value="exp">Exponential</label>
+          </div>
+        </fieldset>
+        <div id="powerControl">
+          <div class="field"><label for="power">Exponent p</label><output for="power" id="powerRead">4</output></div>
+          <input type="range" id="power" min="1" max="10" value="4" step=".5">
+        </div>
+        <div id="expControl" hidden>
+          <div class="field"><label for="sigma">Decay rate σ</label><output for="sigma" id="sigmaRead">0.200</output></div>
+          <input type="range" id="sigma" min="0" max=".25" value=".2" step=".001">
+        </div>
+        <div class="result" aria-live="polite">
+          <h2 id="state">Divergent density</h2>
+          <p id="detail"></p>
+          <a href="#signal" class="text-link">Readout conditions ↓</a>
+          <div class="work-links"><a href="coupled.html">Coupled evolution →</a><a href="../signal/transit.html">Full propagation →</a></div>
+        </div>
+      </div>
+      <figure>
+        <div class="fig-head"><span>Density near the horizon, B</span><span id="profile"></span></div>
+        <svg id="flux" role="img" aria-label="Relative density along the worldline of the dust surface"></svg>
+        <figcaption id="fluxNote"></figcaption>
+      </figure>
+    </section>
+    <section class="paper-row lab" id="signal" aria-labelledby="windowHeading">
+      <div class="inputs">
+        <h2 id="windowHeading">Readout conditions</h2>
+        <div class="field"><label for="alpha">Amplitude α</label><output for="alpha" id="alphaRead"></output></div>
+        <input type="range" id="alpha" min="-8" max="-4" step=".01" value="-6">
+        <div class="field"><label for="noise">Error ν</label><output for="noise" id="noiseRead"></output></div>
+        <input type="range" id="noise" min="-9" max="-5" step=".01" value="-7">
+        <div class="field"><label for="chi">Density tolerance χ</label><output for="chi" id="chiRead"></output></div>
+        <input type="range" id="chi" min="-4" max="-1" value="-2" step=".05">
+        <button id="defaults" type="button" class="small">Reset parameters</button>
+      </div>
+      <div class="window">
+        <figure>
+          <div class="fig-head"><span>Amplitude interval for α</span><span id="interval"></span></div>
+          <svg id="band" role="img" aria-label="Amplitude interval and current signal"></svg>
+          <figcaption aria-live="polite"><strong id="verdict"></strong> <span id="reason"></span></figcaption>
+        </figure>
+        <dl class="results">
+          <div><dt>Energy Eᵢ / Mc²</dt><dd id="energy"></dd></div>
+          <div><dt>Fraction of dust density</dt><dd id="stress"></dd></div>
+          <div><dt>Field |φ| at 4R<sub>b</sub></dt><dd id="field"></dd></div>
+          <div><dt>Shift in minimum radius / R<sub>b</sub></dt><dd id="bounce"></dd></div>
+          <div><dt>Horizon shift / R<sub>b</sub></dt><dd id="shift"></dd></div>
+          <div><dt>Threshold σ = 2g₋</dt><dd id="critical"></dd></div>
+        </dl>
+        <p class="fine">The model averages the pulse energy over the ball. The chosen error ν must cover both detector noise and all unmodelled changes in the field. A divergence at the horizon undermines the physical basis for this estimate.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>Where the rays meet</h2>
+      <div>
+        <figure class="rays">
+          <svg id="paths" role="img" aria-label="Light rays inside the dust after the bounce. The ingoing ray crosses the outgoing pulse before the interior readout."></svg>
+          <figcaption>Inside the dust, u is the fractional radius and η is conformal time. Green marks the ingoing ray, purple marks the signal and the dashed line marks the surface of the ball.</figcaption>
+        </figure>
+        <p>The expanding surface reaches the inner horizon at η ≈ <span id="innerTime"></span>. The entire pulse is still inside the dust. The limiting ingoing ray crosses the pulse centre at η ≈ <span id="meeting"></span>. The interior readout is set for η = 0.88.</p>
+        <p>The exterior advanced time v grows without bound near the horizon. For a flux L ∝ exp(−σv), the local density remains bounded if σ ≥ 2g₋. The weaker condition σ &gt; g₋ suffices for a finite integral over the ingoing null coordinate. Every nonzero power-law tail in this calculation violates both conditions.</p>
+        <p class="fine">B estimates the asymptotic density relative to a reference level. For nonzero flux, B(0) = 10⁻¹⁰. The origin of v is set in the late-time regime and its unit is R<sub>b</sub>/c. The time at which B reaches 1 depends on the normalisation.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>Scope of the calculation</h2>
+      <div>
+        <h3>Self-gravity</h3>
+        <p>For κ = 2.13 and pulse half-width δ = 0.04, the bounce equation includes the mean wave energy. The exterior metric is static with fixed mass at infinity. The model leaves the source of compensating energy and the metric response to the outgoing wave unspecified. The horizon shift is the same for both field signs.</p>
+        <p>A separate calculation solves the nonlinear focusing equation along a single ray inside the ball. At α = 10⁻⁶, the relative change in radius behind the pulse was −1.82 × 10⁻¹¹. This result applies only to that ray.</p>
+        <h3>Counterstreaming fluxes</h3>
+        <p>Two exterior null shells can sharply increase the geometric mass. For equal jumps of 10⁻⁶ in dimensionless mass, the relative nonlinear contribution rose from 1.77% to 177% in two examples at different distances from the horizon. The shell masses were specified independently of the bit energy.</p>
+        <h3>Dynamical horizon</h3>
+        <p>In the <a href="tails.html">late-time calculation</a>, the mass changes as radiation falls in. The decay threshold depends on the final mass. Readout was tested for nine profiles.</p>
+        <h3>Limits of the result</h3>
+        <p>In the averaged model without late-time flux, the sign can be read in a second exterior region. A separate calculation treats <a href="coupled.html">coupled evolution after the bounce</a> for a finite pulse of ingoing radiation. Global extension remains an open problem. These results do not establish the formation of a separate daughter universe. For the assumed critical density, the pulse width near the bounce remains below the Planck length.</p>
+        <div class="work-links">
+          <a href="../../notes/stability.md" download>Derivation (RU) · MD ↓</a>
+          <a href="../../notes/energy.md" download>Energy (RU) · MD ↓</a>
+          <a href="../../notes/horizon.md" download>Horizon (RU) · MD ↓</a>
+          <a href="../../analysis/stability.py" download>Calculation · Python ↓</a>
+          <a href="../../data/stability.csv" download>Scenarios · CSV ↓</a>
+          <a href="../../data/focusing.csv" download>Focusing · CSV ↓</a>
+          <a href="../../data/shells.csv" download>Shells · CSV ↓</a>
+        </div>
+        <p class="fine">The model draws on <a href="https://arxiv.org/abs/2210.02253">Lewandowski et al.</a>, <a href="https://arxiv.org/abs/2110.03069">Parvizi et al.</a>, <a href="https://arxiv.org/abs/2303.12708">Bobula and Pawłowski</a> and <a href="https://arxiv.org/abs/2308.10746">Cao et al.</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../cosmology/bounce.html#lab">← Calculations</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

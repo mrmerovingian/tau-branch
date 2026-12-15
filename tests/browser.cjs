@@ -1,7 +1,8 @@
 const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
 const path=require("node:path");
-const url=file=>require("node:url").pathToFileURL(path.resolve(file)).href;
+const modelPath=require('./model-path.cjs');
+const url=file=>require("node:url").pathToFileURL(path.resolve(modelPath(file))).href;
 (async()=>{ const browser=await chromium.launch({executablePath:process.env.BRANCH_BROWSER||undefined,headless:true,chromiumSandbox:true,args:["--disable-background-networking","--disable-component-update","--no-first-run"]});
 try{const page=await browser.newPage({reducedMotion:"reduce",offline:true});const errors=[];page.on("pageerror",e=>errors.push([page.url(),e.message]));page.on("requestfailed",r=>errors.push(r.url()));page.setDefaultTimeout(3000);const fs=require("fs");const ids=JSON.parse(fs.readFileSync("data/guide.json","utf8")).flatMap(g=>g[2].map(e=>e[0]));let verified=0;let sizes=[];
 for (const suffix of [".ru.html",".html"]){
@@ -13,7 +14,7 @@ for(const id of ids){
  if(!await page.locator("h1").count()) console.log("no heading",file);
  if(!["conformal-phases/index","threshold"].includes(id)){
  const a=await page.locator('#model-picker .picker-groups a').count();
- if(a!==112)console.log("picker",file,a);
+ assert.equal(a,112,file);
  }
  let size=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
  if(size>2)sizes.push([file,size]);verified++;

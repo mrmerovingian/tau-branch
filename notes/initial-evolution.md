@@ -1,6 +1,6 @@
 # От раннего графика до показаний при ненулевой записи
 
-[На сайт](../meter.ru.html#initial44) · [Начальные данные](writer.md) · [Допуски чтения](comoving-finite.md) · [Проверка чисел](../tests/check_initial_evolution.py)
+[На сайт](../models/signal/meter.ru.html#initial44) · [Начальные данные](writer.md) · [Допуски чтения](comoving-finite.md) · [Проверка чисел](../tests/check_initial_evolution.py)
 
 **Область утверждения.** Рассматриваем гладкую сферически-симметричную классическую систему [0.32](parent.md) с [двумя указателями](paired-readout.md), $8\pi G=1$, $h=1/512$, $\xi_i=1{,}18$, $\eta_i=-0{,}20$. Положим
 $$

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A bit after the pulse — Branch τ</title>
+  <meta name="description" content="In the H = 40 model the sign persists indefinitely. A newly activated detector can also read it if its sensitivity is sufficient at the time of measurement.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/freeze-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/freeze.js"></script>
+  <link rel="alternate" hreflang="ru" href="freeze.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="freeze.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Gravitation and information &nbsp; / &nbsp; 0.23</p>
+      <h1>A bit after the pulse</h1>
+      <p class="lead">In the H = 40 model the sign persists indefinitely. A newly activated detector can also read it if its sensitivity is sufficient at the time of measurement.</p>
+      <div class="jump"><a href="../bounce/balance.html">Energy of expansion ↗</a><a href="#record">Field limit</a><a href="#new">New detector</a><a href="#reach">Causal contact</a><a href="loaded.html">Initial pulse ↗</a></div>
+    </section>
+    <section class="paper-row" id="record">
+      <div class="inputs">
+        <p class="kicker">01 / Conditional theorem</p>
+        <h2>What persists?</h2>
+        <label class="pick" for="signLate">Record in the outer shell</label>
+        <select id="signLate"><option value="1">0 · +φ</option><option value="-1">1 · −φ</option></select><div class="measure"><span>Field φ / A for T ≥ 0.0501</span><output id="floor"></output></div><div class="measure secondary"><span>Limit at x = 0.006</span><output id="limit"></output></div><p class="fine">A is the input amplitude. The result holds for sufficiently small A > 0. Its upper bound is unknown.</p>
+      </div>
+      <div class="scope">
+        <p>At the original receiver we set the field reference before the wave arrives. A nonzero field remains after passage. The two signs have identical energy and geometry.</p><p class="fine">The numbers bound the field magnitude from below. The derivation includes scattering, reflection through a regular centre and gravitational backreaction.</p><p class="fine">A specially constructed four-field action supplies the transition. One kinetic direction has negative energy. The physical viability of this medium is unresolved.</p><div class="work-links"><a href="../../notes/freeze.md">Derivation (RU)</a><a href="../../notes/freeze-linear.md">Background limit (RU)</a><a href="../../notes/freeze-nonlinear.md">Backreaction (RU)</a><a href="../bounce/pocket.html">3D ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="new">
+      <div class="inputs">
+        <p class="kicker">02 / Late activation</p>
+        <h2>Is an early record needed?</h2>
+        <div class="field"><label for="fold">Expansion n = ln a</label><output id="foldOut"></output></div>
+        <input type="range" id="fold" min="4" max="120" step="1" value="32"><div class="field"><label for="sensitivity">Error / A · log₁₀</label><output id="sensitivityOut"></output></div>
+        <input type="range" id="sensitivity" min="-16" max="-2" step="0.25" value="-6"><div class="measure"><span>Sufficient error limit · 0.01 / a</span><output id="required"></output></div><div class="measure secondary"><span>Accuracy condition</span><output id="fit"></output></div><p class="fine">The plot shows how the bound scales. Its onset time has not been computed.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>log₁₀ (error / A) · n = ln a</span></div>
+          <canvas id="sensitivityPlot" role="img" aria-label="log₁₀ (error / A) · n = ln a"></canvas>
+          <figcaption>Green shows a sufficient error bound in the asymptotic regime. Pink shows the selected error level. Exceeding the bound removes the guarantee.</figcaption></figure><dl class="numbers"><div><dt>Scale a</dt><dd id="scale"></dd></div><div><dt>Duration ΔT</dt><dd id="span"></dd></div><div><dt>Signal D / A</dt><dd id="bound"></dd></div></dl><p class="fine">A moving detector crosses the field gradient near x* ≈ 0.005233. It measures the change in φ over one pass without an early reference. An additive constant cancels. Fixed nonzero error precludes an indefinite guarantee.</p><div class="work-links"><a href="../../analysis/freeze.py">Exact bounds</a><a href="../../data/freeze.csv" download>Scales · CSV ↓</a><a href="../../tests/check_freeze.py">Checks</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="reach">
+      <div class="inputs">
+        <p class="kicker">03 / Two worldlines</p>
+        <h2>Can a reply get back?</h2>
+        <div class="field"><label for="reply">Sending time T</label><output id="replyOut"></output></div>
+        <input type="range" id="reply" min="52" max="170" step="1" value="118"><div class="measure"><span>Upper bound on coordinate travel</span><output id="reachLimit"></output></div><div class="measure secondary"><span>Return to x = 0.006</span><output id="return"></output></div><p class="fine">Time and length units are 2GM₀/c³ and 2GM₀/c².</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Radial label x · time T</span></div>
+          <canvas id="routeLate" role="img" aria-label="Radial label x · time T"></canvas>
+          <figcaption>Horizontal lines mark the original receiver and the late measurement site. Green bounds outward travel from x*. The dashed line shows the limiting reach.</figcaption></figure><p class="fine">A detector can move from the first worldline to the second early on. After T = 0.118 even light cannot return the result to the first one. Both observers are inside the expanding core. Contact with the original exterior station remains lost.</p><div class="work-links"><a href="../../notes/loaded-cone.md">Causal proof (RU)</a><a href="loaded.html">Gravity of the signal</a><a href="energy.html">Energy conditions</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

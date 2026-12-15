@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Отскок из уравнений поля — Ветвь τ</title>
+  <meta name="description" content="В этой модели слабый сигнал проходит через минимум объёма. Его знак можно прочитать, включив датчик уже при расширении. Позже кривизна расходится.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/braiding-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/braiding.js"></script>
+  <link rel="alternate" hreflang="en" href="braiding.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="braiding.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Гравитация · Скалярное поле &nbsp; / &nbsp; 0.26</p>
+      <h1>Отскок из уравнений поля</h1>
+      <p class="lead">В этой модели слабый сигнал проходит через минимум объёма. Его знак можно прочитать, включив датчик уже при расширении. Позже кривизна расходится.</p>
+      <div class="jump"><a href="exterior.ru.html">Отскок за горизонтом ↗</a><a href="expansion.ru.html">Расширение без конца ↗</a><a href="#path">Путь сигнала</a><a href="#readout">Бит</a><a href="#end">Предел</a><a href="quantum.ru.html">Квантовый источник ↗</a></div>
+    </section>
+    <section class="paper-row" id="path">
+      <div class="inputs">
+        <p class="kicker">01 · Входящий луч</p>
+        <h2>Как меняется световая сфера</h2>
+        <div class="field"><label for="epoch">Параметр поля s</label><output id="epochOut"></output></div>
+        <input type="range" id="epoch" min="10" max="1300" step="1" value="500"><div class="ticks"><button type="button" data-s="10">Старт</button><button type="button" data-s="500">Захват</button><button type="button" data-s="1000">Отскок</button><button type="button" data-s="1300">Приём</button></div><div class="measure"><span>Состояние сферы</span><output id="phase"></output></div><p class="fine">От сферы выпускают свет внутрь и наружу. При HR < −1 площади обоих фронтов убывают. При HR > 1 обе растут.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Скорость расширения · HR</span></div>
+          <canvas id="spherePlot" role="img" aria-label="Скорость расширения · HR"></canvas>
+          <figcaption>График следует за входящим лучом на однородном фоне. Розовая зона обозначает захваченные сферы, зелёная — антизахваченные. Наличие горизонта событий отсюда не следует.</figcaption></figure><dl class="numbers"><div><dt>Время t</dt><dd id="clock"></dd></div><div><dt>Радиус R</dt><dd id="radius"></dd></div><div><dt>HR</dt><dd id="expansion"></dd></div></dl>
+      </div>
+    </section>
+    <section class="paper-row" id="readout">
+      <div class="inputs">
+        <p class="kicker">02 · Два равных по энергии сигнала</p>
+        <h2>Что прочитает датчик</h2>
+        <label class="pick" for="word">Запись в оболочке</label>
+        <select id="word"><option value="1">1 · Положительный импульс</option><option value="-1">0 · Отрицательный импульс</option></select><div class="field"><label for="uncertainty">Ошибка в единицах εℓ</label><output id="uncertaintyOut"></output></div>
+        <input type="range" id="uncertainty" min="0" max="5" step="0.1" value="1"><div class="measure"><span>Вывод по оценке</span><output id="verdict"></output></div><p class="fine">Амплитуда ε достаточно мала, ширина оболочки ℓ = 10⁻⁴. Численный диапазон ε и шум реального датчика неизвестны.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Допустимые показания · I / (εℓ)</span></div>
+          <canvas id="bitPlot" role="img" aria-label="Допустимые показания · I / (εℓ)"></canvas>
+          <figcaption>Лучи показывают границы с учётом заданной ошибки. При перекрытии этой оценки недостаточно для гарантии. Истинная амплитуда отклика может быть больше.</figcaption></figure><p class="fine">Датчик интегрирует изменение поля χ после отскока. При двух знаках геометрия совпадает. Для полных классических уравнений получено σI > 3εℓ. Внешнее излучение в этом опыте не задано.</p><div class="work-links"><a href="../../notes/braiding-signal.md">Доказательство для слабой записи</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="end">
+      <div class="inputs">
+        <p class="kicker">03 · Границы решения</p>
+        <h2>Сколько длится расширение</h2>
+        <div class="measure"><span>Время приёма</span><output id="readTime"></output></div><div class="measure secondary"><span>Расходимость кривизны</span><output id="limitTime"></output></div><p class="fine">Время измеряется от отскока в единицах модели. До сингулярности масштаб успевает вырасти всего на 4,51 %. Самостоятельная дочерняя вселенная не получена.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Квадрат скорости поля · cₛ²</span></div>
+          <canvas id="conePlot" role="img" aria-label="Квадрат скорости поля · cₛ²"></canvas>
+          <figcaption>До приёма скорость скалярной моды ниже скорости света. На продолжении, при s ≈ 1,34954, конусы совпадают. Для этого участка доказательство передачи уже неприменимо.</figcaption></figure><p class="fine">Уравнения допускают начальный шар с одним внешним концом Шварцшильда. Эволюция внешнего слоя до приёма остаётся открытой.</p><div class="work-links"><a href="../../notes/braiding.md">Вывод и сшивка</a><a href="../../notes/braiding-limit.md">Предел длительности</a><a href="../../data/braiding.csv" download>Луч · CSV</a><a href="https://arxiv.org/abs/1109.1047">G-Bounce ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

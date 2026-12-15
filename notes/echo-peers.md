@@ -1,6 +1,6 @@
 # Контрольная выборка для J020912.02+004719.0
 
-[График](../peers.ru.html#sample44) · [Протокол](peers-protocol.md) · [46 объектов](../data/echo-peers.csv) · [Отсчёты](../data/echo-peers-frames.csv) · [Все визиты](../data/echo-peers-visits.csv) · [Допущенные эпохи](../data/echo-peers-epochs.csv) · [Расчёт](../analysis/echo_peers.py) · [Проверка](../tests/check_echo_peers.py)
+[График](../models/quasars/peers.ru.html#sample44) · [Протокол](peers-protocol.md) · [46 объектов](../data/echo-peers.csv) · [Отсчёты](../data/echo-peers-frames.csv) · [Все визиты](../data/echo-peers-visits.csv) · [Допущенные эпохи](../data/echo-peers-epochs.csv) · [Расчёт](../analysis/echo_peers.py) · [Проверка](../tests/check_echo_peers.py)
 
 ## Формирование группы
 

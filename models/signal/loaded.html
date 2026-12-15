@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gravity of the signal — Branch τ</title>
+  <meta name="description" content="Can a signal that changes the geometry still be read after contraction? A constructed model allows readout for sufficiently weak signals. The energy of its matter is unbounded below.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/loaded-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/loaded.js"></script>
+  <link rel="alternate" hreflang="ru" href="loaded.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="loaded.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Gravitation and information &nbsp; / &nbsp; 0.22</p>
+      <h1>Gravity of the signal</h1>
+      <p class="lead">Can a signal that changes the geometry still be read after contraction? A constructed model allows readout for sufficiently weak signals. The energy of its matter is unbounded below.</p>
+      <div class="jump"><a href="../horizon/relay.html">Across the horizon ↗</a><a href="../bounce/balance.html">Energy of expansion ↗</a><a href="freeze.html">Late bit readout ↗</a><a href="#mass">Mass</a><a href="#arrival">Readout</a><a href="#future">Future of the core</a><a href="../bounce/pocket.html">3D geometry ↗</a></div>
+    </section>
+    <section class="paper-row" id="mass">
+      <div class="inputs">
+        <p class="kicker">01 / Initial data</p>
+        <h2>Two signs, one mass</h2>
+        <label class="pick" for="amplitude">Amplitude A</label>
+        <select id="amplitude"></select><label class="pick" for="sign">Input bit</label>
+        <select id="sign"><option value="1">0 · +φ</option><option value="-1">1 · −φ</option></select><div class="measure"><span>Added mass Δm</span><output id="added"></output></div><div class="measure secondary"><span>Fraction of initial mass</span><output id="fraction"></output></div><p class="fine">Units G = c = 2M₀ = 1. There is no signal at A = 0.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Initial shell profile · z</span><span class="key"><i class="mint"></i>Rφ<i class="violet"></i>Δm</span></div>
+          <canvas id="shell" role="img" aria-label="Initial shell profile · z"></canvas>
+          <figcaption>The pulse starts outside the contracting region. Field and enclosed mass increment are scaled by their peak absolute values. Reversing the field preserves the geometry.</figcaption></figure><p class="fine">At small A the added mass approaches 311,555 A². The table checks the initial constraints. The amplitude limit for successful transmission is still unknown.</p><div class="work-links"><a href="../../notes/loaded-entry.md">Dust and scalar (RU)</a><a href="../../data/loaded.csv" download>Masses · CSV ↓</a><a href="../../data/loaded-shell.csv" download>Shell · CSV ↓</a><a href="../../analysis/loaded.py">Python</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="arrival">
+      <div class="inputs">
+        <p class="kicker">02 / Conditional bound</p>
+        <h2>After the minimum</h2>
+        <label class="pick" for="expansion">Expansion rate H</label>
+        <select id="expansion"><option value="18">18</option><option value="24" selected>24</option><option value="32">32</option><option value="40">40</option></select><div class="field"><label for="error">Detector error / A</label><output id="errorOut"></output></div>
+        <input type="range" id="error" min="0" max="0.8" step="0.01" value="0.4"><div class="measure"><span>Guaranteed margin / A</span><output id="margin"></output></div><p class="fine">Assumes sufficiently small A > 0. This bound is independent of the mass example above.</p>
+      </div>
+      <div class="scope">
+        <p class="equation">σ Rφ &gt; 0.70 A &nbsp; · &nbsp; σ = ±1</p>
+        <p>Opposite inputs yield the same metric under the Einstein equations. A receiver averages the field within the middle third of the pulse. An energy detector alone cannot distinguish the signs.</p><p class="fine">The zero-amplitude central ray below sets the clock for reception at t = 0.05.</p><dl class="numbers"><div><dt>Start tᵢ</dt><dd id="start"></dd></div><div><dt>Entry, x</dt><dd id="surface"></dd></div><div><dt>νᵣ / νₑ</dt><dd id="ratio"></dd></div></dl><p class="fine">For ordinary dust only entry is established. A separate four-field action realises contraction and expansion. It has one negative kinetic direction.</p><div class="work-links"><a href="../../notes/loaded.md">Derivation (RU)</a><a href="../../notes/loaded-medium.md">Action (RU)</a><a href="../../data/loaded-rays.csv" download>Rays · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="future">
+      <div class="inputs">
+        <p class="kicker">03 / Causal structure</p>
+        <h2>Scope of the result</h2>
+        <p class="fine">The result is local to the core in the constructed model. Global stability of the exterior remains open.</p>
+      </div>
+      <div class="scope">
+        <p>In the four-field model, future causal geodesics from the readout region are complete. The readout and a late event at the external station have no common causal future. Space remains connected.</p><p class="fine">At H = 40 a later calculation establishes a nonzero field limit. The accuracy required of a new receiver tightens as the core expands. Open tasks include a viable physical source for the core and a quantitative error budget for a real detector.</p><div class="work-links"><a href="freeze.html">Late bit readout ↗</a><a href="../../notes/loaded-future.md">Core stability (RU)</a><a href="../../notes/loaded-cone.md">Causal cone (RU)</a><a href="../../tests/check_loaded.py">Checks</a><a href="energy.html">Energy conditions</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

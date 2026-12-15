@@ -1,6 +1,6 @@
 # Как часто инфракрасное эхо запаздывает сильнее в W2?
 
-[Сравнение методов](../echoatlas.ru.html#sample40) · [Отдельные ядра](../echoatlas.ru.html#object40) · [Каталог](../data/echo-sample.csv) · [Задержки](../data/echo-sample-lag.csv) · [Расчёт](../analysis/echo_sample.py) · [Проверка](../tests/check_echo_sample.py)
+[Сравнение методов](../models/quasars/echoatlas.ru.html#sample40) · [Отдельные ядра](../models/quasars/echoatlas.ru.html#object40) · [Каталог](../data/echo-sample.csv) · [Задержки](../data/echo-sample-lag.csv) · [Расчёт](../analysis/echo_sample.py) · [Проверка](../tests/check_echo_sample.py)
 
 **После вычитания света диска оценка задержки W2 больше W1 у 291 из 373 ядер с обеими полосами.** По всем трём вариантам обработки этот порядок сохраняется у 237 ядер. Если потребовать ещё и неперекрытия опубликованных интервалов ошибок в каждом из трёх вариантов, остаётся 12. Общая тенденция не задаёт обязательной последовательности для отдельного квазара.
 

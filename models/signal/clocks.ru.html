@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Какую часть сигнала можно прочесть? · Ветвь τ</title>
+  <meta name="description" content="Один и тот же внешний сигнал может сопровождать два разных сообщения. В захваченной области свободно падающий приёмник различает их по знаку поля.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/clock-samples.js"></script>
+  <script defer src="../../assets/clocks.js"></script>
+  <link rel="alternate" hreflang="en" href="clocks.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="clocks.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Поле и геометрия &nbsp; / &nbsp; 0.50</p>
+      <h1>Какую часть сигнала можно прочесть?</h1>
+      <p class="lead">Один и тот же внешний сигнал может сопровождать два разных сообщения. В захваченной области свободно падающий приёмник различает их по знаку поля.</p>
+      <div class="jump"><a href="../../notes/clocks.ru.html">Полный вывод</a><a href="#split50">Скрытый бит</a><a href="#shadow50">Порог</a><a href="#orbits50">Траектории</a><a href="#theorem50">Теорема</a><a href="#samples50">Погрешность</a></div>
+    </section>
+    <section class="paper-row" id="split50">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Две части импульса</p>
+        <h2>Что меняет один бит?</h2>
+        <fieldset><legend>Знак левой части</legend>
+          <div class="choices"><label><input type="radio" name="bit50" value="1" checked>1 &nbsp; (+)</label><label><input type="radio" name="bit50" value="-1">0 &nbsp; (−)</label></div>
+        </fieldset>
+        <p class="fine">Начальная плотность энергии одинакова. Правую часть получает внешний приёмник. Слева закодирован знак, который ему недоступен даже за бесконечное время.</p>
+        <div class="work-links"><a href="../../notes/clocks.ru.html#split">Доказательство</a><a href="../../tests/check_clock_split.py">Проверка границ</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Начальная запись · x₀</span><span class="key"><i class="violet"></i>Сообщение<i class="mint"></i>Общая часть</span></div>
+          <svg style="display:block;width:100%;margin:8px 0" role="img" aria-label="Две половины профиля скорости с независимо нормированными высотами" id="splitPlot50" viewBox="0 0 560 210"></svg>
+          <figcaption>У каждой половины свой масштаб высоты. При A = 0,102 доказательство требует достаточно слабой правой части. Численная граница её амплитуды пока неизвестна.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Знак внутри</dt><dd id="readIn50"></dd></div><div><dt>Снаружи после прихода</dt><dd id="readOut50">+</dd></div><div><dt>Успех снаружи</dt><dd id="chance50">50%</dd></div></dl>
+        <p class="fine" id="bitNote50" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="shadow50">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Одиночный импульс</p>
+        <h2>Задержка или полная потеря сигнала?</h2>
+        <div class="field"><label for="amplitude50">Амплитуда A</label><output id="a50" for="amplitude50"></output></div>
+        <input id="amplitude50" type="range" min="0" max="8" step="1" value="8">
+        <div class="ticks"><button type="button" data-a50="0">0,005</button><button type="button" data-a50="2">0,020</button><button type="button" data-a50="4">0,060</button><button type="button" data-a50="7">0,100</button><button type="button" data-a50="8">0,105</button></div>
+        <p class="fine">Здесь меняется амплитуда всего импульса. При A от 0,10342428862… до границы допустимости среза внешний приёмник остаётся в вакууме. Порог зависит от формы записи и направления старта.</p>
+        <div class="work-links"><a href="../../notes/clocks.ru.html#threshold">Точный порог</a><a href="../../notes/clocks.ru.html#limit">Закон ослабления</a><a href="../../data/clock-tracks.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Поле в окне · φ/A</span><span class="key"><i class="violet"></i>Внутри<i class="mint"></i>Снаружи</span></div>
+          <svg style="display:block;width:100%;margin:8px 0" role="img" aria-label="Два отсчёта поля по доле собственного окна каждого прибора" id="tracks50" viewBox="0 0 560 224"></svg>
+          <figcaption>По горизонтали доля окна каждого прибора. Часы разные. Каждая линия содержит 257 отсчётов численного решения.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Пик внутри</dt><dd id="peakIn50"></dd></div><div><dt>Пик снаружи</dt><dd id="peakOut50"></dd></div><div><dt>Приход снаружи · τ</dt><dd id="arrival50"></dd></div></dl>
+        <p class="fine" aria-live="polite" id="verdict50"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="orbits50">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Собственное время</p>
+        <h2>Две траектории</h2>
+        <p class="fine">Приёмники стартуют на экстремумах радиуса начального среза. Один падает в захваченную область. Второй движется в расширяющемся блоке. Оба получают волны от общего источника.</p>
+        <div class="work-links"><a href="../../notes/clocks.ru.html#orbits">Запуск</a><a href="../../notes/clocks.ru.html#run">112 расчётов</a><a href="../../data/clock-grids.csv">Сетки · CSV</a></div>
+      </div>
+      <div class="scope">
+        <p class="equation">Внутри &nbsp; τ ∈ [0,39549 … 0,42565]<br>Снаружи &nbsp; τ ∈ [4,58995 … 5,00496]</p>
+        <p class="fine">Единица времени равна исходному радиусу чёрной дыры, делённому на скорость света. Время прихода получено по геометрии до фронта. Нулевые показания за пять единиц времени сами по себе ничего не говорят о более позднем сигнале.</p>
+        <p class="fine">При приближении к порогу снизу максимум поля для выбранного гладкого импульса уменьшается быстрее любой степени расстояния до порога. Время до пика растёт логарифмически.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="theorem50">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Обратная задача</p>
+        <h2>Когда видна вся запись</h2>
+        <p class="fine">Если скорость мала в норме C² и окно охватывает весь источник, достаточно одних часов и одного датчика поля. Начальное поле и внешняя кривизна среза нулевые.</p>
+        <div class="work-links"><a href="../../notes/clocks.ru.html#map">Оценка</a><a href="../../notes/clocks.ru.html#volterra">Общий случай</a><a href="signs.ru.html">Сечения ↗</a></div>
+      </div>
+      <div class="scope">
+        <p class="equation">(4/5) ‖ΔG‖∞ ≤ ‖ΔF‖∞ ≤ (6/5) ‖ΔG‖∞</p>
+        <p class="fine">F — поле по собственному времени, делённое на заранее вычисленное фоновое значение 1/r. G — половина интеграла начальной скорости k от соответствующего края. Δ обозначает разность двух опытов.</p>
+        <p class="fine">Точное совпадение этих показаний вынуждает совпадение профилей. Скрытый бит из первого опыта возможен, поскольку внешний приёмник не охватывает всю запись.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="samples50">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Предел точности</p>
+        <h2>Цена конечного измерения</h2>
+        <div class="field"><label for="bins50">Число средних N</label><output id="n50" for="bins50"></output></div>
+        <input id="bins50" type="range" min="1" max="100" step="1" value="9">
+        <div class="field"><label for="noise50">Относительный шум x</label><output id="x50" for="noise50"></output></div>
+        <input id="noise50" type="range" min="0" max="100" step="1" value="0">
+        <p class="fine">x = η / (0,00015 R). Ошибка среднего ограничена числом η, а норма C² скорости — малым числом R.</p>
+        <div class="work-links"><a href="../../notes/clocks.ru.html#sampling">Вывод</a><a href="../../notes/clocks.ru.html#literature">Литература</a><a href="../../notes/phase-trace.ru.html">Конформная граница</a></div>
+      </div>
+      <div class="scope">
+        <dl class="numbers"><div><dt>Из-за отсчётов</dt><dd id="floorN50"></dd></div><div><dt>Из-за шума</dt><dd id="floorX50"></dd></div><div><dt>Нижняя граница</dt><dd id="risk50"></dd></div></dl>
+        <p class="fine">Это неизбежная ошибка в худшем случае при восстановлении всей функции. Проценты даны от максимального масштаба R/400. Для распознавания одного знака предел может быть другим.</p>
+        <p class="fine"><strong>Область применимости.</strong> Сферическая модель Эйнштейна и скалярного поля с положительной космологической постоянной. Горловина уже существует на начальном срезе. Передача через отскок и происхождение дочерней вселенной остаются открытыми. Внешней рецензии нет.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

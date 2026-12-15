@@ -1,6 +1,6 @@
 # Что требуется от эффективной планковской массы
 
-[Модель](../barrier.ru.html) · [Конечный запрет](barrier.md) · [Геометрия луча](early-focusing.md) · [Два отсчёта](paired-readout.md) · [Расчёт](../analysis/einstein_frame.py) · [Таблица](../data/einstein-frame.csv) · [Проверка](../tests/check_einstein_frame.py)
+[Модель](../models/bounce/barrier.ru.html) · [Конечный запрет](barrier.md) · [Геометрия луча](early-focusing.md) · [Два отсчёта](paired-readout.md) · [Расчёт](../analysis/einstein_frame.py) · [Таблица](../data/einstein-frame.csv) · [Проверка](../tests/check_einstein_frame.py)
 
 **Результат.** Пусть сохранены физическая метрика версии 0.37 и свободные поля двух указателей после выключения взаимодействия. На входящем луче через сигнальный отсчёт при любом достаточно малом $b>0$, $0<A\le b$ и постоянных начальных смещениях необходимы
 $$

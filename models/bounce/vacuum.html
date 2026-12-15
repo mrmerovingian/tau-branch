@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What powers the bounce? — Branch τ</title>
+  <meta name="description" content="Conformal quantum fields alone cannot sustain the specified bounce. Four events on the central worldline already give a contradiction.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/vacuum-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/vacuum.js"></script>
+  <link rel="alternate" hreflang="ru" href="vacuum.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="vacuum.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Geometry · Quantum bounds &nbsp; / &nbsp; 0.38</p>
+      <h1>What powers the bounce?</h1>
+      <p class="lead">Conformal quantum fields alone cannot sustain the specified bounce. Four events on the central worldline already give a contradiction.</p>
+      <div class="jump"><a href="#trace38">Trace</a><a href="#fields38">Field count</a><a href="../signal/difference.html">Reading the bit ↗</a><a href="quantum.html">Other geometry ↗</a><a href="barrier.html">A limit on scalar fields ↗</a></div>
+    </section>
+    <section class="paper-row" id="trace38">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Einstein equation</p>
+        <h2>Where the fit fails</h2>
+        <p class="fine">An exact solution requires zero trace residual everywhere. The constant coefficients are chosen to minimise the largest error at the marked events.</p>
+        <div class="field"><label for="traceKind38">Source model</label></div>
+        <select id="traceKind38"><option value="conformal">Conformal fields</option><option value="kinetic">With the clock kinetic term</option><option value="K">With the original K term</option></select>
+        <div class="field"><label for="moment38">Conformal time η</label><output id="moment38Out" for="moment38"></output></div>
+        <input type="range" min="-199" max="500" value="245" id="moment38">
+        <div class="measure"><span>Error lower bound × L²</span><output id="trace38Value"></output></div>
+        <p class="fine">L is the minimum scale of the homogeneous region. The fit includes curvature-squared terms and the cosmological constant.</p>
+        <div class="work-links"><a href="../../notes/cubic-trace.md">Proof ↗</a><a href="../../data/cubic-trace-certificate.csv" download>Events · CSV</a><a href="../../data/cubic-trace.csv" download>Background · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Trace residual in units of 1/L²</span></div>
+          <canvas id="trace38Plot" role="img" aria-label="Trace residual in units of 1/L²"></canvas>
+          <figcaption>White dots mark the events used for the bound. Green marks the selected time. Errors elsewhere can be larger.</figcaption></figure>
+        <dl class="numbers"><div><dt>Curvature × L²</dt><dd id="trace38N0"></dd></div><div><dt>Residual × L²</dt><dd id="trace38N1"></dd></div><div><dt>Events</dt><dd id="trace38N2"></dd></div></dl>
+        <p class="fine" id="trace38Note"></p>
+        <p class="fine">This result concerns the prescribed profile in versions 0.36 and 0.37. Other bounce histories remain open.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="fields38">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Negative energy</p>
+        <h2>Adding matter</h2>
+        <p class="fine">Allow any trace for the other matter provided its null contraction is nonnegative on average over directions. Two time averages give a necessary field count.</p>
+        <div class="field"><label for="species38">Free fields</label></div>
+        <select id="species38"><option value="M">Maxwell</option><option value="D">Massless Dirac</option></select>
+        <div class="field"><label for="scale38">Scale L</label><output id="scale38Out" for="scale38"></output></div>
+        <input type="range" min="0" max="48" value="35" id="scale38">
+        <div class="measure"><span>Strict lower bound on field count</span><output id="fields38Value"></output></div>
+        <p class="fine">Nᴍ + ⅔ Nᴅ &gt; 0.003 (L / ℓₚ)². Near the Planck length, the semiclassical approximation itself needs testing.</p>
+        <div class="work-links"><a href="../../notes/vacuum.md">Proof ↗</a><a href="../../data/vacuum.csv" download>Bounds · CSV</a><a href="../../analysis/vacuum.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Base-10 logarithm of the field count bound</span></div>
+          <canvas id="fields38Plot" role="img" aria-label="Base-10 logarithm of the field count bound"></canvas>
+          <figcaption>Horizontal axis shows log₁₀(L / ℓₚ). Green marks the lower bound and white the selected scale.</figcaption></figure>
+        <dl class="numbers"><div><dt>L / ℓₚ</dt><dd id="fields38N0"></dd></div><div><dt>L in metres</dt><dd id="fields38N1"></dd></div><div><dt>Coefficient</dt><dd id="fields38N2"></dd></div></dl>
+        <p class="fine" id="fields38Note"></p>
+        <p class="fine">The detector fields start homogeneous as in the main 0.37 model. Passing the bound does not establish that a solution exists.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

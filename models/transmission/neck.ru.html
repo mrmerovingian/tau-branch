@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Как возникает горловина · Ветвь τ</title>
+  <meta name="description" content="В начале площадь сфер растёт от центра до бесконечности. Позже она сначала растёт, затем убывает и снова растёт. Такой переход возможен в модели, где часть пространства уже расширяется в обоих световых направлениях.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/neck-data.js"></script>
+  <script defer src="../../assets/neck.js"></script>
+  <link rel="alternate" hreflang="en" href="neck.html">
+
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .observatory .scope svg{height:auto;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .neck-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} .scope .legend76{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#ccc}.legend76 span:before{content:"";display:inline-block;height:2px;width:14px;margin:0 6px 4px 0;background:currentColor} .observatory .ticks button[aria-pressed=true]{color:var(--mint);border-color:currentColor}.observatory .scope svg{cursor:default}.observatory .scope dl.numbers.pair{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:600px){.observatory .scope dl.numbers.pair{grid-template-columns:1fr}.observatory .scope .numbers div{display:flex;align-items:center;justify-content:space-between}.observatory .scope .numbers dd{white-space:nowrap}} .observatory .ticks.modes{gap:10px 22px}.observatory .modes button{font-size:15px}.observatory .scope .numbers dd{font-size:clamp(15px,1.4vw,19px)} .observatory .paper-row .inputs .ticks{margin:0 0 22px} .observatory .scope .numbers+.numbers{border-top:1px solid #333}.observatory .scope .legend76{margin-bottom:21px}.observatory .inputs .fine+.field{margin-top:18px}.observatory .paper-row .inputs .ticks{margin-bottom:12px;gap:8px 16px}.observatory .scope .numbers dt{max-width:100%} .observatory .paper-row .inputs .ticks button{padding:5px 0}.observatory .scope .fine{max-width:66ch}.observatory .scope svg text{font-size:14px}.observatory .scope .legend76 span{font-size:13px} @media(max-width:600px){.observatory .scope svg text{font-size:18px}} </style>
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="neck.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../../notes/neck.ru.html">Доказательства</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.76 &nbsp; / &nbsp; Космология и коллапс</p>
+      <h1>Как возникает горловина</h1>
+      <p class="lead">В начале площадь сфер растёт от центра до бесконечности. Позже она сначала растёт, затем убывает и снова растёт. Такой переход возможен в модели, где часть пространства уже расширяется в обоих световых направлениях.</p>
+      <div class="jump"><a href="#shape76">Геометрия</a><a href="#rays76">Лучи</a><a href="#limitRay76">Радиус</a><a href="#record76">Запись</a><a href="#scope76">Вывод</a><a href="../../notes/neck.ru.html">Доказательства ↗</a></div>
+    </section>
+    <section class="paper-row" id="shape76">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Пять сечений</p>
+        <h2>От центра наружу</h2>
+        <p class="fine">Каждое кольцо обозначает сферу радиуса r. Выберите срез, чтобы проследить, где меняются направления роста площади. Во время отскока синий участок сужается к внешности.</p>
+        <div class="field"><label for="slice76">Срез</label><output id="sliceOut76" for="slice76"></output></div><input id="slice76" type="range" min="0" max="4" step="1" value="3">
+        <div class="ticks"><button type="button" data-slice="0">Начало</button><button type="button" data-slice="1">Запись</button><button type="button" data-slice="2">Захват</button><button type="button" data-slice="3">Отскок</button><button type="button" data-slice="4">Приём</button></div>
+        <div class="field"><label for="tilt76">Ракурс</label><output id="tiltOut76" for="tilt76"></output></div><input id="tilt76" type="range" min="-60" max="60" step="1" value="19">
+        <div class="ticks"><button type="button" data-tilt="-60">-60°</button><button type="button" data-tilt="-30">-30°</button><button type="button" data-tilt="0">0°</button><button type="button" data-tilt="30">30°</button><button type="button" data-tilt="60">60°</button></div>
+        <div class="work-links"><a href="../../notes/neck.ru.html#neck-2">Срез без горловины</a><a href="../../data/neck-cap.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="when76"></span><span id="time76"></span></div>
+        <svg id="rings76" role="img" viewBox="0 0 560 304" aria-label="Изменение радиусов сфер внутренней области"></svg></figure>
+        <div class="legend76"><span style="color:#8ce5bd">Обычная область</span><span style="color:#bd9aff">Антизахват</span><span style="color:#ff8cbb">Захват</span><span style="color:#7bafff">Обратный наклон</span></div>
+        <dl class="numbers pair"><div><dt>Макс. r в кадре</dt><dd id="radius76"></dd></div><div><dt>Граница расчёта χ</dt><dd id="limit76"></dd></div></dl>
+        <p class="fine" id="hint76" aria-live="polite"></p>
+        <p class="fine">Показана внутренняя часть фонового решения. Расстояние между кольцами условно. Поздний минимум радиуса дальше по срезу доказан по знакам и внешней геометрии. Его точное положение не вычислялось.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="rays76">
+      <div class="inputs"><p class="kicker">02 &nbsp; / &nbsp; Граница прошлого</p>
+        <h2>Откуда пришёл свет?</h2>
+        <p class="fine">Из захваченной сферы S проследим свет к внешности до точки Q. Перемещайте место встречи с входящим лучом. Пройдя по нему назад, мы каждый раз попадаем в исходную область антизахвата.</p>
+        <div class="field"><label for="beam76">Номер луча</label><output id="beamOut76" for="beam76"></output></div><input id="beam76" type="range" min="0" max="120" step="1" value="0">
+        <div class="ticks"><button type="button" data-beam="0">S</button><button type="button" data-beam="30">30</button><button type="button" data-beam="60">60</button><button type="button" data-beam="90">90</button><button type="button" data-beam="120">Q</button></div>
+        <div class="work-links"><a href="../../notes/neck.ru.html#crossing-eq-X9">Доказательство</a><a href="../../data/neck-past.csv">CSV</a></div></div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>χ &nbsp; / &nbsp; η</span><span id="cross76"></span></div>
+        <svg id="cone76" role="img" viewBox="0 0 560 300" aria-label="Семейство световых лучей, приходящих из начальной области антизахвата"></svg></figure>
+        <div class="legend76"><span style="color:#bd9aff">Начальный срез</span><span style="color:#8ce5bd">Входящий луч</span><span style="color:#ff8cbb">Исходящий луч</span></div>
+        <dl class="numbers pair"><div><dt>Радиус в начале</dt><dd id="initial76"></dd></div><div><dt>Длина в прошлое ≤</dt><dd id="past76"></dd></div></dl>
+        <p class="fine">Прошлая аффинная длина ограничена отношением радиуса к входящей производной на начальном срезе. Нормировка l = n − e. Это параметр луча, по нему нельзя определить возраст Вселенной. Расходимость кривизны из такого ограничения не следует.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="limitRay76">
+      <div class="inputs"><p class="kicker">03 &nbsp; / &nbsp; Длина прошлого луча</p>
+        <h2>Насколько большой может быть сфера?</h2>
+        <p class="fine">Проследим входящий световой луч. От начального среза до захваченной сферы радиуса b он проходит аффинную длину L. До среза в прошлом известен участок длины P. Меняйте долю прошлого участка того же луча.</p>
+        <div class="field"><label for="ratio76">x = P / (P + L)</label><output id="ratioOut76" for="ratio76"></output></div><input id="ratio76" type="range" min="0" max="100" step="1" value="50">
+        <div class="ticks"><button type="button" data-ratio="0">P = 0</button><button type="button" data-ratio="25">P = L/3</button><button type="button" data-ratio="50">P = L</button><button type="button" data-ratio="75">P = 3L</button><button type="button" data-ratio="100">P = ∞</button></div>
+        <div class="work-links"><a href="../../notes/neck.ru.html#crossing-eq-X12">Оценка (X12)</a><a href="../../data/neck-chord.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>b√Λ &nbsp; / &nbsp; x</span><span id="relative76"></span></div><svg id="envelope76" role="img" viewBox="0 0 560 250" aria-label="Убывающая верхняя граница радиуса в зависимости от доли прошлого участка луча"></svg></figure>
+        <dl class="numbers pair"><div><dt>Порог для b√Λ</dt><dd id="cut76"></dd></div><div><dt>Сфера S в модели</dt><dd>0,086837</dd></div></dl>
+        <p class="fine">Синяя кривая задаёт строгую границу √[3 / (1 + x + x²)]. На ней и выше решения исключены. Ниже возможны другие ограничения. Ползунок задаёт предполагаемую длину прошлого участка. Точное P для сферы S неизвестно.</p>
+        <p class="fine">Условия включают сферическую симметрию, Λ > 0, отсутствие пересечения центра, нулевое условие энергии на луче, W ≥ 0 и начальное расширение наружу.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="record76">
+      <div class="inputs"><p class="kicker">04 &nbsp; / &nbsp; Два знака</p>
+        <h2>Что осталось от записи?</h2>
+        <p class="fine">Знак заранее подготовлен внутри. В момент захвата все различия, доступные станции, лежат на захваченных сферах. На расширении станция измеряет поле. Гравитация в двух опытах одинакова.</p>
+        <div class="field"><label for="noise76">Граница ошибки / A aₑ²</label><output id="noiseOut76" for="noise76"></output></div><input id="noise76" type="range" min="0" max="150" step="1" value="60">
+        <div class="ticks"><button type="button" data-noise="0">0</button><button type="button" data-noise="50">0,05</button><button type="button" data-noise="100">0,1</button><button type="button" data-noise="150">0,15</button></div>
+        <div class="work-links"><a href="../../notes/neck.ru.html#neck-eq-G19">Ошибка измерения</a><a href="../../data/neck-response.csv">CSV</a></div></div>
+      <div class="scope"><figure><div class="fig-head"><span>Гарантированный знак</span><span id="ok76"></span></div>
+        <svg id="bands76" role="img" viewBox="0 0 560 200" aria-label="Границы двух измерений с учётом заданной ошибки"></svg></figure>
+        <dl class="numbers pair"><div><dt>Отклик ζ / A при A → 0</dt><dd id="gain76"></dd></div><div><dt>Собственное время</dt><dd id="clock76"></dd></div></dl>
+        <p class="fine" id="readout76" aria-live="polite"></p>
+        <p class="fine">Стрелки показывают допустимые показания в единицах A aₑ² по оценке (G19). Отклик под схемой получен на сетке для слабого сигнала. Он не задаёт вероятность передачи или точность реального прибора.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="scope76"><div class="inputs"><p class="kicker">05 &nbsp; / &nbsp; Итог</p><h2>Что исключено?</h2><p class="fine">При условиях (X1)–(X3) без исходного антизахвата из круглой ловушки нельзя достичь даже большего радиуса. Также получен запрет без сферической симметрии при дополнительном условии на начальные поверхности.</p></div>
+    <div class="scope"><p class="fine">В примере существуют два раздельных регулярных участка будущего. Горловина появляется при эволюции. Исходное космологическое расширение, специально выбранный потенциал и неполнота прошлого существенны. Создание вселенной обычным коллапсом звезды и передача от внешней станции не установлены.</p>
+    <p class="fine">Проверка внутренняя с участием ИИ. Независимой рецензии нет. Научный приоритет не установлен.</p>
+    <div class="work-links"><a href="tension.ru.html">0.75</a><a href="../../notes/neck.ru.html#focusing">Без симметрии</a><a href="../../notes/neck.ru.html#neck-literature">Литература</a><a href="https://arxiv.org/abs/1612.03753">Deng et al.</a></div></div></section>
+  </main>
+  <footer class="wrap"><a href="neck.ru.html">↑ К началу</a><a href="../../notes/neck.ru.html#neck-7">Проверка расчёта</a><a id="revision76" href="affine.ru.html">0.77 · Предельный радиус ↗</a></footer>
+</body>
+</html>

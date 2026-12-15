@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Signal and clock — Branch τ</title>
+  <meta name="description" content="Did the wave survive, and did the detector see it? Three calculations address different parts of the problem with different initial data.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/raycone-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/raycone.js"></script>
+  <link rel="alternate" hreflang="ru" href="raycone.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="raycone.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">One-bit transmission &nbsp; / &nbsp; 0.41</p>
+      <h1>Signal and clock</h1>
+      <p class="lead">Did the wave survive, and did the detector see it? Three calculations address different parts of the problem with different initial data.</p>
+      <div class="jump"><a href="#front41">Readout</a><a href="#speed41">Speeds</a><a href="#beam41">Narrow pulse</a><a href="#domain41">Broad shell</a><a href="difference.html">Two sensors ↗</a><a href="../bounce/shear.html">Stability ↗</a><a href="comoving.html">Free-falling sensors ↗</a></div>
+    </section>
+    <section class="paper-row" id="front41">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Certified bound</p>
+        <h2>Both sensors ahead of the wave</h2>
+        <p class="fine">Switching on the detector drains clock energy. During the delay, expansion moves both fixed-radius readings closer to the centre in comoving coordinates.</p>
+        <div class="field"><label for="ruler41">Position rule</label></div>
+        <select id="ruler41"><option value="radius" selected>Prescribed radius</option><option value="com">Comoving</option></select>
+        <div class="field"><label for="offset41">Setting b × 10¹²</label><output id="offset41Out" for="offset41"></output></div>
+        <input type="range" min="0" max="12" value="7" id="offset41">
+        <div class="field"><label for="read41">Clock level s</label><output id="read41Out" for="read41"></output></div>
+        <input type="range" min="0" max="40" value="20" id="read41">
+        <div class="measure"><span>Boundary in sensor coordinates x</span><output id="front41Value"></output></div>
+        <p class="fine">The green curve bounds the signal-free region. Readings below it cannot depend on the sign. The dashed line marks the outer edge of the detector.</p>
+        <div class="work-links"><a href="../../notes/readout-front.md">Proof · RU</a><a href="../../notes/clock-work.md">Clock energy · RU</a><a href="../../data/readout-front.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Boundary during the readout window</span></div>
+          <canvas id="front41Plot" role="img" aria-label="Boundary during the readout window"></canvas>
+          <figcaption>Time runs to the right. Violet marks the reference and signal regions. Pink gives the boundary without switching costs.</figcaption></figure>
+        <dl class="numbers"><div><dt>Scale a / a₁*</dt><dd id="front41N0"></dd></div><div><dt>Outer edge</dt><dd id="front41N1"></dd></div><div><dt>Gap in x</dt><dd id="front41N2"></dd></div></dl>
+        <p class="fine" id="front41Note"></p>
+        <p class="fine">* Relative to the background at the same clock level. For p₀ = 1, d₀ = 0 and 162 ≤ 10¹²b ≤ 280, TV = 0 is certified across the window for radius-based readings on the inner branch. At s = 1 the interval extends down to 133.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="speed41">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Trajectory check</p>
+        <h2>Can one sensor keep up?</h2>
+        <p class="fine">Compare the physical clock with a zero-cost reference. Each reading specifies a radius. A single sensor can follow the points only below light speed.</p>
+        <div class="field"><label for="bSpeed41">Setting b × 10¹²</label><output id="bSpeed41Out" for="bSpeed41"></output></div>
+        <input type="range" min="0" max="12" value="7" id="bSpeed41">
+        <div class="field"><label for="sSpeed41">Clock level s</label><output id="sSpeed41Out" for="sSpeed41"></output></div>
+        <input type="range" min="0" max="40" value="20" id="sSpeed41">
+        <div class="field"><label for="vSpeed41">Compare</label></div>
+        <select id="vSpeed41"><option value="expansion" selected>Radius change and expansion</option><option value="speed">Locus speed / light</option><option value="ratio">Deviation from reference, %</option></select>
+        <div class="measure"><span id="speed41Label">Locus speed |v| / c</span><output id="speed41Value"></output></div>
+        <p class="fine">The wave moves locally at light speed. A comoving sensor is at rest relative to matter. A superluminal locus rules out continuous tracking by one instrument.</p>
+        <div class="work-links"><a href="../../notes/readout-speed.md">Derivation · RU</a><a href="../../data/readout-speed.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Outermost receiver position · x = 30/32</span></div>
+          <canvas id="speed41Plot" role="img" aria-label="Outermost receiver position · x = 30/32"></canvas>
+          <figcaption id="speed41Caption">Rate of change of radius in units of light speed.</figcaption></figure>
+        <dl class="numbers"><div><dt>Clock rate</dt><dd id="speed41N0"></dd></div><div><dt>Elapsed time</dt><dd id="speed41N1"></dd></div><div><dt>Scale</dt><dd id="speed41N2"></dd></div></dl>
+        <p class="fine" id="speed41Note"></p>
+        <p class="fine">For 162 ≤ 10¹²b ≤ 280 a fixed label x requires |v| > 2.25c throughout both strips. A single reading at one point remains possible.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="beam41">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Nonlinear evolution</p>
+        <h2>Two rays in a narrow pulse</h2>
+        <p class="fine">The spherical wave changes the geometry. Compare the midpoint with a ray nearer the outer edge. Initial data are prescribed on slice Σ.</p>
+        <div class="field"><label for="signal41">Record amplitude A</label></div>
+        <select id="signal41"><option value="1e-10">1 × 10⁻¹⁰</option><option value="2e-10">2 × 10⁻¹⁰</option><option value="1e-7">1 × 10⁻⁷</option><option value="2e-7">2 × 10⁻⁷</option><option value="3e-7">3 × 10⁻⁷</option><option value="5e-7">5 × 10⁻⁷</option><option value="1e-6" selected>1 × 10⁻⁶</option><option value="2e-6">2 × 10⁻⁶</option></select>
+        <div class="field"><label for="mode41">Quantity</label></div>
+        <select id="mode41"><option value="wave" selected>Field χ / A × 10³</option><option value="speed">Clock speed / light</option><option value="cone">Cone coefficients</option></select>
+        <div class="field"><label for="ray41">Time η</label><output id="ray41Out" for="ray41"></output></div>
+        <input type="range" min="0" max="440" value="440" id="ray41">
+        <div class="measure"><span>Midpoint · χ / A × 10³</span><output id="beam41Value"></output></div>
+        <p class="fine">The trace ends before the detector switches on. It covers the interior of the ball without external radiation.</p>
+        <div class="work-links"><a href="../../notes/raycone.md">Equations · RU</a><a href="../../data/raycone-grid.csv" download>Grids · CSV</a><a href="../../data/raycone.csv" download>Rays · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Contraction, minimum and expansion</span></div>
+          <canvas id="beam41Plot" role="img" aria-label="Contraction, minimum and expansion"></canvas>
+          <figcaption>Green and violet show the two rays for field and speed. Cone coefficients use minima over the shell. The vertical line marks the selected time.</figcaption></figure>
+        <dl class="numbers"><div><dt>Edge · χ / A × 10³</dt><dd id="beam41N0"></dd></div><div><dt>Max speed</dt><dd id="beam41N1"></dd></div><div><dt>Inward / light</dt><dd id="beam41N2"></dd></div></dl>
+        <p class="fine" id="beam41Note"></p>
+        <p class="fine">The pulse spans 128 grid intervals. Speeds above light refer to the scalar clock. A separate field carries the sign.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="domain41">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Counterexample</p>
+        <h2>Where wave propagation fails</h2>
+        <p class="fine">Inside a broad shell the initial field velocity is constant at 0.001. An ingoing ray passes the volume minimum. The clock equation then changes type.</p>
+        <div class="field"><label for="focus41">View</label></div>
+        <select id="focus41"><option value="late" selected>Near the zero</option><option value="all">Full path</option><option value="region">Domain of dependence</option></select>
+        <div class="field"><label for="wide41">Time η</label><output id="wide41Out" for="wide41"></output></div>
+        <input type="range" min="0" max="822" value="802" id="wide41">
+        <div class="measure"><span>Speed squared c²</span><output id="domain41Value"></output></div>
+        <p class="fine">The first zero is bracketed by 0.241320 and 0.241368. The record field and metric are regular there.</p>
+        <div class="work-links"><a href="../../notes/pulse-domain.md">Proof · RU</a><a href="../../data/pulse-domain.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Ingoing ray within the broad shell</span></div>
+          <canvas id="domain41Plot" role="img" aria-label="Ingoing ray within the broad shell"></canvas>
+          <figcaption>Pink beyond the zero shows a continuation of the homogeneous equations. Stable propagation of general perturbations there is unestablished.</figcaption></figure>
+        <dl class="numbers"><div><dt>Radius R</dt><dd id="domain41N0"></dd></div><div><dt>Expansion H</dt><dd id="domain41N1"></dd></div><div><dt>Field χ × 10⁴</dt><dd id="domain41N2"></dd></div></dl>
+        <p class="fine" id="domain41Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

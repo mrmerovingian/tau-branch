@@ -33,7 +33,7 @@
 
 ## Эксперимент
 
-Организатор объединил размышления о коллективном разуме, чёрных дырах и происхождении Вселенной с идеями из работ и лекций по теоретической физике. Список первоначальных источников восстановлен частично. [Исходный текст](origins/THEORY.md) и [первая модель](https://mrmerovingian.github.io/tau-branch/origins/cosmos.html) сохранены отдельно. [Библиография исследования](https://mrmerovingian.github.io/tau-branch/review.ru.html) отражает последующий поиск.
+Организатор объединил размышления о коллективном разуме, чёрных дырах и происхождении Вселенной с идеями из работ и лекций по теоретической физике. Список первоначальных источников восстановлен частично. [Исходный текст](origins/THEORY.md) и [первая модель](https://mrmerovingian.github.io/tau-branch/origins/cosmos.html) сохранены отдельно. [Библиография исследования](https://mrmerovingian.github.io/tau-branch/models/cosmology/review.ru.html) отражает последующий поиск.
 
 Модель получила задачу найти утверждения, которые можно математически проверить независимо от исходного сценария. Она сравнивала гипотезы с литературой, строила примеры, искала ограничения и проверяла отдельные вычисления. Смена допущений отмечена в рукописях. Последовательность версий описывает ход поиска. Разные модели нельзя автоматически считать частями одного решения уравнений.
 
@@ -43,11 +43,11 @@
 
 | Вопрос | Результат и область действия |
 |---|---|
-| [Переживёт ли запись отскок?](https://mrmerovingian.github.io/tau-branch/receiver.ru.html) | Сам факт минимума объёма не гарантирует различимости сигналов. В [специальном примере с двумя полями](https://mrmerovingian.github.io/tau-branch/neck.ru.html) можно прочесть знак при ограниченной ошибке. Начальная область уже содержит антизахват. |
+| [Переживёт ли запись отскок?](https://mrmerovingian.github.io/tau-branch/models/signal/receiver.ru.html) | Сам факт минимума объёма не гарантирует различимости сигналов. В [специальном примере с двумя полями](https://mrmerovingian.github.io/tau-branch/models/transmission/neck.ru.html) можно прочесть знак при ограниченной ошибке. Начальная область уже содержит антизахват. |
 | [Могут ли сосуществовать разные фазы?](https://mrmerovingian.github.io/tau-branch/conformal-phases/index.ru.html) | При условиях теоремы A конечный интеграл квадрата первых производных конформной метрики допускает один средний след фазы на связной компоненте. Сферическая симметрия не требуется. [Рукопись](papers/conformal-phases.ru.pdf) и [проверки](conformal-phases/REVIEW.ru.md). |
-| [Каков предел радиуса?](https://mrmerovingian.github.io/tau-branch/affine.ru.html) | Для сферической системы (A1)–(A2) выведено b < √[3/(1+x+x²)], где b — площадной радиус в единицах 1/√Λ, x — доля прошлого аффинного интервала. [Аргумент](https://mrmerovingian.github.io/tau-branch/index.ru.html#argument). |
+| [Каков предел радиуса?](https://mrmerovingian.github.io/tau-branch/models/transmission/affine.ru.html) | Для сферической системы (A1)–(A2) выведено b < √[3/(1+x+x²)], где b — площадной радиус в единицах 1/√Λ, x — доля прошлого аффинного интервала. [Аргумент](https://mrmerovingian.github.io/tau-branch/index.ru.html#argument). |
 | [Что даёт предел массы?](https://mrmerovingian.github.io/tau-branch/threshold.ru.html) | В той же системе доступ из строго захваченной сферы к неограниченному расширению требует, чтобы где-то на срезе m√Λ > 1/3. Условие необходимо. [Достижимость и плотность](https://mrmerovingian.github.io/tau-branch/notes/threshold.ru.html) требуют независимой проверки. |
-| [Что видно у квазаров?](https://mrmerovingian.github.io/tau-branch/selection.ru.html) | У девяти из сорока контрольных объектов меньший из двух ИК-приростов достиг уровня J0209. Это сравнение не установило искусственную природу излучения. [Снимки и методика](https://mrmerovingian.github.io/tau-branch/blends.ru.html). |
+| [Что видно у квазаров?](https://mrmerovingian.github.io/tau-branch/models/quasars/selection.ru.html) | У девяти из сорока контрольных объектов меньший из двух ИК-приростов достиг уровня J0209. Это сравнение не установило искусственную природу излучения. [Снимки и методика](https://mrmerovingian.github.io/tau-branch/models/quasars/blends.ru.html). |
 
 Сквозная передача бита из родительской вселенной в дочернюю, природа разума квазара и рождение нашей Вселенной из чёрной дыры не установлены. Порог для строго захваченной сферы относится к иной задаче, чем известная [оценка площади горизонта](https://arxiv.org/abs/gr-qc/9309004).
 
@@ -55,6 +55,7 @@
 
 [Атлас](https://mrmerovingian.github.io/tau-branch/atlas.ru.html) содержит восемь тематических разделов. В строке модели раскрываются эссе, ключевая формула или число, ссылка на расчёт и страница PDF. В [книге](output/pdf/branch-tau.ru.pdf) постановка и результаты занимают страницы 1–4, указатель 5–6, эссе 7–118, вывод оценки и критерии рецензии 119–120.
 
+- [Страницы моделей по темам](models/) · [Предыдущие версии README](history/)
 - [Эволюция гипотезы](THEORY.md) и [история расчётов](HISTORY.ru.md) сохраняют ранние формулировки в контексте их версий.
 - [Рукописи](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-1), [формулы](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-2), [код](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-3), [проверки](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-4), [таблицы](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-5) и [материалы статьи](https://mrmerovingian.github.io/tau-branch/library.ru.html#g-6) объединены в одном поиске.
 - [Состав и воспроизведение](VERIFICATION.md) описывают границы тестов и сборку издания. Подробные доказательства преимущественно на русском языке.

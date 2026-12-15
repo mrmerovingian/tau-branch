@@ -1,6 +1,6 @@
 # Что теряется без общей калибровки
 
-[Счётчики](comoving-counts.md) · [Модель](../margin.ru.html#counts43) · [Проверка](../tests/check_counts_minimax.py)
+[Счётчики](comoving-counts.md) · [Модель](../models/signal/margin.ru.html#counts43) · [Проверка](../tests/check_counts_minimax.py)
 
 В одной записи принимаются $n$ независимых меток. Вероятность плюса при знаке $s=\pm1$ равна
 $$

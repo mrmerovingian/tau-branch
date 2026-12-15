@@ -1,6 +1,6 @@
 # С какой стороны горла может расти пузырь
 
-[График](../limits.ru.html#shell47) · [Обзор](cosmic-boundary.md) · [Пороги](../data/bubble-branch.csv) · [Траектории](../data/bubble-branch-paths.csv) · [Расчёт](../analysis/bubble_branch.py) · [Проверка](../tests/check_bubble_branch.py)
+[График](../models/cosmology/limits.ru.html#shell47) · [Обзор](cosmic-boundary.md) · [Пороги](../data/bubble-branch.csv) · [Траектории](../data/bubble-branch-paths.csv) · [Расчёт](../analysis/bubble_branch.py) · [Проверка](../tests/check_bubble_branch.py)
 
 **Классическое ограничение.** Из обычной внешней области, где радиус растёт от стенки к выбранной бесконечности Шварцшильда, пузырь не уходит в неограниченное расширение. Сжимающаяся стенка может развернуться к такому росту только за уже существующим горлом. Возможна и смена внешней ориентации при росте из малого радиуса. Тогда снаружи у стенки уже есть антизахваченные сферы белой дыры.
 

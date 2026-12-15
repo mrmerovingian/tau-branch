@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A bit inside a black hole — Branch τ</title>
+  <meta name="description" content="A self-gravitating pulse can reach a nearby detector after trapping. In this model it cannot reach either expanding end.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <script defer src="../../assets/bridge-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/bridge.js"></script>
+  <link rel="alternate" hreflang="ru" href="bridge.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="bridge.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Research results &nbsp; / &nbsp; 0.19</p>
+      <h1>A bit inside a black hole</h1>
+      <p class="lead">A nearby receiver reads one bit after trapping. Neither distant expanding region receives it. The path of the signal has a finite future.</p>
+      <div class="jump"><a href="#message">Signal</a><a href="#geometry">Collapse</a><a href="#bounds">Time limit</a><a href="#ends">Two regions</a></div>
+    </section>
+    <noscript>The graphs require JavaScript. <a href="charge.html">Charge and collapse →</a><a href="../../notes/bridge.md">Proof (RU)</a></noscript>
+    <section class="paper-row" id="message">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Two scalar fields</p>
+        <h2>A local receiver</h2>
+        <label class="pick" for="sign">Input bit</label>
+        <select id="sign"><option value="1">0 &nbsp; · &nbsp; +φ₂</option><option value="-1">1 &nbsp; · &nbsp; −φ₂</option></select>
+        <div class="field"><label for="epoch">Conformal time t</label><output id="stamp"></output></div>
+        <input type="range" id="epoch" min="0" max="28" value="26">
+        <div class="ticks"><button data-t="0">Start</button><button data-t="5">Trapped</button><button data-t="26">Read</button></div>
+        <div class="measure"><span>10³ φ₂ &nbsp; · &nbsp; ζ = 0.04</span><output id="reading"></output></div>
+        <div class="measure secondary"><span>Guaranteed bit</span><output id="bit"></output></div>
+        <button class="button" id="run" style="margin-top:20px">Play</button>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>10³ φ₂ &nbsp; · &nbsp; α = 1</span><span class="key"><i class="mint"></i>Field<i class="pink"></i>Detector</span></div>
+          <canvas id="signal" role="img" aria-label="The pulse starts on the left, crosses the middle and reaches a small receiver to its right."></canvas>
+          <figcaption>The dotted line marks the middle of the neck. The packet starts on the left as an initial velocity. By t = 0.05 both radial light fronts move to smaller spheres. The earliest causal influence at the detector centre is t = 0.20.</figcaption>
+        </figure>
+        <p class="fine">The two signs produce exactly the same geometry. In the reading window the signal exceeds 0.0058 in magnitude even with backreaction. An instrument with absolute error at most 0.005 can distinguish the signs. The instrument itself is idealised.</p>
+        <div class="work-links"><a href="../../notes/bridge-signal.md">Field equations (RU)</a><a href="../../analysis/collar.cpp">C++</a><a href="../../data/collar.csv" download>Four grids · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="geometry">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Control</p>
+        <h2>Why the neck closes</h2>
+        <label class="pick" for="amplitude">Polar amplitude ε</label>
+        <select id="amplitude"></select>
+        <div class="measure"><span>Initial radius R₀</span><output id="r0"></output></div>
+        <div class="measure secondary"><span>Maximum radius at τ</span><output id="turn"></output></div>
+        <div class="measure"><span>Time to r / R₀ = 10⁻⁴</span><output id="cutoff"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Homogeneous core &nbsp; · &nbsp; α = 0</span><select id="trace" aria-label="Plot"><option value="x">r / R₀</option><option value="v">Turnaround · d(r/R₀)/dτ</option><option value="a">log₁₀ (R₀² KΩ)</option></select></div>
+          <canvas id="collapsePlot" role="img" aria-label="A brief expansion is followed by collapse. The angular sectional curvature diverges."></canvas>
+          <figcaption>Proper time τ is measured in initial radii with c = 1. In the homogeneous control the radius first increases, then collapses to zero. The calculation stops at a finite radius. The divergence of angular curvature KΩ follows analytically.</figcaption>
+        </figure>
+        <div class="work-links"><a href="../../notes/bridge-core.md">Initial data (RU)</a><a href="../../analysis/bridge.py">Python</a><a href="../../data/bridge-core.csv" download>Profiles · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="bounds">
+      <div><p class="kicker">03 &nbsp; / &nbsp; Causal bound</p><h2>How much time is left?</h2></div>
+      <div>
+        <p>In the experiment with a signal every observer starting at the packet has less than <strong>1.65 R₀</strong> of proper time. Even a relay cannot reach an observer with an unlimited future.</p>
+        <p class="equation">Z = 2m − r − r³ |Φ|² / 3</p>
+        <p>Here m includes the vacuum contribution. Once both future light expansions are negative, r &lt; √(3/11) and Z &gt; 0, the radius must keep decreasing. The bound includes both directions of scalar radiation.</p>
+        <p>The initial data in the cylinder determine the entire future of the packet. Along every future-inextendible causal path from it, the radius tends to zero and curvature diverges. Late radiation from outside cannot alter the outcome.</p>
+        <div class="work-links"><a href="../../notes/bridge-flux.md">Fate of the signal (RU)</a><a href="../../notes/bridge-barrier.md">Proof (RU)</a><a href="../../tests/check_bridge.py">Independent check</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="ends">
+      <div><p class="kicker">04 &nbsp; / &nbsp; Interpretation</p><h2>Two expanding regions</h2></div>
+      <div>
+        <p>For sufficiently small polar amplitudes two distant regions expand indefinitely. Each can read its own local record across the volume minimum. A bit sent from the neck has no effect on either polar receiver. With equal priors the best accuracy is <strong>50%</strong>.</p>
+        <p>Both regions are present in the initial data. Whether one can create the other remains open.</p>
+        <div class="work-links"><a href="../../notes/bridge.md">Full argument (RU)</a><a href="../cosmology/sky.html">Local bounce</a><a href="../cosmology/multiverse.html">Multiverse in 3D ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

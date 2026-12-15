@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Энергия расширения — Ветвь τ</title>
+  <meta name="description" content="На полном световом луче в модели с компенсацией усреднённая нулевая энергия отрицательна. Проверяем, какой источник мог бы сохранить и геометрию, и запись.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/balance-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/balance.js"></script>
+  <link rel="alternate" hreflang="en" href="balance.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="balance.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Коллапс и отскок &nbsp; / &nbsp; 0.24</p>
+      <h1>Энергия расширения</h1>
+      <p class="lead">На полном световом луче в модели с компенсацией усреднённая нулевая энергия отрицательна. Проверяем, какой источник мог бы сохранить и геометрию, и запись.</p>
+      <div class="jump"><a href="braiding.ru.html">Динамика отскока ↗</a><a href="quantum.ru.html">Квантовый источник ↗</a><a href="#ray">Световой луч</a><a href="#bound">Строгая граница</a><a href="#frame">Переменная масса</a><a href="../signal/freeze.ru.html">Позднее чтение ↗</a><a href="../signal/loaded.ru.html">Гравитация сигнала ↗</a><a href="../signal/kinetic.ru.html">Энергия записи ↗</a></div>
+    </section>
+    <section class="paper-row" id="ray">
+      <div class="inputs">
+        <p class="kicker">01 · Фон без сигнала</p>
+        <h2>H = 40</h2>
+        <label class="pick" for="path">Метка луча при T = 0,05</label>
+        <select id="path"><option value="13">x = 0,013</option><option value="16">x = 0,016</option><option value="20" selected>x = 0,020</option><option value="25">x = 0,025</option><option value="30">x = 0,030</option><option value="35">x = 0,035</option></select><div class="measure"><span>Интеграл энергии B</span><output id="total"></output></div><p class="fine">Входящий луч проходит через сжимающуюся пыль и остаётся в расширяющемся ядре. Сильнее всего на результат влияет начало расширения.</p><p class="fine">R — радиус по площади. Аффинный параметр λ выбран так, что R′ = −1 на начальном срезе. Единица длины — начальный радиус Шварцшильда.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Накопленный интеграл</span></div>
+          <canvas id="costPlot" role="img" aria-label="Накопленный интеграл"></canvas>
+          <figcaption>Зелёным показан интеграл энергии, розовым — минус интеграл квадрата R′/R. Они совпадают на всей линии. Шаг по горизонтали обозначает этап, его длительность произвольна.</figcaption></figure><div class="field"><label for="part">Этап</label><output id="partOut"></output></div>
+        <input type="range" id="part" min="1" max="6" step="1" value="5"><dl class="numbers"><div><dt>Вклад этапа в B</dt><dd id="stepB"></dd></div><div><dt>Радиус на старте</dt><dd id="ri"></dd></div><div><dt>Конечная метка x</dt><dd id="endX"></dd></div><div><dt>Невязка итогов</dt><dd id="deltaB"></dd></div></dl><div class="work-links"><a href="../../data/balance.csv" download>Шесть лучей · CSV</a><a href="../../analysis/balance.py">Python</a><a href="../../tests/check_balance.py">Проверка</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="bound">
+      <div class="inputs">
+        <p class="kicker">02 · Слабый сигнал</p>
+        <h2>Полная линия</h2>
+        <div class="equation">B &lt; −21</div><p class="fine">Теорема для x = 0,020 при компенсации энергии пакета на начальном срезе. Порог малости амплитуды неизвестен.</p>
+      </div>
+      <div class="scope">
+        <div class="equation">B = κ ∫ Tₖₖ dλ = −∫ (R′/R)² dλ</div><p>Соседний с пакетом луч бесконечен в обе стороны и не проходит через центр. Никакие две его точки нельзя соединить времениподобной кривой. Уравнение Райчаудхури даёт отрицательный интеграл даже с учётом гравитации сигнала.</p><p class="fine">Здесь κ = 4πG/c⁴. Для запуска с увеличением массы граница доказана только от начального среза в будущее. Обязательность усреднённого условия энергии для любой квантовой материи не установлена.</p><div class="work-links"><a href="../../notes/balance.md">Вывод</a><a href="../../notes/balance-cone.md">Полнота луча</a><a href="https://arxiv.org/abs/0705.3193">Graham & Olum</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="frame">
+      <div class="inputs">
+        <p class="kicker">03 · Другая теория гравитации</p>
+        <h2>Можно ли заменить среду?</h2>
+        <p class="fine">Сохраним геометрию и ненулевую запись. На втором луче x ≈ 0,016466 при T = 0,05 меняем отношение эффективной планковской массы к её начальному значению.</p><div class="field"><label for="massFactor">Отношение масс</label><output id="massFactorOut"></output></div>
+        <input type="range" id="massFactor" min="1" max="150" step="1" value="1"><div class="measure"><span>По границе 100</span><output id="verdict"></output></div>
+      </div>
+      <div class="scope">
+        <p>Сигнал — каноническое поле с минимальной связью в физической метрике. Прочие источники удовлетворяют нулевому условию энергии в системе Эйнштейна. Конформный множитель F гладкий и положительный.</p><div class="equation">F / Fᵢ = (Mₑff / Mᵢ)²</div><p class="fine">При отношении масс до 100 включительно фокусировка и ненулевой градиент записи исключают такую замену. Большего значения недостаточно для доказательства возможности. При обычной нормировке F → 1 в вакуумном прошлом запрет сохраняется при любом отношении.</p><p class="fine">Без записи можно построить пример с положительной кинетической матрицей, но эффективная планковская масса стремится к нулю, а луч в системе Эйнштейна неполон.</p><div class="work-links"><a href="../../notes/frame.md">Доказательство и контрпример</a><a href="pocket.ru.html">Геометрия в 3D</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

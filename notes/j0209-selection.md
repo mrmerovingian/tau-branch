@@ -1,6 +1,6 @@
 # J020912.02+004719.0 на 140 снимках ZTF
 
-[График](../predictive.ru.html#frames43) · [Журнал](../data/j0209-selection-log.csv) · [Измерения](../data/j0209-selection.csv) · [Сезоны](../data/j0209-selection-years.csv) · [Изменения](../data/j0209-selection-trend.csv) · [Расчёт](../analysis/j0209_selection.py) · [Тест](../tests/check_j0209_selection.py)
+[График](../models/quasars/predictive.ru.html#frames43) · [Журнал](../data/j0209-selection-log.csv) · [Измерения](../data/j0209-selection.csv) · [Сезоны](../data/j0209-selection-years.csv) · [Изменения](../data/j0209-selection-trend.csv) · [Расчёт](../analysis/j0209_selection.py) · [Тест](../tests/check_j0209_selection.py)
 
 **С 2018 по 2019 год средний оптический поток на выбранных снимках вырос на 42,1 % в g и 9,8 % в r.** При сравнении 2020–2024 годов с двумя ранними сезонами разница составляет +1,4 % и +1,6 %. Длительного оптического роста масштаба [изменений W1 и W2](j0209-late.md) на этой выборке не видно. Пропущенные интервалы, излучение вне оптических полос и задержанный тепловой отклик оставляют возможность различия оптики и ИК.
 

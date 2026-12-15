@@ -1,6 +1,6 @@
 # Сопутствующий датчик при замедлении часов
 
-[На сайт](../comoving.ru.html#bound42) · [Закон связи](paired-readout.md) · [Задержка часов](readout-front.md) · [Таблица](../data/comoving-bound.csv) · [Проверка](../tests/check_comoving_bound.py)
+[На сайт](../models/signal/comoving.ru.html#bound42) · [Закон связи](paired-readout.md) · [Задержка часов](readout-front.md) · [Таблица](../data/comoving-bound.csv) · [Проверка](../tests/check_comoving_bound.py)
 
 **Результат.** При $162\le10^{12}b\le280$ и настройке $(p_0,d_0)=(1,0)$ сопутствующий датчик различает знак достаточно слабой записи. В том же диапазоне площадки [с фиксированным правилом выбора радиуса](readout-front.md) остаются перед фронтом. Здесь $b$ конечно. Предел берём только по амплитуде записи $A$.
 

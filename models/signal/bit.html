@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>One bit through the bounce — Branch τ</title>
+  <meta name="description" content="Conditional transmission of a bit to a second exterior region in the quantum Oppenheimer–Snyder model. An exact interior solution and a numerical treatment of scattering outside the dust ball.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/trace.js"></script>
+  <script defer src="../../assets/bit-en.js"></script>
+  <link rel="alternate" hreflang="ru" href="bit.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="bit.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#idea">← Hypothesis</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Numerical experiment &nbsp; / &nbsp; qOS</p>
+      <h1>One bit through the bounce</h1>
+      <p class="lead">In the chosen geometry, a wave travels through a collapsing dust ball and reaches another exterior region. Does the signal retain its sign?</p>
+    </section>
+    <section class="paper-row" aria-label="Bit transmission">
+      <div class="inputs">
+        <fieldset>
+          <legend>Input</legend>
+          <div class="choices">
+            <label><input type="radio" name="bit" value="-1">0</label>
+            <label><input type="radio" name="bit" value="1" checked>1</label>
+            <label><input type="radio" name="bit" value="0">No signal</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Observable</legend>
+          <div class="choices">
+            <label><input type="radio" name="read" value="linear" checked>Field</label>
+            <label><input type="radio" name="read" value="square">Field squared</label>
+          </div>
+        </fieldset>
+        <div class="reading" aria-live="polite">
+          <div>At the detector when U = 0</div>
+          <output id="amplitude">—</output>
+          <strong id="decoded"></strong>
+        </div>
+        <div class="work-links"><a href="../horizon/stability.html">Test stability →</a><a href="transit.html">Trace the full path →</a><a href="../horizon/coupled.html">Add ingoing radiation →</a></div>
+      </div>
+      <figure class="trace">
+        <div class="fig-head"><span id="legend">Normalised field</span><a class="text-link" href="../../data/bit-wave.csv" download>CSV ↓</a></div>
+        <svg id="scope" role="img" aria-labelledby="legend"></svg>
+        <figcaption id="caption"></figcaption>
+      </figure>
+    </section>
+    <section class="paper-row">
+      <h2>Signal propagation</h2>
+      <div>
+        <h3>01 &nbsp; Encoding in the dust</h3>
+        <p>The initial state is a spherical pulse of a massless scalar field. The two bit values correspond to opposite signs at equal energy. The wave travels inwards before the surface crosses the outer horizon.</p>
+        <h3>02 &nbsp; Minimum radius</h3>
+        <p>At the bounce, the field vanishes on the entire spatial slice. The sign of its time derivative encodes the bit. As the dust expands, the pulse regains a nonzero amplitude.</p>
+        <h3>03 &nbsp; Leaving the dust ball</h3>
+        <p>The surface enters a second exterior region of the same spacetime. The wave then crosses the surface. The detector lies at r = 4R<sub>b</sub>, where R<sub>b</sub> is the minimum radius of the ball. There is no additional source at the exit.</p>
+        <p class="fine">The plot shows 641 samples of the numerical solution. U is a dimensionless label for outgoing null rays. The quantity Y = rφ/A₀ compensates for geometric attenuation. Both inputs share the same exterior background.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>A bound on the sign</h2>
+      <div>
+        <p>Let b denote the input bit and set s = 2b − 1. Integrating the wave equation along outgoing rays bounds the contribution from scattering. For κ = 2.13 and pulse half-width δ = 0.04, the readout satisfies</p>
+        <p class="inequality">|Y − s| &lt; 0.009678.</p>
+        <p>Both outputs are bounded away from zero. A sign-sensitive detector with calibrated polarity identifies the bit uniquely. Measuring Y² gives identical output distributions for both inputs. With equal prior probabilities, the probability of a correct guess is then ½.</p>
+        <p>On grids with 320 and 640 intervals, the maximum difference between profiles at shared nodes was 1.43 × 10⁻⁸. The analytical bound is independent of this numerical calculation.</p>
+        <div class="work-links">
+          <a href="../../notes/one-bit.md" download>Full derivation (RU) · MD ↓</a>
+          <a href="../../analysis/bit.py" download>Calculation · Python ↓</a>
+          <a href="../../data/bit-convergence.csv" download>Convergence · CSV ↓</a>
+        </div>
+      </div>
+    </section>
+    <section class="paper-row">
+      <h2>Assumptions and limits</h2>
+      <div>
+        <p>We adopt the <a href="https://arxiv.org/pdf/2210.02253#page=3">extension of the quantum Oppenheimer–Snyder model</a> (qOS). The two exterior regions belong to a single spacetime. This construction does not establish that an independent daughter universe forms.</p>
+        <p>The calculation neglects the backreaction of the test field on the metric. For a critical density of 0.41 times the Planck density, the pulse half-width at the bounce is only 0.032 Planck lengths. The validity of the classical calculation at this scale is unknown.</p>
+        <p>The <a href="../horizon/stability.html">extended model</a> estimates the horizon shift due to the signal energy and the amplification of ingoing radiation. A possible <a href="https://arxiv.org/abs/2308.10746">instability at the inner horizon</a> could invalidate the chosen extension.</p>
+        <div class="work-links">
+          <a href="../../notes/geometry.md" download>Geometry (RU) · MD ↓</a>
+          <a href="../../notes/carrier.md" download>Alternative carrier (RU) · MD ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../cosmology/review.html">Literature review →</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

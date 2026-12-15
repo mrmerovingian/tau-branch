@@ -1,6 +1,6 @@
 # Импульс на расширяющейся границе при учёте гравитации
 
-[Модель](../signs.ru.html#boundary49) · [Начальные данные](sign-data.md) · [Обратная задача](sign-map.md) · [Символьная проверка](../tests/check_conformal_sign.py)
+[Модель](../models/signal/signs.ru.html#boundary49) · [Начальные данные](sign-data.md) · [Обратная задача](sign-map.md) · [Символьная проверка](../tests/check_conformal_sign.py)
 
 **Утверждение 1.** Пусть $8\pi G=c=1$, $H^2=1/7$, $\Lambda=3H^2$, $m^2=2H^2$. В сферически-симметричной системе
 $$

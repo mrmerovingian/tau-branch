@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Динамика границы шара — Ветвь τ</title>
+  <meta name="description" content="Если проследить коллапс назад, сохранится ли регулярное прошлое у всего шара? Два расчёта показывают, как поле меняет кривизну в переходном слое.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/wall-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/wall.js"></script>
+  <link rel="alternate" hreflang="en" href="wall.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="wall.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Гравитация · Обратная эволюция &nbsp; / &nbsp; 0.34</p>
+      <h1>Динамика границы шара</h1>
+      <p class="lead">Если проследить коллапс назад, сохранится ли регулярное прошлое у всего шара? Два расчёта показывают, как поле меняет кривизну в переходном слое.</p>
+      <div class="jump"><a href="../signal/writer.ru.html">Далее · 0.35 ↗</a><a href="#profile34">Эволюция</a><a href="#thickness">Толщина</a><a href="#arrival34">Приход к центру</a><a href="precursor.ru.html">Прошлое шара ↗</a></div>
+    </section>
+    <section class="paper-row" id="profile34">
+      <div class="inputs">
+        <p class="kicker">01   /   Численный опыт</p>
+        <h2>Как движется свет</h2>
+        <label class="pick" for="law34">Диапазон поля Δ</label>
+        <select id="law34"><option value="wide" selected>0,09 · расширенный</option><option value="thin">0,0001 · исходный</option></select><div class="field"><label for="epoch34">Время в прошлое t</label><output id="epoch34Out" for="epoch34"></output></div>
+        <input type="range" id="epoch34" min="0" max="19" step="1" value="18"><div class="measure"><span>Контрольная сфера</span><output id="result34" aria-live="polite"></output></div><p class="fine" id="context34"></p><p class="fine">В обоих опытах β = 1. При изменении Δ меняются потенциал и профиль слоя. Если обе будущие волны расходятся, сфера антизахвачена. При сохранении нулевого условия энергии это препятствует полному прошлому.</p><div class="work-links"><a href="../../notes/wall.md">Уравнения ↗</a><a href="../../data/wall.csv" download>Сетки · CSV</a><a href="../../data/wall-focus.csv" download>Сверка · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Компактность 2m / R по радиальной метке x</span></div>
+          <canvas id="compact34" role="img" aria-label="Компактность 2m / R по радиальной метке x"></canvas>
+          <figcaption>Серая кривая — начальный срез. Фиолетовая — выбранный момент. Вертикаль проходит через контрольную сферу. Метка x задана начальным расстоянием от края ядра.</figcaption></figure><dl class="numbers"><div><dt>Метка x</dt><dd id="point34"></dd></div><div><dt>2m / R</dt><dd id="value34"></dd></div><div><dt>Кривизна ℛ</dt><dd id="ric34"></dd></div></dl><figure><div class="fig-head"><span>Производные радиуса двух будущих световых фронтов</span></div>
+          <canvas id="signs34" role="img" aria-label="Производные радиуса двух будущих световых фронтов"></canvas>
+          <figcaption>Зелёный — входящий, розовый — исходящий свет на контрольной сфере. По горизонтали время в прошлое. Верхняя полуплоскость соответствует росту радиуса.</figcaption></figure><dl class="numbers"><div><dt>Входящий</dt><dd id="in34"></dd></div><div><dt>Исходящий</dt><dd id="out34"></dd></div><div><dt>Макс. 2m / R</dt><dd id="peak34"></dd></div></dl><p class="fine">Для широкого диапазона в расчёт включён сигнал A = 0,01. Две схемы дают расхождение по компактности менее 3 × 10⁻⁹ на метке. Численная сходимость не доказывает существования полного решения.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="thickness">
+      <div class="inputs">
+        <p class="kicker">02   /   Аналитический результат</p>
+        <h2>Когда слой слишком тонок</h2>
+        <label class="pick" for="widthLaw">Диапазон поля Δ</label>
+        <select id="widthLaw"><option value="thin" selected>0,0001 · исходный</option><option value="wide">0,09 · расширенный</option></select><div class="field"><label for="widthScale">Толщина относительно порога</label><output id="widthScaleOut" for="widthScale"></output></div>
+        <input type="range" id="widthScale" min="0" max="80" step="1" value="44"><div class="measure"><span>Минимум dR / dl</span><output id="slope34" aria-live="polite"></output></div><p class="fine">Отдельное семейство. Профиль поля теперь задаётся по собственному расстоянию l. У положительного минимума радиус всюду растёт наружу. Отрицательный означает, что на срезе радиус уже убывает в части слоя.</p><div class="work-links"><a href="../../notes/wall-width.md">Теорема ↗</a><a href="../../notes/wall-scale.md">Границы ↗</a><a href="../../data/wall-width.csv" download>Толщина · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Минимальная производная радиуса в начальном слое</span></div>
+          <canvas id="slopePlot34" role="img" aria-label="Минимальная производная радиуса в начальном слое"></canvas>
+          <figcaption>Единица на горизонтальной оси — численная оценка предельной толщины. Доказательство использует непрерывность решений, без предположения о единственности порога.</figcaption></figure><dl class="numbers"><div><dt>Толщина w</dt><dd id="physical34"></dd></div><div><dt>Оценка w∗</dt><dd id="critical34"></dd></div><div><dt>Метка l / w</dt><dd id="label34"></dd></div></dl><p class="fine"><strong>Что доказано.</strong> Существуют срезы с обычными начальными сферами, у которых вблизи предельной толщины появляются антизахваченная сфера в прошлом и захваченная в будущем. Числовая ширина интервала таких толщин неизвестна.</p><p class="fine">При малом Δ доказано, что w∗ = CΔ² + O(Δ⁴). Для выбранной ступени C ≈ 1,60862. При Δ = 0,0001 интервальный расчёт даёт 1,60862278 &lt; 10⁸w∗ &lt; 1,60862303.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="arrival34">
+      <div class="inputs">
+        <p class="kicker">03   /   Внутренний край</p>
+        <h2>Первый сигнал от слоя</h2>
+        <p class="fine">У исходного шара с β = 1 при достаточно малой записи решение в центре остаётся гладким и после первого прихода неоднородности. На самом фронте все производные совпадают с контрольным решением без слоя.</p><div class="work-links"><a href="../../notes/arrival.md">Вывод ↗</a><a href="../../tests/check_arrival.py">Проверка ↗</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine"><strong>Сразу за фронтом</strong> скалярная кривизна в центре выше контрольной при одинаковом собственном времени. Эффект исчезает при приближении к фронту быстрее любой степени расстояния.</p><p class="fine">Этот вывод охватывает малую часть слоя. Пока неизвестно, допускает ли весь исходный шар регулярную подготовку и передачу из видимой внешней области.</p><div class="work-links"><a href="../../analysis/wall.cpp">Эволюция ↗</a><a href="../../analysis/focus.cpp">Характеристики ↗</a><a href="../../tests/check_wall.py">Проверка ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

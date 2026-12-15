@@ -1,6 +1,6 @@
 # 3C 273 · Стандарты и калибровка спектра
 
-[Страница](../calibration.ru.html) · [Экспозиции](../data/standards.csv) · [Состав архивов](../data/standards-audit.csv) · [Источники и SHA-256](../data/standards-sources.csv) · [Код](../analysis/standards.py) · [Проверка](../tests/check_standards.py)
+[Страница](../models/quasars/calibration.ru.html) · [Экспозиции](../data/standards.csv) · [Состав архивов](../data/standards-audit.csv) · [Источники и SHA-256](../data/standards-sources.csv) · [Код](../analysis/standards.py) · [Проверка](../tests/check_standards.py)
 
 **Результат.** Среди 12 313 спектров потока в десяти общих архивах Steward не найдено идентифицированных спектров $F_\lambda$ стандартных звёзд G191B2B и BD+28 4211. Есть наблюдения их поляризации. Открытые данные не дают верхней границы межсезонной ошибки формы $F_\lambda$. Это ограничение проверенных наборов, сведения о сохранившихся неопубликованных калибровках отсутствуют.
 

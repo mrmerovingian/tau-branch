@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What limits field variation? · Branch τ</title>
+  <meta name="description" content="Tides and the initial distribution of mass both matter during infall. In a spherical model, there is a threshold beyond which raising the tidal cap leaves the leading result unchanged.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/critical-data.js"></script>
+  <script defer src="../../assets/critical.js"></script>
+  <link rel="alternate" hreflang="ru" href="critical.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C65"] {color:var(--mint)} .pair dd[id$="A65"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.65vw,22px)} .observatory .scope svg {cursor:default} .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .critical-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} .scope .legend65{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#ccc}.legend65 span:before{content:"";display:inline-block;height:2px;width:14px;margin:0 6px 4px 0;background:currentColor} .flow-split{height:6px;background:#bd9aff;margin-top:18px}.flow-split span{height:100%;display:block;background:#8ce5bd;border-right:2px solid #090909}.flow-split + dl.numbers{border-top:none;margin-top:0}.observatory .scope dl.numbers.pair{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:600px){.observatory .scope dl.numbers.pair{grid-template-columns:1fr}.observatory .scope .numbers div{display:flex;align-items:center;justify-content:space-between}.observatory .scope .numbers dd{white-space:nowrap}} </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="critical.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.65 &nbsp; / &nbsp; Spherical collapse · Draft</p>
+      <h1>What limits field variation?</h1>
+      <p class="lead">Tides and the initial distribution of mass both matter during infall. In a spherical model, there is a threshold beyond which raising the tidal cap leaves the leading result unchanged.</p>
+      <div class="jump"><a href="#joint65">Two limits</a><a href="#ring65">Initial energy</a><a href="../../notes/critical.ru.html">Proof · RU ↗</a><a href="dual.html">Thin shell</a></div>
+    </section>
+    <section class="paper-row" id="joint65">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; M = 1 &nbsp; · &nbsp; ρ = ½</p>
+        <h2>Tidal threshold</h2>
+        <p class="fine">An observer falls from radius 1 to ρ. The tidal cap along the path is b. Every initial sphere must satisfy 1 − 2m/r ≥ κ, where m is the enclosed mass.</p>
+        <p class="fine">As b increases and κ decreases, the result depends on the limiting value λ of κ ln b.</p>
+        <div class="field"><label for="gap65">Parameter λ</label><output id="gapOut65" for="gap65"></output></div><input id="gap65" type="range" min="0" max="201" step="1" value="100">
+        <div class="ticks"><button type="button" data-point="20">Bounds</button><button type="button" data-point="96">Formula</button><button type="button" data-point="139">ln 2</button><button type="button" data-point="201">Plateau</button></div>
+        <div class="work-links"><a href="../../notes/critical.ru.html#critical-eq-3">Criterion · RU</a><a href="../../data/critical.csv">CSV ↓</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Limiting coefficient</span><span>P = κ¹⁄⁴ sup ∫ |dΦ| / √E</span></div>
+        <svg role="img" id="jointPlot65" viewBox="0 0 560 270" aria-label="Field variation bounds and the threshold ln 2"></svg></figure>
+        <div class="legend65"><span style="color:#bd9aff">Bounds</span><span style="color:#8ce5bd">Exact formula</span><span style="color:#ff8cbb">Threshold</span></div>
+        <dl class="numbers pair"><div><dt>Value of P</dt><dd id="resultC65"></dd></div><div><dt>Threshold λ*</dt><dd id="limitA65"></dd></div></dl>
+        <p class="fine" id="state65" aria-live="polite"></p>
+        <p class="fine">E is the proper energy of the field on the initial slice. The graph shows the limit as κ → 0. The error for a single collapse with finite b is unknown.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="ring65">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; λ ≥ λ*</p>
+        <h2>Energy on the plateau</h2>
+        <p class="fine">In this separate calculation, vary the total mass M and final radius ρ. The graph shows how the initial energy must be distributed to approach the maximum.</p>
+        <div class="field"><label for="mass65">Mass M</label><output id="massOut65" for="mass65"></output></div><input id="mass65" type="range" min="0.51" max="3" step="0.01" value="1">
+        <div class="field"><label for="radius65">Final radius ρ</label><output id="radiusOut65" for="radius65"></output></div><input id="radius65" type="range" min="0.05" max="0.95" step="0.01" value="0.5">
+        <div class="field"><label for="probe65">Initial radius r</label><output id="probeOut65" for="probe65"></output></div><input id="probe65" type="range" min="0.5" max="2" step="any" value="1">
+        <div class="work-links"><button class="button" id="reset65" type="button">Reset</button><a href="../../notes/critical.ru.html#critical-eq-39">Distribution · RU</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Enclosed energy fraction</span><span>E(≤ r) / E</span></div>
+        <svg role="img" id="ringPlot65" viewBox="0 0 560 270" aria-label="Cumulative field energy"></svg></figure>
+        <dl class="numbers pair"><div><dt>Inside radius r</dt><dd id="inC65"></dd></div><div><dt>Threshold λ*</dt><dd id="edgeA65"></dd></div><div><dt>Plateau height</dt><dd id="ceiling65"></dd></div><div><dt>Between 1 and 2M</dt><dd id="outer65"></dd></div></dl>
+        <p class="fine critical-note">The threshold is the larger of ln(1/ρ) and ln(2M). For every fixed λ > 0, no single sphere carries a finite share of energy in the limit. On the plateau the entire profile is known.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Verification</p>
+        <h2>Scope</h2>
+        <div class="work-links"><a href="../../notes/critical.md">Markdown · RU</a><a href="../../tests/check_critical.py">Python ↓</a><a href="../../notes/critical.ru.html#critical-18">References</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine">Einstein gravity with a massless scalar and Λ = 0. Without a tidal cap even an accelerated observer cannot exceed the leading bound.</p>
+        <p class="fine">Internal checks used AI. External review is pending. Continuation through the singularity and information transfer remain open questions.</p>
+        <div class="work-links"><a href="../../notes/critical.ru.html#critical-13">No tidal cap · RU</a><a href="../../notes/critical.ru.html#critical-17">Numerical bounds · RU</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

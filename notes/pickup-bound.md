@@ -1,6 +1,6 @@
 # Нижняя граница сигнала двух указателей
 
-[Действие и постановка](pickup.md) · [Схема](../receiver.ru.html) · [Вычисление](../analysis/pickup.py) · [Проверка](../tests/check_pickup.py) · [Таблица](../data/pickup.csv)
+[Действие и постановка](pickup.md) · [Схема](../models/signal/receiver.ru.html) · [Вычисление](../analysis/pickup.py) · [Проверка](../tests/check_pickup.py) · [Таблица](../data/pickup.csv)
 
 Проверяем знак в конечной области
 $$

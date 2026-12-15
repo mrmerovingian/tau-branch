@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Is there enough energy for one bit? — Branch τ</title>
+  <meta name="description" content="In the proven range the classical wave reaches the sensor. Under the stated quantum preparation the signal is too weak for 95% accuracy. Stronger records remain an open question.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/budget-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/budget.js"></script>
+  <link rel="alternate" hreflang="ru" href="budget.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="budget.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Readout bounds &nbsp; / &nbsp; 0.45</p>
+      <h1>Is there enough energy for one bit?</h1>
+      <p class="lead">In the proven range the classical wave reaches the sensor. Under the stated quantum preparation the signal is too weak for 95% accuracy. Stronger records remain an open question.</p>
+      <div class="jump"><a href="#energy45">Amplitude</a><a href="#gravity45">Gravity</a><a href="#shift45">Ideal mode</a><a href="#loss45">Loss</a><a href="#memory45">Generations</a><a href="meter.html">Sensor ↗</a><a href="../cosmology/multiverse.html">3D tree ↗</a><a href="sharing.html">Signal leakage ↗</a></div>
+    </section>
+    <section class="paper-row" id="energy45">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Signal</p>
+        <h2>What reaches the sensor</h2>
+        <p class="fine">The two bit values shift the same quantum field state in opposite directions. The receiver can access only a small region after the bounce. How large must the initial amplitude A be?</p>
+        <div class="field"><label for="goal45">Target accuracy</label></div>
+        <select id="goal45"><option value="0.75">75 %</option><option value="0.95" selected>95 %</option><option value="0.99">99 %</option></select>
+        <div class="field"><label for="exc45">Excitation budget</label></div>
+        <select id="exc45"><option value="0">Vacuum</option><option value="0.000001">10⁻⁶</option><option value="1" selected>1</option></select>
+        <div class="field"><label for="scale45">Scale L in Planck lengths</label><output id="scale45Out" for="scale45"></output></div>
+        <input type="range" min="0" max="70" value="46" id="scale45">
+        <div class="measure"><span>Necessary minimum A</span><output id="energy45Value"></output></div>
+        <p class="fine">The classical guarantee ends below 10⁻⁴³⁴. It falls short of every threshold shown. The unit of energy is c⁴L/(8πG).</p>
+        <div class="work-links"><a href="../../notes/signal-energy.md">Field</a><a href="../../notes/slice-budget.md">Proof</a><a href="../../data/slice-energy.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Base-10 logarithm of the lower bound on A</span></div>
+          <canvas id="energy45Plot" role="img" aria-label="Base-10 logarithm of the lower bound on A"></canvas>
+          <figcaption>Horizontal axis shows log₁₀(L/ℓₚ). Violet denotes vacuum and green the selected budget. The lines show necessary conditions. They do not guarantee transmission.</figcaption></figure>
+        <dl class="numbers"><div><dt>Vacuum</dt><dd id="energy45N0"></dd></div><div><dt>ℏ*</dt><dd id="energy45N1"></dd></div><div><dt>Volume cap, L³</dt><dd id="energy45N2"></dd></div></dl>
+        <p class="fine" id="energy45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="gravity45">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Backaction</p>
+        <h2>Geometry tolerance</h2>
+        <p class="fine">A linear meter adds energy to the field. Assume that a fraction f contributes to the gravitational source. The scalar constraint limits this contribution through spatial curvature and expansion.</p>
+        <div class="field"><label for="gravGoal45">Target accuracy</label></div>
+        <select id="gravGoal45"><option value="0.75">75 %</option><option value="0.95" selected>95 %</option><option value="0.99">99 %</option></select>
+        <div class="field"><label for="fraction45">Fraction f</label></div>
+        <select id="fraction45"><option value="1">100 %</option><option value="0.01">1 %</option></select>
+        <div class="field"><label for="eps45">Tolerance ε</label><output id="eps45Out" for="eps45"></output></div>
+        <input type="range" min="-84" max="-4" value="-8" id="eps45">
+        <div class="measure"><span>Required A for L/ℓₚ = 10⁴⁶</span><output id="gravity45Value"></output></div>
+        <p class="fine">The fraction f is an extra assumption. A full test requires evolving the meter and geometry together.</p>
+        <div class="work-links"><a href="../../notes/slice-budget.md">Constraint</a><a href="../../data/slice-gravity.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Threshold log₁₀ [A (L/ℓₚ)²]</span></div>
+          <canvas id="gravity45Plot" role="img" aria-label="Threshold log₁₀ [A (L/ℓₚ)²]"></canvas>
+          <figcaption>The horizontal axis is log₁₀ ε. The tolerance limits changes in spatial curvature and the three principal expansion rates in model units.</figcaption></figure>
+        <dl class="numbers"><div><dt>Density cap</dt><dd id="gravity45N0"></dd></div><div><dt>Energy cap</dt><dd id="gravity45N1"></dd></div><div><dt>A (L/ℓₚ)²</dt><dd id="gravity45N2"></dd></div></dl>
+        <p class="fine" id="gravity45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="shift45">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Ideal channel</p>
+        <h2>Can a bit be read perfectly?</h2>
+        <p class="fine">In an isolated lossless mode opposite shifts can produce exactly orthogonal states at finite energy. This model allows the optimal measurement.</p>
+        <div class="field"><label for="shiftGoal45">Target accuracy</label></div>
+        <select id="shiftGoal45"><option value="0.95" selected>95 %</option><option value="0.99">99 %</option><option value="1">100 %</option></select>
+        <div class="field"><label for="shiftT45">Shift strength t</label><output id="shiftT45Out" for="shiftT45"></output></div>
+        <input type="range" min="4" max="16" value="8" id="shiftT45">
+        <div class="measure"><span>Minimum preparation, ℏΩ</span><output id="shift45Value"></output></div>
+        <p class="fine">Integer arithmetic bounds the interval including all omitted levels. Displacement energy t²/4 and the physical readout cost are separate.</p>
+        <div class="work-links"><a href="../../notes/displacement.md">Proof</a><a href="../../data/shift-energy.csv" download>CSV</a><a href="../../data/shift-witness.csv" download>Vectors</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Preparation above vacuum, ℏΩ</span></div>
+          <canvas id="shift45Plot" role="img" aria-label="Preparation above vacuum, ℏΩ"></canvas>
+          <figcaption>Green bounds the minimum over all states. Violet shows squeezed vacuum. No finite Gaussian solution reaches 100%.</figcaption></figure>
+        <dl class="numbers"><div><dt>Lower</dt><dd id="shift45N0"></dd></div><div><dt>Upper</dt><dd id="shift45N1"></dd></div><div><dt>Squeezed vacuum</dt><dd id="shift45N2"></dd></div></dl>
+        <p class="fine" id="shift45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="loss45">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Attenuation</p>
+        <h2>What escapes into the environment</h2>
+        <p class="fine">Now part of the power escapes into an inaccessible mode. At any finite shift even a small loss rules out error-free readout in this model.</p>
+        <div class="field"><label for="lossT45">Shift strength t</label></div>
+        <select id="lossT45"><option value="0.5">0.5</option><option value="1" selected>1</option><option value="1.5">1.5</option><option value="2">2</option></select>
+        <div class="field"><label for="reserve45">Preparation budget, ℏΩ</label></div>
+        <select id="reserve45"><option value="0">0</option><option value="1">2</option><option value="10">20</option><option value="100" selected>200</option></select>
+        <div class="field"><label for="trans45">Transmitted power</label><output id="trans45Out" for="trans45"></output></div>
+        <input type="range" min="0" max="99" value="80" id="trans45">
+        <div class="measure"><span>Bounds on optimal accuracy</span><output id="loss45Value"></output></div>
+        <p class="fine">The ceiling holds at any energy. One construction needs an accessible reference mode. Transmission through a physical collapse is unknown.</p>
+        <div class="work-links"><a href="../../notes/displacement.md">Derivation</a><a href="../../data/shift-loss.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Readout accuracy, %</span></div>
+          <canvas id="loss45Plot" role="img" aria-label="Readout accuracy, %"></canvas>
+          <figcaption>Horizontal axis shows transmitted power in percent. The upper line is a ceiling, the lower one is achievable by the best of three schemes. Pink shows vacuum.</figcaption></figure>
+        <dl class="numbers"><div><dt>Vacuum</dt><dd id="loss45N0"></dd></div><div><dt>Squeezing</dt><dd id="loss45N1"></dd></div><div><dt>With reference, min</dt><dd id="loss45N2"></dd></div></dl>
+        <p class="fine" id="loss45Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="memory45">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Inheritance</p>
+        <h2>The cost of a long lineage</h2>
+        <p class="fine">After each readout the descendant receives only the previous decision. Compare adjustable Gaussian meters with repeated use of a fixed measurement.</p>
+        <div class="field"><label for="chainGoal45">Target accuracy</label></div>
+        <select id="chainGoal45"><option value="0.75">75 %</option><option value="0.95" selected>95 %</option><option value="0.99">99 %</option></select>
+        <div class="field"><label for="depth45">Transitions n</label><output id="depth45Out" for="depth45"></output></div>
+        <input type="range" min="0" max="148" value="99" id="depth45">
+        <div class="measure"><span>Minimum for all steps, ℏΩ</span><output id="memory45Value"></output></div>
+        <p class="fine">The sum of mean costs is capped on every history. With independent errors a single line suffices. This is a separate copying model in de Sitter space.</p>
+        <div class="work-links"><a href="../../notes/lineage-budget.md">Proof</a><a href="../../data/lineage-budget.csv" download>CSV</a><a href="../../data/lineage-budget-mixed.csv" download>Mixed durations</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Energy per transition, ℏΩ</span></div>
+          <canvas id="memory45Plot" role="img" aria-label="Energy per transition, ℏΩ"></canvas>
+          <figcaption>Green shows the optimum for a known horizon. Violet is an open-ended protocol. Pink repeats a fixed 95% measurement. The number of transitions is on a logarithmic scale.</figcaption></figure>
+        <dl class="numbers"><div><dt>Per step</dt><dd id="memory45N0"></dd></div><div><dt>Total repeats</dt><dd id="memory45N1"></dd></div><div><dt>Four per step</dt><dd id="memory45N2"></dd></div></dl>
+        <p class="fine" id="memory45Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Broad lines return — Branch τ</title>
+  <meta name="description" content="Broad emission lines changed twice in 22 active galactic nuclei. Can a single luminosity threshold predict whether the broad hydrogen line Hβ is visible across different nuclei?">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <link rel="alternate" hreflang="ru" href="reactivation.ru.html">
+  <script defer src="../../assets/reactivation-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/reactivation.js"></script>
+  <script src="../../assets/model-paths.js" defer></script>
+  <script defer src="../../assets/language.js"></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="reactivation.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Active nuclei · 66 spectra &nbsp; / &nbsp; 0.36</p>
+      <h1>Broad lines return</h1>
+      <p class="lead">Broad emission lines changed twice in 22 active galactic nuclei. Can a single luminosity threshold predict whether the broad hydrogen line Hβ is visible across different nuclei?</p>
+      <div class="jump"><a href="epochs.html">After the third spectrum ↗</a><a href="#spectra37">Spectra</a><a href="#infrared37">Infrared data</a><a href="quasar.html#repeat">Other outbursts ↗</a><a href="../../notes/reactivation.md">Method (RU) ↗</a></div>
+    </section>
+    <section class="paper-row" id="spectra37">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Three epochs · 18 nuclei with Hβ</p>
+        <h2>One threshold for all?</h2>
+        <label class="pick" for="object37">Nucleus</label>
+        <select id="object37"><option>J0023+0035</option><option>J0043+1344</option><option>J0205-0456</option><option>J0207-0609</option><option>J0245+0037</option><option>J0726+4101</option><option selected>J0938+0743</option><option>J1011+5442</option><option>J1028+2351</option><option>J1053+3024</option><option>J1104+6343</option><option>J1118+3203</option><option>J1324+2802</option><option>J1324+4802</option><option>J1412+5400</option><option>J1533+0110</option><option>J1617+0638</option><option>J2252+0109</option></select>
+        <label class="pick" for="error37">Per-epoch tolerance</label>
+        <select id="error37"><option value="0">As tabulated</option><option value="1">± one quoted error</option><option value="2">± two quoted errors</option></select>
+        <div class="field"><label for="shift37">Offset per nucleus</label><output id="budget37" for="shift37">0 dex</output></div>
+        <input type="range" id="shift37" min="0" max="50" step="1" value="0">
+        <div class="measure"><span>Best common threshold</span><output id="best37" for="error37 shift37" aria-live="polite">8 / 18</output></div>
+        <div class="measure secondary"><span>Threshold at 1% of Eddington</span><output id="one37" for="error37 shift37">6 / 18</output></div>
+        <p class="fine">We count nuclei with all faint states below the threshold and all bright states above it. Each nucleus may have its own offset across all three epochs, for example from a mass error.</p>
+        <p class="fine" id="levels37"></p>
+        <div class="work-links"><a href="../../data/reactivation-spectra.csv" download>Spectra · CSV</a><a href="../../data/reactivation-test.csv" download>Thresholds · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>log₁₀ (L / L<sub>Edd</sub>)</span><span class="key"><i class="mint"></i>Fits<i class="violet"></i>Misses</span></div>
+          <canvas id="thresholdPlot37" role="img" aria-describedby="fitCaption37" aria-label="Allowed thresholds per nucleus"></canvas>
+          <figcaption id="fitCaption37">Each row shows the allowed thresholds for one nucleus. The dashed line marks an optimal common threshold. Endpoints are excluded.</figcaption>
+        </figure>
+        <dl class="numbers">
+          <div><dt id="epoch137">MJD 52733</dt><dd id="ratio137"></dd></div>
+          <div><dt id="epoch237">MJD 54804</dt><dd id="ratio237"></dd></div>
+          <div><dt id="epoch337">MJD 59551</dt><dd id="ratio337"></dd></div>
+        </dl>
+        <p class="fine" id="summary37" aria-live="polite"></p>
+        <p class="fine">Values above are the original estimates of L / L<sub>Edd</sub> in percent. The test favours a common threshold within the allowed errors. These are sensitivity ranges with no probability attached.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="infrared37">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; WISE · 14 candidates</p>
+        <h2>Another transition?</h2>
+        <label class="pick" for="candidate37">Candidate</label>
+        <select id="candidate37"><option>J0023+0035</option><option>J0043+1344</option><option>J0207-0609</option><option>J0245+0037</option><option>J0726+4101</option><option>J0745+3809</option><option>J0927+0433</option><option>J0938+0743</option><option>J1028+2351</option><option selected>J1053+3024</option><option>J1104+6343</option><option>J1118+3203</option><option>J1324+2802</option><option>J1617+0638</option></select>
+        <label class="pick" for="margin37">Amplitude adjustment</label>
+        <select id="margin37"><option value="0">As tabulated</option><option value="1">Subtract one quoted error</option><option value="2">Subtract two quoted errors</option></select>
+        <label class="pick" for="order37">Infrared reference date</label>
+        <select id="order37"><option value="0">Any</option><option value="1">After the third spectrum</option></select>
+        <div class="field"><label for="cut37">Both amplitudes above</label><output id="cutOut37" for="cut37">0.30 mag</output></div>
+        <input type="range" id="cut37" min="0" max="75" step="1" value="30">
+        <div class="measure"><span>Passing all cuts</span><output id="both37" for="cut37 order37 margin37" aria-live="polite">5 / 14</output></div>
+        <p class="fine">We compare the maximum changes in each band. The maxima may occur at different times. Confirming another change of spectral type requires a new spectrum.</p>
+        <div class="work-links"><a href="../../data/reactivation-mir.csv" download>WISE · CSV</a><a href="../../data/reactivation-pairs.csv" download>Comparison · CSV</a><a href="../../analysis/reactivation.py">Python</a><a href="../../tests/check_reactivation.py">Test ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>ΔW2 · mag</span><span class="key"><i class="mint"></i>Pass<i class="violet"></i>Other</span></div>
+          <canvas id="mirPlot37" role="img" aria-describedby="mirCaption37" aria-label="Changes in W1 and W2 magnitudes"></canvas>
+          <figcaption id="mirCaption37">Horizontal axis ΔW1, vertical axis ΔW2. Both amplitudes must strictly exceed the threshold. A white ring marks the selected nucleus.</figcaption>
+        </figure>
+        <dl class="numbers">
+          <div><dt>ΔW1 · mag</dt><dd id="w137"></dd></div>
+          <div><dt>ΔW2 · mag</dt><dd id="w237"></dd></div>
+          <div><dt>Date offset · days</dt><dd id="gap37"></dd></div>
+        </dl>
+        <p class="fine" id="irText37" aria-live="polite"></p>
+        <p class="fine">Six of the 14 reference dates precede the third spectrum and two coincide with it. The offset is in the source rest frame. It does not measure a dust reverberation lag.</p>
+      </div>
+    </section>
+    <p class="credit">Q. Dong et al. (2026). <a href="https://doi.org/10.3847/1538-4357/ae8095">Discovery of Repeating Transitions in 16 Changing-look Active Galactic Nuclei</a>. ApJ 1006, 133. Adapted from Tables 1 and 2. Threshold calculations are our own. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

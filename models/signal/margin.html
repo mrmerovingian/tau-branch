@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The cost of reading a bit — Branch τ</title>
+  <meta name="description" content="The sign distinguishes two inputs in the ideal model. With a finite sample, contrast, calibration and the number of generations determine what survives.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/margin-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/margin.js"></script>
+  <link rel="alternate" hreflang="ru" href="margin.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="margin.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Transmission after a bounce &nbsp; / &nbsp; 0.43</p>
+      <h1>The cost of reading a bit</h1>
+      <p class="lead">The sign distinguishes two inputs in the ideal model. With a finite sample, contrast, calibration and the number of generations determine what survives.</p>
+      <div class="jump"><a href="#finite43">Contrast</a><a href="#counts43">Detector</a><a href="#lineage43">Descendant</a><a href="#tree43">Branches</a><a href="comoving.html">Free-falling sensors ↗</a><a href="../cosmology/multiverse.html">Tree of universes ↗</a><a href="meter.html">Meter model ↗</a></div>
+    </section>
+    <section class="paper-row" id="finite43">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Geometry</p>
+        <h2>How small is the energy difference?</h2>
+        <p class="fine">Contrast z is the absolute difference between two channel energies divided by their sum. A smaller contrast makes the sign harder to distinguish from noise.</p>
+        <div class="field"><label for="x43">Signal band centre X</label><output id="x43Out" for="x43"></output></div>
+        <input type="range" min="96" max="232" value="232" id="x43">
+        <div class="measure"><span>Lower bound on z / (A/b)</span><output id="finite43Value"></output></div>
+        <p class="fine">A is the input amplitude and b the detector setting. Bounds are conditional at finite A. The amplitude limit for the entire evolution remains unknown.</p>
+        <div class="work-links"><a href="../../notes/comoving-finite.md">Assumptions and proof</a><a href="../../data/comoving-finite.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Guaranteed contrast · 10⁻⁹ A/b</span></div>
+          <canvas id="finite43Plot" role="img" aria-label="Guaranteed contrast · 10⁻⁹ A/b"></canvas>
+          <figcaption>The horizontal axis shows X. This lower bound requires conditions on geometry, timing and both positions.</figcaption></figure>
+        <dl class="numbers"><div><dt>Coefficient N</dt><dd id="finite43N0"></dd></div><div><dt>Band X</dt><dd id="finite43N1"></dd></div><div><dt>Reference z</dt><dd id="finite43N2"></dd></div></dl>
+        <p class="fine" id="finite43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="counts43">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Counting labels</p>
+        <h2>How many samples?</h2>
+        <p class="fine">Suppose each independent sample gives one channel label with probability proportional to its energy. Here X = 29/32.</p>
+        <div class="field"><label for="amp43">Amplitude A/b = 10⁻ᵏ</label><output id="amp43Out" for="amp43"></output></div>
+        <input type="range" min="0" max="12" value="0" id="amp43">
+        <div class="field"><label for="error43">Target accuracy</label></div>
+        <select id="error43"><option value="0.05" selected>95 %</option><option value="0.01">99 %</option><option value="0.001">99.9 %</option></select>
+        <div class="field"><label for="gain43">Shared gain imbalance</label></div>
+        <select id="gain43"><option value="0">0 %</option><option value="0.2" selected>20 %</option><option value="0.8">80 %</option></select>
+        <div class="measure"><span>Necessary signal samples</span><output id="counts43Value"></output></div>
+        <p class="fine">The counts depend on the readout mechanism. At A/b = 1 the initial constraints hold. Conditions at readout remain open.</p>
+        <div class="work-links"><a href="../../notes/comoving-counts.md">Counting</a><a href="../../notes/counts-minimax.md">Calibration</a><a href="../../data/comoving-counts.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Sample count · log₁₀ n</span></div>
+          <canvas id="counts43Plot" role="img" aria-label="Sample count · log₁₀ n"></canvas>
+          <figcaption>Horizontal axis in k. Pink is a necessary minimum. Green is a sufficient number of pairs for shared imbalance. The gap remains open.</figcaption></figure>
+        <dl class="numbers"><div><dt>Quantum</dt><dd id="counts43N0"></dd></div><div><dt>Direct count</dt><dd id="counts43N1"></dd></div><div><dt>Pairs suffice</dt><dd id="counts43N2"></dd></div></dl>
+        <p class="fine" id="counts43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="lineage43">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; One path</p>
+        <h2>One descendant’s memory</h2>
+        <p class="fine">Each step uses fresh readings with independent Gaussian noise. We allocate repeats for 95% accuracy given that the descendant exists.</p>
+        <div class="field"><label for="n43">Generation n</label><output id="n43Out" for="n43"></output></div>
+        <input type="range" min="1" max="261" value="20" id="n43">
+        <div class="field"><label for="snr43">Signal to noise d</label></div>
+        <select id="snr43"><option value="0.5">0.5</option><option value="1" selected>1</option><option value="2">2</option></select>
+        <div class="measure"><span>Total readings</span><output id="lineage43Value"></output></div>
+        <p class="fine">This is a separate noise law. One reading combines four energy measurements. The count is for a single path.</p>
+        <div class="work-links"><a href="../../notes/lineage-channel.md">Proof</a><a href="../../data/lineage-channel.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Total readings · log₁₀</span></div>
+          <canvas id="lineage43Plot" role="img" aria-label="Total readings · log₁₀"></canvas>
+          <figcaption>Horizontal axis in log₁₀ n. For fixed d, the budget for constant accuracy scales as n ln n in the bounded amplitude model.</figcaption></figure>
+        <dl class="numbers"><div><dt>No repeats</dt><dd id="lineage43N0"></dd></div><div><dt>With repeats</dt><dd id="lineage43N1"></dd></div><div><dt>Per step</dt><dd id="lineage43N2"></dd></div></dl>
+        <p class="fine" id="lineage43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="tree43">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Joint readout</p>
+        <h2>If all branches could be read</h2>
+        <p class="fine">Three possible children per node. Each branch opens with probability 0.8. Transmission accuracy follows λᵢ = 1 + α/(i+1).</p>
+        <div class="field"><label for="generation43">Generation n</label><output id="generation43Out" for="generation43"></output></div>
+        <input type="range" min="1" max="261" value="20" id="generation43">
+        <div class="field"><label for="alpha43">α</label></div>
+        <select id="alpha43"><option value="1">1</option><option value="2" selected>2</option></select>
+        <div class="measure"><span>Joint lower bound</span><output id="tree43Value"></output></div>
+        <p class="fine">All readings must reach one event for a joint decision. Causal contact across universes has not been established.</p>
+        <div class="work-links"><a href="../../notes/lineage-channel.md">Theorem</a><a href="../../data/lineage-channel-tree.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Accuracy, % · log₁₀ n</span></div>
+          <canvas id="tree43Plot" role="img" aria-label="Accuracy, % · log₁₀ n"></canvas>
+          <figcaption>The band bounds joint accuracy. Pink gives one selected descendant. Both include random guesses on extinction.</figcaption></figure>
+        <dl class="numbers"><div><dt>One node</dt><dd id="tree43N0"></dd></div><div><dt>Joint upper</dt><dd id="tree43N1"></dd></div><div><dt>Survival</dt><dd id="tree43N2"></dd></div></dl>
+        <p class="fine" id="tree43Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

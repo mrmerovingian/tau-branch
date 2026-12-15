@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Коллапс единого разума — Ветвь τ</title>
+  <meta name="description" content="Расчёт притока вещества, образования горизонта и коллапса. Переход за сингулярность остаётся отдельной гипотезой.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/assembly.css">
+  <script defer src="../../assets/assembly-model.js"></script>
+  <script defer src="../../assets/accretion.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/assembly.js"></script>
+  <link rel="alternate" hreflang="en" href="assembly.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof formation">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="assembly.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="multiverse.ru.html">← К дереву</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section id="sim">
+      <div class="assembly-title">
+        <p class="kicker">Масса и гравитация &nbsp; / &nbsp; 3D</p>
+        <h1>Коллапс единого разума</h1>
+        <p class="intro">Единый разум собирает вещество и строит из него небиологическую сеть. Что произойдёт, когда она перестанет выдерживать собственный вес?</p>
+      </div>
+      <div id="stageView">
+        <canvas id="accretion" tabindex="0" aria-label="Вращайте мышью или стрелками. Сфера поглощает вещество, сжимается и пересекает горизонт."></canvas>
+        <div id="key"><span>Вещество</span><span>Горизонт событий</span></div>
+        <div class="clockbox"><strong id="timeValue"></strong><span id="timeUnits"></span></div>
+        <div class="lens"><button id="smaller" class="icon" aria-label="Отдалить">−</button><button id="larger" class="icon" aria-label="Приблизить">+</button><button id="resetView" class="icon" aria-label="Сбросить">↺</button></div>
+      </div>
+      <div class="assembly-controls">
+        <p class="kicker" id="phaseName"></p>
+        <p id="story"></p>
+        <div class="readouts"><div><span>Масса · M☉</span><output id="mass"></output></div><div><span>Радиус · а.е.</span><output id="r"></output></div><div><span>2GM / (rc²)</span><output id="compact"></output></div></div>
+        <div class="playline"><button class="primary" id="play">Запустить</button><a class="button" href="#parameters">Параметры ↓</a></div>
+      </div>
+      <div class="assembly-slider">
+        <input aria-label="Стадия эволюции" type="range" id="epoch" min="0" max="100" value="33" step="0.1">
+        <div id="phases"><button data-f="0">Сборка</button><button data-f="40">Порог массы</button><button data-f="66">Горизонт в центре</button><button data-f="82">Поверхность</button><button data-f="100">Сингулярность</button></div>
+        <div class="caption"><span>Разрез с автоматическим масштабом. У каждой стадии своя шкала времени.</span><button id="void">Гипотеза · Выход в пустоту ↗</button></div>
+      </div>
+    </section>
+    <section class="paper-row" id="parameters">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Баланс массы</p>
+        <h2>Критическая масса</h2>
+        <div class="field"><label for="R">Исходный радиус R</label><output id="Rval"></output></div>
+        <input type="range" id="R" min="50" max="500" value="100" step="5">
+        <div class="field"><label for="w">Предел давления p / ρc²</label><output id="wval"></output></div>
+        <input type="range" id="w" min="5" max="100" value="16">
+        <div class="field"><label for="lambda">Доля светимости Эддингтона</label><output id="lval"></output></div>
+        <input type="range" id="lambda" min="1" max="1000" value="300">
+        <label for="power" class="pick">Источник энергии</label>
+        <select id="power"><option value="constant">Заданная эффективность</option><option value="fall">Только падение вещества</option></select>
+        <div class="field"><label for="eta">Доля излучённой энергии η</label><output id="eval"></output></div>
+        <input type="range" min="1" max="30" value="10" id="eta">
+        <button id="defaults">Исходные значения</button>
+      </div>
+      <div class="scope">
+        <dl class="numbers"><div><dt>Порог · M☉</dt><dd id="critical"></dd></div><div><dt>Радиус Шварцшильда</dt><dd id="rs"></dd></div><div><dt>Время сборки</dt><dd id="duration"></dd></div></dl>
+        <figure>
+          <div class="fig-head"><span>Рост · M / M<sub>∗</sub></span><span class="key"><i class="mint"></i>Осталось<i class="violet"></i>Излучено</span></div>
+          <canvas id="growthChart" role="img" aria-label="Рост массы и излучённая энергия в единицах массы."></canvas>
+          <figcaption id="budget"></figcaption>
+        </figure>
+        <p class="fine" id="heating"></p>
+        <p class="fine" id="caveat"></p>
+        <p class="fine" id="restMass"></p>
+        <div class="work-links"><a href="../../notes/assembly-energy.md">Энергетика</a><a href="../../data/assembly.csv" download>108 сценариев · CSV ↓</a><a href="#sim">К модели ↑</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="horizon">
+      <div>
+        <p class="kicker">02 &nbsp; / &nbsp; Коллапс пыли</p>
+        <h2>Когда исчезает связь?</h2>
+        <p class="fine">Отсчёт по часам падающего вещества с момента выключения поддержки.</p>
+      </div>
+      <div class="scope">
+        <dl class="durations">
+          <div><dt>Запрос к центру с ответом на бесконечность до</dt><dd id="roundtrip"></dd></div>
+          <div><dt>Горизонт возникает в центре</dt><dd id="birth"></dd></div>
+          <div><dt>Поверхность пересекает горизонт</dt><dd id="cross"></dd></div>
+          <div><dt>Послать сигнал с поверхности в центр до</dt><dd id="deadline"></dd></div>
+          <div><dt>Сингулярный предел</dt><dd id="end"></dd></div>
+        </dl>
+        <p id="interval"></p>
+        <p class="fine">Предел давления задан. Выключение поддержки во всём объёме нужно согласовать заранее. Свет ещё может прийти в центр после пересечения горизонта поверхностью. Ответ наружу уже не выйдет.</p>
+        <div class="field processing"><label for="latency">Время обработки после приёма</label><output id="latencyVal"></output></div>
+        <input type="range" id="latency" min="0" max="600" value="60">
+        <p id="windowText"></p>
+        <p class="fine">Это предел по времени для пробного светового сигнала. Работоспособность приёмника и сохранность записи не предполагаются доказанными.</p>
+        <div class="work-links"><a href="../../notes/assembly-collapse.md">Вывод уравнений</a><a href="../../tests/check_assembly.py">Численная проверка</a><a href="../../assets/assembly-model.js">JavaScript</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="beyond">
+      <div><p class="kicker">03 &nbsp; / &nbsp; Гипотеза</p><h2>За сингулярностью</h2></div>
+      <div>
+        <p>По гипотезе единый разум отделяется от исходного пространства-времени и продолжает расти в безграничной области. В классическом решении кривизна расходится. Уравнений перехода в новую область и сохранения памяти в этом решении нет.</p>
+        <div class="work-links"><a href="../bounce/pocket.ru.html">Расширяющееся ядро ↗</a><a href="../../notes/assembly.md">Условия и ограничения</a><a href="../horizon/charge.ru.html">Проверка передачи</a><a href="multiverse.ru.html">Дерево вселенных</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

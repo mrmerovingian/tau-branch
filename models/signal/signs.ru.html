@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Один импульс, два направления · Ветвь τ</title>
+  <meta name="description" content="Две записи могут давать одинаковые ранние показания снаружи и разные показания внутри захваченной области. Полный внешний профиль раскрывает запись. Обе части сигнала приходят от общего источника снаружи.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/sign-samples.js"></script>
+  <script defer src="../../assets/signs.js"></script>
+  <link rel="alternate" hreflang="en" href="signs.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="signs.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Поле и гравитация &nbsp; / &nbsp; 0.49</p>
+      <h1>Один импульс, два направления</h1>
+      <p class="lead">Две записи могут давать одинаковые ранние показания снаружи и разные показания внутри захваченной области. Полный внешний профиль раскрывает запись. Обе части сигнала приходят от общего источника снаружи.</p>
+      <div class="jump"><a href="../../notes/signs.ru.html">Полный вывод</a><a href="#data49">Две записи</a><a href="#boundary49">Теорема</a><a href="#run49">Расчёт</a><a href="#read49">Датчики</a><a href="../fields/endpoints.ru.html">Пробное поле ↗</a></div>
+    </section>
+    <section class="paper-row" id="data49">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Двойной импульс</p>
+        <h2>Где видна разница?</h2>
+        <fieldset><legend>Изменить знак половины импульса</legend>
+          <div class="choices"><label><input type="radio" name="half49" value="left" checked>Левой</label><label><input type="radio" name="half49" value="right">Правой</label></div>
+        </fieldset>
+        <p class="fine">У первой записи обе половины положительны. У второй меняется знак одной половины. Начальная плотность энергии в каждой точке одинакова.</p>
+        <div class="field"><label for="ray49">Метка луча s</label><output id="s49" for="ray49"></output></div>
+        <input type="range" min="-20" max="20" step="1" value="0" id="ray49">
+        <div class="ticks"><button type="button" data-ray49="-8">−1/20</button><button type="button" data-ray49="0">0</button><button type="button" data-ray49="20">1/8</button></div>
+        <p class="fine">Метка s задаёт, откуда вышел луч на начальном срезе. Времена разных приборов не синхронизированы.</p>
+        <div class="work-links"><a href="../../notes/signs.ru.html#map-7">Вывод · § 7</a><a href="../../data/sign-profiles.csv">328 расчётов · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Разность по модулю · |Δ(rφ)| / A</span>
+          <span class="key"><i class="violet"></i>Внутри<i class="mint"></i>На границе</span></div>
+          <svg style="display:block;width:100%;margin:8px 0" role="img" aria-label="Различимость двух записей по метке луча" id="pair49" viewBox="0 0 560 210"></svg>
+          <figcaption id="explain49" aria-live="polite"></figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Внутри</dt><dd id="gapIn49"></dd></div><div><dt>На границе</dt><dd id="gapOut49"></dd></div><div><dt>Амплитуда A</dt><dd id="pairA49">0,04</dd></div></dl>
+        <p class="fine">41 метка на каждом сечении. На границе измеряется коэффициент при 1/r. Само поле стремится к нулю.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="boundary49">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Условная теорема</p>
+        <h2>Что можно восстановить</h2>
+        <p class="fine">Сферическая система Эйнштейна и скалярного поля. На начальном срезе поле и внешняя кривизна равны нулю. Меняется только профиль скорости k. Метрика определяется связями при фиксированной исходной массе.</p><p class="fine">Нужны малость в норме C², заданный носитель и известные метки лучей. Теорема не определяет численный предел малости.</p><div class="work-links"><a href="../../notes/signs.ru.html#flow">Уравнения</a><a href="../../notes/signs.ru.html#map">Доказательство</a><a href="../../notes/signs.ru.html#literature">Предшественники</a></div>
+      </div>
+      <div class="scope">
+        <p>Каждое сечение по отдельности определяет всю начальную запись. Пусть F — профиль rφ, а G — половина интеграла k от края носителя до метки в выбранном направлении. Для двух записей</p>
+        <p class="equation">(4/5) ‖ΔG‖∞ ≤ ‖ΔF‖∞ ≤ (6/5) ‖ΔG‖∞</p>
+        <p class="fine">Если ошибка наблюдения равна η, ошибка восстановления k в равномерной норме ограничена величиной Cη²⁄³. Степень 2/3 оптимальна для этого класса.</p>
+        <p class="fine"><strong>Границы вывода.</strong> При произвольных граничных данных у разных решений первый коэффициент может совпадать. Один наблюдатель не получает целое пространственноподобное сечение.</p>
+        <div class="work-links"><a href="https://arxiv.org/abs/1311.0700">Фридрих ↗</a><a href="https://arxiv.org/pdf/1305.5273#page=6">Баскин и Ванг ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="run49">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Одиночный импульс</p>
+        <h2>Обратное влияние</h2>
+        <div class="field"><label for="amplitude49">Амплитуда A</label><output id="a49" for="amplitude49"></output></div>
+        <input id="amplitude49" type="range" min="0" max="6" step="1" value="6">
+        <div class="ticks"><span>Линейный предел</span><span>0,08</span></div>
+        <p class="fine">При смене знака всего импульса метрика остаётся той же. Поле меняет знак в каждой точке. Сравним нормированный отклик с расчётом на фиксированном фоне.</p>
+        <p class="fine">Порог A ≈ 0,109195 относится только к построению этого начального среза. Он не гарантирует чтение записи.</p>
+        <div class="work-links"><a href="../../notes/signs.ru.html#data">Начальный срез</a><a href="../../notes/signs.ru.html#run">Метод</a><a href="../../data/sign-flow.csv">56 расчётов · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Изменение внешнего отклика, %</span><span class="key">s = 3/16</span></div>
+          <svg style="display:block;width:100%;margin:8px 0" role="img" aria-label="Изменение коэффициента при росте амплитуды" id="gain49" viewBox="0 0 560 210"></svg>
+          <figcaption>По горизонтали амплитуда A. Точки соответствуют расчётам с шагом 1/2048. При A = 0 показан линейный предел.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>rφ/A внутри</dt><dd id="pIn49"></dd></div><div><dt>rφ/A на границе</dt><dd id="pOut49"></dd></div><div><dt>Изменение</dt><dd id="gainValue49"></dd></div></dl>
+        <p class="fine">Радиус измерен в исходных радиусах чёрной дыры. Внутренний отсчёт при r = 50/51. Сетка проверена на четырёх разрешениях.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="read49">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Собственное время</p>
+        <h2>Два приёмника</h2>
+        <p class="fine">При достаточно малой амплитуде каждый прибор может прочесть один знак по среднему полю за конечное время. Ошибка должна быть меньше соответствующего порога.</p><div class="work-links"><a href="../../notes/signs.ru.html#read">Траектории</a><a href="../../notes/signs.ru.html#barrier">Несколько полей</a><a href="../../tests/check_sign_flow.py">Тест данных</a></div>
+      </div>
+      <div class="scope">
+        <p>Нижние оценки модуля среднего поля в единицах A</p>
+        <dl class="numbers"><div><dt>Внутри</dt><dd id="readB49">0,90</dd></div><div><dt>Снаружи · рано</dt><dd id="readC49">0,30</dd></div><div><dt>Снаружи · поздно</dt><dd id="readD49">0,0035</dd></div></dl>
+        <p class="fine">После внутреннего измерения остаётся меньше 2,28 L/c собственного времени. Здесь L — исходный радиус чёрной дыры. В этой области радиус убывает по любому будущему причинному пути. До регулярной расширяющейся границы добраться нельзя.</p>
+        <p class="fine"><strong>Что остаётся открытым.</strong> Начальный срез уже содержит горловину. Образование чёрной дыры из обычного шара, отскок и передачу в дочернюю вселенную этот расчёт не устанавливает.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Как часто оптика недооценивает инфракрасный поток
 
-[Модель](../peers.ru.html#forecast44) · [Протокол](peers-protocol.md) · [Состав группы](echo-peers.md) · [Приросты](../data/peers-rise.csv) · [Сводка](../data/peers-summary.csv) · [Прогнозы](../data/peers-predict.csv) · [По датам](../data/peers-curves.csv)
+[Модель](../models/quasars/peers.ru.html#forecast44) · [Протокол](peers-protocol.md) · [Состав группы](echo-peers.md) · [Приросты](../data/peers-rise.csv) · [Сводка](../data/peers-summary.csv) · [Прогнозы](../data/peers-predict.csv) · [По датам](../data/peers-curves.csv)
 
 **Вывод.** J0209 лидирует по одновременному росту W1 и W2 при основном отборе. Это место зависит от качества допущенных кадров. По отношению к прогнозу с жёсткой связью двух диапазонов как минимум два других ядра показывают ещё более необычные отклонения. По этим данным нельзя установить управление источником.
 

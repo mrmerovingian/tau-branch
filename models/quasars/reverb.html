@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>An infrared echo — Branch τ</title>
+  <meta name="description" content="Both nuclei vary in multiple bands. With 13 infrared visits per object, zero lag remains compatible with both models.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/reverb-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/reverb.js"></script>
+  <link rel="alternate" hreflang="ru" href="reverb.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="reverb.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Two active nuclei · ZTF and NEOWISE &nbsp; / &nbsp; 0.39</p>
+      <h1>An infrared echo</h1>
+      <p class="lead">Both nuclei vary in multiple bands. With 13 infrared visits per object, zero lag remains compatible with both models.</p>
+      <div class="jump"><a href="#lag39">Delay</a><a href="#samples39">Errors</a><a href="#decision39">Discrimination</a><a href="#heat39">Dust heating</a><a href="infrared.html">Observations ↗</a><a href="echoatlas.html">Echo atlas ↗</a></div>
+    </section>
+    <section class="paper-row" id="lag39">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Observed light curves</p>
+        <h2>When does the echo arrive?</h2>
+        <p class="fine">Compare measured infrared light with a response to optical changes. Positive delays mean the infrared signal arrives later. Times are in the observer frame.</p>
+        <div class="field"><label for="lagName39">Active nucleus</label></div>
+        <select id="lagName39"><option value="J1028+2351">J1028+2351</option><option value="J1053+3024" selected>J1053+3024</option></select>
+        <div class="field"><label for="lagPair39">Optical · IR</label></div>
+        <select id="lagPair39"><option value="gW1">g · W1</option><option value="gW2">g · W2</option><option value="rW1">r · W1</option><option value="rW2" selected>r · W2</option></select>
+        <div class="field"><label for="lagMode39">Variability model</label></div>
+        <select id="lagMode39"><option value="0">Delay only</option><option value="1">Direct response + delay</option></select>
+        <div class="field"><label for="delay39">Trial lag, days</label><output id="delay39Out" for="delay39"></output></div>
+        <input type="range" min="-60" max="60" value="24" id="delay39">
+        <div class="measure"><span>Best fit, days</span><output id="lag39Value"></output></div>
+        <p class="fine">The fit accounts for noise, gaps and stochastic variability with a 300-day timescale. Noise parameters are assumed.</p>
+        <div class="work-links"><a href="../../notes/reverb.md">Method ↗</a><a href="../../data/reverb.csv" download>Delay · CSV</a><a href="../../data/reverb-mix.csv" download>Mix · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Log likelihood ratio against independent series</span></div>
+          <canvas id="lag39Plot" role="img" aria-label="Log likelihood ratio against independent series"></canvas>
+          <figcaption>Green shows a delay alone. Violet combines direct and delayed signals with equal weights. The ring marks the selected curve’s peak.</figcaption></figure>
+        <dl class="numbers"><div><dt>p for zero</dt><dd id="lag39N0"></dd></div><div><dt>p for trial lag</dt><dd id="lag39N1"></dd></div><div><dt>Near ±30 d</dt><dd id="lag39N2"></dd></div></dl>
+        <p class="fine" id="lag39Note"></p>
+        <p class="fine">The p-values account for the scan over 121 lags. The threshold across 16 band and model combinations is 0.003125. Selection of the objects for variability is outside this model.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="samples39">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Injected echoes</p>
+        <h2>Can we recover a delay?</h2>
+        <p class="fine">Set the true lag. Each point uses 32,767 sets of simulated infrared measurements at the actual observing dates, conditional on the optical data.</p>
+        <div class="field"><label for="simName39">Active nucleus</label></div>
+        <select id="simName39"><option value="J1028+2351" selected>J1028+2351</option><option value="J1053+3024">J1053+3024</option></select>
+        <div class="field"><label for="simPair39">Optical · IR</label></div>
+        <select id="simPair39"><option value="gW1" selected>g · W1</option><option value="gW2">g · W2</option><option value="rW1">r · W1</option><option value="rW2">r · W2</option></select>
+        <div class="field"><label for="simMode39">Variability model</label></div>
+        <select id="simMode39"><option value="0">Delay only</option><option value="1">Direct response + delay</option></select>
+        <div class="field"><label for="true39">True lag, days</label><output id="true39Out" for="true39"></output></div>
+        <input type="range" min="-60" max="60" value="18" id="true39">
+        <div class="measure"><span>Recovered within ±30 days</span><output id="samples39Value"></output></div>
+        <p class="fine">Power is the share of runs rejecting zero lag at 0.05 / 8 within one preselected model.</p>
+        <div class="work-links"><a href="../../data/reverb-summary.csv" download>Results · CSV</a><a href="../../analysis/reverb.py">Python</a><a href="../../tests/check_reverb.py">Test ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Outcome frequency by true lag, %</span></div>
+          <canvas id="samples39Plot" role="img" aria-label="Outcome frequency by true lag, %"></canvas>
+          <figcaption>Green marks errors up to 30 days. Pink marks errors of 180 days or more. Shading shows the population spread at the first spectrum’s luminosity.</figcaption></figure>
+        <dl class="numbers"><div><dt>Error ≥180 d</dt><dd id="samples39N0"></dd></div><div><dt>Power</dt><dd id="samples39N1"></dd></div><div><dt>≥180 d at zero</dt><dd id="samples39N2"></dd></div></dl>
+        <p class="fine" id="samples39Note"></p>
+        <p class="fine">The luminosity relation supplies a reference scale for a dust echo. It cannot measure either object’s delay.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="decision39">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Model discrimination</p>
+        <h2>A two-way decision</h2>
+        <p class="fine">Assume two equally likely cases, an immediate response or a specified lag. How often can the optimal rule choose correctly from 13 visits?</p>
+        <div class="field"><label for="testName39">Active nucleus</label></div>
+        <select id="testName39"><option value="J1028+2351">J1028+2351</option><option value="J1053+3024" selected>J1053+3024</option></select>
+        <div class="field"><label for="testPair39">Optical · IR</label></div>
+        <select id="testPair39"><option value="gW1" selected>g · W1</option><option value="gW2">g · W2</option><option value="rW1">r · W1</option><option value="rW2">r · W2</option></select>
+        <div class="field"><label for="testMode39">Variability model</label></div>
+        <select id="testMode39"><option value="0">Delay only</option><option value="1">Direct response + delay</option></select>
+        <div class="measure"><span>Optimal accuracy</span><output id="decision39Value"></output></div>
+        <p class="fine">Accuracy equals (1 + TV) / 2, where TV is the total variation distance between the two data distributions.</p>
+        <div class="work-links"><a href="../../notes/echo-test.md">Derivation ↗</a><a href="../../data/echo-test.csv" download>TV · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Accuracy for two specified alternatives, %</span></div>
+          <canvas id="decision39Plot" role="img" aria-label="Accuracy for two specified alternatives, %"></canvas>
+          <figcaption>Green shows delay alone, violet includes a direct component. The dashed line marks 95%. Random choice gives 50%.</figcaption></figure>
+        <dl class="numbers"><div><dt>Lag, days</dt><dd id="decision39N0"></dd></div><div><dt>TV</dt><dd id="decision39N1"></dd></div><div><dt>Error</dt><dd id="decision39N2"></dd></div></dl>
+        <p class="fine" id="decision39Note"></p>
+        <p class="fine">Distinguishing two fixed cases is easier than searching for an unknown lag. These values describe the data under the specified model.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="heat39">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Energy test</p>
+        <h2>Is there enough heating?</h2>
+        <p class="fine">Suppose the source stayed within a range inferred from spectra throughout the relevant times. How much light must reach dust to produce the observed decline?</p>
+        <div class="field"><label for="heatName39">Active nucleus</label></div>
+        <select id="heatName39"><option value="J1028+2351">J1028+2351</option><option value="J1053+3024" selected>J1053+3024</option></select>
+        <div class="field"><label for="heatBand39">Band</label></div>
+        <select id="heatBand39"><option value="W1">W1</option><option value="W2">W2</option></select>
+        <div class="field"><label for="history39">Heating range</label></div>
+        <select id="history39"><option value="recent">Spectra 2 and 3</option><option value="recent1" selected>2 and 3 · ±1 error</option><option value="recent2">2 and 3 · ±2 errors</option><option value="all">All three spectra</option></select>
+        <div class="field"><label for="tolerance39">Infrared medians</label></div>
+        <select id="tolerance39"><option value="raw">Central estimates</option><option value="0">Missing data and controls</option><option value="0.02" selected>Plus ±0.02 mag</option><option value="0.05">Plus ±0.05 mag</option></select>
+        <div class="measure"><span>Required fraction · lower bound</span><output id="heat39Value"></output></div>
+        <p class="fine">The bound allows any delay distribution for stationary grains in thermal equilibrium. Source emission is isotropic with a fixed spectral shape.</p>
+        <div class="work-links"><a href="../../notes/echo-physics.md">Derivation ↗</a><a href="../../data/echo-physics.csv" download>Bounds · CSV</a><a href="../../data/echo-physics-fit.csv" download>Example · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Covering fraction bounds in four scenarios, %</span></div>
+          <canvas id="heat39Plot" role="img" aria-label="Covering fraction bounds in four scenarios, %"></canvas>
+          <figcaption>Scenarios follow the heating menu. Above 100%, thermal response alone is insufficient. Bars are capped at 200%.</figcaption></figure>
+        <dl class="numbers"><div><dt>Span, dex</dt><dd id="heat39N0"></dd></div><div><dt>Direct light ≥</dt><dd id="heat39N1"></dd></div><div><dt>Warm dust, K</dt><dd id="heat39N2"></dd></div></dl>
+        <p class="fine" id="heat39Note"></p>
+        <p class="fine">Three spectra cannot fix the heating history. The temperature belongs to a separate two-visit example using all three spectra.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

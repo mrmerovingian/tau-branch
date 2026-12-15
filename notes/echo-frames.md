@@ -1,6 +1,6 @@
 # Могло ли повышение яркости в 2019 году объяснить позднее эхо
 
-[График](../predictive.ru.html#heat43) · [Апертуры](j0209-selection.md) · [Звёздный профиль](j0209-profile.md) · [Сводка](../data/dust-radii-frames.csv) · [По эпохам](../data/dust-radii-frames-flux.csv) · [Расчёт](../analysis/echo_frames.py) · [Проверка](../tests/check_echo_frames.py)
+[График](../models/quasars/predictive.ru.html#heat43) · [Апертуры](j0209-selection.md) · [Звёздный профиль](j0209-profile.md) · [Сводка](../data/dust-radii-frames.csv) · [По эпохам](../data/dust-radii-frames-flux.csv) · [Расчёт](../analysis/echo_frames.py) · [Проверка](../tests/check_echo_frames.py)
 
 **В проверенной линейной модели полная связь нагрева с оптической кривой систематически занижает поздний ИК-поток.** При использовании снимков до конца ряда NEOWISE-R обе фотометрические обработки предпочитают более слабую связь. Это последующая проверка старой выборки. Нового независимого прогноза здесь нет.
 

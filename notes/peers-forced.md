@@ -1,6 +1,6 @@
 # Измерение W1 и W2 по оптическим координатам
 
-[График](../selection.ru.html#forced45) · [Измерения](../data/peers-forced.csv) · [Приросты](../data/peers-forced-rise.csv) · [Расчёт](../analysis/peers_forced.py) · [Проверка](../tests/check_peers_forced.py)
+[График](../models/quasars/selection.ru.html#forced45) · [Измерения](../data/peers-forced.csv) · [Приросты](../data/peers-forced-rise.csv) · [Расчёт](../analysis/peers_forced.py) · [Проверка](../tests/check_peers_forced.py)
 
 **У J0209 все 18 поздних потоков выше соответствующих ранних медиан.** В каталоге Legacy Surveys DR11 такое же свойство есть у одного из 40 сравнительных ядер, 25819. У него меньшее из двух относительных приращений составляет 15,28 % против 10,46 % у J0209. При отборе по обнаружениям отдельных кадров [в предыдущем расчёте](echo-peers.md) у 25819 остались только две ранние эпохи.
 

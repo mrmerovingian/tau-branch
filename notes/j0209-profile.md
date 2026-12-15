@@ -1,6 +1,6 @@
 # J0209. Повторная фотометрия по звёздному профилю
 
-[График](../predictive.ru.html#frames43) · [Апертуры и журнал](j0209-selection.md) · [Измерения](../data/j0209-profile.csv) · [Сезоны](../data/j0209-profile-years.csv) · [Сравнения](../data/j0209-profile-change.csv) · [Фон](../data/j0209-profile-sky.csv) · [Маска](../data/j0209-profile-mask.csv)
+[График](../models/quasars/predictive.ru.html#frames43) · [Апертуры и журнал](j0209-selection.md) · [Измерения](../data/j0209-profile.csv) · [Сезоны](../data/j0209-profile-years.csv) · [Сравнения](../data/j0209-profile-change.csv) · [Фон](../data/j0209-profile-sky.csv) · [Маска](../data/j0209-profile-mask.csv)
 
 **Сравнение двух методов на одних и тех же 140 снимках ZTF.** Оба показывают повышение в 2019 году по отношению к 2018. Для 2020–2024 годов относительно двух ранних сезонов изменения малы и даже знак зависит от обработки.
 

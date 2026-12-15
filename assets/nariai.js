@@ -79,7 +79,7 @@
     put('massInfo',mode.mass?
       t('Если снять ограничение на массу на бесконечности, существует пример с ограниченной начальной энергией и ограниченной второй фундаментальной формой. Вариация поля растёт как √ln b по порядку. Начальная скорость убывания радиуса одинакова во всех решениях.','With no cap on mass at infinity, an example has bounded initial proper energy and bounded extrinsic curvature. Field variation is of order √ln b even at a fixed initial rate of radial contraction.'):
       t('При фиксированной массе для достижения прежнего ведущего коэффициента начальная энергия должна расти хотя бы пропорционально √ln b. Такой порядок достаточен. При фиксированных массе и начальной энергии точный порядок роста вариации установлен в дополнении 13.','At fixed mass, reaching the previous leading coefficient requires initial energy to grow at least in proportion to √ln b. That order suffices. Supplement 13 establishes the growth order at fixed mass and initial energy.'));
-    get('draft').href='notes/'+(mode.mass?'boosted-shell':'fixed-mass')+'-draft.ru.html';
+    get('draft').href='../../notes/'+(mode.mass?'boosted-shell':'fixed-mass')+'-draft.ru.html';
   }
   for(const name in mode)document.querySelectorAll('[data-'+name+']').forEach(b=>b.addEventListener('click',()=>{mode[name]=Number(b.dataset[name]);render();}));
   get('step').addEventListener('input',render);

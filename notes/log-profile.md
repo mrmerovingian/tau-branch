@@ -1,6 +1,6 @@
 # Достижимая логарифмическая поправка
 
-[Основная теорема](logarithm.md) · [Переменный наклон](edge-lower.md) · [Модель](../logarithm.ru.html)
+[Основная теорема](logarithm.md) · [Переменный наклон](edge-lower.md) · [Модель](../models/geometry/logarithm.ru.html)
 
 Используем обозначения и доказанные оценки [Н](edge-lower.md), [С](simultaneous.md), [Кт](kottler.md) и [Д](dual.md). Фиксируем $N=3M>1$, $E>0$, $0<\rho<1$. Пусть $\Lambda\uparrow N^{-2}$, $B$ есть меньший положительный корень $F_M=0$, $n=\kappa^{-1/2}\to\infty$. Требуем условие С (5) на внешнюю срезку и $\ln b\ge n^2\lambda_*$ с порогом Кт (3). Допускаем $b=\infty$. Здесь
 $$

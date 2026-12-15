@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>One pulse, two directions · Branch τ</title>
+  <meta name="description" content="A sign can be readable inside a trapped region while the early exterior readings of two signals agree. The full exterior profile reveals the record. Both signals originate outside.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/sign-samples.js"></script>
+  <script defer src="../../assets/signs.js"></script>
+  <link rel="alternate" hreflang="ru" href="signs.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="signs.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Field and gravity &nbsp; / &nbsp; 0.49</p>
+      <h1>One pulse, two directions</h1>
+      <p class="lead">A sign can be readable inside a trapped region while the early exterior readings of two signals agree. The full exterior profile reveals the record. Both signals originate outside.</p>
+      <div class="jump"><a href="../../notes/signs.ru.html">Full argument · RU</a><a href="#data49">Two records</a><a href="#boundary49">Theorem</a><a href="#run49">Computation</a><a href="#read49">Detectors</a><a href="../fields/endpoints.html">Test field ↗</a></div>
+    </section>
+    <section class="paper-row" id="data49">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Double pulse</p>
+        <h2>Where do the records differ?</h2>
+        <fieldset><legend>Reverse the sign of one half</legend>
+          <div class="choices"><label><input type="radio" name="half49" value="left" checked>Left</label><label><input type="radio" name="half49" value="right">Right</label></div>
+        </fieldset>
+        <p class="fine">Both halves of the first record are positive. In the second record one half changes sign. The initial energy density agrees at every point.</p>
+        <div class="field"><label for="ray49">Ray label s</label><output id="s49" for="ray49"></output></div>
+        <input type="range" min="-20" max="20" step="1" value="0" id="ray49">
+        <div class="ticks"><button type="button" data-ray49="-8">−1/20</button><button type="button" data-ray49="0">0</button><button type="button" data-ray49="20">1/8</button></div>
+        <p class="fine">The label s identifies where each ray starts on the initial slice. The two receivers do not share a clock.</p>
+        <div class="work-links"><a href="../../notes/signs.ru.html#map-7">Proof · § 7</a><a href="../../data/sign-profiles.csv">328 runs · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Absolute difference · |Δ(rφ)| / A</span>
+          <span class="key"><i class="violet"></i>Inside<i class="mint"></i>At infinity</span></div>
+          <svg style="display:block;width:100%;margin:8px 0" role="img" aria-label="Record separation by ray label" id="pair49" viewBox="0 0 560 210"></svg>
+          <figcaption id="explain49" aria-live="polite"></figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Inside</dt><dd id="gapIn49"></dd></div><div><dt>At infinity</dt><dd id="gapOut49"></dd></div><div><dt>Amplitude A</dt><dd id="pairA49">0.04</dd></div></dl>
+        <p class="fine">41 ray labels per section. At infinity the observable is the coefficient of 1/r. The field itself tends to zero.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="boundary49">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Conditional theorem</p>
+        <h2>What can be recovered</h2>
+        <p class="fine">Spherical Einstein–scalar system. The field and extrinsic curvature vanish on the initial slice. Only the velocity profile k varies. The constraints determine the metric at fixed starting mass.</p><p class="fine">The result requires small C² norm, prescribed support and known ray labels. It gives no numerical smallness threshold.</p><div class="work-links"><a href="../../notes/signs.ru.html#flow">Equations</a><a href="../../notes/signs.ru.html#map">Proof</a><a href="../../notes/signs.ru.html#literature">Prior work</a></div>
+      </div>
+      <div class="scope">
+        <p>Either section determines the entire initial record on its own. Write F for the profile of rφ and G for half the integral of k between the ray origin and the relevant edge of the support. For two records we obtain</p>
+        <p class="equation">(4/5) ‖ΔG‖∞ ≤ ‖ΔF‖∞ ≤ (6/5) ‖ΔG‖∞</p>
+        <p class="fine">An observation error η bounds the uniform reconstruction error in k by Cη²⁄³. The exponent 2/3 is optimal on this class.</p>
+        <p class="fine"><strong>Scope.</strong> With unconstrained boundary data different solutions can have the same first coefficient. One observer does not have access to a whole spacelike section.</p>
+        <div class="work-links"><a href="https://arxiv.org/abs/1311.0700">Friedrich ↗</a><a href="https://arxiv.org/pdf/1305.5273#page=6">Baskin and Wang ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="run49">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Single pulse</p>
+        <h2>Backreaction</h2>
+        <div class="field"><label for="amplitude49">Amplitude A</label><output id="a49" for="amplitude49"></output></div>
+        <input id="amplitude49" type="range" min="0" max="6" step="1" value="6">
+        <div class="ticks"><span>Linear limit</span><span>0.08</span></div>
+        <p class="fine">Reversing the entire pulse leaves the metric unchanged and flips the field at every point. Compare the normalized response with the one on a fixed background.</p>
+        <p class="fine">The threshold A ≈ 0.109195 applies only to construction of this initial slice. It does not guarantee readability.</p>
+        <div class="work-links"><a href="../../notes/signs.ru.html#data">Initial slice</a><a href="../../notes/signs.ru.html#run">Method</a><a href="../../data/sign-flow.csv">56 runs · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Change in exterior response, %</span><span class="key">s = 3/16</span></div>
+          <svg style="display:block;width:100%;margin:8px 0" role="img" aria-label="Coefficient change with amplitude" id="gain49" viewBox="0 0 560 210"></svg>
+          <figcaption>Amplitude A along the horizontal axis. The points come from runs at step size 1/2048. A = 0 denotes the linear limit.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>rφ/A inside</dt><dd id="pIn49"></dd></div><div><dt>rφ/A at infinity</dt><dd id="pOut49"></dd></div><div><dt>Change</dt><dd id="gainValue49"></dd></div></dl>
+        <p class="fine">Radii are in units of the original black hole radius. The interior sample is at r = 50/51. Four grid resolutions were tested.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="read49">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Proper time</p>
+        <h2>Two detectors</h2>
+        <p class="fine">At sufficiently small amplitude, each detector can recover a sign from a finite time average of the field. The error must stay below the corresponding threshold.</p><div class="work-links"><a href="../../notes/signs.ru.html#read">Trajectories</a><a href="../../notes/signs.ru.html#barrier">Multiple fields</a><a href="../../tests/check_sign_flow.py">Data checks</a></div>
+      </div>
+      <div class="scope">
+        <p>Lower bounds on the absolute mean field in units of A</p>
+        <dl class="numbers"><div><dt>Inside</dt><dd id="readB49">0.90</dd></div><div><dt>Outside · early</dt><dd id="readC49">0.30</dd></div><div><dt>Outside · late</dt><dd id="readD49">0.0035</dd></div></dl>
+        <p class="fine">Less than 2.28 L/c of proper time remains after the interior reading, where L is the original black hole radius. Radius decreases along every future causal path in this region. No such path reaches the regular expanding boundary.</p>
+        <p class="fine"><strong>Open questions.</strong> The initial slice already contains a throat. The calculation does not establish black hole formation from an ordinary ball of matter, a bounce or transfer to a daughter universe.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

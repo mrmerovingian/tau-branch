@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Пять полос 3C 273 — Ветвь τ</title>
+  <meta name="description" content="Достаточно ли двух постоянных спектров, если меняется только их доля в свете квазара? Проверяем 387 пар спектров за 2008–2018 годы.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/chromatic-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/chromatic.js"></script>
+  <link rel="alternate" hreflang="en" href="chromatic.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="chromatic.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Квазары · Спектры &nbsp; / &nbsp; 0.24</p>
+      <h1>Пять полос 3C 273</h1>
+      <p class="lead">Достаточно ли двух постоянных спектров, если меняется только их доля в свете квазара? Проверяем 298 спектров интенсивности и 387 пар спектров поляризации за 2008–2018 годы. В новой проверке исключены четыре экспозиции с предупреждениями обсерватории.</p>
+      <div class="jump"><a href="calibration.ru.html">Серии 3C 273 ↗</a><a href="colours.ru.html">Калибровка 3C 273 ↗</a><a href="#flux">Интенсивность</a><a href="#bands">Спектры</a><a href="#order">Общий порядок</a><a href="#noise">Точность</a><a href="stokes.ru.html">Поляризация ↗</a><a href="quasar.ru.html">Атлас ↗</a></div>
+    </section>
+    <section class="paper-row" id="flux">
+      <div class="inputs">
+        <p class="kicker">01 · Полная интенсивность</p>
+        <h2>Два постоянных спектра</h2>
+        <label class="pick" for="fluxGroup">Выборка</label>
+        <select id="fluxGroup"><option value="slit">159 · щель 7,6″</option><option value="all">298 · все спектры</option><option value="march">13 · март 2010</option></select><div class="measure"><span>Минимальный допуск</span><output id="radius"></output></div><div class="field"><label for="fluxError">Допуск на каждый интеграл</label><output id="fluxErrorOut"></output></div>
+        <input type="range" id="fluxError" min="0" max="3000" step="1" value="1500"><div class="measure secondary"><span>Два шаблона</span><output id="fluxFit"></output></div><p class="fine">Подбираем две неизменные формы спектра и свои веса для каждой даты. Сравниваем с данными по наибольшей относительной ошибке среди всех дат и полос.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Отклонение смеси от измерений, %</span></div>
+          <canvas id="fluxPlot" role="img" aria-label="Отклонение смеси от измерений, %"></canvas>
+          <figcaption>Столбцы показывают ошибку явной смеси по пяти полосам выбранной эпохи. Пунктир — выбранный допуск. Решение о совместимости учитывает все эпохи.</figcaption></figure><div class="field"><label for="fluxIndex">Эпоха</label><output id="fluxIndexOut"></output></div>
+        <input type="range" id="fluxIndex" min="1" max="159" step="1" value="1"><dl class="numbers"><div><dt>Дата UT</dt><dd id="fluxDate"></dd></div><div><dt>Индекс</dt><dd id="fluxId"></dd></div><div><dt>Наибольшая ошибка эпохи</dt><dd id="resMax"></dd></div></dl><label class="pick" for="fluxBand">Полоса в системе наблюдателя</label><select id="fluxBand"><option value="0">1 · 5000–5500 Å</option><option value="1">2 · 5500–5800 Å</option><option value="2">3 · 5800–6200 Å</option><option value="3">4 · 6200–6500 Å</option><option value="4">5 · 6500–7000 Å</option></select><dl class="numbers"><div><dt>Измерение</dt><dd id="measured"></dd></div><div><dt>Смесь</dt><dd id="estimate"></dd></div><div><dt>Отклонение</dt><dd id="difference"></dd></div></dl><p class="fine">Единица потока — 10⁻¹² эрг·см⁻²·с⁻¹.</p><p class="fine">Это граница подгонки архивных чисел. Точность калибровки формы спектра на таком уровне неизвестна. В пятой полосе остаётся атмосферное поглощение. В выборке из 159 спектров нижняя граница следует уже из полос 1, 2 и 4. После удаления любых трёх наблюдений остаётся порог выше 1,3675 %.</p><div class="work-links"><a href="../../notes/colours.md">Точные границы</a><a href="../../notes/stokes-flux.md">Калибровка</a><a href="../../data/stokes-flux.csv" download>Интенсивность · CSV</a><a href="../../data/mixture.csv" download>Смесь · CSV</a><a href="../../tests/check_mixture.py">Проверка</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="bands">
+      <div class="inputs">
+        <p class="kicker">02 · Архив Steward</p>
+        <h2>Поляризация по длине волны</h2>
+        <div class="field"><label for="pair">Наблюдение</label><output id="pairOut"></output></div>
+        <input type="range" id="pair" min="1" max="387" step="1" value="56"><div class="measure"><span>Дата UT</span><output id="obsDate"></output></div><p class="fine">Зелёным показана медиана q = Q/I, розовым — u = U/I. Отрезок отмечает границы полосы. Значения даны в процентах от полной интенсивности.</p><p class="fine">Из 389 пар исключены две. У одной расходится время наблюдения, у другой в заголовках указан 3C 279.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Нормированные параметры Стокса, %</span></div>
+          <canvas id="bandsPlot" role="img" aria-label="Нормированные параметры Стокса, %"></canvas>
+          <figcaption>Пунктир — медианы по всей полосе 5000–7000 Å из тех же FITS. В заголовках q и u время различается на 144–1187 с. Масштаб по вертикали меняется.</figcaption></figure><dl class="numbers"><div><dt>Архивный индекс</dt><dd id="obsId"></dd></div><div><dt>Время UT</dt><dd id="obsTime"></dd></div><div><dt>q · 5000–7000 Å</dt><dd id="qAll"></dd></div><div><dt>u · 5000–7000 Å</dt><dd id="uAll"></dd></div></dl><div class="work-links"><a href="../../data/stokes-spectra.csv" download>Медианы · CSV</a><a href="../../notes/stokes-spectra.md">Сверка FITS</a><a href="https://james.as.arizona.edu/~psmith/Fermi/DATA/Objects/3c273.html">Steward Observatory</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="order">
+      <div class="inputs">
+        <p class="kicker">03 · Точный тест</p>
+        <h2>Один порядок эпох</h2>
+        <label class="pick" for="group">Выборка</label>
+        <select id="group"><option value="all">Все 387 пар</option><option value="omit184">Без № 184</option><option value="quiet">367 с меньшим разбросом</option><option value="march">15–21 марта 2010</option><option value="c1">Цикл 1</option><option value="c2">Цикл 2</option><option value="c3">Цикл 3</option><option value="c4">Цикл 4</option><option value="c5">Цикл 5</option><option value="c6">Цикл 6</option><option value="c7">Цикл 7</option><option value="c8">Цикл 8</option><option value="c9">Цикл 9</option><option value="c10">Цикл 10</option></select><label class="pick" for="axis">Компонента</label>
+        <select id="axis"><option value="q">q = Q / I</option><option value="u">u = U / I</option></select><label class="pick" for="budget">Допуск каждой медианы</label>
+        <select id="budget"><option value="e05">0,05 п.п.</option><option value="e10" selected>0,10 п.п.</option><option value="e20">0,20 п.п.</option><option value="e30">0,30 п.п.</option><option value="e50">0,50 п.п.</option><option value="r1">1 × s</option><option value="r2">2 × s</option><option value="r3">3 × s</option></select><div class="measure"><span>Не менее исключений</span><output id="outliers"></output></div><p class="fine">Если при смешении каждая полоса меняется монотонно, эпохи можно упорядочить одинаково для всех пяти полос. Каждой разрешено расти или убывать. Компоненты q и u проверяются отдельно.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Нижняя граница числа исключений</span></div>
+          <canvas id="orderPlot" role="img" aria-label="Нижняя граница числа исключений"></canvas>
+          <figcaption>Пять зелёных столбцов — постоянная ошибка в процентных пунктах. Три фиолетовых — допуски, зависящие от разброса пикселей. Белая точка отмечает выбор.</figcaption></figure><dl class="numbers"><div><dt>Наблюдений</dt><dd id="nObs"></dd></div><div><dt>Единый допуск</dt><dd id="need"></dd></div><div><dt>Порядок без исключений</dt><dd id="orderStatus"></dd></div></dl><p class="fine">Для каждого из 16 направлений проверены допустимый порядок и точная нижняя граница ошибки. При исключениях считаются непересекающиеся циклы противоречий. Их число может быть меньше необходимого числа удалений.</p><div class="work-links"><a href="../../data/chromatic.csv" download>Результаты · CSV</a><a href="../../data/chromatic-proof.csv" download>Сертификаты · CSV</a><a href="../../notes/chromatic.md">Доказательство</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="noise">
+      <div class="inputs">
+        <p class="kicker">04 · Интерпретация</p>
+        <h2>Где меняется вывод</h2>
+        <div class="equation">s = 1,26 rms / √N</div><p class="fine">N — число пикселей в полосе. Шкала s условна. Разброс содержит и структуру спектра. Корреляции пикселей и систематика могут изменить погрешность.</p>
+      </div>
+      <div class="scope">
+        <p>На всей выборке при допуске 0,10 п.п. в каждой компоненте нужно исключить хотя бы 73 наблюдения. При 3s все наблюдения допускают общий порядок по каждой компоненте. Это разные допуски, их статистическая надёжность неизвестна.</p><p class="fine">Критерий предполагает постоянный знак разности поляризаций источников внутри каждой полосы после учёта отклика прибора. Нужны повторные экспозиции и калибровочные звёзды тех же серий. Данных в пользу разумного управления излучением нет.</p><div class="work-links"><a href="../../analysis/chromatic.py">Python</a><a href="../../tests/check_chromatic.py">Проверка</a><a href="https://arxiv.org/abs/0912.3621">Smith et al.</a></div><small class="credit">Data from the Steward Observatory spectropolarimetric monitoring project were used. This program is supported by Fermi Guest Investigator grants NNX08AW56G, NNX09AU10G, NNX12AO93G, and NNX15AU81G.</small>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

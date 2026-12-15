@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Where is the energy before collapse? · Branch τ</title>
+  <meta name="description" content="Approaching the largest possible field variation requires a specific initial energy distribution. In spherical collapse we can calculate that distribution and relate it to the proper time of infall.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/sharp.js"></script>
+  <link rel="alternate" hreflang="ru" href="sharp.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C63"] {color:var(--mint)} .pair dd[id$="A63"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.63vw,22px)} .observatory .scope svg {cursor:default} .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .sharp-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="sharp.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.63 &nbsp; / &nbsp; Mathematical physics · Draft</p>
+      <h1>Where is the energy before collapse?</h1>
+      <p class="lead">Approaching the largest possible field variation requires a specific initial energy distribution. In spherical collapse we can calculate that distribution and relate it to the proper time of infall.</p>
+      <div class="jump"><a href="#energy63">Distribution</a><a href="#clock63">Infall time</a><a href="../../notes/saturation.ru.html">Theorem · RU ↗</a><a href="../../notes/upper.ru.html">Upper bound · RU ↗</a></div>
+    </section>
+    <section class="paper-row" id="energy63">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Before infall</p>
+        <h2>Energy profile</h2>
+        <p class="fine">The field initially vanishes. Its energy is carried by its normal derivative. Select the mass M and final radius ρ. The initial measurement radius defines the unit of length.</p>
+        <div class="ticks"><button type="button" data-study="0">Two regions</button><button type="button" data-study="1">Thin shell</button><button type="button" data-study="2">Deep infall</button></div>
+        <p class="fine" id="parameters63"></p>
+        <div class="field"><label for="position63">Squared initial radius</label><output id="positionOut63" for="position63"></output></div><input id="position63" type="range" min="0" max="1000" step="1" value="200">
+        <div class="work-links"><button class="button" id="unit63" type="button">r = 1</button><a href="../../notes/saturation.ru.html#saturation-eq-5">Equation (5) · RU</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Enclosed energy fraction</span><span class="key"><i class="mint"></i>E(≤ r) / E</span></div>
+        <svg role="img" aria-label="Limiting cumulative energy fraction" id="series63" viewBox="0 0 560 247"></svg>
+        <figcaption>The horizontal axis is squared initial areal radius. A vertical jump means a finite energy fraction concentrates in an increasingly narrow range of radii.</figcaption></figure>
+        <dl class="numbers pair"><div><dt>Inside or on the sphere</dt><dd id="enclosedC63"></dd></div><div><dt>On the sphere r = 1</dt><dd id="shell63"></dd></div></dl>
+        <p class="fine" id="reading63"></p>
+        <p class="fine sharp-note">This limit applies to sequences approaching the maximum. Each individual slice is smooth. It does not predict a universal profile for ordinary collapse.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="clock63">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; During infall</p>
+        <h2>What the clock reads</h2>
+        <p class="fine">Both future null derivatives of the radius are negative from 1 to ρ. The largest magnitude of any tidal eigenvalue over the entire path is bounded by b.</p>
+        <div class="work-links"><a href="coefficient.html">Explore mass and radius</a><a href="../../notes/saturation.ru.html#saturation-eq-2">Equation (2) · RU</a></div>
+      </div>
+      <div class="scope">
+        <dl class="numbers pair"><div><dt>Coefficient of √E (ln b)¹⁄⁴</dt><dd id="coefficientC63"></dd></div><div><dt>Limit of ln Δτ / ln b</dt><dd id="eta63"></dd></div></dl>
+        <p class="fine" id="duration63"></p>
+        <p class="fine">Near the maximum, the logarithm of the final local mass grows as ln b. This is the Misner–Sharp mass in the trapped region. The ADM mass at infinity stays fixed.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Status</p>
+        <h2>Scope</h2>
+        <div class="work-links"><a href="../../notes/saturation.md">Markdown</a><a href="../../tests/check_sharp.py">Python ↓</a><a href="../../notes/coefficient.ru.html#coefficient-17">References · RU</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine"><b>The upper and lower bounds agree to leading order, including the coefficient.</b> The calculation uses Einstein gravity with one massless scalar and zero potential, charge and cosmological constant. The error at finite b is unknown.</p>
+        <p class="fine sharp-note">The draft has received internal checks with AI assistance. External review is pending. Detector survival, a bounce and bit transmission remain open.</p>
+        <div class="work-links"><a href="../../notes/coefficient.ru.html#coefficient-eq-28">Lower · RU</a><a href="../../notes/upper.ru.html#upper-eq-2">Upper · RU</a><a href="../../notes/saturation.ru.html#saturation-eq-1">Equality · RU</a><a href="../../notes/saturation.ru.html#saturation-6">Checks · RU</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

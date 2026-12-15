@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3C 273. Непрерывная фаза — Ветвь τ</title>
+  <meta name="description" content="Проверяем, насколько мог возрастать поток света в апертуре TESS, если источник повторял одно из 16 кодовых слов каждые сутки. Время начала может быть любым.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <link rel="alternate" hreflang="en" href="continuous.html">
+  <script defer src="../../assets/continuous-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/continuous.js"></script>
+  <script src="../../assets/model-paths.js" defer></script>
+  <script defer src="../../assets/language.js"></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="continuous.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Квазар · Секторы 46 и 91 &nbsp; / &nbsp; 0.35</p>
+      <h1>3C 273. Непрерывная фаза</h1>
+      <p class="lead">Проверяем, насколько мог возрастать поток света в апертуре TESS, если источник повторял одно из 16 кодовых слов каждые сутки. Время начала может быть любым.</p>
+      <div class="jump"><a href="robust.ru.html">Проверка 3C 273 ↗</a><a href="#phase35">Предел контраста</a><a href="#window35">Отбор кадров</a><a href="codeword.ru.html#decode34">Проверка кода ↗</a><a href="codeword.ru.html#phase34">Дискретные фазы ↗</a></div>
+    </section>
+    <section class="paper-row" id="phase35">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Покрытие 95 %</p>
+        <h2>Предел для любой фазы</h2>
+        <label class="pick" for="edge35">Запас на каждом краю кадра</label>
+        <select id="edge35"><option value="0">0 с</option><option value="120" selected>120 с</option><option value="240">240 с</option></select>
+        <div class="measure"><span>Одно слово, любое начало</span><output id="global35" for="edge35" aria-live="polite">0,40725 %</output></div>
+        <div class="measure secondary"><span>Дополнительная поправка ×288</span><output id="globalAdj35" for="edge35">1,52893 %</output></div>
+        <p class="fine">Для одного неизвестного начала достаточно максимума зелёной кривой за сутки. Фиолетовая кривая учитывает дополнительную поправку для одновременной проверки 288 интервалов.</p>
+        <div class="work-links"><a href="../../notes/continuous.md">Вывод ↗</a><a href="../../data/continuous.csv" download>Пределы · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Верхний предел контраста, %</span><span class="key"><i class="mint"></i>Основной<i class="violet"></i>×288</span></div>
+          <canvas id="phasePlot35" role="img" aria-label="Верхний предел контраста, %" aria-describedby="phaseCaption35"></canvas>
+          <figcaption id="phaseCaption35">По горизонтали — часы от начала суток HJD. Каждый предел действует на всём пятиминутном интервале. Точки отмечают выбранный интервал.</figcaption>
+        </figure>
+        <div class="field"><label for="cell35">Интервал <span id="cell35Out">155</span></label><output id="clock35" for="cell35">12:55–13:00</output></div>
+        <input type="range" id="cell35" min="0" max="287" step="1" value="155">
+        <div class="ticks"><button type="button" id="peak35">Максимум · 155</button><button type="button" id="peakAdj35">Максимум ×288 · 30</button></div>
+        <dl class="numbers">
+          <div><dt>В интервале</dt><dd id="upper35"></dd></div>
+          <div><dt>С поправкой</dt><dd id="adjusted35"></dd></div>
+          <div><dt>Блоки 46 / 91</dt><dd id="blocks35"></dd></div>
+        </dl>
+        <p class="fine" id="term35"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="window35">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Время экспозиции</p>
+        <h2>Какие кадры подходят?</h2>
+        <p class="fine">Каждая половина бита длится 48 минут. Берём кадр, только если всё время экспозиции остаётся в этой половине при любом начале из выбранного интервала.</p>
+        <p class="fine">К запасу на каждом краю добавляем 150 секунд, половину ширины интервала. Для оценки бита нужны хотя бы два кадра в каждой половине.</p>
+        <p class="fine" id="drift35"></p>
+        <div class="work-links"><a href="controls.ru.html">Соседи ↗</a><a href="../../analysis/continuous.py">Python</a><a href="../../tests/check_continuous.py">Проверка ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Положение середины кадра, мин</span><span class="key"><i class="mint"></i>Допустимо<i class="violet"></i>Исключено</span></div>
+          <canvas id="windowPlot35" role="img" aria-label="Положение середины кадра, мин" aria-describedby="windowCaption35"></canvas>
+          <figcaption id="windowCaption35">Зелёным отмечены допустимые положения середины кадра внутри одной половины бита. Номинальная ширина кадра составляет 600 с в секторе 46 и 200 с в секторе 91.</figcaption>
+        </figure>
+        <dl class="numbers">
+          <div><dt>Интервал</dt><dd id="interval35"></dd></div>
+          <div><dt>Кадры · 46</dt><dd id="frames4635"></dd></div>
+          <div><dt>Кадры · 91</dt><dd id="frames9135"></dd></div>
+        </dl>
+        <p class="fine">Предел относится к постоянному контрасту одного повторяемого слова. Предполагается гауссов шум с заданным классом ковариаций. Запас защищает от пересечения границы бита. Тренд и ковариацию по-прежнему считаем по номинальному времени.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

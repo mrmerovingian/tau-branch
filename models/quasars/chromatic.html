@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Five bands of 3C 273 — Branch τ</title>
+  <meta name="description" content="Can two fixed spectra explain the quasar if only their relative contributions change? We test 387 pairs of spectra from 2008–2018.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/chromatic-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/chromatic.js"></script>
+  <link rel="alternate" hreflang="ru" href="chromatic.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="chromatic.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Quasars · Spectra &nbsp; / &nbsp; 0.24</p>
+      <h1>Five bands of 3C 273</h1>
+      <p class="lead">Can two fixed spectra explain the quasar if only their relative contributions change? We test 298 intensity spectra and 387 pairs of polarisation spectra from 2008–2018. The new analysis excludes four exposures flagged by the observatory.</p>
+      <div class="jump"><a href="calibration.html">3C 273 by run ↗</a><a href="colours.html">Calibrating 3C 273 ↗</a><a href="#flux">Intensity</a><a href="#bands">Spectra</a><a href="#order">Shared order</a><a href="#noise">Precision</a><a href="stokes.html">Polarisation ↗</a><a href="quasar.html">Atlas ↗</a></div>
+    </section>
+    <section class="paper-row" id="flux">
+      <div class="inputs">
+        <p class="kicker">01 · Total intensity</p>
+        <h2>Two fixed spectra</h2>
+        <label class="pick" for="fluxGroup">Sample</label>
+        <select id="fluxGroup"><option value="slit">159 · 7.6″ slit</option><option value="all">298 · all spectra</option><option value="march">13 · March 2010</option></select><div class="measure"><span>Smallest allowance</span><output id="radius"></output></div><div class="field"><label for="fluxError">Allowance per band integral</label><output id="fluxErrorOut"></output></div>
+        <input type="range" id="fluxError" min="0" max="3000" step="1" value="1500"><div class="measure secondary"><span>Two templates</span><output id="fluxFit"></output></div><p class="fine">Fit two fixed spectral shapes with separate weights for each date. The test uses the largest relative error across all dates and bands.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Mixture residuals, %</span></div>
+          <canvas id="fluxPlot" role="img" aria-label="Mixture residuals, %"></canvas>
+          <figcaption>Bars show the errors of an explicit mixture in the five bands at the selected epoch. Dashed lines mark the allowance. The verdict uses all epochs.</figcaption></figure><div class="field"><label for="fluxIndex">Epoch</label><output id="fluxIndexOut"></output></div>
+        <input type="range" id="fluxIndex" min="1" max="159" step="1" value="1"><dl class="numbers"><div><dt>UT date</dt><dd id="fluxDate"></dd></div><div><dt>Index</dt><dd id="fluxId"></dd></div><div><dt>Largest error at this epoch</dt><dd id="resMax"></dd></div></dl><label class="pick" for="fluxBand">Observed wavelength band</label><select id="fluxBand"><option value="0">1 · 5000–5500 Å</option><option value="1">2 · 5500–5800 Å</option><option value="2">3 · 5800–6200 Å</option><option value="3">4 · 6200–6500 Å</option><option value="4">5 · 6500–7000 Å</option></select><dl class="numbers"><div><dt>Measured</dt><dd id="measured"></dd></div><div><dt>Mixture</dt><dd id="estimate"></dd></div><div><dt>Residual</dt><dd id="difference"></dd></div></dl><p class="fine">Fluxes are in 10⁻¹² erg cm⁻² s⁻¹.</p><p class="fine">This bounds a fit to the archive values. Spectral shape calibration at this precision is unverified. Atmospheric absorption remains in band 5. For the 159 spectra, bands 1, 2 and 4 alone give the lower bound. Even after removing any three observations the minimum exceeds 1.3675%.</p><div class="work-links"><a href="../../notes/colours.md">Exact bounds · RU</a><a href="../../notes/stokes-flux.md">Calibration · RU</a><a href="../../data/stokes-flux.csv" download>Intensity · CSV</a><a href="../../data/mixture.csv" download>Mixture · CSV</a><a href="../../tests/check_mixture.py">Checks</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="bands">
+      <div class="inputs">
+        <p class="kicker">02 · Steward archive</p>
+        <h2>Polarisation by wavelength</h2>
+        <div class="field"><label for="pair">Observation</label><output id="pairOut"></output></div>
+        <input type="range" id="pair" min="1" max="387" step="1" value="56"><div class="measure"><span>UT date</span><output id="obsDate"></output></div><p class="fine">Green shows median q = Q/I and pink shows u = U/I. Segments span each band. Values are percentages of total intensity.</p><p class="fine">Two of 389 pairs were excluded. One has an inconsistent observation time. The other names 3C 279 in both headers.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Normalised Stokes parameters, %</span></div>
+          <canvas id="bandsPlot" role="img" aria-label="Normalised Stokes parameters, %"></canvas>
+          <figcaption>Dashed lines show the 5000–7000 Å medians from the same FITS files. Header times for q and u differ by 144–1187 s. The vertical scale adjusts.</figcaption></figure><dl class="numbers"><div><dt>Archive index</dt><dd id="obsId"></dd></div><div><dt>Time UT</dt><dd id="obsTime"></dd></div><div><dt>q · 5000–7000 Å</dt><dd id="qAll"></dd></div><div><dt>u · 5000–7000 Å</dt><dd id="uAll"></dd></div></dl><div class="work-links"><a href="../../data/stokes-spectra.csv" download>Medians · CSV</a><a href="../../notes/stokes-spectra.md">FITS checks · RU</a><a href="https://james.as.arizona.edu/~psmith/Fermi/DATA/Objects/3c273.html">Steward Observatory</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="order">
+      <div class="inputs">
+        <p class="kicker">03 · Exact test</p>
+        <h2>One ordering of epochs</h2>
+        <label class="pick" for="group">Sample</label>
+        <select id="group"><option value="all">All 387 pairs</option><option value="omit184">Exclude #184</option><option value="quiet">367 with less scatter</option><option value="march">15–21 March 2010</option><option value="c1">Cycle 1</option><option value="c2">Cycle 2</option><option value="c3">Cycle 3</option><option value="c4">Cycle 4</option><option value="c5">Cycle 5</option><option value="c6">Cycle 6</option><option value="c7">Cycle 7</option><option value="c8">Cycle 8</option><option value="c9">Cycle 9</option><option value="c10">Cycle 10</option></select><label class="pick" for="axis">Component</label>
+        <select id="axis"><option value="q">q = Q / I</option><option value="u">u = U / I</option></select><label class="pick" for="budget">Allowance per median</label>
+        <select id="budget"><option value="e05">0.05 pp</option><option value="e10" selected>0.10 pp</option><option value="e20">0.20 pp</option><option value="e30">0.30 pp</option><option value="e50">0.50 pp</option><option value="r1">1 × s</option><option value="r2">2 × s</option><option value="r3">3 × s</option></select><div class="measure"><span>Exclusions required, at least</span><output id="outliers"></output></div><p class="fine">If each band changes monotonically with mixing, the same ordering of epochs works for all five bands. Each may rise or fall. We check q and u separately.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Lower bound on exclusions</span></div>
+          <canvas id="orderPlot" role="img" aria-label="Lower bound on exclusions"></canvas>
+          <figcaption>Five green bars use a fixed error in percentage points. Three purple bars scale with pixel scatter. A white dot marks the selection.</figcaption></figure><dl class="numbers"><div><dt>Observations</dt><dd id="nObs"></dd></div><div><dt>Smallest uniform allowance</dt><dd id="need"></dd></div><div><dt>Order without exclusions</dt><dd id="orderStatus"></dd></div></dl><p class="fine">For each of 16 direction patterns we verify a feasible ordering and the sharp error bound. We count disjoint cycles of conflicting comparisons. More removals may be needed than this count.</p><div class="work-links"><a href="../../data/chromatic.csv" download>Results · CSV</a><a href="../../data/chromatic-proof.csv" download>Certificates · CSV</a><a href="../../notes/chromatic.md">Proof · RU</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="noise">
+      <div class="inputs">
+        <p class="kicker">04 · Interpretation</p>
+        <h2>When the result changes</h2>
+        <div class="equation">s = 1.26 rms / √N</div><p class="fine">N counts the pixels in a band. The scale s is illustrative. Scatter includes spectral structure. Pixel correlations and systematic effects can change the error.</p>
+      </div>
+      <div class="scope">
+        <p>At 0.10 pp the full sample requires at least 73 exclusions per component. At 3s each component admits an ordering of all observations. The statistical coverage of these allowances is unknown.</p><p class="fine">The criterion assumes the difference in source polarisation keeps its sign within each band after the instrumental response. Repeat exposures and standard stars from the same runs are needed. These data provide no evidence of intelligent control.</p><div class="work-links"><a href="../../analysis/chromatic.py">Python</a><a href="../../tests/check_chromatic.py">Checks</a><a href="https://arxiv.org/abs/0912.3621">Smith et al.</a></div><small class="credit">Data from the Steward Observatory spectropolarimetric monitoring project were used. This program is supported by Fermi Guest Investigator grants NNX08AW56G, NNX09AU10G, NNX12AO93G, and NNX15AU81G.</small>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

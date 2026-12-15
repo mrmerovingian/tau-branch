@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Калибровка 3C 273 — Ветвь τ</title>
+  <meta name="description" content="Что меняется, если исключить яркие линии и разрешить прибору по-разному усиливать синий и красный свет? Проверяем два постоянных спектра на 298 наблюдениях.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/colours-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/colours.js"></script>
+  <link rel="alternate" hreflang="en" href="colours.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="colours.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Квазары · Наблюдения &nbsp; / &nbsp; 0.25</p>
+      <h1>Калибровка 3C 273</h1>
+      <p class="lead">Что меняется, если исключить яркие линии и разрешить прибору по-разному усиливать синий и красный свет? Проверяем два постоянных спектра на 298 наблюдениях. В новой проверке исключены четыре экспозиции с предупреждениями обсерватории.</p>
+      <div class="jump"><a href="calibration.ru.html">Серии 3C 273 ↗</a><a href="#cuts">Маски</a><a href="#slope">Наклон</a><a href="#repeat">Повторы</a><a href="chromatic.ru.html">Спектры ↗</a><a href="quasar.ru.html">Атлас ↗</a></div>
+    </section>
+    <section class="paper-row" id="cuts">
+      <div class="inputs">
+        <p class="kicker">01 · Пять полос</p>
+        <h2>Какие линии убрать</h2>
+        <label class="pick" for="subset">Наблюдения</label>
+        <select id="subset"><option value="all">298 · все спектры</option><option value="slit" selected>159 · щель 7,6″</option><option value="march">13 · март 2010</option></select><label class="pick" for="mask">Маска для всех расчётов</label>
+        <select id="mask"><option value="raw">Исходные полосы</option><option value="air">Без полос O₂</option><option value="agn">Без линий ядра</option><option value="both">Обе маски</option><option value="shift_raw">Сдвиг · без масок</option><option value="shift_air">Сдвиг · без O₂</option><option value="shift_agn">Сдвиг · без линий ядра</option><option value="shift_both" selected>Сдвиг · обе маски</option><option value="hb">Без Hβ и [O III]</option><option value="o2b">Без полосы B молекулы O₂</option></select><div class="measure"><span>Минимальный допуск</span><output id="fitRange"></output></div><p class="fine">Два спектра сохраняют форму. Их веса меняются между эпохами. Ищем наименьшую допустимую ошибку одного интеграла, при которой объяснимы сразу все пять полос на всех датах.</p><p class="fine">Для 159 спектров из циклов 3–10 ширина щели постоянна, воздушная масса не выше 1,5. Маски выбраны после просмотра данных.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Какая часть спектра осталась</span></div>
+          <canvas id="cutsPlot" role="img" aria-label="Какая часть спектра осталась"></canvas>
+          <figcaption>Сверху исходные окна, снизу выбранные. Цвет обозначает номер полосы. Пропуски исключены из интегрирования. Длины волн измерены в системе наблюдателя.</figcaption></figure><dl class="numbers"><div><dt>Осталось из 2000 Å</dt><dd id="kept"></dd></div><div><dt>Без масок на той же сетке</dt><dd id="original"></dd></div><div><dt>Полосы нижней границы</dt><dd id="basis"></dd></div></dl><p class="fine">Нижняя граница следует из трёх полос. Верхнюю даёт явная смесь в пяти полосах. Узкие окна чувствительнее к шуму. Вклад линий может сохраняться за границами масок.</p><div class="work-links"><a href="../../notes/continuum.md">Выбор масок</a><a href="../../notes/masking.md">Границы</a><a href="../../data/masking.csv" download>30 расчётов · CSV</a><a href="../../data/continuum.csv" download>Интегралы · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="slope">
+      <div class="inputs">
+        <p class="kicker">02 · Проверка смеси</p>
+        <h2>Меняющийся отклик</h2>
+        <p class="fine" id="currentMask"></p><label class="pick" for="drift">Отношение отклика на 2000 Å</label>
+        <select id="drift"><option value="-1">Любой наклон по центрам</option><option value="2">Внутри полос · до 2 %</option><option value="5">Внутри полос · до 5 %</option><option value="10">Внутри полос · до 10 %</option><option value="20">Внутри полос · до 20 %</option></select><div class="measure"><span>Нижняя граница ошибки</span><output id="tiltBound"></output></div><p class="fine">В каждой экспозиции логарифм отклика линейно зависит от длины волны. Его наклон может меняться. В первом режиме множитель применяется в центре каждой полосы. В остальных — внутри неё до интегрирования.</p>
+      </div>
+      <div class="scope">
+        <p>У трёх наблюдений одно занимает среднее положение по доле первого источника. Для каждого кандидата ищем три полосы, в которых это положение невозможно. Если исключены все трое, заданная точность несовместима с моделью.</p><div id="tiltCases"></div><p class="fine">Здесь проверяется только нижняя граница ошибки. Отсутствие подходящей тройки не доказывает согласие. Данные не дают независимого предела ошибок калибровки.</p><div class="work-links"><a href="../../notes/tilt.md">Неравенство</a><a href="../../data/tilt.csv" download>Тройки · CSV</a><a href="../../tests/check_tilt.py">Проверка</a><a href="#cuts">Сменить маску ↑</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="repeat">
+      <div class="inputs">
+        <p class="kicker">03 · Повторные наблюдения</p>
+        <h2>Несколько часов спустя</h2>
+        <p class="fine" id="pairMask"></p><div class="field"><label for="pairNo">Пара</label><output id="pairNoOut"></output></div>
+        <input type="range" id="pairNo" min="1" max="8" step="1" value="2"><div class="measure"><span>Допуск для одной формы</span><output id="pairBound"></output></div><p class="fine">Восемь пар из второго цикла. Для каждой пары проверяем неизменную форму спектра с произвольными нормировкой и наклоном по центрам полос. Здесь меняется только маска из раздела 01.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Расхождение за одну дату UT, %</span></div>
+          <canvas id="pairsPlot" role="img" aria-label="Расхождение за одну дату UT, %"></canvas>
+          <figcaption>Столбцы идут в хронологическом порядке. Белая точка отмечает выбранную пару. Каждое наблюдение может получить поправку указанной величины.</figcaption></figure><dl class="numbers"><div><dt>Дата UT</dt><dd id="pairDate"></dd></div><div><dt>Интервал</dt><dd id="pairTime"></dd></div><div><dt>Ширина щели</dt><dd id="slits"></dd></div><div><dt>Воздушная масса</dt><dd id="airmass"></dd></div></dl><p class="fine">Эти пары не входят в выборку из 159 спектров. За часы мог измениться сам квазар. Для разделения переменности и систематики нужны наблюдения стандартных звёзд тех же серий. Признаков разумного управления излучением нет.</p><div class="work-links"><a href="../../notes/pairs.md">Вывод</a><a href="../../data/pairs.csv" download>Восемь пар · CSV</a><a href="https://james.as.arizona.edu/~psmith/Fermi/DATA/Objects/3c273.html">Steward Observatory</a></div><small class="credit">Data from the Steward Observatory spectropolarimetric monitoring project were used. This program is supported by Fermi Guest Investigator grants NNX08AW56G, NNX09AU10G, NNX12AO93G, and NNX15AU81G.</small>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

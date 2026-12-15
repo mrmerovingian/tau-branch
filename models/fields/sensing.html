@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reading the sign · Branch τ</title>
+  <meta name="description" content="Two fields of opposite sign produce the same geometry. Can an infalling detector tell them apart before the measurement ends?">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/sensing.js"></script>
+  <link rel="alternate" hreflang="ru" href="sensing.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .observatory .scope svg{height:auto;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .sensing-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} .scope .legend71{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#ccc}.legend71 span:before{content:"";display:inline-block;height:2px;width:14px;margin:0 6px 4px 0;background:currentColor} .observatory .ticks button[aria-pressed=true]{color:var(--mint);border-color:currentColor}.observatory .scope svg{cursor:default}.observatory .scope dl.numbers.pair{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:600px){.observatory .scope dl.numbers.pair{grid-template-columns:1fr}.observatory .scope .numbers div{display:flex;align-items:center;justify-content:space-between}.observatory .scope .numbers dd{white-space:nowrap}} .observatory .ticks.modes{gap:10px 22px}.observatory .modes button{font-size:15px}.observatory .scope .numbers dd{font-size:clamp(15px,1.4vw,19px)} .observatory .paper-row .inputs .ticks{margin:0 0 22px} .observatory .scope .numbers+.numbers{border-top:1px solid #333}.observatory .scope .legend71{margin-bottom:21px}.observatory .inputs .fine+.field{margin-top:18px}.observatory .paper-row .inputs .ticks{margin-bottom:12px;gap:8px 16px}.observatory .scope .numbers dt{max-width:100%} .observatory .paper-row .inputs .ticks button{padding:5px 0}.observatory .scope .fine{max-width:66ch}</style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="sensing.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.71 &nbsp; / &nbsp; Spherical collapse · Working paper</p>
+      <h1>Reading the sign</h1>
+      <p class="lead">Two fields of opposite sign produce the same geometry. Can an infalling detector tell them apart before the measurement ends?</p>
+      <div class="jump"><a href="#depths71">Two readings</a><a href="#meter71">Noisy detector</a><a href="#time71">Rate limit</a><a href="../../notes/sensing.ru.html">Proof · RU ↗</a></div>
+    </section>
+    <section class="paper-row" id="depths71">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; ε ∼ 3κ</p>
+        <h2>Two readings</h2>
+        <p class="fine">The observer falls from radius 1 to ρ and compares field values at the ends of a final segment. Vary the depth and mass. The white dot marks where the two integrals coincide.</p>
+        <div class="field"><label for="depth71">Final radius ρ</label><output id="depthOut71" for="depth71"></output></div><input id="depth71" type="range" min="10" max="95" step="1" value="75">
+        <div class="ticks"><button type="button" data-depth="25">ρ = 0.25</button><button type="button" data-depth="50">ρ = 0.5</button><button type="button" data-depth="75">ρ = 0.75</button><button type="button" data-depth="90">ρ = 0.9</button></div>
+        <div class="field"><label for="mass71">Mass N = 3M</label><output id="massOut71" for="mass71"></output></div><input id="mass71" type="range" min="12" max="40" step="1" value="20">
+        <div class="ticks"><button type="button" data-mass="15">N = 1.5</button><button type="button" data-mass="20">N = 2</button><button type="button" data-mass="30">N = 3</button><button type="button" data-mass="40">N = 4</button></div>
+        <p class="fine" id="text71" aria-live="polite"></p>
+        <div class="work-links"><a href="../../notes/sensing.ru.html#observer-time-eq-O14">Sign recovery · RU</a><a href="../../notes/sensing.ru.html#signed-tail">Counterexample · RU</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Boundary between regimes</span><span id="balance71"></span></div>
+        <svg id="clock71" role="img" viewBox="0 0 560 272" aria-label="Comparison of the integrals from the final radius to 1 and from 1 to N"></svg></figure>
+        <div class="legend71"><span style="color:#8ce5bd">L₋ &nbsp; ρ → 1</span><span style="color:#ff8cbb">G &nbsp; 1 → N</span><span style="color:white">L₋ = G</span></div>
+        <dl class="numbers pair"><div><dt>Exponent G</dt><dd id="cost71"></dd></div><div><dt>Integral L₋</dt><dd id="value71"></dd></div></dl>
+        <p class="fine">Crossover radius &nbsp; <strong id="critical71"></strong></p>
+        <p class="fine">Integrate (1 − r²/N²)/(2r) over two adjacent intervals. For L₋ &gt; G the difference retains the sign in this limit. For L₋ &lt; G profiles exist where positive and negative parts cancel. <a id="revision71" href="exchange.html#tail72">At equality under (E1), the threshold is ¾. · 0.72 ↗</a></p>
+        <p class="fine">This test only uses a difference. A field reading relative to a known zero provides different data.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="meter71">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; U / S = exp(Lz)</p>
+        <h2>Noisy detector</h2>
+        <p class="fine">The detector now tracks the field within the window. It measures a null derivative per unit decrease in squared radius in the same direction. The fraction λ refers to this decrease. Time is measured separately.</p>
+        <div class="field"><label for="tail71">Final fraction λ</label><output id="tailOut71" for="tail71"></output></div><input id="tail71" type="range" min="5" max="95" step="1" value="25">
+        <div class="ticks"><button type="button" data-tail="10">λ = 0.1</button><button type="button" data-tail="25">λ = 0.25</button><button type="button" data-tail="50">λ = 0.5</button><button type="button" data-tail="75">λ = 0.75</button></div>
+        <div class="field"><label for="noise71">Noise exponent α</label><output id="noiseOut71" for="noise71"></output></div><input id="noise71" type="range" min="0" max="500" step="125" value="125">
+        <div class="ticks"><button type="button" data-noise="0">0</button><button type="button" data-noise="125">0.125</button><button type="button" data-noise="250">0.25</button><button type="button" data-noise="375">0.375</button><button type="button" data-noise="500">0.5</button></div>
+        <div class="field"><label for="gain71">Interaction cap g</label><output id="gainOut71" for="gain71"></output></div><input id="gain71" type="range" min="1" max="8" step="1" value="4">
+        <div class="ticks"><button type="button" data-gain="1">π/4</button><button type="button" data-gain="2">π/2</button><button type="button" data-gain="4">π</button><button type="button" data-gain="8">2π</button></div>
+        <div class="field"><label for="scale71">Logarithmic scale L</label><output id="scaleOut71" for="scale71"></output></div><input id="scale71" type="range" min="3" max="9" step="1" value="6">
+        <div class="ticks"><button type="button" data-scale="3">8</button><button type="button" data-scale="4">16</button><button type="button" data-scale="5">32</button><button type="button" data-scale="6">64</button><button type="button" data-scale="7">128</button><button type="button" data-scale="8">256</button><button type="button" data-scale="9">512</button></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Success probability, %</span><span>One qubit</span></div>
+        <svg id="plot71" role="img" viewBox="0 0 560 272" aria-label="Accuracy under two noise constraints"></svg></figure>
+        <div class="legend71"><span style="color:#bd9aff">Pointwise bound</span><span style="color:#8ce5bd">Bounds for L²</span></div>
+        <dl class="numbers pair"><div><dt>Pointwise bound</dt><dd id="exact71"></dd></div><div><dt>Shared limit as L → ∞</dt><dd id="limit71"></dd></div></dl>
+        <dl class="numbers pair"><div><dt>Lower bound L²</dt><dd id="lo71"></dd></div><div><dt>Upper bound L²</dt><dd id="hi71"></dd></div></dl>
+        <p class="fine">Purple shows the exact result when each error is bounded. Green brackets the best accuracy under an integrated squared error budget. Both use M₀/S = exp(αL). The noise may act against either sign.</p>
+        <p class="fine">This separate calculation uses an exponential reference profile. The cap g applies per unit normalized decrease. Accuracy on an individual geodesic requires its actual profile.</p>
+        <div class="work-links"><a href="../../notes/sensing.ru.html#sensing-eq-32">Formulas · RU</a><a href="../../data/sensing.csv" download>CSV ↓</a><a href="scales.html">Area and field</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="time71">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; κ → 0</p>
+        <h2>Time available</h2>
+        <p class="equation">κ ln Δτ → −G</p>
+        <div class="work-links"><a href="../../notes/sensing.ru.html#sensing-7">Rate limit · RU</a><a href="../../notes/sensing.md">Markdown · RU</a><a href="../../analysis/sensing.py">Python</a><a href="../../tests/check_sensing.py">Checks</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine">For near-maximal massless field variation, the time available for any fixed final fraction shrinks exponentially. With a fixed interaction rate per unit proper time, success tends to 50% even without noise.</p>
+        <p class="fine">The model assumes spherical symmetry, converging vacuum horizons, a loose tidal cap and a test detector with classical input. Observation ends before any hypothetical bounce. Peer review and priority remain open.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

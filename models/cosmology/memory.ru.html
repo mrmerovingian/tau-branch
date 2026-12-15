@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Память поколений — Ветвь τ</title>
+  <meta name="description" content="Дерево может продолжаться без сохранения исходного бита. Одинаковые кривые блеска квазара могут возникать при наличии и отсутствии обратной связи.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <script defer src="../../assets/memory-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/reconstruction.js"></script>
+  <script defer src="../../assets/memory.js"></script>
+  <link rel="alternate" hreflang="en" href="memory.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="memory.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Ветвление и информация &nbsp; / &nbsp; 0.21</p>
+      <h1>Память поколений</h1>
+      <p class="lead">Линия может продолжаться бесконечно и утратить исходное сообщение. Восстановление бита зависит от того, какие записи потомки могут сравнить.</p>
+      <div class="jump"><a href="../quasars/lag.ru.html">Оптика и рентген ↗</a><a href="#tree">Порог памяти</a><a href="#feedback">Квазар</a><a href="#observations">Данные 3C 273</a><a href="multiverse.ru.html">3D-модель ↗</a><a href="../horizon/charge.ru.html">Физический канал ↗</a></div>
+    </section>
+    <section id="tree" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Один бит</p>
+        <h2>Кто прочтёт бит?</h2>
+        <label class="pick" for="arity">Попыток на узел k</label>
+        <select id="arity"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+        <div class="field"><label for="open">Успех попытки p</label><output id="chance"></output></div>
+        <input type="range" min="0" max="100" value="80" id="open">
+        <div class="field"><label for="noise">Ошибка бита e</label><output id="err"></output></div>
+        <input type="range" min="0" max="50" value="10" id="noise">
+        <div class="field"><label for="generation">Поколение n</label><output id="n"></output></div>
+        <input type="range" min="1" max="100" value="20" id="generation">
+        <div class="measure"><span>λ = kp(1 − 2e)²</span><output id="lambda"></output></div>
+        <div class="measure secondary"><span>Предел совместного чтения</span><output id="limit"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Верное чтение · %</span><span class="key"><i class="mint"></i>Все записи<i class="pink"></i>Одна запись</span></div>
+          <canvas id="accuracy" role="img" aria-label="Границы точности совместного чтения и точность по одной из доступных записей за сто поколений."></canvas>
+          <figcaption>Полоса показывает доказанные границы при независимых ошибках. Точки отмечают точные расчёты, когда они доступны. При общем сбое в каждом поколении даже совместное чтение даёт розовую кривую.</figcaption>
+        </figure>
+        <dl class="numbers" style="margin-top:22px"><div><dt>Линия дошла до n</dt><dd id="survive"></dd></div><div><dt>Все записи</dt><dd id="all"></dd></div><div><dt>Одна запись</dt><dd id="one"></dd></div></dl>
+        <p class="fine">Исходные биты равновероятны. При пустом поколении точность равна 50 %. Для k &gt; 1 при независимых ошибках преимущество в пределе сохраняется тогда и только тогда, когда λ &gt; 1. Одна гарантированная безошибочная линия также сохраняет бит. Для совместного чтения необходим доступ ко всему поколению.</p>
+        <p class="fine" id="required"></p>
+        <div class="work-links"><a href="../../notes/memory.md">Доказательство</a><a href="../../data/memory.csv" download>Точные значения · CSV ↓</a><a href="../../analysis/memory.py">Python</a></div>
+      </div>
+    </section>
+    <section id="feedback" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Квазар</p>
+        <h2>Видна ли обратная связь?</h2>
+        <label class="pick" for="drive">Воздействие</label>
+        <select id="drive"><option value="source">Общая вспышка</option><option value="probe">Локальный импульс в X</option></select>
+        <label class="pick" for="band">Наблюдаемый канал</label><select id="band"><option>Y</option><option>X</option></select>
+        <div class="measure"><span>Максимальное расхождение</span><output id="gap"></output></div>
+        <div class="measure secondary"><span>Первое различие, сутки</span><output id="day"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Отклик за сутки</span><span class="key"><i class="mint"></i>Контур<i class="violet"></i>Эхо</span></div>
+          <canvas id="echo" role="img" aria-label="На общую вспышку обе модели отвечают одинаково. На локальное воздействие в X только контур даёт ответ в Y."></canvas>
+          <figcaption id="explain"></figcaption>
+        </figure>
+        <p class="fine">В этом расчётном примере полный оборот сигнала занимает 24 суток. Управляемое воздействие на далёкий квазар нам недоступно. Второй независимый компонент в данных мог бы исключить модель одного источника с неизменным линейным откликом. Обратная связь и разум требуют отдельных свидетельств.</p>
+        <div class="work-links"><a href="../../notes/feedback.md">Вывод и тест</a><a href="../../data/feedback.csv" download>193 суток · CSV ↓</a><a href="multiverse.ru.html#quasar">Физические пределы</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="observations">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; NEOWISE · 3C 273</p>
+        <h2>Что видно в данных?</h2>
+        <label class="pick" for="quality">Качество фотометрии · обе полосы</label>
+        <select id="quality"><option value="0">Основная выборка</option><option value="5">χ² &lt; 5</option><option value="3">χ² &lt; 3</option></select>
+        <div class="field"><label for="cycles">Последний учтённый повтор · j</label><output id="cycle"></output></div>
+        <input type="range" min="0" max="8" value="5" id="cycles">
+        <div class="measure"><span>Пар пересекающихся окон</span><output id="overlap"></output></div>
+        <div class="measure secondary"><span>Ближайшие моменты источника · сутки</span><output id="minimum"></output></div>
+        <p class="fine">Кривые блеска получены из наблюдений. Цикл в 24 суток и окна длиной в сутки заданы для проверки.</p>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Изменение блеска · зв. вел.</span><span class="key"><i class="mint"></i>W1<i class="violet"></i>W2</span></div>
+          <canvas id="photometry" role="img" aria-label="Блеск 3C 273 в двух инфракрасных полосах за 22 визита NEOWISE без интерполяции."></canvas>
+          <figcaption>Точки показывают медианы по визитам относительно первого визита в каждой полосе. Выше означает ярче. По горизонтали отложены сутки наблюдателя от первой экспозиции.</figcaption>
+        </figure>
+        <dl class="numbers" style="margin-top:24px"><div><dt>Пар измерений</dt><dd id="countObs"></dd></div><div><dt>Визитов</dt><dd id="visits"></dd></div><div><dt>Пар на 27,792 ± 1 сут</dt><dd>0</dd></div></dl>
+        <p class="fine" id="sampling"></p>
+        <p class="fine" id="colour"></p>
+        <p class="fine">Для выбранных быстрых источников с независимыми приращениями за сутки и гауссовыми ошибками каталога точность их различения на основном расписании ограничена сверху 50,009 %. Это расчётная граница. Наличие разума по этим данным установить нельзя.</p>
+        <div class="work-links"><a href="https://doi.org/10.26131/IRSA144">NASA/IPAC IRSA ↗</a><a href="../../notes/quasar-observed.md">Отбор</a><a href="../../notes/cadence.md">Доказательство</a><a href="../../data/quasar-observed.csv" download>3C 273 · CSV ↓</a><a href="../../analysis/cadence.py">Python</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

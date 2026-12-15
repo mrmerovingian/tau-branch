@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A daily cycle in 3C 273 — Branch τ</title>
+  <meta name="description" content="TESS covers every phase of a daily cycle. With two brightness levels and a 1% tolerance, contrast is bounded by 0.97%. The measurements are consistent with no such modulation.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/sectors-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/sectors.js"></script>
+  <link rel="alternate" hreflang="ru" href="sectors.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="sectors.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Quasars · Three surveys &nbsp; / &nbsp; 0.29</p>
+      <h1>A daily cycle in 3C 273</h1>
+      <p class="lead">TESS covers every phase of a daily cycle. With two brightness levels and a 1% tolerance, contrast is bounded by 0.97%. The measurements are consistent with no such modulation.</p>
+      <div class="jump"><a href="#daily">Limit</a><a href="#space">Photometry</a><a href="#sites">Longitudes</a><a href="palette.html">ZTF gap ↗</a><a href="pixels.html">Images of 3C 273 ↗</a><a href="controls.html">Neighbours of 3C 273 ↗</a><a href="holdout.html">Testing the phase ↗</a></div>
+    </section>
+    <section class="paper-row" id="daily">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; 288 intervals</p>
+        <h2>Every phase of the day</h2>
+        <label class="pick" for="mask">TESS quality</label>
+        <select id="mask"><option value="zero">Zero flags only</option><option value="default">Default mask</option></select><label class="pick" for="error">Tolerance on the flux ratio</label>
+        <select id="error"><option value="1">1 %</option><option value="2">2 %</option></select><div class="measure"><span>Bound over all phases</span><output id="global"></output></div><div class="field"><label for="position">Bright phase starts</label><output id="positionOut"></output></div>
+        <input type="range" id="position" min="0" max="287" step="1" value="36"><dl class="numbers"><div><dt>This phase</dt><dd id="selected"></dd></div><div><dt>Zero contrast</dt><dd id="nullOK"></dd></div></dl><p class="fine">The test uses equal bright and dim halves. In each sector, at least 75% of comparisons must stay within the chosen tolerance for all other changes in the flux ratio.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Upper limit on flux contrast, %</span></div>
+          <canvas id="limit24" role="img" aria-label="Upper limit on flux contrast, %"></canvas>
+          <figcaption>Hours since the cycle origin. Green shows the joint bound. Violet and pink show sectors 46 and 91. The horizontal dashed line marks the maximum joint bound.</figcaption></figure><dl class="numbers"><div><dt>Steps · 46</dt><dd id="pairs46"></dd></div><div><dt>Steps · 91</dt><dd id="pairs91"></dd></div></dl><p class="fine">Tolerances are model assumptions. No confidence level is assigned. The bound applies to total flux in the TESS aperture.</p><div class="work-links"><a href="../../notes/tess.md">Derivation · RU</a><a href="../../data/tess-limits.csv" download>Limits · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="space">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; 10,088 measurements</p>
+        <h2>Quasar light curve</h2>
+        <label class="pick" for="sector">TESS sector</label>
+        <select id="sector"><option value="46">46 · December 2021</option><option value="91">91 · April–May 2025</option></select><div class="measure"><span>Selected frames</span><output id="frames"></output></div><dl class="numbers"><div><dt>Cadence, s</dt><dd id="cadence"></dd></div><div><dt>Median, mJy</dt><dd id="median"></dd></div></dl><p class="fine">The quality filter above also applies here. Each dot is one measurement through the broad optical T filter.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Aperture flux, mJy</span></div>
+          <canvas id="tessPlot" role="img" aria-label="Aperture flux, mJy"></canvas>
+          <figcaption>Days from the start of the sector. Green and violet identify the proposed bright and dim halves, respectively. Colours follow the phase selection.</figcaption></figure><div class="work-links"><a href="../../data/tess.csv" download>Fluxes · CSV</a><a href="../../data/tess-source.csv" download>Original · CSV</a><a href="https://asassn-v3.ifa.hawaii.edu/v3/tess/sources/4021762621188215918">Sky Patrol ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="sites">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; ZTF + ASAS-SN</p>
+        <h2>What ZTF missed</h2>
+        <label class="pick" for="source">During the ZTF date range</label>
+        <select id="source"><option value="g">ASAS-SN · g</option><option value="V">ASAS-SN · V</option></select><div class="measure"><span>Inside bright phase</span><output id="caught"></output></div><dl class="numbers"><div><dt>Dim</dt><dd id="dark"></dd></div><div><dt>At a switch</dt><dd id="edge"></dd></div></dl><p class="fine">Here the bright half starts at a fixed 03:00 after HJD 2458000 modulo one day. All 1,190 ZTF frames missed it.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Frames per half hour of phase</span></div>
+          <canvas id="sitesPlot" role="img" aria-label="Frames per half hour of phase"></canvas>
+          <figcaption>The green band marks the proposed bright half. Violet shows ZTF and pink shows ASAS-SN. The contrast estimate keeps filters separate.</figcaption></figure><p class="fine">ASAS-SN has three short g-band pairs spanning a switch on the same camera. A tolerance of 0.009248 mag per frame admits zero contrast. The test cannot identify the nature of the source.</p><div class="work-links"><a href="../../notes/longitude.md">Sample · RU</a><a href="../../data/longitude.csv" download>ASAS-SN · CSV</a><a href="../../data/longitude-pairs.csv" download>Pairs · CSV</a><a href="quasar.html">Atlas ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

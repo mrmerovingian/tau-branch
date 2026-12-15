@@ -1,6 +1,6 @@
 # Ранний отклик J0209 на оптические вариации
 
-[График](../response.ru.html#early42) · [Оптика](echo-optical.md) · [Карты](dust-map.md) · [Выбор времени корреляции](../data/dust-radii-driver.csv) · [Сводка](../data/dust-radii-predict.csv) · [Кривые](../data/dust-radii-curves.csv) · [Расчёт](../analysis/echo_predict.py) · [Тест](../tests/check_echo_predict.py)
+[График](../models/quasars/response.ru.html#early42) · [Оптика](echo-optical.md) · [Карты](dust-map.md) · [Выбор времени корреляции](../data/dust-radii-driver.csv) · [Сводка](../data/dust-radii-predict.csv) · [Кривые](../data/dust-radii-curves.csv) · [Расчёт](../analysis/echo_predict.py) · [Тест](../tests/check_echo_predict.py)
 
 У J020912.02+004719.0 проверены 27 карт и четыре закона изменчивости. Для карты Rakshit с задержками JAVELIN, смешанными показателями излучения и полярными отверстиями 10° ранние отклонения дают $Q=29{,}06$ при 29 степенях свободы. По логарифму плотности условный прогноз уступает на 1,54 модели с той же ИК-ковариацией, независимой от оптики. По этим данным нельзя установить, что именно наблюдаемый оптический свет управляет нагревом.
 

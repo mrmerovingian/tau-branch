@@ -1,6 +1,6 @@
 # Восстановление начальной скорости по одному участку поля
 
-[Полный вывод · HTML](signs.ru.html) · [Модель](../signs.ru.html#boundary49) · [Регулярная эволюция](sign-flow.md) · [Проверка предшественников и контрпример](sign-literature.md)
+[Полный вывод · HTML](signs.ru.html) · [Модель](../models/signal/signs.ru.html#boundary49) · [Регулярная эволюция](sign-flow.md) · [Проверка предшественников и контрпример](sign-literature.md)
 
 ## Теорема
 

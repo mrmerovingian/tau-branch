@@ -1,6 +1,6 @@
 # Позднее чтение в развитии асимптотически плоских данных
 
-[Начальные данные и действие](parent.md) · [Интерактивная модель](../parent.ru.html#station) · [Расчёт](../analysis/parent.py) · [Проверка](../tests/check_parent_data.py)
+[Начальные данные и действие](parent.md) · [Интерактивная модель](../models/bounce/parent.ru.html#station) · [Расчёт](../analysis/parent.py) · [Проверка](../tests/check_parent_data.py)
 
 **Результат.** При $\eta_i=-0{,}20$, $\xi_i=1{,}13$, $\ell=1/512$ положим $X=\xi_i-(T-\eta_i)$. Выберем
 $$

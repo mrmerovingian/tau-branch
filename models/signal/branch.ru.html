@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Окно чтения — Ветвь τ</title>
+  <meta name="description" content="Классический бит после отскока, допуски двух часов и запись в геометрии.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <script defer src="../../assets/branch-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/branch.js"></script>
+  <link rel="alternate" hreflang="en" href="branch.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="branch.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Результаты исследования &nbsp; / &nbsp; 0.15</p>
+      <h1>Когда можно прочитать бит</h1>
+      <p class="lead">Пробное тело, запущенное снаружи сжимающегося шара, достигает центра после отскока. Два момента запуска различимы даже с учётом ошибок часов. В модели задано ускоренное расширение. Образование самостоятельной вселенной не доказано.</p>
+      <div class="jump"><a href="#flight">Полёт</a><a href="#clocks">Ошибка часов</a><a href="#profile">Геометрия</a><a href="#limits">Ограничения</a></div>
+    </section>
+    <noscript>Для графиков нужен JavaScript. <a href="../../notes/branch.md">Вывод</a></noscript>
+    <section class="paper-row" id="flight">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Пробное тело</p>
+        <h2>От станции до центра</h2>
+        <div class="field"><label for="entry">Радиус входа Rᵢ</label><output id="radius" for="entry"></output></div>
+        <input type="range" min="0" max="200" value="140" id="entry">
+        <div class="ticks"><span>2,10</span><button type="button" data-entry="100">Бит 1</button><button type="button" data-entry="140">Бит 0</button><span>2,20</span></div>
+        <div class="measure"><span>Время запуска на станции</span><output id="launch" for="entry"></output></div>
+        <div class="measure"><span>Конформное время приёма η</span><output id="arrival" for="entry"></output></div>
+        <div class="measure"><span>Условие причинности</span><output id="where" for="entry"></output></div>
+        <p class="fine">Станция покоится при R = 2,20 снаружи горизонта чёрной дыры радиуса 2,039. Удельная энергия Киллинга при обоих запусках равна 1,34. Влияние тела на метрику здесь не учитывается.</p>
+        <p class="fine">Единицы длины и времени равны Rᵦ и Rᵦ / c. Космологический член присутствует до и после отскока.</p>
+        <p class="fine">κ = 1,8078 &nbsp; · &nbsp; λ = 0,05317</p>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Время встречи η</span><span class="key"><i class="mint"></i>Окно чтения</span></div>
+          <canvas id="scanChart" role="img" aria-label="При большем радиусе входа тело приходит раньше. В окно попадают промежуточные значения."></canvas>
+          <figcaption>При 1,611 &lt; η &lt; 1,826 свет, испущенный с поверхности в момент чтения, уже не достигнет центра в этом решении. Предельный входящий луч ещё не пришёл. Более ранние сообщения могут дойти.</figcaption>
+        </figure>
+        <figure>
+          <div class="fig-head"><span>Сопутствующий радиус a</span><span class="key"><i class="mint"></i>0<i class="violet"></i>1<i class="pink"></i>Предельный луч</span></div>
+          <canvas id="pathChart" role="img" aria-label="Оба тела проходят отскок и достигают центра раньше предельного луча."></canvas>
+          <figcaption>Две опорные траектории от поверхности (a = 1) к центру (a = 0). Отскок происходит при η = 0. Приёмник измеряет время одной встречи.</figcaption>
+        </figure>
+        <div class="work-links"><a href="../../data/flight-scan.csv" download>201 запуск · CSV ↓</a><a href="../../data/flight-path.csv" download>Траектории · CSV ↓</a><a href="../../notes/branch.md">Вывод</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="clocks">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Фиксированный запуск</p>
+        <h2>Один порог</h2>
+        <div class="field"><label for="error">Допуск приёмника ±</label><output id="uncertainty" for="error"></output></div>
+        <input type="range" id="error" min="0" max="50" value="25">
+        <div class="ticks"><span>0</span><span>0,025</span><span>0,050</span></div>
+        <div class="measure"><span>Верхняя граница для 0</span><output id="early" for="error"></output></div>
+        <div class="measure secondary"><span>Нижняя граница для 1</span><output id="late" for="error"></output></div>
+        <div class="measure"><span>Порог t = 3,715</span><output id="verdict" for="error"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Собственное время приёмника</span><span class="key">Заливка учитывает ошибку</span></div>
+          <canvas id="clockChart" role="img" aria-label="При исходном допуске интервалы показаний лежат по разные стороны от порога."></canvas>
+          <figcaption>Станция запускает тело через (128 ± 1) или (214 ± 1) × 10⁻⁶ после прохождения поверхности. Приёмник отсчитывает время от отскока. Показание меньше 3,715 означает 0, остальные означают 1.</figcaption>
+        </figure>
+        <p class="fine">Рациональные нижние и верхние суммы охватывают весь диапазон κ = 1,8078 ± 0,0001 и λ = 0,05317 ± 0,00001. Обнаружение предполагается гарантированным. Скорость запуска подбирается для сохранения энергии. Перекрытие оценок само по себе не доказывает ошибку.</p>
+        <div class="work-links"><a href="../../analysis/fixed_clock.py">Расчёт · Python</a><a href="../../data/fixed-clock.csv" download>Границы · CSV ↓</a><a href="../../tests/check_fixed_clock.py">Независимая проверка</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="profile">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Отдельный опыт</p>
+        <h2>Запись в геометрии</h2>
+        <div class="field"><label for="scale">Масштабный фактор A₀</label><output id="factor" for="scale"></output></div>
+        <input type="range" min="0" max="100" value="70" id="scale">
+        <div class="ticks"><span>4</span><span>4,5</span><span>5</span></div>
+        <div class="measure"><span>Конформное время η</span><output for="scale" id="eta"></output></div>
+        <div class="measure"><span>10⁵ S &nbsp; · &nbsp; b = +1</span><output for="scale" id="plus"></output></div>
+        <div class="measure secondary"><span>10⁵ S &nbsp; · &nbsp; b = −1</span><output for="scale" id="minus"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Разность темпов расширения 10⁵ S</span><span class="key"><i class="mint"></i>+1<i class="violet"></i>−1</span></div>
+          <canvas id="shellChart" role="img" aria-label="Два профиля дают противоположные знаки разности радиального и углового темпов расширения."></canvas>
+          <figcaption>У двух начальных распределений вещества одинаковая внешняя геометрия. Сопутствующий наблюдатель вычитает угловой темп расширения из радиального. При 4,60 ≤ A₀ ≤ 4,80 знак разности различает профили с абсолютной ошибкой до 7,5 × 10⁻⁵ c / Rᵦ.</figcaption>
+        </figure>
+        <p class="fine">Нелинейное решение учитывает влияние вещества на геометрию. Запись задана в начальных данных. Способ её подготовки внешним передатчиком неизвестен. Вблизи отскока принятая среда нарушает нулевое условие энергии.</p>
+        <div class="work-links"><a href="../../data/shell.csv" download>Эволюция · CSV ↓</a><a href="../../data/shell-profile.csv" download>Профили · CSV ↓</a><a href="../../analysis/branch.py">Уравнения · Python</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="limits">
+      <div><p class="kicker">04 &nbsp; / &nbsp; Применимость</p><h2>Что осталось доказать</h2></div>
+      <div>
+        <p>В первом опыте найден причинный путь пробного тела. Во втором получена согласованная с геометрией классическая запись. Нужна единая эволюция с физическим передатчиком, гравитирующим сигналом и работающим приёмником.</p>
+        <p>Для опорных запусков с радиусами входа 2,17 и 2,15 точное квантовое чтение требует Eₖ Rᵦ / (ℏ c) ≥ 354,318 с указанной точностью, если состояния различаются только унитарным сдвигом времени. При строго определённой энергии такой сдвиг не кодирует бит.</p>
+        <p class="fine">Космологический горизонт задан уже в родительской геометрии. В исходной модели центр сохраняет связь с поверхностью. У внутреннего горизонта сходимость потока зависит от входящего хвоста. За предельным лучом приёмнику также нужна граница шума.</p>
+        <div class="work-links"><a href="pulse.ru.html">Бит в кривизне пространства · 0.16</a><a href="../../notes/causal-exit.md">Причинная граница</a><a href="../../data/causal-exit.csv" download>Геометрии · CSV ↓</a><a href="../../notes/strip-limit.md">Нелинейный поток</a><a href="../../data/strip-limit.csv" download>Поток · CSV ↓</a><a href="../../notes/late-probe.md">Поздний приём</a><a href="../../data/late-probe.csv" download>Датчик · CSV ↓</a><a href="channel.ru.html">Предыдущий этап</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

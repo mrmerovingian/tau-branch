@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Neighbours of 3C 273 — Branch τ</title>
+  <meta name="description" content="We compare the quasar with five nearby sources in 8,237 shared TESS images. Changing the daily boundary moves 3C 273 from last to first. There is no robust detection.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/controls-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/controls.js"></script>
+  <link rel="alternate" hreflang="ru" href="controls.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="controls.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Quasar · TESS observations &nbsp; / &nbsp; 0.31</p>
+      <h1>Neighbours of 3C 273</h1>
+      <p class="lead">We compare the quasar with five nearby sources in 8,237 shared TESS images. Changing the daily boundary moves 3C 273 from last to first. There is no robust detection.</p>
+      <div class="jump"><a href="#field">Comparison</a><a href="#recover">Signal recovery</a><a href="pixels.html">Images ↗</a><a href="quasar.html">Atlas ↗</a><a href="holdout.html">Testing the phase ↗</a><a href="forecast.html">Modulation limits for 3C 273 ↗</a></div>
+    </section>
+    <section class="paper-row" id="field">
+      <div class="inputs">
+        <p class="kicker">01   /   TESS 46 + 91</p>
+        <h2>One phase across two epochs</h2>
+        <label class="pick" for="group">Subtract neighbour median</label>
+        <select id="group"><option value="fixed">Fixed sample</option><option value="all">All available</option><option value="raw">No subtraction</option></select><label class="pick" for="degree">Remove per day</label>
+        <select id="degree"><option value="0">Mean</option><option value="1">Linear trend</option></select><div class="field"><label for="shift">Daily boundary shift</label><output id="shiftOut"></output></div>
+        <input type="range" id="shift" min="0" max="18" step="6" value="0"><div class="measure"><span>Quasar rank</span><output id="rank"></output></div><p class="fine">At each phase take the smaller of the two sector responses. For each object find the phase maximising this minimum. Ranks show sensitivity to data processing.</p><div class="work-links"><a href="../../notes/controls-sample.md">Sample ↗</a><a href="../../data/controls.csv" download>Ranks · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Maximum shared contrast, %</span></div>
+          <canvas id="bars" role="img" aria-label="Maximum shared contrast, %"></canvas>
+          <figcaption>Green marks 3C 273. Numbers refer to the sample catalogue. All five neighbours are redder than the quasar.</figcaption></figure><dl class="numbers"><div><dt>Quasar</dt><dd id="target"></dd></div><div><dt>Best neighbour</dt><dd id="other"></dd></div><div><dt>Phase onset</dt><dd id="peak"></dd></div></dl><figure><div class="fig-head"><span>Contrast over 24 hours, %</span></div>
+          <canvas id="phaseScan" role="img" aria-label="Contrast over 24 hours, %"></canvas>
+          <figcaption>Green shows the common quasar response and pink the largest neighbour response at each phase. The origin is HJD 2458000.</figcaption></figure><div class="work-links"><a href="../../data/controls-stars.csv" download>Catalogue · CSV</a><a href="../../data/controls-phase.csv" download>Phases · CSV</a><a href="../../data/controls-flux.csv.gz">Measurements · GZ</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="recover">
+      <div class="inputs">
+        <p class="kicker">02   /   Method check</p>
+        <h2>Recovering a signal</h2>
+        <p class="fine">We inject two brightness levels with a 24-hour period and test 288 phases. The day boundary is fixed at 0 h here. The sample and trend follow the settings above.</p><div class="field"><label for="level">Injected flux increase</label><output id="levelOut"></output></div>
+        <input type="range" id="level" min="0" max="5" step="1" value="5"><div class="measure"><span>Minimum response</span><output id="paired"></output></div><div class="measure secondary"><span>Shared amplitude</span><output id="joint"></output></div><p class="fine">Recovery requires beating the largest pre-injection neighbour score, with timing within 10 minutes and amplitude within 20%.</p><div class="work-links"><a href="../../notes/controls.md">Method ↗</a><a href="../../data/controls-test.csv" download>Injections · CSV</a><a href="../../data/controls-recovery.csv" download>Regression · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Recoveries out of 288</span></div>
+          <canvas id="success" role="img" aria-label="Recoveries out of 288"></canvas>
+          <figcaption>Green shows the minimum-response test and purple the joint regression. Horizontal position gives the injected percentage.</figcaption></figure><dl class="numbers"><div><dt>Over threshold</dt><dd id="above"></dd></div><div><dt>Timing within limits</dt><dd id="aligned"></dd></div><div><dt>Amplitude within limits</dt><dd id="accurate"></dd></div></dl><p class="fine">The counts below the plot refer to the joint regression and may overlap. At 1% injection with default settings, all 288 phases meet the timing criterion and only 158 meet the amplitude criterion.</p><p class="fine">All trials reuse one time series. The fractions do not determine a false alarm probability. A new observing series with a prespecified analysis is needed.</p><div class="work-links"><a href="../../analysis/controls.py">Python</a><a href="../../analysis/controls_joint.py">Regression ↗</a><a href="../../tests/check_controls_joint.py">Cross-check ↗</a><a href="https://asassn-v3.ifa.hawaii.edu/v3/tess/sources/4021762621188215918">Sky Patrol ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

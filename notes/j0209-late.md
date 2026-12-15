@@ -1,6 +1,6 @@
 # J020912.02+004719.0 после последнего визита Mandal
 
-[График](../response.ru.html#late42) · [Прогноз](echo-forecast.md) · [Соседние источники](j0209-control.md) · [Эпохи](../data/j0209-late.csv) · [Кадры](../data/j0209-late-frames.csv) · [Отбор](../data/j0209-late-sensitivity.csv) · [Перекрытие](../data/j0209-late-overlap.csv)
+[График](../models/quasars/response.ru.html#late42) · [Прогноз](echo-forecast.md) · [Соседние источники](j0209-control.md) · [Эпохи](../data/j0209-late.csv) · [Кадры](../data/j0209-late-frames.csv) · [Отбор](../data/j0209-late-sensitivity.csv) · [Перекрытие](../data/j0209-late-overlap.csv)
 
 **Во всех девяти новых эпохах обе полосы ярче своей медианы за предыдущие 13 эпох.** Медианный поток вырос на 25,77 % в W1 и на 18,70 % в W2. Весь ряд пересчитан из одного выпуска NEOWISE-R. До 2020 года часть экспозиций та же, что у Mandal et al.
 

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Infrared echo atlas — Branch τ</title>
+  <meta name="description" content="We compare optical light and infrared response in 478 active nuclei. Both bands have complete estimates for 373 objects.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/echoatlas-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/echoatlas.js"></script>
+  <link rel="alternate" hreflang="ru" href="echoatlas.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="echoatlas.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Observations · Mandal et al., 2024 &nbsp; / &nbsp; 0.40</p>
+      <h1>Infrared echo atlas</h1>
+      <p class="lead">We compare optical light and infrared response in 478 active nuclei. Both bands have complete estimates for 373 objects.</p>
+      <div class="jump"><a href="#sample40">Sample</a><a href="#object40">Object</a><a href="#contrast40">Six targets</a><a href="#direction40">Timing</a><a href="#series40">Flux</a><a href="clockwork.html">Period search ↗</a><a href="six.html">Six nuclei ↗</a></div>
+    </section>
+    <section class="paper-row" id="sample40">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Method comparison</p>
+        <h2>Which band lags more?</h2>
+        <p class="fine">Each point compares two delays relative to optical light. W1 is centred at 3.4 μm and W2 at 4.6 μm.</p>
+        <div class="field"><label for="group40">Group</label></div>
+        <select id="group40"><option value="all">Full sample</option><option value="sample1">Group 1</option><option value="sample2">Stripe 82</option><option value="analog">J1028 and J1053 analogues</option></select>
+        <div class="field"><label for="method40">Method</label></div>
+        <select id="method40"><option value="raw">ICCF · original flux</option><option value="adc" selected>ICCF · disk removed</option><option value="jav">JAVELIN · disk removed</option></select>
+        <div class="measure"><span>W2 later than W1</span><output id="sample40Value"></output></div>
+        <p class="fine">All three methods place W2 later in 237 of 373 nuclei. Requiring disjoint error intervals for every method leaves 12.</p>
+        <div class="work-links"><a href="../../notes/echo-sample.md">Analysis</a><a href="../../data/echo-sample-order.csv" download>CSV</a><a href="https://doi.org/10.3847/1538-4357/ad414d">Paper ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>W2 delay vertically, W1 horizontally, days</span></div>
+          <canvas id="sample40Plot" role="img" aria-label="W2 delay vertically, W1 horizontally, days"></canvas>
+          <figcaption>Both axes are logarithmic. Above the diagonal W2 lags more. Brighter dots have disjoint intervals.</figcaption></figure>
+        <dl class="numbers"><div><dt>W2 earlier</dt><dd id="sample40N0"></dd></div><div><dt>Later, disjoint</dt><dd id="sample40N1"></dd></div><div><dt>Median W2/W1</dt><dd id="sample40N2"></dd></div></dl>
+        <p class="fine" id="sample40Note"></p>
+        <p class="fine">This sample was selected for a measurable response. These fractions do not apply to all quasars.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="object40">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Catalogue</p>
+        <h2>One nucleus</h2>
+        <p class="fine">Delays are in observer days. Select any of the 478 catalogue entries.</p>
+        <div class="field"><label for="id40">ID and SDSS name</label></div>
+        <select id="id40"></select>
+        <div class="field"><label for="pick40">Method</label></div>
+        <select id="pick40"><option value="raw">ICCF · original flux</option><option value="adc" selected>ICCF · disk removed</option><option value="jav">JAVELIN · disk removed</option></select>
+        <div class="measure"><span>W1 / W2 delays, days</span><output id="object40Value"></output></div>
+        <p class="fine">A dash means that an estimate is missing. Identifiers and redshifts follow Table 4.</p>
+        <div class="work-links"><a href="../../data/echo-sample.csv" download>Catalogue · CSV</a><a href="../../data/echo-sample-lag.csv" download>Delays · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Delays and published errors, days</span></div>
+          <canvas id="object40Plot" role="img" aria-label="Delays and published errors, days"></canvas>
+          <figcaption>Green shows W1 and violet W2. I and II are ICCF before and after disk subtraction. III is JAVELIN after subtraction.</figcaption></figure>
+        <dl class="numbers"><div><dt>z</dt><dd id="object40N0"></dd></div><div><dt>log₁₀ L</dt><dd id="object40N1"></dd></div><div><dt>Optical points</dt><dd id="object40N2"></dd></div></dl>
+        <p class="fine" id="object40Note"></p>
+        <p class="fine">Luminosity in erg/s. Catalogue adapted from Mandal et al. (2024), CC BY 4.0.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="contrast40">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Follow-up observations</p>
+        <h2>Six targets</h2>
+        <p class="fine">W2 remains later for six nuclei even if the methods differ across bands. Doubling the error intervals removes this guarantee in every case.</p>
+        <div class="field"><label for="short40">Catalogue ID</label></div>
+        <select id="short40"><option value="2578827">2578827</option><option value="1561676">1561676</option><option value="1716222">1716222</option><option value="36047">36047</option><option value="1413956">1413956</option><option value="1666630">1666630</option></select>
+        <div class="field"><label for="cap40">Maximum lag B, days</label><output id="cap40Out" for="cap40"></output></div>
+        <input type="range" min="125" max="500" value="200" id="cap40">
+        <div class="measure"><span>Minimum response contrast</span><output id="contrast40Value"></output></div>
+        <p class="fine">Suppose the estimates bound the mean delays of two positive responses. Contrast is the maximum W2 to W1 relative weight divided by its minimum.</p>
+        <div class="work-links"><a href="../../notes/echo-contrast.md">Theorem</a><a href="../../data/echo-contrast.csv" download>CSV</a><a href="https://arxiv.org/abs/2611.13181">Wang et al. ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Contrast lower bound versus maximum lag B in days</span></div>
+          <canvas id="contrast40Plot" role="img" aria-label="Contrast lower bound versus maximum lag B in days"></canvas>
+          <figcaption>Green shows the sharp bound given B. The dashed line is its limit as B → ∞. The catalogue does not measure B.</figcaption></figure>
+        <dl class="numbers"><div><dt>Gap, days</dt><dd id="contrast40N0"></dd></div><div><dt>Error factor k*</dt><dd id="contrast40N1"></dd></div><div><dt>Minimum TV</dt><dd id="contrast40N2"></dd></div></dl>
+        <p class="fine" id="contrast40Note"></p>
+        <p class="fine">ICCF and JAVELIN need not recover a first moment. This bound is conditional. Wang et al. report a median W2/W1 of 1.24 for 65 lower-mass nuclei.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="direction40">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Timing test</p>
+        <h2>Earlier or later?</h2>
+        <p class="fine">For each IR epoch take optical flux in two windows equally far apart from that epoch. Compare Spearman rank correlations using at least six matched epochs.</p>
+        <div class="field"><label for="leadBand40">Band</label></div>
+        <select id="leadBand40"><option value="W1">W1</option><option value="W2">W2</option></select>
+        <div class="field"><label for="offset40">Offset, days</label></div>
+        <select id="offset40"><option value="90">90</option><option value="180" selected>180</option><option value="270">270</option><option value="365">365</option></select>
+        <div class="field"><label for="width40">Half-width, days</label></div>
+        <select id="width40"><option value="30" selected>30</option><option value="60">60</option></select>
+        <div class="measure"><span>Higher correlation with earlier light</span><output id="direction40Value"></output></div>
+        <p class="fine">At 180 ± 30 days all 83 nuclei of the first group qualify and only 8 of 395 from the second. Cadence limits the comparison.</p>
+        <div class="work-links"><a href="../../data/echo-sample-scan.csv" download>Summary · CSV</a><a href="../../data/echo-sample-direction.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Earlier correlation vertically and later horizontally</span></div>
+          <canvas id="direction40Plot" role="img" aria-label="Earlier correlation vertically and later horizontally"></canvas>
+          <figcaption>Above the diagonal the IR flux tracks earlier optical measurements more closely. The chosen offset does not measure the lag.</figcaption></figure>
+        <dl class="numbers"><div><dt>Earlier median</dt><dd id="direction40N0"></dd></div><div><dt>Later median</dt><dd id="direction40N1"></dd></div><div><dt>Pairs at ±1σ</dt><dd id="direction40N2"></dd></div></dl>
+        <p class="fine" id="direction40Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="series40">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Observed flux</p>
+        <h2>A single time series</h2>
+        <p class="fine">Select a nucleus covered in both 180 ± 30 day windows. Compare each IR observation with the median optical flux in each window.</p>
+        <div class="field"><label for="seriesBand40">Band</label></div>
+        <select id="seriesBand40"><option value="W1">W1</option><option value="W2">W2</option></select>
+        <div class="field"><label for="seriesId40">Object</label></div>
+        <select id="seriesId40"></select>
+        <div class="field"><label for="visit40">IR date · MJD</label><output id="visit40Out" for="visit40"></output></div>
+        <input type="range" min="0" max="6" value="3" id="visit40">
+        <div class="measure"><span>IR flux, mJy</span><output id="series40Value"></output></div>
+        <p class="fine">Fluxes are measured before disk subtraction. Visits are ordered by time and are unevenly spaced.</p>
+        <div class="work-links"><a href="../../data/echo-sample-windows.csv" download>Measurements · CSV</a><a href="../../analysis/echo_sample.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Flux relative to each series mean and dispersion</span></div>
+          <canvas id="series40Plot" role="img" aria-label="Flux relative to each series mean and dispersion"></canvas>
+          <figcaption>White shows IR, green earlier optical light and violet later optical light. The horizontal axis is visit number.</figcaption></figure>
+        <dl class="numbers"><div><dt>Before, mJy</dt><dd id="series40N0"></dd></div><div><dt>After, mJy</dt><dd id="series40N1"></dd></div><div><dt>IR error</dt><dd id="series40N2"></dd></div></dl>
+        <p class="fine" id="series40Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

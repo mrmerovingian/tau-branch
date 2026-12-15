@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Где выросла яркость — Ветвь τ</title>
+  <meta name="description" content="На 318 кадрах NEOWISE рост у J0209 сосредоточен вблизи оптического центра. У объекта 25819 оценка в W2 чувствительна к фону. Эти наблюдения не устанавливают причину переменности.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/blends-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/blends.js"></script>
+  <link rel="alternate" hreflang="en" href="blends.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="blends.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Инфракрасные наблюдения &nbsp; / &nbsp; 0.46</p>
+      <h1>Где выросла яркость</h1>
+      <p class="lead">На 318 кадрах NEOWISE рост у J0209 сосредоточен вблизи оптического центра. У объекта 25819 оценка в W2 чувствительна к фону. Эти наблюдения не устанавливают причину переменности.</p>
+      <div class="jump"><a href="#image46">Снимки</a><a href="#visits46">Визиты</a><a href="#inject46">Добавка</a><a href="#mix46">Соседи</a><a href="#error46">Ошибки</a><a href="selection.ru.html">41 ядро ↗</a><a href="predictive.ru.html">Оптика ↗</a></div>
+    </section>
+    <section class="paper-row" id="image46">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Снимки</p>
+        <h2>Центр изменения</h2>
+        <p class="fine">Сравните раннюю и позднюю карты. На разности оцениваем совместный вклад центрального источника, соседей в радиусе 6″ и плавно меняющегося фона.</p>
+        <div class="field"><label for="object46">Активное ядро</label></div>
+        <select id="object46"><option value="1716222" selected>J0209</option><option value="25819">25819</option></select>
+        <div class="field"><label for="filter46">Полоса</label></div>
+        <select id="filter46"><option value="W1" selected>W1</option><option value="W2">W2</option></select>
+        <div class="field"><label for="map46">Карта</label></div>
+        <select id="map46"><option value="diff" selected>Поздняя − ранняя</option><option value="before">Ранняя</option><option value="after">Поздняя</option></select>
+        <div class="measure"><span>Прирост в центре</span><output id="image46Value"></output></div>
+        <p class="fine">Крест — оптическая позиция. Круги — соседи. Ромб — положение, в котором одиночный источник лучше всего описывает разность.</p>
+        <div class="work-links"><a href="../../notes/peers-image.md">Метод</a><a href="../../data/peers-image-grid.csv" download>Карты</a><a href="../../data/peers-image-frames.csv" download>Кадры</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Поверхностная яркость, мкЯн/угл. сек²</span></div>
+          <canvas id="image46Plot" role="img" aria-label="Поверхностная яркость, мкЯн/угл. сек²"></canvas>
+          <figcaption>Север вверху, восток слева. Размер поля 25″. Зелёный — избыток света, розовый — дефицит. Числа под картой относятся к разности.</figcaption></figure>
+        <dl class="numbers"><div><dt>Смещение</dt><dd id="image46N0"></dd></div><div><dt>В круге 10″</dt><dd id="image46N1"></dd></div><div><dt>Кадры / визиты</dt><dd id="image46N2"></dd></div></dl>
+        <p class="fine" id="image46Note"></p>
+        <p class="fine">Повторная обработка тех же наблюдений WISE. Источник на карте может включать галактику. Размер пикселя 1″ не равен разрешению телескопа.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="visits46">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Устойчивость</p>
+        <h2>Один визит исключён</h2>
+        <p class="fine">По очереди исключаем все кадры одного визита. Оцениваем рост в центре двумя способами. Объект и полоса связаны с картой выше.</p>
+        <div class="field"><label for="omit46">Номер визита</label><output id="omit46Out" for="omit46"></output></div>
+        <input type="range" min="0" max="20" value="0" id="omit46">
+        <div class="measure"><span>Прирост в центре</span><output id="visits46Value"></output></div>
+        <p class="fine">Разброс показывает зависимость от отдельных визитов. Доверительный интервал требует модели ошибок.</p>
+        <div class="work-links"><a href="../../notes/peers-image.md">Метод</a><a href="../../data/peers-image-omit.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Изменение потока при исключении визита, мкЯн</span></div>
+          <canvas id="visits46Plot" role="img" aria-label="Изменение потока при исключении визита, мкЯн"></canvas>
+          <figcaption>По горизонтали — порядок визитов по времени. Зелёный — общий профиль. Фиолетовый — раздельные профили ранних и поздних кадров. Пунктир — все визиты при общем профиле.</figcaption></figure>
+        <dl class="numbers"><div><dt>Минимум</dt><dd id="visits46N0"></dd></div><div><dt>Максимум</dt><dd id="visits46N1"></dd></div><div><dt>Раздельно</dt><dd id="visits46N2"></dd></div></dl>
+        <p class="fine" id="visits46Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="inject46">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Проверка смешения</p>
+        <h2>Добавить источник</h2>
+        <p class="fine">К совмещённой карте добавляем заданный поток в центре или в позиции соседа. Заново оцениваем, какая часть добавки попадает в центр.</p>
+        <div class="field"><label for="where46">Позиция</label></div>
+        <select id="where46"><option value="neighbor" selected>Сосед</option><option value="center">Центр</option></select>
+        <div class="field"><label for="psf46">Профиль звезды</label></div>
+        <select id="psf46"><option value="late" selected>Поздний</option><option value="same">Как при подгонке</option></select>
+        <div class="field"><label for="extra46">Добавка, мкЯн</label><output id="extra46Out" for="extra46"></output></div>
+        <input type="range" min="0" max="6" value="6" id="extra46">
+        <div class="measure"><span>Изменение в центре</span><output id="inject46Value"></output></div>
+        <p class="fine">Совпадение профилей проверяет алгебру подгонки. Разные профили проверяют одну ошибку модели. Полнота поиска здесь не измеряется.</p>
+        <div class="work-links"><a href="../../notes/peers-image.md">Метод</a><a href="../../data/peers-image-inject.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Отклик центральной компоненты, мкЯн</span></div>
+          <canvas id="inject46Plot" role="img" aria-label="Отклик центральной компоненты, мкЯн"></canvas>
+          <figcaption>По горизонтали — добавленный поток в мкЯн. Зелёный — измеренное изменение в центре. Шкала зависит от положения добавки.</figcaption></figure>
+        <dl class="numbers"><div><dt>Удаление</dt><dd id="inject46N0"></dd></div><div><dt>Сосед</dt><dd id="inject46N1"></dd></div><div><dt>Доля в центре</dt><dd id="inject46N2"></dd></div></dl>
+        <p class="fine" id="inject46Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="mix46">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Каталог DR11</p>
+        <h2>Доли света соседей</h2>
+        <p class="fine">К потоку ядра добавляем от нуля до 100 % оценки каждого соседа в 6″. Ограничиваем размах доли между датами. Для каждой полосы и сезона ищем самый неблагоприятный случай.</p>
+        <div class="field"><label for="mixObj46">Активное ядро</label></div>
+        <select id="mixObj46"><option value="1716222" selected>J0209</option><option value="25819">25819</option></select>
+        <div class="field"><label for="drift46">Размах доли</label><output id="drift46Out" for="drift46"></output></div>
+        <input type="range" min="0" max="40" value="0" id="drift46">
+        <div class="measure"><span>Наименьший запас</span><output id="mix46Value"></output></div>
+        <p class="fine">Запас — самая слабая поздняя точка минус ранняя медиана. Положительный запас гарантирует рост для выбранного семейства сумм.</p>
+        <div class="work-links"><a href="../../notes/peers-mix.md">Вывод</a><a href="../../data/peers-mix.csv" download>Все цели</a><a href="../../data/peers-mix-curves.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Худший запас по двум сезонам, мкЯн</span></div>
+          <canvas id="mix46Plot" role="img" aria-label="Худший запас по двум сезонам, мкЯн"></canvas>
+          <figcaption>По горизонтали — допустимый размах веса в процентных пунктах. Зелёный — W1, фиолетовый — W2. Показан меньший запас из двух сезонов.</figcaption></figure>
+        <dl class="numbers"><div><dt>W1</dt><dd id="mix46N0"></dd></div><div><dt>W2</dt><dd id="mix46N1"></dd></div><div><dt>Соседей</dt><dd id="mix46N2"></dd></div></dl>
+        <p class="fine" id="mix46Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="error46">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Каталожные ошибки</p>
+        <h2>Когда исчезает запас</h2>
+        <p class="fine">Фиксируем доли каждого соседа внутри сезона. Допускаем ошибки каждого потока в любом направлении до k каталожных ошибок. Цель связана с предыдущим графиком.</p>
+        <div class="field"><label for="sigma46">Множитель k</label><output id="sigma46Out" for="sigma46"></output></div>
+        <input type="range" min="0" max="60" value="20" id="sigma46">
+        <div class="measure"><span>Наименьший запас</span><output id="error46Value"></output></div>
+        <p class="fine">Критическое k ограничивает допустимые ошибки. Для вероятности ложной тревоги нужны их совместное распределение и учёт отбора.</p>
+        <div class="work-links"><a href="../../notes/peers-mix.md">Вывод</a><a href="../../data/peers-mix-limits.csv" download>Пороги</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Запас при постоянных долях, мкЯн</span></div>
+          <canvas id="error46Plot" role="img" aria-label="Запас при постоянных долях, мкЯн"></canvas>
+          <figcaption>Зелёный — W1, фиолетовый — W2. Горизонтальный пунктир отмечает ноль. Вертикальная метка указывает выбранное k.</figcaption></figure>
+        <dl class="numbers"><div><dt>W1</dt><dd id="error46N0"></dd></div><div><dt>W2</dt><dd id="error46N1"></dd></div><div><dt>Первый порог k</dt><dd id="error46N2"></dd></div></dl>
+        <p class="fine" id="error46Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

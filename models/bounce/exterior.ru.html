@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Отскок за горизонтом — Ветвь τ</title>
+  <meta name="description" content="Слабый бит переживает отскок в модели с внешним потоком излучения. Оба конца связи уже внутри горизонта событий.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/exterior-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/exterior.js"></script>
+  <link rel="alternate" hreflang="en" href="exterior.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="exterior.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Гравитация · Одно внешнее пространство &nbsp; / &nbsp; 0.28</p>
+      <h1>Отскок за горизонтом</h1>
+      <p class="lead">Слабый бит переживает отскок в модели с внешним потоком излучения. Оба конца связи уже внутри горизонта событий.</p>
+      <div class="jump"><a href="../horizon/relay.ru.html">Путь сквозь горизонт ↗</a><a href="#rays">Лучи</a><a href="#threshold">Порог</a><a href="#record">Запись</a><a href="expansion.ru.html">Динамика ядра ↗</a><a href="parent.ru.html">Шар и внешняя область ↗</a><a href="precursor.ru.html">Прошлое шара ↗</a></div>
+    </section>
+    <section class="paper-row" id="rays">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Входящий поток</p>
+        <h2>Где проходит горизонт</h2>
+        <label class="pick" for="scenario">Конечная масса M / m</label>
+        <select id="scenario"><option value="3">× 30</option><option value="3.1">× 31</option><option value="3.5">× 35</option><option value="4" selected>× 40</option><option value="4.5">× 45</option></select><div class="field"><label for="tick">Продвинутое время ν</label><output id="tickOut"></output></div>
+        <input type="range" id="tick" min="100" max="550" step="1" value="525"><div class="measure"><span>Радиус горизонта x</span><output id="horizonX"></output></div><dl class="numbers"><div><dt>Масса 2M / L</dt><dd id="massX"></dd></div><div><dt>Луч b</dt><dd id="rayX"></dd></div></dl><p class="fine">Радиус x = R / L. За единицу длины принято L = 20m, где m — масса до прихода излучения.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Радиус x по времени ν</span></div>
+          <canvas id="rayPlot" role="img" aria-label="Радиус x по времени ν"></canvas>
+          <figcaption>Зелёный — горизонт событий. Фиолетовый — исходящий луч с края известной внешней области. Розовый — радиус 2M / L. Пунктир — начальный срез.</figcaption></figure><p id="rayNote" class="fine" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="threshold">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Достаточное условие</p>
+        <h2>Успеет ли луч уйти</h2>
+        <div class="field"><label for="massStep">Конечная масса M / m</label><output id="massStepOut"></output></div>
+        <input type="range" id="massStep" min="0" max="46" step="1" value="30"><div class="measure"><span>Положение на срезе x</span><output id="hitX"></output></div><dl class="numbers"><div><dt>B</dt><dd id="endB"></dd></div><div><dt>b − B</dt><dd id="gapB"></dd></div></dl><p class="fine">B = 2M / L после импульса. Если к этому времени луч ниже B, горизонт можно найти из внешнего решения.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Радиус луча минус B в конце импульса</span></div>
+          <canvas id="limitPlot" role="img" aria-label="Радиус луча минус B в конце импульса"></canvas>
+          <figcaption>Порог для этого профиля лежит между 3,0074 и 3,0075 по B. Выше порога доказательство работает. Ниже вопрос остаётся открытым.</figcaption></figure><p class="fine">Входящий поток задан отдельно. Даже при отсутствии захваченных круглых сфер на начальном срезе горизонт событий уже может пересекать этот срез.</p><div class="work-links"><a href="../../notes/exterior.md">Вывод</a><a href="../../data/exterior.csv" download>Порог · CSV</a><a href="../../data/exterior-rays.csv" download>Лучи · CSV</a><a href="https://arxiv.org/abs/gr-qc/9803038">Решения Вайдьи ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="record">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Нулевой заряд</p>
+        <h2>Две оболочки, один бит</h2>
+        <label class="pick" for="sign">Выбор записи</label>
+        <select id="sign"><option value="1">Бит 1 · плюс</option><option value="-1">Бит 0 · минус</option></select><div class="measure"><span>Знак показания</span><output id="readSign"></output></div><dl class="numbers"><div><dt>Полный заряд</dt><dd id="net"></dd></div><div><dt>Ошибка ниже</dt><dd id="tolerance"></dd></div></dl><p class="fine">Единица ошибки — εℓ при ℓ = 10⁻⁴. Оценка действует для достаточно малой амплитуды ε и прибора с исходным отсчётом.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Вклад оболочек в заряд поля</span></div>
+          <canvas id="chargePlot" role="img" aria-label="Вклад оболочек в заряд поля"></canvas>
+          <figcaption>Показаны интегралы по оболочкам в единицах модуля первого заряда. Зелёная область охватывает возможные источники сигнала для приёмника. Радиус r относится к начальному ядру.</figcaption></figure><p class="fine">Вторая оболочка компенсирует заряд. Её волна не достигает прибора. В одном частичном решении известны будущее ядра и внешняя область. Между ними эволюция доказана лишь на короткое время.</p><div class="work-links"><a href="../../notes/neutral-record.md">Бит без заряда</a><a href="../../notes/cone-layer.md">Слой</a><a href="../../notes/cone-gauge.md">Калибровка</a><a href="expansion.ru.html#device">Приёмник ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

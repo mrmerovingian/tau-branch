@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Поляризация 3C 273 — Ветвь τ</title>
+  <meta name="description" content="Если у диска и струи поляризация постоянна и меняются только доли света, все точки должны лежать на одной прямой. Проверим это по 389 спектрам.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/stokes-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/stokes.js"></script>
+  <link rel="alternate" hreflang="en" href="stokes.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="stokes.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Steward Observatory &nbsp; / &nbsp; 2008–2018 &nbsp; / &nbsp; 0.23</p>
+      <h1>Поляризация 3C 273</h1>
+      <p class="lead">Если у диска и струи поляризация постоянна и меняются только доли света, все точки должны лежать на одной прямой. Проверим это по 389 спектрам.</p>
+      <div class="jump"><a href="chromatic.ru.html">Пять полос 3C 273 ↗</a><a href="#line">Прямая</a><a href="#triples">Выбросы</a><a href="#scope">Интерпретация</a><a href="quasar.ru.html">Атлас квазаров ↗</a><a href="lag.ru.html">Оптика и рентген ↗</a></div>
+    </section>
+    <section class="paper-row" id="line">
+      <div class="inputs">
+        <p class="kicker">01 / Параметры Стокса</p>
+        <h2>Минимальная ширина</h2>
+        <label class="pick" for="sample">Наблюдения в полосе 5000–7000 Å</label>
+        <select id="sample"><option value="all">Все спектры</option><option value="daily">Первый спектр за сутки UT</option><option value="march">15–21 марта 2010</option><option value="late">Только циклы 3–10</option><option value="precise">Ошибка P до 0,05 п. п.</option><option value="quiet">P без поправки ≤ 0,5 %, σP ≤ 0,05</option><option value="cycle1">Цикл 1</option><option value="cycle2">Цикл 2</option><option value="cycle3">Цикл 3</option><option value="cycle4">Цикл 4</option><option value="cycle5">Цикл 5</option><option value="cycle6">Цикл 6</option><option value="cycle7">Цикл 7</option><option value="cycle8">Цикл 8</option><option value="cycle9">Цикл 9</option><option value="cycle10">Цикл 10</option><option value="omit1">Без цикла 1</option><option value="omit2">Без цикла 2</option><option value="omit3">Без цикла 3</option><option value="omit4">Без цикла 4</option><option value="omit5">Без цикла 5</option><option value="omit6">Без цикла 6</option><option value="omit7">Без цикла 7</option><option value="omit8">Без цикла 8</option><option value="omit9">Без цикла 9</option><option value="omit10">Без цикла 10</option></select><div class="measure"><span>Минимальная полуширина, п. п.</span><output id="widthResult"></output></div><div class="measure secondary"><span>Число спектров</span><output id="specN"></output></div><p class="fine">Зелёные точки задают границы самой узкой полосы. Её полуширина равна наименьшей общей погрешности, при которой измерения можно поместить на одну прямую.</p><div class="work-links"><a href="../../notes/stokes.md">Доказательство</a><a href="../../data/stokes.csv" download>Границы · CSV ↓</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Плоскость поляризации · 100Q/I, 100U/I</span></div>
+          <canvas id="stokesPlane" role="img" aria-label="Плоскость поляризации · 100Q/I, 100U/I"></canvas>
+          <figcaption>Каждая точка — один спектр. Координаты выражены в процентных пунктах. Выберите точку, чтобы увидеть дату и компоненты.</figcaption></figure><div class="field"><label for="exposure">Спектр в выборке</label><output id="exposureOut"></output></div>
+        <input type="range" id="exposure" min="1" max="389" step="1" value="56"><dl class="numbers"><div><dt>Дата UT</dt><dd id="when"></dd></div><div><dt>100Q/I</dt><dd id="q"></dd></div><div><dt>100U/I</dt><dd id="u"></dd></div></dl>
+      </div>
+    </section>
+    <section class="paper-row" id="triples">
+      <div class="inputs">
+        <p class="kicker">02 / Устойчивость</p>
+        <h2>Дело в нескольких выбросах?</h2>
+        <label class="pick" for="tolerance">Допустимое смещение одной точки</label>
+        <select id="tolerance"><option value="0.0375">0,0375 п. п.</option><option value="0.05" selected>0,05 п. п.</option><option value="0.1">0,10 п. п.</option><option value="0.2">0,20 п. п.</option><option value="2">2 × σP</option><option value="3">3 × σP</option><option value="5">5 × σP</option><option value="10">10 × σP</option><option value="a0">По циклам · 0,05 п. п. + 0°</option><option value="a1">По циклам · 0,05 п. п. + 1°</option><option value="a2">По циклам · 0,05 п. п. + 2°</option><option value="a5">По циклам · 0,05 п. п. + 5°</option></select><div class="measure"><span>Вне допуска для любой прямой</span><output id="violations"></output></div><p class="fine" id="convention"></p><div class="field"><label for="triple">Показать тройку</label><output id="tripleOut"></output></div>
+        <input type="range" id="triple" min="1" max="108" step="1" value="1"><p class="fine">Проверка использует все 389 спектров. Тройки собраны без общих точек. Ни одна прямая не проходит через все три круга, поэтому хотя бы одно измерение из каждой тройки выходит за допуск.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Три измерения и допустимые ошибки</span></div>
+          <canvas id="triPlane" role="img" aria-label="Три измерения и допустимые ошибки"></canvas>
+          <figcaption>Это нижняя граница числа отклонений. Найденные тройки проверены точной арифметикой.</figcaption></figure><dl class="numbers"><div><dt>Дата A</dt><dd id="dateA"></dd></div><div><dt>Дата B</dt><dd id="dateB"></dd></div><div><dt>Дата C</dt><dd id="dateC"></dd></div></dl><p class="fine">Даже при отдельной прямой для каждого цикла и возможном повороте угла на 2° у каждого спектра как минимум 57 измерений выходят за допуск 0,05 процентного пункта.</p><div class="work-links"><a href="../../data/stokes-rotation.csv" download>Повороты · CSV ↓</a><a href="../../data/stokes-outliers.csv" download>Тройки · CSV ↓</a><a href="../../tests/check_stokes_outliers.py">Проверка</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="scope">
+      <div class="inputs">
+        <p class="kicker">03 / Граница вывода</p>
+        <h2>Что меняется в источнике?</h2>
+        <p class="fine">Опубликованная σP относится к степени поляризации. Для пары Q/I и U/I полная ковариация неизвестна. Множитель при σP не выражает статистическую значимость.</p>
+      </div>
+      <div class="scope">
+        <p>При допуске 0,05 процентного пункта как минимум 108 измерений несовместимы с любой одной прямой. Возможные причины включают поворот магнитного поля струи, изменение доли спектральных линий и ошибки калибровки.</p><p class="fine">Данные не устанавливают число источников или наличие разума. Следующая проверка требует отдельных спектральных окон, стандартных звёзд и наблюдений линии Hβ.</p><small class="credit">Data from the Steward Observatory spectropolarimetric monitoring project were used. This program is supported by Fermi Guest Investigator grants NNX08AW56G, NNX09AU10G, NNX12AO93G, and NNX15AU81G.</small><div class="work-links"><a href="https://james.as.arizona.edu/~psmith/Fermi/DATA/Objects/3c273.html">Steward Observatory ↗</a><a href="../../notes/stokes-observed.md">Отбор</a><a href="../../data/stokes-observed.csv" download>396 · CSV ↓</a><a href="../../analysis/stokes.py">Python</a><a href="../../tests/check_stokes.py">Проверка</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Что видно на снимках J0209 — Ветвь τ</title>
+  <meta name="description" content="На 41 из 140 снимков у цели нет записи в выбранных рядах каталога. Мы измерили поток на всех кадрах. Обе обработки показывают подъём в 2019 году. Длительный рост в оптике не подтверждён.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/predictive-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/predictive.js"></script>
+  <link rel="alternate" hreflang="en" href="predictive.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="predictive.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Оптика и инфракрасное эхо &nbsp; / &nbsp; 0.43</p>
+      <h1>Что видно на снимках J0209</h1>
+      <p class="lead">На 41 из 140 снимков у цели нет записи в выбранных рядах каталога. Мы измерили поток на всех кадрах. Обе обработки показывают подъём в 2019 году. Длительный рост в оптике не подтверждён.</p>
+      <div class="jump"><a href="#frames43">Сезоны</a><a href="#missing43">Пропуски</a><a href="#mixture43">Неопределённость</a><a href="#heat43">Нагрев</a><a href="response.ru.html">Исходный прогноз ↗</a><a href="peers.ru.html">J0209 и 40 ядер ↗</a></div>
+    </section>
+    <section class="paper-row" id="frames43">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Фиксированная позиция</p>
+        <h2>Семь сезонов ZTF</h2>
+        <p class="fine">В каждом фильтре взяты десять ночей за июль–декабрь каждого года. Сравним 2020–2024 годы с двумя ранними сезонами.</p>
+        <div class="field"><label for="optBand43">Фильтр ZTF</label></div>
+        <select id="optBand43"><option value="g" selected>g</option><option value="r">r</option></select>
+        <div class="field"><label for="optMode43">Фотометрия</label></div>
+        <select id="optMode43"><option value="profile" selected>Профиль звезды</option><option value="selection">Апертуры</option></select>
+        <div class="measure"><span>Разница средних</span><output id="frames43Value"></output></div>
+        <p class="fine">Профиль использует форму изображения соседней звезды. Апертуры суммируют свет в круге. Оба метода используют одни и те же кадры.</p>
+        <div class="work-links"><a href="../../notes/j0209-selection.md">Апертуры</a><a href="../../notes/j0209-profile.md">Профиль</a><a href="../../data/j0209-profile-years.csv" download>Сезоны</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Средний поток за сезон, мкЯн</span></div>
+          <canvas id="frames43Plot" role="img" aria-label="Средний поток за сезон, мкЯн"></canvas>
+          <figcaption>Зелёная линия — апертуры, фиолетовая — профиль звезды. Отрезки дают разброс, делённый на √10. Систематические ошибки не включены.</figcaption></figure>
+        <dl class="numbers"><div><dt>2019 к 2018</dt><dd id="frames43N0"></dd></div><div><dt>2018–19</dt><dd id="frames43N1"></dd></div><div><dt>2020–24</dt><dd id="frames43N2"></dd></div></dl>
+        <p class="fine" id="frames43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="missing43">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Отбор по яркости</p>
+        <h2>Какие кадры пропускает каталог</h2>
+        <p class="fine">Сравним апертурный поток на всех кадрах и на тех, где у цели есть запись в каталоге. Измерения со слабым сигналом сохранены.</p>
+        <div class="field"><label for="missBand43">Фильтр ZTF</label></div>
+        <select id="missBand43"><option value="g" selected>g</option><option value="r">r</option></select>
+        <div class="field"><label for="year43">Сезон</label><output id="year43Out" for="year43"></output></div>
+        <input type="range" min="2018" max="2024" value="2024" id="year43">
+        <div class="measure"><span>С записью цели</span><output id="missing43Value"></output></div>
+        <p class="fine">Отсутствие записи может быть связано с обработкой кадра. Некоторые кадры пропущены сразу у цели и обеих опор.</p>
+        <div class="work-links"><a href="../../notes/j0209-selection.md">Отбор</a><a href="../../data/j0209-selection.csv" download>CSV</a><a href="../../data/j0209-selection-log.csv" download>Журнал</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Поток, мкЯн · ночь по порядку</span></div>
+          <canvas id="missing43Plot" role="img" aria-label="Поток, мкЯн · ночь по порядку"></canvas>
+          <figcaption>Зелёные точки — с записью цели, розовые — без неё. Белый пунктир — среднее по десяти кадрам.</figcaption></figure>
+        <dl class="numbers"><div><dt>Все кадры</dt><dd id="missing43N0"></dd></div><div><dt>С записью</dt><dd id="missing43N1"></dd></div><div><dt>Без записи</dt><dd id="missing43N2"></dd></div></dl>
+        <p class="fine" id="missing43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="mixture43">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Старый прогноз</p>
+        <h2>Устойчив ли порог 5 %</h2>
+        <p class="fine">Сохраним исходный тест для 18 поздних ИК-потоков. Вместо одной пары параметров изменчивости учтём несколько вариантов, взвешенных по ранним данным.</p>
+        <div class="field"><label for="noise43">Добавочная ошибка эпохи</label></div>
+        <select id="noise43"><option value="0">0 %</option><option value="1" selected>1 %</option><option value="2">2 %</option></select>
+        <div class="field"><label for="prior43">Веса до наблюдений</label></div>
+        <select id="prior43"><option value="fixed">240 суток · 7 %</option><option value="nodes">72 равных веса</option><option value="log" selected>Равномерно по логарифмам</option><option value="linear">Равномерно по параметрам</option></select>
+        <div class="measure"><span>Вероятность Q ≥ Q наблюд.</span><output id="mixture43Value"></output></div>
+        <p class="fine">Это повторная проверка на тех же данных. Дополнительные снимки ZTF в этой части не используются.</p>
+        <div class="work-links"><a href="../../notes/echo-mixture.md">Интеграл</a><a href="../../notes/echo-forecast.md">Протокол</a><a href="../../data/dust-radii-mixture.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Вероятность хвоста, %</span></div>
+          <canvas id="mixture43Plot" role="img" aria-label="Вероятность хвоста, %"></canvas>
+          <figcaption>Слева направо — фиксированная модель, 72 узла, равномерные веса по логарифмам и по параметрам. Пунктир — 5 %.</figcaption></figure>
+        <dl class="numbers"><div><dt>Q</dt><dd id="mixture43N0"></dd></div><div><dt>Узлов</dt><dd id="mixture43N1"></dd></div><div><dt>Превышение</dt><dd id="mixture43N2"></dd></div></dl>
+        <p class="fine" id="mixture43Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="heat43">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Повторная оценка</p>
+        <h2>Объясняет ли оптика эхо</h2>
+        <p class="fine">В модели меняется доля общих вариаций оптики и нагрева. При r = 1 они совпадают. При r = 0 только излучение диска следует оптике.</p>
+        <div class="field"><label for="method43">Фотометрия</label></div>
+        <select id="method43"><option value="profile" selected>Профиль звезды</option><option value="selection">Апертуры</option></select>
+        <div class="field"><label for="dates43">Новые оптические даты</label></div>
+        <select id="dates43"><option value="before">22 до начала проверки</option><option value="overlap" selected>102 до последней ИК-эпохи</option></select>
+        <div class="field"><label for="r43">Корреляция r</label><output id="r43Out" for="r43"></output></div>
+        <input type="range" min="0" max="10" value="10" id="r43">
+        <div class="measure"><span>Разность ln L к r = 0</span><output id="heat43Value"></output></div>
+        <p class="fine">В сравнении 72 варианта изменчивости. Поздняя оптика доступна только при разборе уже полученных данных.</p>
+        <div class="work-links"><a href="../../notes/echo-frames.md">Метод</a><a href="../../data/dust-radii-frames.csv" download>CSV</a><a href="../../data/dust-radii-frames-flux.csv" download>Потоки</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Наблюдения и прогноз в мЯн · MJD</span></div>
+          <canvas id="heat43Plot" role="img" aria-label="Наблюдения и прогноз в мЯн · MJD"></canvas>
+          <figcaption>W1 показана зелёным, W2 — фиолетовым. Точки — измерения NEOWISE. Линии соединяют предсказанные средние.</figcaption></figure>
+        <dl class="numbers"><div><dt>Выше прогноза</dt><dd id="heat43N0"></dd></div><div><dt>Хвост Q</dt><dd id="heat43N1"></dd></div><div><dt>Превышение</dt><dd id="heat43N2"></dd></div></dl>
+        <p class="fine" id="heat43Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

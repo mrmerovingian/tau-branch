@@ -1,6 +1,6 @@
 # Когда один наблюдатель навсегда теряет сигнал
 
-[Модель](../clocks.ru.html#shadow50) · [Порог](clock-threshold.md) · [Предельный закон](clock-limit.md) · [Траектории](clock-orbits.md)
+[Модель](../models/signal/clocks.ru.html#shadow50) · [Порог](clock-threshold.md) · [Предельный закон](clock-limit.md) · [Траектории](clock-orbits.md)
 
 ## Теорема о разделении показаний
 

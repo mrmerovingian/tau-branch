@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Заряд и коллапс — Ветвь τ</title>
+  <meta name="description" content="При слабом электрическом поле бит можно прочитать рядом. Все будущие пути сигнала заканчиваются при неограниченной кривизне.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <script defer src="../../assets/charge-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/charge.js"></script>
+  <link rel="alternate" hreflang="en" href="charge.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="charge.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Гравитация и информация &nbsp; / &nbsp; 0.20</p>
+      <h1>Заряд и коллапс</h1>
+      <p class="lead">Может ли электрическое поле открыть путь в другую область? В этом семействе решений ближний приёмник читает бит. Все будущие пути из записи ведут к нулевому радиусу и неограниченной кривизне.</p>
+      <div class="jump"><a href="#pulse">Сигнал</a><a href="#collapse">Геометрия</a><a href="#proof">Доказательство</a><a href="../cosmology/memory.ru.html">Память поколений ↗</a></div>
+    </section>
+    <section class="paper-row" id="pulse">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Численное решение</p>
+        <h2>Чтение знака</h2>
+        <label for="charge" class="pick">Электрический заряд q = Q/R₀</label>
+        <select id="charge"><option value="0">0</option><option value="0.005">0,005</option><option selected value="0.01">0,01</option></select>
+        <label for="sign" class="pick">Исходный бит</label>
+        <select id="sign"><option value="1">0 &nbsp; · &nbsp; +φ₂</option><option value="-1">1 &nbsp; · &nbsp; −φ₂</option></select>
+        <div class="field"><label for="clock">Конформное время t</label><output id="t"></output></div>
+        <input id="clock" type="range" min="0" max="450" value="130">
+        <div class="ticks"><button data-frame="0">Старт</button><button data-frame="130">Чтение</button><button data-frame="450">Конец расчёта</button></div>
+        <div class="measure"><span>10³ φ₂</span><output id="field"></output></div>
+        <div class="measure secondary"><span>Радиус r/R₀</span><output id="radius"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Показание прибора &nbsp; · &nbsp; 10³ φ₂</span><span class="key"><i class="mint"></i>Поле<i class="pink"></i>Окно чтения</span></div>
+          <canvas id="wave" role="img" aria-label="Сигнал доходит до приёмника по другую сторону середины перемычки после захвата."></canvas>
+          <figcaption>В выделенном интервале калиброванный приёмник различает оба знака. У записей одинаковая энергия и геометрия. В расчёте учтено обратное влияние двух скалярных полей и электрического поля.</figcaption>
+        </figure>
+        <p class="fine">Начальная запись находится внутри перемычки. К t = 0,05 обе световые экспансии отрицательны. Гравитацией прибора пренебрегаем. На графике 3 840 узлов, b = −0,5 и α = 0,35. При t = 0,26 смена q с 0 до 0,01 меняет поле примерно на 3,2 × 10⁻⁷.</p>
+        <div class="work-links"><a href="../../notes/charge-signal.md">Уравнения</a><a href="../../data/charge.csv" download>Четыре сетки · CSV ↓</a><a href="../../analysis/collar.cpp">C++</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="collapse">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Интервальная проверка</p>
+        <h2>Откроется ли выход?</h2>
+        <label class="pick" for="axis">Начальный продольный темп b</label>
+        <select id="axis"><option value="all">Весь диапазон</option><option value="initial">+0,02 · изотропно</option><option value="narrow">−0,50 · сжатие</option></select>
+        <div class="measure"><span>Собственная длительность Δτ / R₀</span><output id="duration"></output></div>
+        <div class="measure secondary"><span>Время конца в координате t</span><output id="end"></output></div>
+        <p class="fine">Время от начального среза при c = 1. Указаны доказанные границы.</p>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Оценка выражения F±</span><span class="key"><i class="mint"></i>Ниже нуля</span></div>
+          <canvas id="bandPlot" role="img" aria-label="На всех 16 интервалах начальной скорости верхняя оценка выражения строго отрицательна."></canvas>
+          <figcaption>Каждый отрезок охватывает целый интервал начальных скоростей. Наибольшая верхняя оценка ниже −0,04. Дальше уравнения не позволяют ни одной световой экспансии вернуться к нулю при положительном радиусе.</figcaption>
+        </figure>
+        <p class="fine">При −0,50 ≤ b ≤ 0,02, 0 ≤ q ≤ 0,01 и 0 &lt; α ≤ 0,35 знак различим с абсолютной ошибкой до 0,008α в окне собственных часов 0,252…0,260 в единицах R₀.</p>
+        <div class="work-links"><a href="../../notes/charge-future.md">Доказательство</a><a href="../../analysis/charge_bounds.py">Python</a><a href="../../data/charge-band.csv" download>16 интервалов · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="proof">
+      <div><p class="kicker">03 &nbsp; / &nbsp; Область применимости</p><h2>Граница вывода</h2></div>
+      <div>
+        <p>Два противоположных заряда создают электрическое поле в перемычке между уже существующими областями. Внешние слои не успевают повлиять на судьбу записи. На её пути нет горизонта Коши при положительном радиусе. Расходимость кривизны исключает дважды непрерывно дифференцируемое продолжение через конец пути.</p>
+        <p>В других моделях заряженного коллапса возможен регулярный участок горизонта Коши. Следующий вопрос — может ли запись из первоначально регулярной внешней области достичь этого участка и читаться за ним независимо от свободного выбора продолжения.</p>
+        <div class="work-links"><a href="../../notes/charge.md">Полный вывод</a><a href="../../notes/charge-constraints.md">Начальные данные</a><a href="../../notes/charge-literature.md">Литература</a><a href="bridge.ru.html">Без заряда</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Жёсткость будущего при двух точках светового контакта
 
-[Условия и обозначения](visibility.md) · [Модель](../visibility.ru.html) · [Проверки](../tests/check_visibility.py)
+[Условия и обозначения](visibility.md) · [Модель](../models/fields/visibility.ru.html) · [Проверки](../tests/check_visibility.py)
 
 **Теорема 2.** Пусть выполнены все условия [теоремы 1](visibility.md) и полевые уравнения (V7). Если $\mathcal P=\{q_+,q_-\}$, то во всём $J^+(S,M)$
 $$

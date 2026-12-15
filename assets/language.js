@@ -652,9 +652,9 @@
   const page=pageName(location.pathname);
   const item=([key,r,e])=>{
     const [name,id]=key.split('#');
-    const file=name+suffix;
+    const file='../../'+(window.branchModelPaths[name] || name)+suffix;
     const hash=id?'#'+id:'';
-    const url=file===page && hash?hash:file+hash;
+    const url=pageName(file)===page && hash?hash:file+hash;
     return '<a href="'+url+'">'+label(r,e)+'</a>';
   };
   const title=label('Модели по темам','Models by topic');
@@ -740,7 +740,7 @@
   const link=document.querySelector('[data-phases]');
   if(link){
     const a=document.createElement('a');
-    a.href='conformal-phases/index'+suffix;
+    a.href='../../conformal-phases/index'+suffix;
     a.textContent=ru?'Модель границы ↗':'Boundary model ↗';
     link.after(a)
   }
@@ -748,7 +748,7 @@
   if(!picker)return;
   const page=location.pathname.split('/').pop().replace(suffix,'');
   const essay=document.createElement('a');
-  essay.href='atlas'+suffix+'#m-'+page;
+  essay.href='../../atlas'+suffix+'#m-'+page;
   essay.textContent=ru?'Эссе об этой модели ↗':'Essay on this model ↗';
   picker.prepend(essay);
 })();

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Testing the echo of J0209 — Branch τ</title>
+  <meta name="description" content="All 18 late measurements of J0209 exceed the forecast. The rise persists relative to nearby sources. Its significance depends on the assumed errors and heating model.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/response-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/response.js"></script>
+  <link rel="alternate" hreflang="ru" href="response.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="response.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Active nuclei &nbsp; / &nbsp; 0.42</p>
+      <h1>Testing the echo of J0209</h1>
+      <p class="lead">All 18 late measurements of J0209 exceed the forecast. The rise persists relative to nearby sources. Its significance depends on the assumed errors and heating model.</p>
+      <div class="jump"><a href="#late42">Forecast</a><a href="#control42">Neighbours</a><a href="#ztf42">Heating</a><a href="#optical42">Lag</a><a href="#early42">Early data</a><a href="#amplitude42">Two levels</a><a href="six.html#map41">Dust map ↗</a><a href="predictive.html">J0209 frames ↗</a></div>
+    </section>
+    <section class="paper-row" id="late42">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; NEOWISE · 9 epochs</p>
+        <h2>Forecast check</h2>
+        <p class="fine">The first 13 epochs and optical data predict the next nine together. The joint test accounts for correlations across dates and bands.</p>
+        <div class="field"><label for="bandL42">Infrared band</label></div>
+        <select id="bandL42"><option value="1" selected>W1 · 3.4 μm</option><option value="2">W2 · 4.6 μm</option></select>
+        <div class="field"><label for="modelL42">Dust map</label></div>
+        <select id="modelL42"><option value="main" selected>Rakshit · JAVELIN · 10°</option><option value="wide">Rakshit · JAVELIN · 30°</option><option value="iccf">Rakshit · ICCF · 10°</option><option value="mandal">Mandal · ICCF · 0°</option></select>
+        <div class="field"><label for="floor42">Extra error per epoch</label></div>
+        <select id="floor42"><option value="0">0 %</option><option value="1" selected>1 % · primary test</option><option value="2">2 %</option></select>
+        <div class="measure"><span>Both bands · p</span><output id="late42Value"></output></div>
+        <p class="fine">The primary case was fixed before comparing late fluxes. This is a retrospective test.</p>
+        <div class="work-links"><a href="../../notes/echo-forecast.md">Protocol</a><a href="../../notes/echo-future.md">Method</a><a href="../../data/dust-radii-future-flux.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Flux, mJy · date in MJD</span></div>
+          <canvas id="late42Plot" role="img" aria-label="Flux, mJy · date in MJD"></canvas>
+          <figcaption>Dots show measurements. Green gives the forecast with one marginal standard deviation at each date.</figcaption></figure>
+        <dl class="numbers"><div><dt>Mean flux</dt><dd id="late42N0"></dd></div><div><dt>Forecast</dt><dd id="late42N1"></dd></div><div><dt>Q (ν = 18)</dt><dd id="late42N2"></dd></div></dl>
+        <p class="fine" id="late42Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="control42">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Shared frames</p>
+        <h2>Nearby sources</h2>
+        <p class="fine">Subtract the target magnitude from each neighbour on the same frame. Each pair is normalised to its own early level.</p>
+        <div class="field"><label for="bandC42">Infrared band</label></div>
+        <select id="bandC42"><option value="1" selected>W1 · 3.4 μm</option><option value="2">W2 · 4.6 μm</option></select>
+        <div class="field"><label for="mask42">Selection</label></div>
+        <select id="mask42"><option value="base" selected>Ten neighbours</option><option value="broad">Relaxed quality cuts</option><option value="q10">Highest quality frames</option><option value="colour">Three reddest</option></select>
+        <div class="measure"><span>Late median rise</span><output id="control42Value"></output></div>
+        <p class="fine">A common calibration shift cancels. The neighbours differ in brightness and colour. Blending remains possible.</p>
+        <div class="work-links"><a href="../../notes/j0209-control.md">Selection</a><a href="../../notes/j0209-late.md">Archive</a><a href="../../data/j0209-control.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Relative flux · epoch</span></div>
+          <canvas id="control42Plot" role="img" aria-label="Relative flux · epoch"></canvas>
+          <figcaption>Points give the median across neighbours, bars the full range. Pink marks late epochs.</figcaption></figure>
+        <dl class="numbers"><div><dt>Late minimum</dt><dd id="control42N0"></dd></div><div><dt>Above 1</dt><dd id="control42N1"></dd></div><div><dt>Neighbours</dt><dd id="control42N2"></dd></div></dl>
+        <p class="fine" id="control42Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="ztf42">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Follow-up · ZTF</p>
+        <h2>What heats the dust?</h2>
+        <p class="fine">Add 374 daily ZTF values, including late dates. Allow heating to vary independently in part. At r = 1 all heating variations follow the optical driver.</p>
+        <div class="field"><label for="corr42">Correlation r</label><output id="corr42Out" for="corr42"></output></div>
+        <input type="range" min="0" max="100" value="50" id="corr42">
+        <div class="field"><label for="gain42">Amplitude relative to optical</label></div>
+        <select id="gain42"><option value="0.75">0.75</option><option value="1" selected>1</option><option value="1.25">1.25</option><option value="1.5">1.5</option><option value="2">2</option></select>
+        <div class="measure"><span>Both bands · p</span><output id="ztf42Value"></output></div>
+        <p class="fine">This sensitivity test follows the forecast. The true correlation is unknown. Our ZTF series includes detections only.</p>
+        <div class="work-links"><a href="../../notes/echo-update.md">Equations</a><a href="../../notes/j0209-ztf.md">ZTF cuts</a><a href="../../data/dust-radii-dependence.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Forecast errors · Q versus r</span></div>
+          <canvas id="ztf42Plot" role="img" aria-label="Forecast errors · Q versus r"></canvas>
+          <figcaption>The dashed line marks p = 0.05 for 18 degrees of freedom. Higher values indicate a larger discrepancy.</figcaption></figure>
+        <dl class="numbers"><div><dt>Q</dt><dd id="ztf42N0"></dd></div><div><dt>Independent variance</dt><dd id="ztf42N1"></dd></div><div><dt>At r = 1 · p</dt><dd id="ztf42N2"></dd></div></dl>
+        <p class="fine" id="ztf42Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="optical42">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Six nuclei</p>
+        <h2>How robust is the lag?</h2>
+        <p class="fine">After disc subtraction all 12 centroids lie within published intervals. Check their dependence on interpolation across sparse visits.</p>
+        <div class="field"><label for="target42">Active nucleus</label></div>
+        <select id="target42"><option value="1716222" selected>J0209+0047</option><option value="2578827">J0245−0003</option><option value="1561676">J2211−0035</option><option value="36047">ID 36047</option><option value="1413956">J2218+0108</option><option value="1666630">J0216−0113</option></select>
+        <div class="field"><label for="bandO42">Infrared band</label></div>
+        <select id="bandO42"><option value="1">W1 · 3.4 μm</option><option value="2" selected>W2 · 4.6 μm</option></select>
+        <div class="field"><label for="gap42">Visits and gaps</label></div>
+        <select id="gap42"><option value="base" selected>All dates</option><option value="matched">Paired visits only</option><option value="year">Gaps up to 365 d</option><option value="half">Gaps up to 183 d</option></select>
+        <div class="measure"><span>ICCF centroid</span><output id="optical42Value"></output></div>
+        <p class="fine">With a 183-day limit, just 3 of 12 series retain enough data at the published lag.</p>
+        <div class="work-links"><a href="../../notes/echo-optical.md">Method</a><a href="../../data/echo-optical-iccf.csv" download>CSV</a><a href="../../data/echo-optical.csv" download>Optical</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Correlation · lag in days</span></div>
+          <canvas id="optical42Plot" role="img" aria-label="Correlation · lag in days"></canvas>
+          <figcaption>Green shows all dates, pink the selected cut. The vertical line marks the published lag. The dot is the peak on a daily grid.</figcaption></figure>
+        <dl class="numbers"><div><dt>Published</dt><dd id="optical42N0"></dd></div><div><dt>Peak</dt><dd id="optical42N1"></dd></div><div><dt>r</dt><dd id="optical42N2"></dd></div></dl>
+        <p class="fine" id="optical42Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="early42">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Early epochs</p>
+        <h2>What does optical light predict?</h2>
+        <p class="fine">For J0209 we use 79 optical and 31 infrared measurements. Optical data give a 240-day correlation time and a 7% amplitude.</p>
+        <div class="field"><label for="bandE42">Infrared band</label></div>
+        <select id="bandE42"><option value="1" selected>W1 · 3.4 μm</option><option value="2">W2 · 4.6 μm</option></select>
+        <div class="field"><label for="law42">Correlation and calibration</label></div>
+        <select id="law42"><option value="fit" selected>240 d</option><option value="survey">240 d · 3% offsets</option><option value="short">60 d</option><option value="long">960 d</option></select>
+        <div class="measure"><span>Both bands · p</span><output id="early42Value"></output></div>
+        <p class="fine">These measurements helped construct the dust map. The score relative to an independent model is in natural log density units.</p>
+        <div class="work-links"><a href="../../notes/echo-predict.md">Method</a><a href="../../data/dust-radii-predict.csv" download>CSV</a><a href="../../data/dust-radii-curves.csv" download>Fluxes</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Deviation from mean, mJy · MJD</span></div>
+          <canvas id="early42Plot" role="img" aria-label="Deviation from mean, mJy · MJD"></canvas>
+          <figcaption>Dots show disc-corrected fluxes. Green spans one conditional standard deviation of dust emission before measurement error.</figcaption></figure>
+        <dl class="numbers"><div><dt>Q (ν = 29)</dt><dd id="early42N0"></dd></div><div><dt>Δ ln L</dt><dd id="early42N1"></dd></div><div><dt>Response, mJy</dt><dd id="early42N2"></dd></div></dl>
+        <p class="fine" id="early42Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="amplitude42">
+      <div class="inputs">
+        <p class="kicker">06 &nbsp; / &nbsp; Inverse problem</p>
+        <h2>Two source levels</h2>
+        <p class="fine">Construct a heating history by switching between two levels. Check each of the 31 infrared points and separately all 68 g measurements.</p>
+        <div class="field"><label for="bandA42">Infrared band</label></div>
+        <select id="bandA42"><option value="1" selected>W1 · 3.4 μm</option><option value="2">W2 · 4.6 μm</option></select>
+        <div class="field"><label for="case42">Opening and tolerance</label></div>
+        <select id="case42"><option value="76">10° · 1σ</option><option value="77">10° · 2σ</option><option value="82" selected>30° · 1σ</option><option value="83">30° · 2σ</option></select>
+        <div class="measure"><span>Switches in example</span><output id="amplitude42Value"></output></div>
+        <p class="fine">The switch count describes one construction. Even two arbitrary constant optical levels cannot cover all the points.</p>
+        <div class="work-links"><a href="../../notes/echo-amplitude.md">Derivation</a><a href="../../data/echo-amplitude-thermal.csv" download>CSV</a><a href="../../data/echo-amplitude-optical.csv" download>Optical</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Residual in units of σ · MJD</span></div>
+          <canvas id="amplitude42Plot" role="img" aria-label="Residual in units of σ · MJD"></canvas>
+          <figcaption>Dashed lines bound each flux residual. Misses in g are minimised over arbitrary levels and switching dates.</figcaption></figure>
+        <dl class="numbers"><div><dt>Peak T</dt><dd id="amplitude42N0"></dd></div><div><dt>Range / L₀</dt><dd id="amplitude42N1"></dd></div><div><dt>Misses in g</dt><dd id="amplitude42N2"></dd></div></dl>
+        <p class="fine" id="amplitude42Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

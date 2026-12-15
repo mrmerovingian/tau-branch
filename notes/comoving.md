@@ -1,6 +1,6 @@
 # Различимость бита в одной точке после отскока
 
-[Модель](../comoving.ru.html) · [Положительный отклик](comoving-bound.md) · [Скорость запуска](comoving-speed.md) · [Таблица доставки](../data/comoving.csv) · [Расчёт](../analysis/comoving.py) · [Проверка](../tests/check_comoving.py)
+[Модель](../models/signal/comoving.ru.html) · [Положительный отклик](comoving-bound.md) · [Скорость запуска](comoving-speed.md) · [Таблица доставки](../data/comoving.csv) · [Расчёт](../analysis/comoving.py) · [Проверка](../tests/check_comoving.py)
 
 **Условная теорема.** В сферической классической модели [видимой записи](writer.md) с [двумя указателями](paired-readout.md) возьмём $162\le10^{12}b\le280$ и $(p_0,d_0)=(1,0)$. Для всех достаточно малых $0<A<\min(A_*,b)$ выполняются одновременно следующие свойства.
 

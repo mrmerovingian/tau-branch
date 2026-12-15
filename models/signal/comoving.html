@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free-falling sensors — Branch τ</title>
+  <meta name="description" content="With the same input, readout depends on the sensor paths. Setting the radii only at launch and letting both sensors move freely preserves the bit in the sign of their difference.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/comoving-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/comoving.js"></script>
+  <link rel="alternate" hreflang="ru" href="comoving.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="comoving.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Readout after the bounce &nbsp; / &nbsp; 0.42</p>
+      <h1>Free-falling sensors</h1>
+      <p class="lead">With the same input, readout depends on the sensor paths. Setting the radii only at launch and letting both sensors move freely preserves the bit in the sign of their difference.</p>
+      <div class="jump"><a href="#motion42">Speed</a><a href="#bound42">Response</a><a href="#meet42">Delivery</a><a href="raycone.html#speed41">Reference clock ↗</a><a href="difference.html">Measurement ↗</a><a href="margin.html">Cost of readout ↗</a></div>
+    </section>
+    <section class="paper-row" id="motion42">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Launch</p>
+        <h2>How fast can a sensor move?</h2>
+        <p class="fine">Speed is local to the expanding matter. A larger error in the launch radius leaves less room for motion within the readout band.</p>
+        <div class="field"><label for="dr42">Radius error in units of L</label><output id="dr42Out" for="dr42"></output></div>
+        <input type="range" min="0" max="201" value="1" id="dr42">
+        <div class="measure"><span>Sufficient speed limit</span><output id="motion42Value"></output></div>
+        <p class="fine">L is the minimum background scale. Motion may start in any direction. Above the bound, the guarantee no longer applies.</p>
+        <div class="work-links"><a href="../../notes/comoving-speed.md">Derivation</a><a href="../../data/comoving-speed.csv" download>CSV</a><a href="../../notes/readout-speed.md">Expansion</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Launch speed, % of c</span></div>
+          <canvas id="motion42Plot" role="img" aria-label="Launch speed, % of c"></canvas>
+          <figcaption>Horizontal axis in percent of L. Below the curve, the sensor stays inside its band through the end of the measurement.</figcaption></figure>
+        <dl class="numbers"><div><dt>Fraction of c</dt><dd id="motion42N0"></dd></div><div><dt>km/s</dt><dd id="motion42N1"></dd></div><div><dt>Half-width in x</dt><dd id="motion42N2"></dd></div></dl>
+        <p class="fine" id="motion42Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="bound42">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Two channels</p>
+        <h2>The sign separates the two inputs</h2>
+        <p class="fine">Each sensor reads the energy difference J between two channels. Subtract the reference reading from the signal reading. Multiplying by the input sign gives a result greater than m.</p>
+        <div class="field"><label for="pos42">Signal band centre X</label><output id="pos42Out" for="pos42"></output></div>
+        <input type="range" min="96" max="232" value="232" id="pos42">
+        <div class="measure"><span>Coefficient N</span><output id="bound42Value"></output></div>
+        <p class="fine">m = N × 10⁻¹² A b μ³. An absolute error of at most m/4 on each of the four energy readings suffices.</p>
+        <div class="work-links"><a href="../../notes/comoving-bound.md">Proof</a><a href="../../data/comoving-bound.csv" download>CSV</a><a href="../../notes/readout-front.md">Comparison</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Lower bound · N in thousands</span></div>
+          <canvas id="bound42Plot" role="img" aria-label="Lower bound · N in thousands"></canvas>
+          <figcaption>Horizontal axis shows X. All 137 bounds apply to both inputs throughout the readout window.</figcaption></figure>
+        <dl class="numbers"><div><dt>Clock s</dt><dd id="bound42N0"></dd></div><div><dt>Reference</dt><dd id="bound42N1"></dd></div><div><dt>Ideal TV</dt><dd id="bound42N2"></dd></div></dl>
+        <p class="fine" id="bound42Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="meet42">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Causal contact</p>
+        <h2>Two messages meet</h2>
+        <p class="fine">Both readings must reach one event. Is there enough time after readout while expansion continues?</p>
+        <div class="field"><label for="dt42">Time after readout μΔτ</label><output id="dt42Out" for="dt42"></output></div>
+        <input type="range" min="1" max="120" value="80" id="dt42">
+        <div class="field"><label for="angle42">Angular allowance from axis</label></div>
+        <select id="angle42"><option value="0">0</option><option value="0.125">h/8</option><option value="0.25">h/4</option><option value="0.375">3h/8</option><option value="0.5" selected>h/2</option></select>
+        <div class="measure"><span>Free launch speed</span><output id="meet42Value"></output></div>
+        <p class="fine">h = 1/512, μ is the limiting background H. Momentum falls in free flight. Maintaining a constant local speed requires thrust.</p>
+        <div class="work-links"><a href="../../notes/comoving.md">Proof</a><a href="../../data/comoving.csv" download>CSV</a><a href="../../analysis/comoving.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Comoving distance in units of h</span></div>
+          <canvas id="meet42Plot" role="img" aria-label="Comoving distance in units of h"></canvas>
+          <figcaption>Green gives the guaranteed light travel distance. The dashed line bounds the distance required. Horizontal axis in μΔτ.</figcaption></figure>
+        <dl class="numbers"><div><dt>Light reach</dt><dd id="meet42N0"></dd></div><div><dt>Required</dt><dd id="meet42N1"></dd></div><div><dt>With thrust</dt><dd id="meet42N2"></dd></div></dl>
+        <p class="fine" id="meet42Note"></p>
+        
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

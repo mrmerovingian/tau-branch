@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Суточный ритм 3C 273 — Ветвь τ</title>
+  <meta name="description" content="Снимки TESS покрывают все фазы суточного цикла. Для двух уровней яркости при допуске 1 % получена граница контраста 0,97 %. Данные совместимы с отсутствием такой модуляции.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/sectors-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/sectors.js"></script>
+  <link rel="alternate" hreflang="en" href="sectors.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="sectors.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Квазары · Три обзора &nbsp; / &nbsp; 0.29</p>
+      <h1>Суточный ритм 3C 273</h1>
+      <p class="lead">Снимки TESS покрывают все фазы суточного цикла. Для двух уровней яркости при допуске 1 % получена граница контраста 0,97 %. Данные совместимы с отсутствием такой модуляции.</p>
+      <div class="jump"><a href="#daily">Предел</a><a href="#space">Фотометрия</a><a href="#sites">Долготы</a><a href="palette.ru.html">Пробел ZTF ↗</a><a href="pixels.ru.html">Снимки 3C 273 ↗</a><a href="controls.ru.html">Соседи 3C 273 ↗</a><a href="holdout.ru.html">Проверка фазы ↗</a></div>
+    </section>
+    <section class="paper-row" id="daily">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; 288 интервалов</p>
+        <h2>Все фазы суток</h2>
+        <label class="pick" for="mask">Отбор TESS</label>
+        <select id="mask"><option value="zero">Только нулевые флаги</option><option value="default">Стандартная маска</option></select><label class="pick" for="error">Допуск на отношение потоков</label>
+        <select id="error"><option value="1">1 %</option><option value="2">2 %</option></select><div class="measure"><span>Предел для всех фаз</span><output id="global"></output></div><div class="field"><label for="position">Начало яркой фазы</label><output id="positionOut"></output></div>
+        <input type="range" id="position" min="0" max="287" step="1" value="36"><dl class="numbers"><div><dt>Для этой фазы</dt><dd id="selected"></dd></div><div><dt>Без модуляции</dt><dd id="nullOK"></dd></div></dl><p class="fine">Проверяются две равные половины суток. Для ≥ 75 % сравнений в каждом секторе все прочие изменения отношения потоков должны укладываться в выбранный допуск.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Верхняя граница контраста потока, %</span></div>
+          <canvas id="limit24" role="img" aria-label="Верхняя граница контраста потока, %"></canvas>
+          <figcaption>По горизонтали — часы от начала цикла. Зелёная линия даёт совместный предел. Фиолетовый и розовый — границы секторов 46 и 91. Пунктир сверху отмечает максимум совместной оценки.</figcaption></figure><dl class="numbers"><div><dt>Переходы · 46</dt><dd id="pairs46"></dd></div><div><dt>Переходы · 91</dt><dd id="pairs91"></dd></div></dl><p class="fine">Допуски заданы для модели. Статистическая достоверность им не присваивается. Ограничение относится к суммарному потоку в апертуре TESS.</p><div class="work-links"><a href="../../notes/tess.md">Расчёт</a><a href="../../data/tess-limits.csv" download>Пределы · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="space">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; 10 088 измерений</p>
+        <h2>Свет квазара</h2>
+        <label class="pick" for="sector">Сектор TESS</label>
+        <select id="sector"><option value="46">46 · декабрь 2021</option><option value="91">91 · апрель — май 2025</option></select><div class="measure"><span>Кадров после отбора</span><output id="frames"></output></div><dl class="numbers"><div><dt>Шаг, с</dt><dd id="cadence"></dd></div><div><dt>Медиана, мЯн</dt><dd id="median"></dd></div></dl><p class="fine">Показаны данные после отбора в первом блоке. Каждая точка — измерение в широкой оптической полосе T.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Поток в апертуре, мЯн</span></div>
+          <canvas id="tessPlot" role="img" aria-label="Поток в апертуре, мЯн"></canvas>
+          <figcaption>Время в сутках от первого кадра сектора. Зелёные точки попадают в предполагаемую яркую половину, фиолетовые — в тусклую. Цвета зависят от выбранной фазы.</figcaption></figure><div class="work-links"><a href="../../data/tess.csv" download>Потоки · CSV</a><a href="../../data/tess-source.csv" download>Оригинал · CSV</a><a href="https://asassn-v3.ifa.hawaii.edu/v3/tess/sources/4021762621188215918">Sky Patrol ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="sites">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; ZTF + ASAS-SN</p>
+        <h2>Что пропустила ZTF</h2>
+        <label class="pick" for="source">Сравнение за период ZTF</label>
+        <select id="source"><option value="g">ASAS-SN · g</option><option value="V">ASAS-SN · V</option></select><div class="measure"><span>Внутри яркой фазы</span><output id="caught"></output></div><dl class="numbers"><div><dt>Тусклая</dt><dd id="dark"></dd></div><div><dt>У границы</dt><dd id="edge"></dd></div></dl><p class="fine">Здесь начало яркой половины зафиксировано в 03:00 от HJD 2458000 по модулю суток. Все 1 190 кадров ZTF прошли мимо неё.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Число кадров за полчаса фазы</span></div>
+          <canvas id="sitesPlot" role="img" aria-label="Число кадров за полчаса фазы"></canvas>
+          <figcaption>Зелёная полоса — проверяемая половина цикла. Фиолетовый — ZTF, розовый — ASAS-SN. Полосы разных фильтров не объединялись для оценки контраста.</figcaption></figure><p class="fine">У ASAS-SN есть три короткие пары g с переходом в одной камере. Погрешность 0,009248 mag на кадр уже допускает нулевой контраст. Физическая природа источника по этому тесту не определяется.</p><div class="work-links"><a href="../../notes/longitude.md">Выборка</a><a href="../../data/longitude.csv" download>ASAS-SN · CSV</a><a href="../../data/longitude-pairs.csv" download>Пары · CSV</a><a href="quasar.ru.html">Атлас ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

@@ -617,6 +617,9 @@ async function build(){
   }
   output+='</article></main></body></html>\n';
   if(phase) output=output.replace('01 / Исключительные множества','Теорема и доказательство');
+  const routes=require('../data/model-paths.json');
+  output=output.replace(/href="\.\.\/([\w-]+)(\.ru)?\.html/g,(full,key,ru)=>
+    routes[key] ? 'href="../'+routes[key]+(ru||'')+'.html' : full);
   fs.writeFileSync(path.join(dir,threshold?'threshold.ru.html':affine?'affine.ru.html':neck?'neck.ru.html':tension?'tension.ru.html':reach?'reach.ru.html':visibility?'visibility.ru.html':exchange?'exchange.ru.html':sensing?'sensing.ru.html':scales?'scales.ru.html':logarithm?'logarithm.ru.html':oscillations?'oscillations.ru.html':simultaneous?'simultaneous.ru.html':kottler?'kottler.ru.html':critical?'critical.ru.html':dual?dualKey+'.ru.html':upper?'upper.ru.html':saturation?'saturation.ru.html':coefficient?'coefficient.ru.html':unique?'unique.ru.html':bending?'curvature-budget.ru.html':envelope?'finite-bound.ru.html':finite?'finite-energy.ru.html':fixed?'fixed-mass-draft.ru.html':boosted?'boosted-shell-draft.ru.html':nariai?'nariai-energy.ru.html':origin?'origin-bound.ru.html':radar?'radar-limit.ru.html':interior?'interior-bound.ru.html':cosmic?'cosmic-edge.ru.html':collapse?'regular-collapse.ru.html':silent?'silent-exterior.ru.html':horizon?'horizon-memory.ru.html':memory?'phase-memory.ru.html':rigidity?'phase-rigidity.ru.html':strata?'phase-strata.ru.html':phase?'phase-trace.ru.html':clocks?'clocks.ru.html':'signs.ru.html'),output);
   console.log(parts.length,'sections,',count,'expressions');
 }

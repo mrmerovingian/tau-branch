@@ -1,6 +1,6 @@
 # Насколько оптика предсказывает нагрев J0209
 
-[График](../response.ru.html#ztf42) · [Исходная проверка](echo-future.md) · [Отбор ZTF](j0209-ztf.md) · [Обновление](../data/dust-radii-update.csv) · [Потоки](../data/dust-radii-update-flux.csv) · [Сетка корреляций](../data/dust-radii-dependence.csv)
+[График](../models/quasars/response.ru.html#ztf42) · [Исходная проверка](echo-future.md) · [Отбор ZTF](j0209-ztf.md) · [Обновление](../data/dust-radii-update.csv) · [Потоки](../data/dust-radii-update-flux.csv) · [Сетка корреляций](../data/dust-radii-dependence.csv)
 
 **Вывод зависит от связи между видимым светом и нагревом.** Проверка выполнена после основного прогноза. Её цель — измерить чувствительность расчёта к замене одной физической предпосылки. Это не оценка корреляции из независимых наблюдений.
 

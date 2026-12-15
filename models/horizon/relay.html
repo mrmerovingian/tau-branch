@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Across the horizon — Branch τ</title>
+  <meta name="description" content="The sender can still reach the outside world at launch. A weak record crosses the horizon and remains readable after a bounce. This construction requires a field with negative kinetic energy.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/relay-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/relay.js"></script>
+  <link rel="alternate" hreflang="ru" href="relay.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="relay.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Gravity · Conditional result &nbsp; / &nbsp; 0.29</p>
+      <h1>Across the horizon</h1>
+      <p class="lead">The sender can still reach the outside world at launch. A weak record crosses the horizon and remains readable after a bounce. This construction requires a field with negative kinetic energy.</p>
+      <div class="jump"><a href="#journey">Trajectory</a><a href="#mass">Mass</a><a href="#memory">Detector</a><a href="#energy">Limits</a><a href="../bounce/exterior.html">Previous model ↗</a><a href="../signal/kinetic.html">Energy along the signal path ↗</a><a href="../bounce/transition.html">Light through a bounce ↗</a></div>
+    </section>
+    <section class="paper-row" id="journey">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Collapse</p>
+        <h2>When the horizon forms</h2>
+        <label class="pick" for="projection">View</label>
+        <select id="projection"><option value="3d">Shells · 3D</option><option value="2d">Time and radius</option></select><div class="field"><label for="clock">Time t</label><output id="clockOut"></output></div>
+        <input type="range" id="clock" min="0" max="1000" step="1" value="600"><div class="ticks"><button type="button" data-go="0">Launch</button><button type="button" data-go="1">Horizon</button><button type="button" data-go="2">Crossing</button><button type="button" data-go="3">Readout</button></div><button class="relay-play" type="button" id="playMotion">▶ Play trajectory</button><div class="measure"><span>Stage</span><output id="stage"></output></div><dl class="numbers"><div><dt>Signal x</dt><dd id="ray"></dd></div><div><dt>Horizon x</dt><dd id="edge"></dd></div></dl><p class="fine">Units G = c = 2M₀ = 1. Time runs upwards in 3D. Radius x is a coordinate label. The 3D view uses an asinh x radial scale.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Packet and event horizon</span></div>
+          <canvas id="journeyPlot" role="img" aria-label="Packet and event horizon"></canvas>
+          <figcaption>Green traces the incoming packet and violet the horizon. The white dot marks the crossing. The dashed inner path is the zero-amplitude limit. Drag the 3D diagram to change its tilt.</figcaption></figure><p class="fine">The horizon starts at the centre after launch. At launch, every point on the initial slice can still send light to the exterior’s future null infinity.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="mass">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Backreaction</p>
+        <h2>How the signal changes mass</h2>
+        <label class="pick" for="amp">Amplitude A</label>
+        <select id="amp"><option value="4">10⁻⁴</option><option value="3">3 × 10⁻⁵</option><option value="2">10⁻⁵</option><option value="1">10⁻⁶</option><option value="0">Background · 0</option></select><div class="measure"><span>Mass increase</span><output id="gain"></output></div><dl class="numbers"><div><dt>Horizon starts</dt><dd id="origin"></dd></div><div><dt>Crest crosses</dt><dd id="crossing"></dd></div><div><dt>Entry radius</dt><dd id="radius"></dd></div><div><dt>Final radius</dt><dd id="finalRadius"></dd></div></dl><p class="fine">Amplitude changes both diagrams. All five values test the exterior. The amplitude threshold for readout inside is unknown.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Change in 2m, %</span></div>
+          <canvas id="massPlot" role="img" aria-label="Change in 2m, %"></canvas>
+          <figcaption>Horizontal axis shows the fraction of the pulse duration. Pink tracks 2m. Violet marks the event horizon, which shifted before the pulse arrived. The vertical scale follows the amplitude.</figcaption></figure><div class="work-links"><a href="../../notes/relay.md">Proof · RU</a><a href="../../notes/relay-exterior.md">Equations · RU</a><a href="../../data/relay.csv" download>Masses · CSV</a><a href="../../data/relay-track.csv" download>Rays · CSV</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="memory">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; After the bounce</p>
+        <h2>Will the sign survive?</h2>
+        <div class="field"><label for="kick">Momentum p</label><output id="kickOut"></output></div>
+        <input type="range" id="kick" min="900" max="2100" step="10" value="1400"><div class="measure"><span>Late readout</span><output id="retained"></output></div><dl class="numbers"><div><dt>Lorentz factor</dt><dd id="gamma"></dd></div><div><dt>Δ / η</dt><dd id="slip"></dd></div></dl><p class="fine">For 1250 ≤ p ≤ 1600 the sign survives if the cumulative error is below 0.005 A and the amplitude is sufficiently small. Other momenta are unresolved.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Lag behind the ray in units of pulse width</span></div>
+          <canvas id="slipPlot" role="img" aria-label="Lag behind the ray in units of pulse width"></canvas>
+          <figcaption>The detector starts before arrival. After readout it receives one inward impulse and coasts. At p = 1400 the kinetic energy is about 628 times the detector’s rest energy. Green marks the verified momentum range.</figcaption></figure><div class="work-links"><a href="../../notes/relay-signal.md">Signal bound · RU</a><a href="../signal/freeze.html">Late readout ↗</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="energy">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Scope</p>
+        <h2>The cost of a bounce</h2>
+        <div class="equation">4π ∫ T<sub>kk</sub> dλ &lt; −35</div><p class="fine">From x = 0.90 to readout. The initial derivative of areal radius along the ray is −1.</p>
+      </div>
+      <div class="scope">
+        <p>The null energy condition fails along the signal’s path. The signal carries positive energy. The negative contribution comes from a specially chosen medium whose energy has no lower bound.</p><p class="fine">A second, precisely matched field is required outside. The long-term evolution of the entire intervening region remains unknown. An expanding core alone does not establish the birth of a separate universe.</p><div class="work-links"><a href="../../notes/relay-energy.md">Energy on the ray · RU</a><a href="../../notes/prehistory.md">Test of 0.28 · RU</a><a href="../signal/loaded.html">Four fields ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

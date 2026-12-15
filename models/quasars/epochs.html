@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>After the third spectrum — Branch τ</title>
+  <meta name="description" content="Two active nuclei with repeated spectral changes faded in optical light. What can ZTF tell us before another spectrum is available?">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/epochs-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/epochs.js"></script>
+  <link rel="alternate" hreflang="ru" href="epochs.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="epochs.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">ZTF · DR24 &nbsp; / &nbsp; 2018–2025 &nbsp; / &nbsp; 0.37</p>
+      <h1>After the third spectrum</h1>
+      <p class="lead">Two active nuclei with repeated spectral changes faded in optical light. What can ZTF tell us before another spectrum is available?</p>
+      <div class="jump"><a href="#light37">Brightness</a><a href="#colour37">Colour</a><a href="#nights37">Nights</a><a href="#spectraCheck37">Next spectrum</a><a href="reactivation.html">Target selection ↗</a><a href="infrared.html">Four bands of light ↗</a></div>
+    </section>
+    <section class="paper-row" id="light37">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Observations</p>
+        <h2>Two ZTF bands</h2>
+        <p class="fine">Four observing windows start from a WISE infrared reference date and repeat at one-year intervals in the observer frame. Three neighbours provide the correction.</p>
+        <div class="field"><label for="target37">Active nucleus</label></div>
+        <select id="target37"><option value="J1028+2351" selected>J1028+2351</option><option value="J1053+3024">J1053+3024</option></select>
+        <div class="field"><label for="width37">Window · days</label></div>
+        <select id="width37"><option value="60">±60</option><option value="100" selected>±100</option><option value="140">±140</option></select>
+        <div class="field"><label for="epoch37">Years from reference</label><output id="epoch37Out" for="epoch37"></output></div>
+        <input type="range" min="0" max="3" value="3" id="epoch37">
+        <div class="measure"><span>Change in g</span><output id="g37"></output></div>
+        <div class="measure secondary"><span>Change in r</span><output id="r37"></output></div>
+        <div class="work-links"><a href="https://irsa.ipac.caltech.edu/Missions/ztf.html">IRSA ↗</a><a href="../../data/epochs-days.csv" download>Daily · CSV</a><a href="../../data/epochs.csv" download>Windows · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Change in magnitude over four epochs</span></div>
+          <canvas id="lightPlot37" role="img" aria-label="Change in magnitude over four epochs"></canvas>
+          <figcaption>Green is g and violet is r. A larger value means a fainter source. Dots show individual days relative to the first median. Large markers show window medians. Bars span possible medians with missing data.</figcaption></figure>
+        <dl class="numbers"><div><dt>Centre · MJD</dt><dd id="day37"></dd></div><div><dt>Days g</dt><dd id="dg37"></dd></div><div><dt>Days r</dt><dd id="dr37"></dd></div></dl>
+        <p class="fine" id="range37"></p>
+        <p class="fine" id="warning37"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="colour37">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Alternative</p>
+        <h2>A grey screen</h2>
+        <p class="fine">If only the transmission changes, equally in both bands, and the background is constant, the fluxes lie on one line. We compare medians on matched days within ±100 days.</p>
+        <div class="field"><label for="missing37">Incomplete pairs</label></div>
+        <select id="missing37"><option value="0" selected>Complete pairs only</option><option value="1">Allow arbitrary missing values</option></select>
+        <div class="measure"><span>Extra tolerance per axis</span><output id="tolerance37"></output></div>
+        <p class="fine">We find the smallest common tolerance in magnitude. Zero allows a straight line. A positive value alone does not rule out the model in the presence of noise.</p>
+        <div class="work-links"><a href="../../data/epochs-pairs.csv" download>Pairs · CSV</a><a href="../../data/epochs-screen.csv" download>Bounds · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Flux in r versus g</span></div>
+          <canvas id="colourPlot37" role="img" aria-label="Flux in r versus g"></canvas>
+          <figcaption>A magnitude of 20 defines one flux unit per band. Boxes include the selected treatment of missing pairs and the minimum tolerance. The dashed line is feasible. White marks the selected epoch.</figcaption></figure>
+        <dl class="numbers"><div><dt>Epoch</dt><dd id="yearPair37"></dd></div><div><dt>Pairs in epoch</dt><dd id="pair37"></dd></div><div><dt>Max gap · h</dt><dd id="gap37"></dd></div></dl>
+        <p class="fine" id="fraction37"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="nights37">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; 443 pairs</p>
+        <h2>Night by night</h2>
+        <p class="fine">How many observations fit one line before annual averaging? Each night has a rectangle of allowed g and r values.</p>
+        <div class="field"><label for="which37">Series</label></div>
+        <select id="which37"><option value="target" selected>Nucleus · three neighbours</option><option value="matched">Nucleus · two neighbours</option><option value="control">Control · two neighbours</option></select>
+        <div class="field"><label for="gapPick37">Time between observations</label></div>
+        <select id="gapPick37"><option value="0" selected>Same UTC day</option><option value="60">Up to 60 minutes</option><option value="30">Up to 30 minutes</option></select>
+        <div class="field"><label for="sigma37">Tolerance per band</label></div>
+        <select id="sigma37"><option value="1,0">σ</option><option value="1,0.05" selected>σ + 0.05 mag</option><option value="2,0">2σ</option><option value="2,0.05">2σ + 0.05 mag</option></select>
+        <div class="measure"><span>Maximum pairs</span><output id="cover37"></output></div>
+        <div class="work-links"><a href="../../notes/night-colour.md">Proof (RU) ↗</a><a href="../../data/night-colour.csv" download>Bounds · CSV</a><a href="../../data/night-colour-pairs.csv" download>Nights · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="titleNight37"></span></div>
+          <canvas id="nightPlot37" role="img" aria-labelledby="titleNight37"></canvas>
+          <figcaption>Flux in r is vertical and g horizontal. The line crosses the largest possible number of rectangles. Pink marks pairs missed by one optimal solution.</figcaption></figure>
+        <dl class="numbers"><div><dt>Nucleus · 3</dt><dd id="triple37"></dd></div><div><dt>Nucleus · 2</dt><dd id="double37"></dd></div><div><dt>Control</dt><dd id="star37"></dd></div></dl>
+        <p class="fine">The counts give the fewest excluded pairs for each series. Here σ is the reported magnitude error. This is a feasibility test at fixed tolerances. Scatter sensitive to cadence and error assumptions cannot establish a new physical mechanism.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="spectraCheck37">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Limits</p>
+        <h2>What changed?</h2>
+        <div class="work-links"><a href="../../notes/epochs.md">Method (RU) ↗</a><a href="../../data/epochs-observed.csv" download>Photometry · CSV</a><a href="../../data/epochs-catalogue.csv" download>Catalogue · CSV</a><a href="../../analysis/epochs.py">Python</a><a href="../../tests/check_epochs.py">Test ↗</a></div>
+      </div>
+      <div class="scope">
+        <p class="proof35"><strong>Fading</strong>Median fluxes after three years are lower in both bands for both nuclei. The last window contains only 7 and 3 complete pairs. The contributions of the host, dust and disc temperature changes remain unresolved.</p>
+        <p class="proof35"><strong>Spectral test</strong>A fourth state requires a spectrum sensitive to broad Hβ. Fading alone establishes neither loss of this line nor an end to accretion.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

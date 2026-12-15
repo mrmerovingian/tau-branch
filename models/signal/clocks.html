@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How much of a signal can we read? · Branch τ</title>
+  <meta name="description" content="Two different messages can produce identical signals for one exterior observer. In the trapped region, a freely falling receiver can tell them apart by the sign of the field.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/clock-samples.js"></script>
+  <script defer src="../../assets/clocks.js"></script>
+  <link rel="alternate" hreflang="ru" href="clocks.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="clocks.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Field and geometry &nbsp; / &nbsp; 0.50</p>
+      <h1>How much of a signal can we read?</h1>
+      <p class="lead">Two different messages can produce identical signals for one exterior observer. In the trapped region, a freely falling receiver can tell them apart by the sign of the field.</p>
+      <div class="jump"><a href="../../notes/clocks.ru.html">Proof · RU</a><a href="#split50">Hidden bit</a><a href="#shadow50">Threshold</a><a href="#orbits50">Orbits</a><a href="#theorem50">Theorem</a><a href="#samples50">Error</a></div>
+    </section>
+    <section class="paper-row" id="split50">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Two parts of one pulse</p>
+        <h2>What changes with one bit?</h2>
+        <fieldset><legend>Sign of the left pulse</legend>
+          <div class="choices"><label><input type="radio" name="bit50" value="1" checked>1 &nbsp; (+)</label><label><input type="radio" name="bit50" value="-1">0 &nbsp; (−)</label></div>
+        </fieldset>
+        <p class="fine">The initial energy density is unchanged. The exterior observer receives the right pulse. The sign on the left is beyond this observer’s reach, even with unlimited time.</p>
+        <div class="work-links"><a href="../../notes/clocks.ru.html#split">Argument · RU</a><a href="../../tests/check_clock_split.py">Interval check</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Initial record · x₀</span><span class="key"><i class="violet"></i>Message<i class="mint"></i>Common pulse</span></div>
+          <svg style="display:block;width:100%;margin:8px 0" role="img" aria-label="Velocity profiles, each lobe normalized separately" id="splitPlot50" viewBox="0 0 560 210"></svg>
+          <figcaption>Each lobe has its own vertical scale. At A = 0.102 the proof requires a sufficiently weak right pulse. Its admissible amplitude has yet to be quantified.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Interior sign</dt><dd id="readIn50"></dd></div><div><dt>Exterior after arrival</dt><dd id="readOut50">+</dd></div><div><dt>Exterior accuracy</dt><dd id="chance50">50%</dd></div></dl>
+        <p class="fine" id="bitNote50" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="shadow50">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Single pulse</p>
+        <h2>A delay or no signal at all?</h2>
+        <div class="field"><label for="amplitude50">Amplitude A</label><output id="a50" for="amplitude50"></output></div>
+        <input id="amplitude50" type="range" min="0" max="8" step="1" value="8">
+        <div class="ticks"><button type="button" data-a50="0">0.005</button><button type="button" data-a50="2">0.020</button><button type="button" data-a50="4">0.060</button><button type="button" data-a50="7">0.100</button><button type="button" data-a50="8">0.105</button></div>
+        <p class="fine">Here A scales the entire pulse. From A = 0.10342428862… up to the initial slice limit, the exterior receiver stays in vacuum. The threshold depends on the record and launch direction.</p>
+        <div class="work-links"><a href="../../notes/clocks.ru.html#threshold">Exact threshold</a><a href="../../notes/clocks.ru.html#limit">Attenuation</a><a href="../../data/clock-tracks.csv">CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Field in each window · φ/A</span><span class="key"><i class="violet"></i>Interior<i class="mint"></i>Exterior</span></div>
+          <svg style="display:block;width:100%;margin:8px 0" role="img" aria-label="Field against fraction of each receiver’s own time window" id="tracks50" viewBox="0 0 560 224"></svg>
+          <figcaption>Horizontal axis shows the fraction of each receiver’s own time window. The clocks differ. Each curve uses 257 samples of the numerical solution.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Interior peak</dt><dd id="peakIn50"></dd></div><div><dt>Exterior peak</dt><dd id="peakOut50"></dd></div><div><dt>Exterior arrival · τ</dt><dd id="arrival50"></dd></div></dl>
+        <p class="fine" aria-live="polite" id="verdict50"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="orbits50">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Proper time</p>
+        <h2>Two clocks</h2>
+        <p class="fine">The receivers start at turning spheres of the initial slice. One falls into the trapped region. The other moves into an expanding region. Both receive waves from a common source.</p>
+        <div class="work-links"><a href="../../notes/clocks.ru.html#orbits">Launch</a><a href="../../notes/clocks.ru.html#run">112 runs</a><a href="../../data/clock-grids.csv">Grids · CSV</a></div>
+      </div>
+      <div class="scope">
+        <p class="equation">Interior &nbsp; τ ∈ [0.39549, 0.42565]<br>Exterior &nbsp; τ ∈ [4.58995, 5.00496]</p>
+        <p class="fine">The time unit is the initial black hole radius divided by the speed of light. The first arrival follows from the geometry ahead of the wavefront. Silence for five time units alone cannot rule out a later signal.</p>
+        <p class="fine">As the amplitude approaches the threshold from below, the peak field for this smooth pulse decays faster than any power of the gap to the threshold. The time to peak grows logarithmically.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="theorem50">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Inverse problem</p>
+        <h2>When the full record is visible</h2>
+        <p class="fine">For a small initial velocity in C² and a window spanning the whole source, one clock and one field sensor suffice. The initial field and extrinsic curvature vanish.</p>
+        <div class="work-links"><a href="../../notes/clocks.ru.html#map">Estimate</a><a href="../../notes/clocks.ru.html#volterra">Volterra proof</a><a href="signs.html">Field profiles ↗</a></div>
+      </div>
+      <div class="scope">
+        <p class="equation">(4/5) ‖ΔG‖∞ ≤ ‖ΔF‖∞ ≤ (6/5) ‖ΔG‖∞</p>
+        <p class="fine">F is the proper-time field divided by the precomputed vacuum value of 1/r. G is half the integral of the initial profile k from the corresponding edge. Δ denotes the difference between two runs.</p>
+        <p class="fine">Identical observations in this regime imply identical profiles. The first experiment hides a bit because the exterior receiver never covers the whole source.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="samples50">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Resolution limit</p>
+        <h2>Finite sampling</h2>
+        <div class="field"><label for="bins50">Number of averages N</label><output id="n50" for="bins50"></output></div>
+        <input id="bins50" type="range" min="1" max="100" step="1" value="9">
+        <div class="field"><label for="noise50">Scaled noise x</label><output id="x50" for="noise50"></output></div>
+        <input id="noise50" type="range" min="0" max="100" step="1" value="0">
+        <p class="fine">x = η / (0.00015 R). The absolute error of each average is bounded by η. The C² norm of the profile is bounded by a small R.</p>
+        <div class="work-links"><a href="../../notes/clocks.ru.html#sampling">Derivation</a><a href="../../notes/clocks.ru.html#literature">Prior work</a><a href="../../notes/phase-trace.ru.html">Conformal boundary · RU</a></div>
+      </div>
+      <div class="scope">
+        <dl class="numbers"><div><dt>Sampling</dt><dd id="floorN50"></dd></div><div><dt>Noise</dt><dd id="floorX50"></dd></div><div><dt>Lower bound</dt><dd id="risk50"></dd></div></dl>
+        <p class="fine">These are lower bounds on worst-case error in reconstructing the entire function, measured as percentages of R/400. The task of reading a single sign has different limits.</p>
+        <p class="fine"><strong>Scope.</strong> Spherical Einstein–scalar model with a positive cosmological constant. The initial slice already contains a throat. Transmission through a bounce and the origin of a daughter universe remain open. No external peer review yet.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

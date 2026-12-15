@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Сколько энергии нужно в начале коллапса? · Ветвь τ</title>
+  <meta name="description" content="Вблизи решения Нариаи начальную энергию скалярного поля можно приблизить к её нижней грани. При дальнейшем сжатии поле меняется сколь угодно сильно. Вместе с ним растут приливы.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/nariai-data.js"></script>
+  <script defer src="../../assets/nariai.js"></script>
+  <link rel="alternate" hreflang="en" href="nariai.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C59"] {color:var(--mint)} .pair dd[id$="A59"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.59vw,22px)} .observatory .scope svg {cursor:default} .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .nariai-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="nariai.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.59 &nbsp; / &nbsp; Сжатие вблизи решения Нариаи</p>
+      <h1>Сколько энергии нужно в начале коллапса?</h1>
+      <p class="lead">Вблизи решения Нариаи начальную энергию скалярного поля можно приблизить к её нижней грани. При дальнейшем сжатии поле меняется сколь угодно сильно. Вместе с ним растут приливы.</p>
+      <div class="jump"><a href="#data59">Измерение</a><a href="#cost59">Энергия</a><a href="#mass59">Чёрная дыра</a><a href="../../notes/nariai-energy.ru.html">Доказательство ↗</a></div>
+    </section>
+    <section class="paper-row" id="data59">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Λ &gt; 0</p>
+        <h2>Как меняется поле</h2>
+        <div class="ticks"><button type="button" data-radius="0">r₁ = 0,75</button><button type="button" data-radius="1">2 / 3</button><button type="button" data-radius="2">0,5</button></div>
+        <div class="field"><label for="step59">Близость к пределу L</label><output id="stepOut59" for="step59"></output></div><input id="step59" type="range" min="3" max="16" step="1" value="7">
+        <p class="fine">Радиус начального цилиндра равен √(1 − e⁻ᴸ). Чем больше L, тем он ближе к единице. Измерение начинается позже, при r₀ = 0,9. Единица длины равна 1 / √Λ.</p>
+        <div class="ticks"><button type="button" data-view="0">Поле</button><button type="button" data-view="1">Коэффициент</button><button type="button" data-view="2">Поправка</button></div>
+        <div class="work-links"><a href="../../notes/nariai-energy.ru.html#nariai-5">Вывод</a><a href="../../data/nariai-critical.csv">CSV</a><a href="../../analysis/nariai.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="axis59"></span><span class="key"><i class="mint"></i>Решения<i class="violet"></i>Асимптотика</span></div>
+        <svg role="img" aria-label="Изменение поля и сравнение с формулой" id="series59" viewBox="0 0 560 255"></svg>
+        <figcaption id="explain59"></figcaption></figure>
+        <dl class="numbers pair"><div><dt>Изменение поля ℒ</dt><dd id="fieldC59"></dd></div><div><dt>Прилив · ln b</dt><dd id="tide59"></dd></div><div><dt>ℒ / √ln b</dt><dd id="coef59"></dd></div><div><dt>Предел отношения</dt><dd id="predA59"></dd></div></dl>
+        <p class="fine nariai-note">Каждая точка — решение однородных уравнений. Числа показывают поведение классической модели при очень большой кривизне.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="cost59">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Начальный срез</p>
+        <h2>Откуда берётся π / 4</h2>
+        <p class="fine">Срез имеет регулярный центр и один бесконечный конец. Радиус растёт с расстоянием, его начальная скорость по нормали равна нулю. В этом классе собственный интеграл энергии вещества строго больше π / 4 в выбранных единицах.</p>
+        <p class="fine">Вклад области вокруг центра приближается к π / 4. Вклад растущего цилиндрического участка стремится к нулю, поскольку плотность падает быстрее, чем растёт его длина.</p>
+        <div class="work-links"><a href="../../notes/nariai-energy.ru.html#nariai-2">Строгая оценка</a><a href="../../notes/nariai-energy.ru.html#nariai-6">Полный срез</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Площадной радиус</span><span class="key">Схема · без масштаба</span></div>
+        <svg role="img" aria-label="Центр, почти цилиндрическая область и полный внешний конец" id="slice59" viewBox="0 0 560 185"></svg>
+        <figcaption>Для выбранного L зелёный участок даёт вклад Eц на начальном срезе однородного решения. Вся энергия среза с центром вычисляется по другой формуле.</figcaption></figure>
+        <dl class="numbers pair"><div><dt>Полудлина · ln η₁</dt><dd id="width59"></dd></div><div><dt>Вклад · ln Eц</dt><dd id="priceC59"></dd></div></dl>
+        <p class="fine">Оба числа даны в натуральных логарифмах. Энергия космологической постоянной в интеграл не входит.</p>
+        <div class="work-links"><a href="#data59">Изменить L</a><a href="../../notes/nariai-energy.ru.html#nariai-eq-24">Полная энергия</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="mass59">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Λ = 0</p>
+        <h2>Когда важна масса</h2>
+        <p class="fine">Два отдельных черновика об асимптотически плоском коллапсе. Масса, измеренная на бесконечности, и собственный интеграл энергии на срезе могут вести себя по-разному.</p>
+        <div class="ticks"><button type="button" data-mass="0">Масса фиксирована</button><button type="button" data-mass="1">Масса растёт</button></div>
+      </div>
+      <div class="scope">
+        <p class="fine nariai-note" id="massInfo59" aria-live="polite"></p>
+        <div class="work-links"><a href="../../notes/fixed-mass-draft.ru.html" id="draft59">Аргумент</a><a href="origin.ru.html">Прежняя граница</a><a href="finite.ru.html" class="next60">Порог энергии</a><a href="../../tests/check_collapse_cost.py">Проверки</a></div>
+        <p class="fine">Рассматривается сферическое сжатие безмассового поля. Вариация поля сама по себе не определяет число переданных битов. Существование второй вселенной из этих уравнений не следует. Внешней рецензии нет.</p>
+        <div class="work-links"><a href="../../notes/nariai-energy.ru.html#nariai-8">Вычисления</a><a href="../../notes/nariai-energy.ru.html#nariai-9">Источники</a><a href="../../notes/nariai-energy.md">Markdown</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

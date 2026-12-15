@@ -1,6 +1,6 @@
 # Когда оба отсчёта опережают сигнал
 
-[Интерактивный расчёт](../raycone.ru.html#front41) · [Постановка 0.37](paired-readout.md) · [Аналитическая оценка](clock-work.md) · [Таблица](../data/readout-front.csv) · [Код](../analysis/readout_front.py) · [Сертификат](../tests/check_readout_front.py)
+[Интерактивный расчёт](../models/signal/raycone.ru.html#front41) · [Постановка 0.37](paired-readout.md) · [Аналитическая оценка](clock-work.md) · [Таблица](../data/readout-front.csv) · [Код](../analysis/readout_front.py) · [Сертификат](../tests/check_readout_front.py)
 
 **Предложение.** Выберем внутреннюю ветвь событий, заданных часами $\psi$ и площадным радиусом $R$. При $p_0=1,\ d_0=0$ в следующей области оба отсчёта существуют, но не зависят от знака записи.
 

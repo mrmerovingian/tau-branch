@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Два отсчёта одного бита — Ветвь τ</title>
+  <meta name="description" content="У приёмника неизвестен начальный ноль. Один датчик уже встретил волну, а второй ещё впереди неё. Вычитание двух показаний позволяет восстановить знак в классической модели.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/difference-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/difference.js"></script>
+  <link rel="alternate" hreflang="en" href="difference.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="difference.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Геометрия · Условный результат &nbsp; / &nbsp; 0.37</p>
+      <h1>Два отсчёта одного бита</h1>
+      <p class="lead">У приёмника неизвестен начальный ноль. Один датчик уже встретил волну, а второй ещё впереди неё. Вычитание двух показаний позволяет восстановить знак в классической модели.</p>
+      <div class="jump"><a href="#paths37">Встреча</a><a href="#accuracy37">Точность</a><a href="#energy37">Энергия</a><a href="receiver.ru.html">Один отсчёт ↗</a><a href="../bounce/vacuum.ru.html">Источник отскока ↗</a><a href="raycone.ru.html">Когда датчики молчат ↗</a></div>
+    </section>
+    <section class="paper-row" id="paths37">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; После отскока</p>
+        <h2>Где встретятся показания?</h2>
+        <p class="fine">Положение датчика задаёт радиальная метка X. Начальное смещение каждого поля произвольно в заданном диапазоне и одинаково в обеих точках. Считаем, что известны показания часов среды и площадной радиус.</p>
+        <div class="field"><label for="pos37">Сигнальный датчик · X</label><output id="pos37Out" for="pos37"></output></div>
+        <input type="range" min="96" max="232" value="232" id="pos37">
+        <div class="ticks"><button id="near37">Ближе</button><button id="edge37">Граница допуска</button><button id="far37">Дальше</button></div>
+        <div class="measure"><span>Скорость до встречи · доля c</span><output id="v37"></output></div>
+        <p class="fine">Указана наибольшая необходимая скорость на радиальных путях с учётом ширины двух участков. Доставку сообщений и усиление модель не описывает.</p>
+        <div class="work-links"><a href="../../notes/paired-readout.md">Вывод ↗</a><a href="../../data/paired-readout.csv" download>Расчёт · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Фронт и пути к общей точке</span></div>
+          <canvas id="routes37" role="img" aria-label="Фронт и пути к общей точке"></canvas>
+          <figcaption>Будущее вверху, s убывает к нулю. Пунктир — передний край волны. Фиолетовый — контроль перед фронтом, зелёный — точка приёма. Оба показания можно доставить в белую точку.</figcaption></figure>
+        <dl class="numbers"><div><dt>Контроль · x</dt><dd id="ref37"></dd></div><div><dt>Встреча · x</dt><dd id="meeting37"></dd></div><div><dt>Встреча · s</dt><dd id="when37"></dd></div></dl>
+        <p class="fine">В этом варианте время отсчитывается в единицах ℓ = 1/512. Связь с указателями включается во всём объёме при заданных значениях поля среды. Настройка второго потенциала также изменена.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="accuracy37">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Общий ноль</p>
+        <h2>Запас различимости</h2>
+        <p class="fine">В каждой точке J — разность двух плотностей потенциальной энергии. Знак J в одной точке неоднозначен. Для чтения используем J сигнала минус J контроля.</p>
+        <div class="field"><label for="skew37">Неоднородность δ · 10⁻¹¹</label><output id="skew37Out" for="skew37"></output></div>
+        <input type="range" min="0" max="20" value="10" id="skew37">
+        <div class="field"><label for="jitter37">Рассинхронизация κ · 10⁻¹¹</label><output id="jitter37Out" for="jitter37"></output></div>
+        <input type="range" min="0" max="20" value="10" id="jitter37">
+        <div class="measure"><span>Запас · 10⁻⁹</span><output id="marginOut37"></output></div>
+        <p class="fine">Амплитуда бита A не превышает малый масштаб указателей b. При входе в прибор неоднородность ограничена Aδ вместе с условием на производную. Допуск по времени s равен κA/b.</p>
+        <div class="work-links"><a href="../../analysis/paired_readout.py">Python</a><a href="../../tests/check_paired_readout.py">Тест ↗</a><a href="writer.ru.html">Отправка ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Граница для знака в единицах A b H∞³ × 10⁻⁹</span></div>
+          <canvas id="accuracyPlot37" role="img" aria-label="Граница для знака в единицах A b H∞³ × 10⁻⁹"></canvas>
+          <figcaption>Зелёный — точное согласование. Фиолетовый — выбранные допуски. Выше нуля доказано различение при меньшей ошибке отсчёта. Ниже нуля этот тест не даёт ответа.</figcaption></figure>
+        <p class="fine" id="marginNote37"></p>
+        <p class="fine">Оценка верна для достаточно малого b. Его верхняя граница и собственный шум реального приёмника неизвестны. При A → 0 допустимая абсолютная ошибка также стремится к нулю.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="energy37">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Условие на материю</p>
+        <h2>Почему луч расходится?</h2>
+        <p class="fine">Отслеживаем входящий луч при X = 29/32. Смена сжатия на расширение требует отрицательного интеграла Tₖₖ вдоль части пути. Считаем его со знаком минус.</p>
+        <div class="field"><label for="ray37">Конформное время η</label><output id="ray37Out" for="ray37"></output></div>
+        <input type="range" min="0" max="973" value="464" id="ray37">
+        <div class="ticks"><button id="rayStart37">Начало</button><button id="rayEnd37">Конец</button><button id="rayRead37">Чтение</button></div>
+        <div class="measure"><span>−∫ Tₖₖ dλ от Σ</span><output id="cost37"></output></div>
+        <div class="work-links"><a href="../../notes/early-focusing.md">Доказательство ↗</a><a href="../../data/affine-focusing.csv" download>Луч · CSV</a><a href="../../tests/check_focusing.py">Тест ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Интеграл от промежуточного среза Σ</span></div>
+          <canvas id="energyPlot37" role="img" aria-label="Интеграл от промежуточного среза Σ"></canvas>
+          <figcaption>Выделенный отрезок от −0,058 до 0,264 даёт вклад больше 8,32. Он равен разности значений кривой на концах. Нормировка луча задана при ψ = 0, единица длины равна минимальному масштабу фона.</figcaption></figure>
+        <dl class="numbers"><div><dt>Отриц. часть</dt><dd id="neg37"></dd></div><div><dt>Полож. часть</dt><dd id="plus37"></dd></div><div><dt>Вклад полосы</dt><dd id="band37"></dd></div></dl>
+        <p class="fine">От ранней видимой записи до чтения получено строго больше 2,5 при той же нормировке. График начинается позже записи и показывает фон. Для полной двусторонней геодезической прошлое до записи ещё не исследовано.</p>
+        <p class="fine">В ОТО для указанной внешней области при нулевом условии энергии переход к замкнутой антизахваченной поверхности исключён и без сферической симметрии. Применимость экзотической материи в природе не установлена.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

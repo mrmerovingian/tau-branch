@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A bit beyond the horizon — Branch τ</title>
+  <meta name="description" content="Weak extensions of the geometry, tests with an infalling receiver and limits on the distinguishability of a single bit.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/weak.css">
+  <script defer src="../../assets/weak-data.js"></script>
+  <script defer src="../../assets/weak-en.js"></script>
+  <link rel="alternate" hreflang="ru" href="weak.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear weak">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="weak.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Inner horizon &nbsp; / &nbsp; 0.12</p>
+      <h1>A bit beyond the horizon</h1>
+      <p class="lead">Readout with a physical detector remains unverified. If the original power-law tail persists, the flux diverges at the boundary. In tests with faster decay, the field retains its sign but the error probability is close to 50%.</p>
+      <div class="jump"><a href="#limit">Original tail</a><a href="#crossing">Modified tail</a><a href="#receiver">Receiver</a><a href="#tests">Tests</a></div>
+    </section>
+    <noscript>Enable JavaScript to view the plots. <a href="../../notes/weak.md">Method and results (RU)</a></noscript>
+    <section id="limit" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Initial data</p>
+        <h2>Limits on extension</h2>
+        <div class="field"><label for="cutoff">Cutoff time v</label><output for="cutoff" id="cursor">2800</output></div>
+        <input id="cutoff" type="range" min="300" max="2800" step="10" value="2800">
+        <div class="ticks"><span>300</span><span>1550</span><span>2800</span></div>
+        <div class="measure"><span>Inward emission</span><output id="inward"></output></div>
+        <div class="measure violet-value"><span>Emission in both directions</span><output id="both"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Affine length bound Δλ̄</span><span class="key"><i class="mint"></i>Inward<i class="violet"></i>Both directions</span></div>
+          <canvas id="lengthChart" role="img" aria-label="Decreasing upper bound on the affine length along U = −32"></canvas>
+          <figcaption>The later the radiation tail is cut off, the shorter the segment of the ray on which the radius can remain positive. Affine length along the ray differs from proper time on the receiver’s clock.</figcaption>
+        </figure>
+        <p class="fine">If the power-law tail persists indefinitely, the integrated positive flux grows without bound. Even adding a finite layer of matter at the boundary cannot yield a weak extension with the same focusing law.</p>
+        <div class="work-links"><a href="nonlinear.html">Original calculation →</a><a href="../../notes/weak-extension.md" download>Proof (RU) ↓</a><a href="../../data/weak-focus.csv" download>Ray U = −32 · CSV ↓</a></div>
+      </div>
+    </section>
+    <section id="crossing" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Control experiment</p>
+        <h2>Modified tail</h2>
+        <fieldset><legend>Emission direction</legend><div class="choices">
+          <label><input name="launch" type="radio" value="directed">Inward</label>
+          <label><input name="launch" type="radio" value="sheet" checked>Both directions</label>
+        </div></fieldset>
+        <label class="pick" for="cut">Tail replacement time v₀</label>
+        <select id="cut"><option>300</option><option>600</option><option selected>830</option></select>
+        <fieldset><legend>Decay rate β</legend><div class="choices rays">
+          <label><input name="beta" type="radio" value="0.625">0.625</label>
+          <label><input name="beta" type="radio" value="0.75" checked>0.75</label>
+          <label><input name="beta" type="radio" value="0.875">0.875</label>
+        </div></fieldset>
+        <fieldset><legend>Quantity held fixed on the initial ray after crossing</legend><div class="choices">
+          <label><input name="rule" type="radio" value="chi" checked>χ</label>
+          <label><input name="rule" type="radio" value="psi">rφ</label>
+        </div></fieldset>
+      </div>
+      <div>
+        <p><strong>Modified boundary data.</strong> After the selected time the field derivative decays exponentially. For β &gt; ½ the integrated flux is finite. On the initial ray we can hold either the transformed field χ or the wave variable rφ constant. The collapse model does not select between these prescriptions.</p>
+        <figure>
+          <div class="fig-head"><span>Receiver input Y = 4φ / α</span><span class="key"><i class="mint"></i>Bit 1<i class="pink"></i>Bit 0</span></div>
+          <canvas id="postChart" role="img" aria-label="Field signs after crossing as a function of the proper time of the infalling receiver"></canvas>
+          <dl class="numbers">
+            <div><dt>Z at the boundary, U = −32</dt><dd id="focus"></dd></div>
+            <div><dt>Δr / r over 0.022</dt><dd id="strain"></dd></div>
+            <div><dt>Field at T = 0.022 · bit 1</dt><dd id="signal"></dd></div>
+          </dl>
+          <figcaption>The clock reads T = 0 at crossing. The shaded interval marks the measurement window. The infalling receiver switches on after a delay of 0.002 with its reading reset to zero.</figcaption>
+        </figure>
+        <div class="work-links"><a href="#receiver">Test readout ↓</a><a href="../../notes/weak.md" download>Numerical method (RU) ↓</a><a href="../../data/weak-paths.csv" download>Trajectories · CSV ↓</a></div>
+      </div>
+    </section>
+    <section id="receiver" class="paper-row">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Modified tail</p>
+        <h2>Readout error</h2>
+        <p class="fine" id="currentCase"></p>
+        <fieldset><legend>Measurement duration D</legend><div class="choices rays">
+          <label><input name="duration" type="radio" value="0.005">0.005</label>
+          <label><input name="duration" type="radio" value="0.01">0.01</label>
+          <label><input name="duration" type="radio" value="0.02" checked>0.02</label>
+        </div></fieldset>
+        <fieldset><legend>Response time τ</legend><div class="choices rays">
+          <label><input name="tau" type="radio" value="0.002">0.002</label>
+          <label><input name="tau" type="radio" value="0.01" checked>0.01</label>
+          <label><input name="tau" type="radio" value="0.05">0.05</label>
+        </div></fieldset>
+        <div class="field"><label for="noiseLevel">Noise intensity N</label><output id="noise" for="noiseLevel"></output></div>
+        <input type="range" id="noiseLevel" min="0" max="1000" value="1000" step="any">
+        <div class="ticks"><span>Less noise</span><span>0.004</span></div>
+        <div class="presets"><button id="reference">Baseline noise</button><button id="target">95% accuracy</button></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Error probability, %</span><span class="key"><i class="mint"></i>Filter<i class="violet"></i>Optimal processing</span></div>
+          <canvas id="riskChart" role="img" aria-label="Error probability as a function of noise intensity"></canvas>
+          <dl class="numbers" aria-live="polite">
+            <div><dt>Filter error</dt><dd id="risk"></dd></div>
+            <div><dt>Optimal processing</dt><dd id="best"></dd></div>
+            <div><dt>Noise limit for 95% accuracy</dt><dd id="threshold"></dd></div>
+          </dl>
+          <figcaption id="verdict"></figcaption>
+        </figure>
+        <p class="fine">We compare a single filtered sample with optimal processing of the entire waveform in white Gaussian noise. Polarity and arrival time are known. Both bits are equally likely. Measuring only φ² gives a 50% error probability.</p>
+        <div class="work-links"><a href="#crossing">Change tail ↑</a><a href="../../notes/physical-detector.md" download>Detector model (RU) ↓</a><a href="../../data/weak-detector.csv" download>324 settings · CSV ↓</a></div>
+      </div>
+    </section>
+    <section id="tests" class="paper-row">
+      <div><p class="kicker">04 &nbsp; / &nbsp; Validation</p><h2>Detector survival</h2></div>
+      <div>
+        <p>The 177 runs tested three grid spacings, both input signs, different initial velocities and smoothing near the boundary. In the 36 main cases, the transverse separation of neighbouring freely falling trajectories decreases by 0.73–11.16% over a time interval of 0.022. This geometric estimate cannot determine material strength.</p>
+        <p>The strain rate can diverge even for a finite displacement. At the illustrative bounce density of 0.41 times the Planck density, a window of 0.02 lasts about 8.49 × 10⁻⁴⁶ s. The operation of a classical receiver on this timescale has no established physical basis.</p>
+        <p>For the original tail, the measurement beyond the boundary is undefined. For the modified tail at N = 0.004, none of the 324 settings achieved 95% accuracy. A scattered wave can bypass the centre of the sphere. Its sign alone cannot establish transmission through the bounce.</p>
+        <div class="work-links"><a href="../../notes/tidal-limit.md" download>Tidal forces (RU) ↓</a><a href="../../data/weak.csv" download>177 runs · CSV ↓</a><a href="../../analysis/weak.cpp" download>Solver · C++ ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="next">
+      <div><p class="kicker">05 &nbsp; / &nbsp; Further work</p><h2>Open questions</h2></div>
+      <div>
+        <p><a href="../signal/proof.html">Next stage · Limits on bit transmission →</a></p>
+        <p><strong>Source.</strong> Derive the decay law from the coupled evolution of the star and its surroundings. Test whether the integrated flux remains finite with the original tail.</p>
+        <p><strong>Extension.</strong> Derive the data beyond the boundary from the dynamics of matter at high curvature. Trace the wave through the centre separately from exterior scattering.</p>
+        <p><strong>Carrier.</strong> Specify the quantum state of the field, detector dimensions, coupling energy and failure threshold. Compare the measured noise with the calculated limit.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../cosmology/review.html">Literature review →</a><a href="../../materials.zip" download>Research archive ↓</a></footer>
+</body>
+</html>

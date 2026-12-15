@@ -1,6 +1,6 @@
 # 3C 273 · Пиксели TESS
 
-[Страница](../pixels.ru.html) · [Апертура и инъекция](aperture.md) · [Фотометрия](tess.md) · [Времена и координаты](../data/tess-pixels.csv) · [Сектор 46](../data/tess-pixels-46.f32.gz) · [Сектор 91](../data/tess-pixels-91.f32.gz)
+[Страница](../models/quasars/pixels.ru.html) · [Апертура и инъекция](aperture.md) · [Фотометрия](tess.md) · [Времена и координаты](../data/tess-pixels.csv) · [Сектор 46](../data/tess-pixels-46.f32.gz) · [Сектор 91](../data/tess-pixels-91.f32.gz)
 
 **10 088 кадров** совпали по идентификатору исходного изображения с [рядом TESS Sky Patrol](../data/tess.csv). Каждый кадр содержит вырезку 11 × 11 пикселей с калиброванным потоком и оценкой его ошибки. Фон сохранён.
 

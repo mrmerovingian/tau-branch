@@ -1,6 +1,6 @@
 # Что здесь проверено и с чем сравнивать
 
-[Опыт](../clocks.ru.html) · [Обзор по граничным данным](sign-literature.md) · [Пример с одинаковым сигналом](clock-split.md)
+[Опыт](../models/signal/clocks.ru.html) · [Обзор по граничным данным](sign-literature.md) · [Пример с одинаковым сигналом](clock-split.md)
 
 ## Место задачи
 

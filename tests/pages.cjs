@@ -5,6 +5,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const base='https://pages.invalid/tau-branch/';
 const root=process.cwd();
+const modelPath=require('./model-path.cjs');
 (async()=>{
   const br=await chromium.launch({executablePath:process.env.BRANCH_BROWSER||undefined,headless:true,chromiumSandbox:true,args:['--disable-background-networking','--disable-component-update']});
   try{
@@ -16,6 +17,7 @@ const root=process.cwd();
     await page.route('**/*',async route=>{
       const url=route.request().url();
       const name=decodeURIComponent(url.slice(base.length).split(/[?#]/)[0])||'index.html';
+      if(name==='bit.html')return route.fulfill({status:404,path:path.resolve(root,'404.html')});
       const file=path.resolve(root,name);
       if(!url.startsWith(base)||!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){
         errors.push(name);return route.abort();
@@ -38,13 +40,22 @@ const root=process.cwd();
     const ids=JSON.parse(fs.readFileSync('data/guide.json','utf8')).flatMap(g=>g[2].map(e=>e[0]));
     for(const suffix of ['.html','.ru.html']){
       for(const id of ids){
-        await page.goto(base+id+suffix,{timeout:20000});
+        await page.goto(base+modelPath(id+suffix),{timeout:20000});
+        if(!['threshold','conformal-phases/index'].includes(id)){
+          const targets=await page.locator('#model-picker .picker-groups a').evaluateAll(links=>links.map(link=>link.href));
+          assert.deepEqual(targets,ids.map(k=>base+modelPath(k+suffix)),id);
+        }
         if(id!=='conformal-phases/index'){
           assert.equal(await page.getAttribute('html','data-theme'),'light',id);
           assert.equal(await page.locator('.theme-toggle').count(),1,id);
         }
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id);
       }
+    }
+    for(const old of ['bit.html','affine.ru.html']){
+      await page.goto(base+old+'?test=1#lab',{waitUntil:'commit'});
+      await page.waitForURL(base+modelPath(old)+'?test=1#lab');
+      await page.waitForSelector('h1');
     }
     assert.deepEqual(errors,[]);
     console.log('Project subpath, root, language, light theme and 224 model URLs checked.',hits.size,'local resources.');

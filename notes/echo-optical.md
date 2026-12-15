@@ -1,6 +1,6 @@
 # Оптические кривые и проверка задержек ICCF
 
-[График](../response.ru.html#optical42) · [Оптика](../data/echo-optical.csv) · [ИК](../data/echo-six-flux.csv) · [Сравнение](../data/echo-optical-iccf.csv) · [Профили](../data/echo-optical-profile.csv) · [Исключения](../data/echo-optical-drop.csv) · [Расчёт](../analysis/echo_optical.py) · [Тест](../tests/check_echo_optical.py)
+[График](../models/quasars/response.ru.html#optical42) · [Оптика](../data/echo-optical.csv) · [ИК](../data/echo-six-flux.csv) · [Сравнение](../data/echo-optical-iccf.csv) · [Профили](../data/echo-optical-profile.csv) · [Исключения](../data/echo-optical-drop.csv) · [Расчёт](../analysis/echo_optical.py) · [Тест](../tests/check_echo_optical.py)
 
 **Во всех шести отобранных ядрах независимый расчёт даёт больший центроид задержки W2.** После вычитания света диска все 12 центроидов попадают в опубликованные интервалы ошибок. Воспроизводимость зависит от интерполяции. Если не соединять наблюдения через разрывы длиннее 183 суток, только в трёх полосах из двенадцати на самой опубликованной задержке хватает данных для двустороннего расчёта.
 

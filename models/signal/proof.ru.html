@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Предел передачи бита — Ветвь τ</title>
+  <meta name="description" content="Условные ограничения для когерентной записи и слабого продолжения. Причинный путь, рассеяние и устойчивость внутреннего горизонта.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <script defer src="../../assets/proof-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/proof.js"></script>
+  <link rel="alternate" hreflang="en" href="proof.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="proof.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Результаты исследования &nbsp; / &nbsp; 0.13</p>
+      <h1>Предел передачи бита</h1>
+      <p class="lead">Внутри шара классический сигнал достигает приёмника после отскока. Передача в дочернюю вселенную остаётся гипотезой. Для когерентной записи найдены ограничения на точность даже при изменении массы.</p>
+      <div class="jump"><a href="#limit">Точность</a><a href="#mass">Масса</a><a href="#route">Путь сигнала</a><a href="#tail">Рассеяние</a><a href="#root">Другой горизонт</a><a href="#next">Дальше</a></div>
+    </section>
+    <noscript>Графикам нужен JavaScript. <a href="../../THEORY.md">Текст исследования</a></noscript>
+    <section class="paper-row" id="limit">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Квантовая запись</p>
+        <h2>Точность чтения</h2>
+        <div class="field"><label for="extent">Радиус записи d = R / Rᵦ</label><output for="extent" id="sizeVal">1,000</output></div>
+        <input id="extent" type="range" min="1" max="1000" value="1000" aria-describedby="sizes">
+        <div id="sizes" class="ticks"><button id="pulse">Импульс · 0,04</button><button id="whole">Весь шар · 1</button></div>
+        <div class="field"><label for="budget">Энергия / Mc²</label><output for="budget" id="cost">1,00</output></div>
+        <input id="budget" type="range" min="0" max="100" value="100">
+        <div class="ticks"><span>0</span><span>0,5</span><span>1</span></div>
+        <div class="measure"><span>Верхняя граница точности</span><output id="accuracy">92,9991 %</output></div>
+        <div class="measure secondary"><span>Необходимый порог для 95 % ≈</span><output id="need">1,2344 Mc²</output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Вероятность верного ответа, %</span><span class="key"><i class="mint"></i>Предел<i class="pink"></i>Цель</span></div>
+          <canvas id="boundChart" role="img" aria-label="Предел точности в зависимости от радиуса записи в долях радиуса шара"></canvas>
+          <figcaption>Даже идеальному приёмнику недоступны 95 % при среднем бюджете до Mc². Для исходного импульса с амплитудой 10⁻⁶ расчёт даёт верхнюю границу около 50,00032 %. Угадывание даёт 50 %.</figcaption>
+        </figure>
+        <p class="fine">Две равновероятные когерентные записи, одна попытка, без копии. Свободное поле в конформном вакууме на полном плоском срезе. κ = 2,13, плотность отскока — 0,41 планковской. Бюджет задан отдельно. График показывает границу для любых форм записи при этой энергии.</p>
+        <div class="work-links"><a href="../../notes/coherent-bound.md">Доказательство</a><a href="../../data/coherent.csv" download>Границы · CSV ↓</a><a href="../../data/coherent-check.csv" download>Две квадратуры ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row reach" id="mass">
+      <div><p class="kicker">По всему диапазону масс</p><h2>Поможет ли большая масса?</h2></div>
+      <div>
+        <p>Чем больше масса, тем больше энергии можно отвести на запись. Одновременно сужается окно, в котором весь пакет успевает войти до захвата поверхности и выйти после её возвращения за внешний горизонт.</p>
+        <p>При той же плотности и бюджете до Mc² для когерентных записей точность на таком пути <strong>ниже 80,25 %</strong> для любой сверхкритической массы. Для симметричного пакета полушириной 0,04 граница ниже <strong>63,68 %</strong>. Для достаточно большой массы прямое окно закрывается.</p>
+        <div class="work-links"><a href="../../notes/window-bound.md">Вывод для всех масс</a><a href="../../data/window-bound.csv" download>Интервалы · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="route">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Причинная связь</p>
+        <h2>Где стоит приёмник</h2>
+        <div class="field"><label for="place">Доля радиуса u</label><output for="place" id="radius">0,770</output></div>
+        <input id="place" type="range" min="50" max="1000" value="770">
+        <div class="ticks"><button id="inside">Внутри · 0,77</button><button id="beyond">Дальше · 0,88</button></div>
+        <div class="measure"><span>Время прихода η</span><output id="window"></output></div>
+        <div class="measure secondary"><span>Положение пакета</span><output id="where"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Время η после отскока</span><span class="key"><i class="mint"></i>Пакет<i class="violet"></i>Предельный луч</span></div>
+          <canvas id="pathChart" role="img" aria-label="Исходящий пакет в пыли и предельный входящий луч в зависимости от доли радиуса"></canvas>
+          <figcaption>На фиксированном фоне весь пакет приходит до предельного луча при 0,04 &lt; u &lt; 0,78103. За этой границей пути части сигнала уже могут зависеть от продолжения. Пунктир показывает принятое продолжение пути.</figcaption>
+        </figure>
+        <p class="fine">Ранее рассчитанная нелинейная полоса охватывает другой участок горизонта. Рассеянная волна может обойти центр, поэтому её знак не подтверждает прохождение записи через отскок.</p>
+        <div class="work-links"><a href="../../notes/causal-channel.md">Вывод и контроль записи</a><a href="bit.ru.html">Классическая волна →</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="tail">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Внешняя утечка</p>
+        <h2>Хвост излучения</h2>
+        <div class="field"><label for="epoch">Время v</label><output for="epoch" id="time">10 000</output></div>
+        <input id="epoch" type="range" min="1000" max="10000" step="100" value="10000">
+        <div class="ticks"><span>1 000</span><span>10 000</span></div>
+        <div class="measure"><span>Направленная запись · Y / a</span><output id="directed"></output></div>
+        <div class="measure secondary"><span>Запись в обе стороны · Y / a</span><output id="sheet"></output></div>
+        <p class="fine">a — поле rφ на внешнем горизонте. Y — производная rφ по v на луче между горизонтами.</p>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>Отношение Y / a</span><span class="key"><i class="mint"></i>Внутрь<i class="violet"></i>В обе стороны</span></div>
+          <canvas id="tailChart" role="img" aria-label="Два численных отношения приближаются к коэффициенту передачи при нулевой частоте"></canvas>
+          <figcaption>Пунктир — коэффициент передачи при нулевой частоте M(0) ≈ 0,0138976654. При v = 10 000 оба отношения ещё примерно на 2,1 % ниже него. Расчёт выполнен на трёх сетках при фиксированной геометрии.</figcaption>
+        </figure>
+        <p class="fine">При ненулевом наружном сигнале хвост нельзя устранить регулярными поперечными данными. В последующей нелинейной полосе поток расходится на каждом луче, если радиус ограничен и отделён от нуля, объём полосы конечен и на входном луче коэффициент метрики F убывает экспоненциально. Расчёт относится к ветви с положительным конформным множителем. Внешняя обратная связь остаётся открытым вопросом.</p>
+        <div class="work-links"><a href="../../notes/tail-origin.md">Происхождение хвоста</a><a href="../../notes/transfer.md">Доказательство</a><a href="../../data/long-tail.csv" download>6 расчётов · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="root">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Альтернатива</p>
+        <h2>Кубический горизонт</h2>
+        <div class="field"><label for="added">Добавка массы δM</label><output for="added" id="delta"></output></div>
+        <input id="added" type="range" min="0" max="13" value="10">
+        <div class="ticks"><span>0</span><span>10⁻³</span></div>
+        <div class="measure"><span>Поверхностная гравитация g₋</span><output id="gravity"></output></div>
+        <div class="measure secondary"><span>Масштаб усиления · 1/g₋</span><output id="clock"></output></div>
+      </div>
+      <div class="scope">
+        <figure>
+          <div class="fig-head"><span>g₋ при изменении массы</span><span class="key"><i class="mint"></i>Расчёт<i class="violet"></i>Закон δM²ᐟ³</span></div>
+          <canvas id="massChart" role="img" aria-label="Зависимость поверхностной гравитации от добавленной массы в логарифмическом масштабе"></canvas>
+          <figcaption id="stability">При любой малой положительной добавке массы и неизменной внешней среде кубический корень становится простым.</figcaption>
+        </figure>
+        <p class="fine">При δM = 0 и |χᵥ| ∼ v⁻ᵖ поток конечен для p &gt; 5/4. Показатель p здесь ещё не вычислен. Сравниваются статические решения в единицах G = c = Rᵦ = 1. При изменении массы отскок нужно рассчитать заново.</p>
+        <div class="work-links"><a href="../../notes/degenerate.md">Геометрия и давление</a><a href="../../data/degenerate.csv" download>Таблица · CSV ↓</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="next">
+      <div><p class="kicker">05 &nbsp; / &nbsp; Продолжение · 0.14</p><h2>Проверка на пути сигнала</h2></div>
+      <div>
+        <p><strong>Геометрия.</strong> В совместной эволюции шара и внешней области главный пакет дошёл до поверхности при заданном продолжении. На фиксированном фоне при ненулевом наружном сигнале поздний поток расходится на пути пакета.</p>
+        <p><strong>Запись.</strong> Для двух состояний одинаковой энергии построено точное чтение на регулярном участке. Их энергия превышает бюджет. Получены границы и для смешанных записей.</p>
+        <div class="work-links"><a href="channel.ru.html">Результаты и графики →</a><a href="../../notes/validation.md">Как проверяли</a><a href="../horizon/weak.ru.html">Приёмник</a><a href="../cosmology/review.ru.html">Обзор исследований</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

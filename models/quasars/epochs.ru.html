@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>После третьего спектра — Ветвь τ</title>
+  <meta name="description" content="Два активных ядра с повторной сменой спектра потускнели в оптическом диапазоне. Проверяем, что можно узнать из данных ZTF до получения ещё одного спектра.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/epochs-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/epochs.js"></script>
+  <link rel="alternate" hreflang="en" href="epochs.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="epochs.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">ZTF · DR24 &nbsp; / &nbsp; 2018–2025 &nbsp; / &nbsp; 0.37</p>
+      <h1>После третьего спектра</h1>
+      <p class="lead">Два активных ядра с повторной сменой спектра потускнели в оптическом диапазоне. Проверяем, что можно узнать из данных ZTF до получения ещё одного спектра.</p>
+      <div class="jump"><a href="#light37">Блеск</a><a href="#colour37">Цвет</a><a href="#nights37">По ночам</a><a href="#spectraCheck37">Следующий спектр</a><a href="reactivation.ru.html">Выбор целей ↗</a><a href="infrared.ru.html">Четыре полосы света ↗</a></div>
+    </section>
+    <section class="paper-row" id="light37">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Наблюдения</p>
+        <h2>Две полосы ZTF</h2>
+        <p class="fine">Отсчёт ведётся от опорной даты инфракрасных измерений WISE. Сравниваем четыре окна через год в системе наблюдателя. Поправку задают три соседних источника.</p>
+        <div class="field"><label for="target37">Активное ядро</label></div>
+        <select id="target37"><option value="J1028+2351" selected>J1028+2351</option><option value="J1053+3024">J1053+3024</option></select>
+        <div class="field"><label for="width37">Окно · сутки</label></div>
+        <select id="width37"><option value="60">±60</option><option value="100" selected>±100</option><option value="140">±140</option></select>
+        <div class="field"><label for="epoch37">Лет от начала</label><output id="epoch37Out" for="epoch37"></output></div>
+        <input type="range" min="0" max="3" value="3" id="epoch37">
+        <div class="measure"><span>Изменение g</span><output id="g37"></output></div>
+        <div class="measure secondary"><span>Изменение r</span><output id="r37"></output></div>
+        <div class="work-links"><a href="https://irsa.ipac.caltech.edu/Missions/ztf.html">IRSA ↗</a><a href="../../data/epochs-days.csv" download>По дням · CSV</a><a href="../../data/epochs.csv" download>Окна · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Изменение звёздной величины за четыре эпохи</span></div>
+          <canvas id="lightPlot37" role="img" aria-label="Изменение звёздной величины за четыре эпохи"></canvas>
+          <figcaption>Зелёный — g, фиолетовый — r. Чем выше значение, тем слабее блеск. Точки обозначают отдельные дни относительно первой медианы. Крупные отметки — медианы в окнах. Штрихи охватывают возможные медианы с учётом пропусков.</figcaption></figure>
+        <dl class="numbers"><div><dt>Центр · MJD</dt><dd id="day37"></dd></div><div><dt>Дни g</dt><dd id="dg37"></dd></div><div><dt>Дни r</dt><dd id="dr37"></dd></div></dl>
+        <p class="fine" id="range37"></p>
+        <p class="fine" id="warning37"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="colour37">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Альтернатива</p>
+        <h2>Серый экран</h2>
+        <p class="fine">Если меняется только прозрачность экрана, одинаковая в обеих полосах, а фон постоянен, потоки лежат на одной прямой. Проверяем медианы за общие дни в окнах ±100 суток.</p>
+        <div class="field"><label for="missing37">Неполные пары</label></div>
+        <select id="missing37"><option value="0" selected>Только полные пары</option><option value="1">Произвольные пропуски</option></select>
+        <div class="measure"><span>Доп. допуск на ось</span><output id="tolerance37"></output></div>
+        <p class="fine">Ищем минимальный одинаковый допуск к звёздным величинам. Ноль означает совместимость с прямой. Положительное значение само по себе не исключает модель с учётом шума.</p>
+        <div class="work-links"><a href="../../data/epochs-pairs.csv" download>Пары · CSV</a><a href="../../data/epochs-screen.csv" download>Допуски · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Поток r в зависимости от g</span></div>
+          <canvas id="colourPlot37" role="img" aria-label="Поток r в зависимости от g"></canvas>
+          <figcaption>Единица потока соответствует величине 20 в каждой полосе. Прямоугольники учитывают выбранную обработку пропусков и минимальный допуск. Пунктир — допустимая прямая. Белая точка — выбранная эпоха.</figcaption></figure>
+        <dl class="numbers"><div><dt>Эпоха</dt><dd id="yearPair37"></dd></div><div><dt>Пар за эпоху</dt><dd id="pair37"></dd></div><div><dt>Разнос · ч, до</dt><dd id="gap37"></dd></div></dl>
+        <p class="fine" id="fraction37"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="nights37">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; 443 пары</p>
+        <h2>Проверка по ночам</h2>
+        <p class="fine">Сколько пар измерений можно согласовать с одной прямой, не усредняя по годам? Для каждой ночи допустимая область задана ошибками g и r.</p>
+        <div class="field"><label for="which37">Ряд</label></div>
+        <select id="which37"><option value="target" selected>Ядро · три соседа</option><option value="matched">Ядро · два соседа</option><option value="control">Контроль · два соседа</option></select>
+        <div class="field"><label for="gapPick37">Разнос наблюдений</label></div>
+        <select id="gapPick37"><option value="0" selected>В пределах суток UTC</option><option value="60">До 60 минут</option><option value="30">До 30 минут</option></select>
+        <div class="field"><label for="sigma37">Допуск на полосу</label></div>
+        <select id="sigma37"><option value="1,0">σ</option><option value="1,0.05" selected>σ + 0,05 mag</option><option value="2,0">2σ</option><option value="2,0.05">2σ + 0,05 mag</option></select>
+        <div class="measure"><span>Максимум пар</span><output id="cover37"></output></div>
+        <div class="work-links"><a href="../../notes/night-colour.md">Доказательство ↗</a><a href="../../data/night-colour.csv" download>Границы · CSV</a><a href="../../data/night-colour-pairs.csv" download>Ночи · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span id="titleNight37"></span></div>
+          <canvas id="nightPlot37" role="img" aria-labelledby="titleNight37"></canvas>
+          <figcaption>Поток r по вертикали, g по горизонтали. Прямая пересекает максимально возможное число прямоугольников. Розовым отмечены пары вне допуска при одном из оптимальных решений.</figcaption></figure>
+        <dl class="numbers"><div><dt>Ядро · 3</dt><dd id="triple37"></dd></div><div><dt>Ядро · 2</dt><dd id="double37"></dd></div><div><dt>Контроль</dt><dd id="star37"></dd></div></dl>
+        <p class="fine">Числа показывают минимум исключённых пар для каждого ряда. σ — табличная погрешность. Это проверка совместимости при заданных допусках. Разброс, меняющийся с выбором времени и погрешностей, не доказывает нового физического механизма.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="spectraCheck37">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Ограничения</p>
+        <h2>Что изменилось?</h2>
+        <div class="work-links"><a href="../../notes/epochs.md">Метод ↗</a><a href="../../data/epochs-observed.csv" download>Измерения · CSV</a><a href="../../data/epochs-catalogue.csv" download>Каталог · CSV</a><a href="../../analysis/epochs.py">Python</a><a href="../../tests/check_epochs.py">Тест ↗</a></div>
+      </div>
+      <div class="scope">
+        <p class="proof35"><strong>Потускнение</strong>Медианы двух полос через три года ниже по потоку у обоих ядер. В последнем окне всего 7 и 3 полные пары наблюдений. Вклад галактики, пыли и изменения температуры диска пока не разделён.</p>
+        <p class="proof35"><strong>Спектральная проверка</strong>Для проверки четвёртого состояния нужен спектр с достаточной чувствительностью к широкой Hβ. Потускнение само по себе не доказывает ни исчезновения линии, ни остановки аккреции.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

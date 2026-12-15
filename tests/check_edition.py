@@ -9,6 +9,9 @@ def data(name):
     return json.loads((root/'data'/f'{name}.json').read_text())
 keys=[row[0] for r,e,g in data('guide') for row in g]
 essays=data('essays')
+paths=data('model-paths')
+assert set(paths)==set(keys)-{'threshold','conformal-phases/index'}
+assert len(set(paths.values()))==110
 assert len(set(keys))==len(keys)==112 and set(keys)==set(essays)
 assert all(len(v)==5 and all(v) for v in essays.values())
 m=data('session')
@@ -60,5 +63,6 @@ for lang,suffix in [('en','.html'),('ru','.ru.html')]:
         assert k+suffix in page and '\ufffd' not in page,(k,i)
         assert f'id="m-{k.split("/")[0]}"' in atlas
         assert f'branch-tau.{lang}.pdf#page={i+6}"' in atlas
-        assert (root/(k+suffix)).is_file()
+        target=paths.get(k,k)+suffix
+        assert (root/target).is_file() and f'href="{target}"' in atlas,target
     print(lang, '112 essays, 120 pages, page numbers, source links and credits OK')

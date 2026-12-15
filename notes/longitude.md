@@ -1,6 +1,6 @@
 # 3C 273 · Проверка суточной фазы с других долгот
 
-[Страница](../sectors.ru.html) · [TESS](tess.md) · [Измерения ASAS-SN](../data/longitude.csv) · [Пары](../data/longitude-pairs.csv) · [Расчёт](../analysis/longitude.py) · [Тест](../tests/check_longitude.py)
+[Страница](../models/quasars/sectors.ru.html) · [TESS](tess.md) · [Измерения ASAS-SN](../data/longitude.csv) · [Пары](../data/longitude-pairs.csv) · [Расчёт](../analysis/longitude.py) · [Тест](../tests/check_longitude.py)
 
 **Проверяемая фаза доступна ASAS-SN.** За интервал наблюдений ZTF у 3C 273 найдено 859 экспозиций g внутри предполагаемой яркой половины суток. В ZTF все 1190 экспозиций лежали в тёмной половине. В трёх коротких парах ASAS-SN, пересекающих границу, нулевая амплитуда совместима с допуском 0,009248 mag на кадр.
 

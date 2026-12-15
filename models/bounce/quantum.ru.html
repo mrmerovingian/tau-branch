@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Квантовый источник — Ветвь τ</title>
+  <meta name="description" content="Может ли квантовое поле заменить среду с отрицательной энергией? В заданной геометрии одно поле Максвелла не обеспечивает переход к расширению при астрофизических массах.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/quantum-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/quantum.js"></script>
+  <link rel="alternate" hreflang="en" href="quantum.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="quantum.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Гравитация · До прихода сигнала &nbsp; / &nbsp; 0.25</p>
+      <h1>Квантовый источник</h1>
+      <p class="lead">Может ли квантовое поле заменить среду с отрицательной энергией? В заданной геометрии одно поле Максвелла не обеспечивает переход к расширению при астрофизических массах.</p>
+      <div class="jump"><a href="braiding.ru.html">Динамика отскока ↗</a><a href="#fields">Число полей</a><a href="#interval">Два окна</a><a href="#trace">След уравнения</a><a href="balance.ru.html">Энергия расширения ↗</a></div>
+    </section>
+    <section class="paper-row" id="fields">
+      <div class="inputs">
+        <p class="kicker">01 · Электромагнитное поле</p>
+        <h2>Сколько полей нужно?</h2>
+        <label class="pick" for="sourceMass">Начальная масса</label>
+        <select id="sourceMass"><option value="304622721.7843824">Пример сборки · 3,05 × 10⁸ M☉</option><option value="1">1 M☉</option><option value="10">10 M☉</option><option value="1000000">10⁶ M☉</option><option value="1000000000">10⁹ M☉</option><option value="10000000000">10¹⁰ M☉</option></select><div class="measure"><span>Необходимая граница N</span><output id="boundN"></output></div><div class="field"><label for="species">Число полей N</label><output id="speciesOut"></output></div>
+        <input type="range" id="species" min="0" max="94" step="1" value="0"><div class="measure secondary"><span>Проверка условия</span><output id="checkN"></output></div><p class="fine">Каждое поле может содержать произвольное число фотонов. Неравенство ограничивает число свободных полей, в том числе при корреляциях между ними.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Требуемое число полей · log₁₀ N</span></div>
+          <canvas id="fieldsPlot" role="img" aria-label="Требуемое число полей · log₁₀ N"></canvas>
+          <figcaption>Зелёная линия — нижняя граница. Розовая — выбранное число полей. Горизонтальная ось показывает десятичный логарифм массы в единицах массы Солнца.</figcaption></figure><dl class="numbers"><div><dt>Радиус Шварцшильда</dt><dd id="radiusL"></dd></div><div><dt>В длинах Планка</dt><dd id="planckRatio"></dd></div></dl><p class="fine">Остальная материя должна удовлетворять нулевому условию энергии. Превышение границы не гарантирует подходящего квантового состояния или применимости полуклассической гравитации.</p><div class="work-links"><a href="../../notes/quantum.md">Доказательство</a><a href="../cosmology/assembly.ru.html">Задание массы</a><a href="https://arxiv.org/abs/gr-qc/0303106">Fewster & Pfenning</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="interval">
+      <div class="inputs">
+        <p class="kicker">02 · Локальная проверка</p>
+        <h2>Два окна времени</h2>
+        <div class="equation">N &gt; 1,8 × 10⁻⁵ (L / ℓₚ)²</div><p class="fine">L — начальный радиус Шварцшильда, ℓₚ — длина Планка. Оба измерения происходят в центре ядра до прихода импульса. Для слабой записи с собственной гравитацией результат сохраняется.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Вес измерения · g²</span></div>
+          <canvas id="windowPlot" role="img" aria-label="Вес измерения · g²"></canvas>
+          <figcaption>Окно A начинается при T = 0, окно B при T = 0,01. Оба заканчиваются при T = 0,044. Единица времени равна L/c.</figcaption></figure><dl class="numbers"><div><dt>A · P</dt><dd id="counterA"></dd></div><div><dt>B · P</dt><dd id="counterB"></dd></div><div><dt>Коэффициент C</dt><dd id="jointC"></dd></div></dl><p class="fine">В двух средних вклад локальной поправки к кривизне имеет разные знаки. Взвешенная сумма исключает неизвестный коэффициент. Интервалы учитывают округление чисел.</p><div class="work-links"><a href="../../data/quantum.csv" download>Границы · CSV</a><a href="../../analysis/quantum.py">Python</a><a href="../../tests/check_quantum.py">Проверка</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="trace">
+      <div class="inputs">
+        <p class="kicker">03 · Конформная материя</p>
+        <h2>Четыре события</h2>
+        <div class="field"><label for="traceFraction">Доля оптимальной поправки</label><output id="traceFractionOut"></output></div>
+        <input type="range" id="traceFraction" min="0" max="150" step="1" value="100"><div class="measure"><span>Наибольшая невязка</span><output id="traceGap"></output></div><p class="fine">В этом тесте оставлены только конформная квантовая материя, прежний сигнал и локальные поправки к гравитации до квадратов кривизны. Их коэффициенты постоянны.</p>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Невязка следа · %</span></div>
+          <canvas id="tracePlot" role="img" aria-label="Невязка следа · %"></canvas>
+          <figcaption>По горизонтали — четыре момента T. Единица сравнения — скалярная кривизна позднего ядра. Нулевая линия означала бы выполнение уравнения.</figcaption></figure><p class="fine">Даже при оптимальном выборе коэффициентов на четырёх срезах остаётся 34,21 %. Строго доказана граница выше одной трети. Это несогласованность уравнения в заданной геометрии.</p><p class="fine">Для свободных минимально связанных скаляров получено отдельное ограничение при росте массы. Численный порог пока неизвестен. Другие законы отскока требуют своей проверки.</p><div class="work-links"><a href="../../notes/anomaly.md">Аномалия следа</a><a href="../../notes/quantum-bounds.md">Скалярное поле</a><a href="../signal/freeze.ru.html">Поздняя запись ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

@@ -1,5 +1,5 @@
 """Generate the English and Russian field guides with ReportLab, one essay per page."""
-from edition import ROOT,groups,items,refs,info,data
+from edition import ROOT,groups,items,refs,info,data,paths_by_key
 import os,math
 from pathlib import Path
 from reportlab.pdfgen import canvas
@@ -139,7 +139,7 @@ def modelpages():
    main=next((p for p in source if p.startswith('notes/') or p.endswith('.pdf')),source[0])
    table=next((p for p in source if p.startswith(('data/','tests/','analysis/')) and p!=main),None)
    extra=next((p for p in source if p not in [main,table]),None)
-   paths=[key+t('.ru.html','.html'),main,table or extra]
+   paths=[paths_by_key.get(key,key)+t('.ru.html','.html'),main,table or extra]
    for path in [p for p in paths if p]:
     y+=23
     at(path,51,y,12)

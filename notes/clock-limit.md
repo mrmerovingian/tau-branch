@@ -1,6 +1,6 @@
 # Угасание записи перед порогом
 
-[Модель](../clocks.ru.html#shadow50) · [Теорема о тени](clock-shadow.md) · [Порог](clock-threshold.md) · [Проверка коэффициентов](../tests/check_clock_limit.py)
+[Модель](../models/signal/clocks.ru.html#shadow50) · [Теорема о тени](clock-shadow.md) · [Порог](clock-threshold.md) · [Проверка коэффициентов](../tests/check_clock_limit.py)
 
 ## Утверждение
 

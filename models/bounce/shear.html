@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stability after the bounce — Branch τ</title>
+  <meta name="description" content="All four verified solutions pass through a volume minimum. In two of them the scalar equation subsequently loses its wave character.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/shear-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/shear.js"></script>
+  <link rel="alternate" hreflang="ru" href="shear.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="shear.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Cubic theory · Bianchi IX &nbsp; / &nbsp; 0.40</p>
+      <h1>Stability after the bounce</h1>
+      <p class="lead">All four verified solutions pass through a volume minimum. In two of them the scalar equation subsequently loses its wave character.</p>
+      <div class="jump"><a href="#run40">Evolution</a><a href="#gradient40">Gradient</a><a href="#state40">Snapshot</a><a href="#contact40">Detector</a><a href="barrier.html">Other fields ↗</a><a href="../signal/raycone.html">Signal and clock ↗</a></div>
+    </section>
+    <section class="paper-row" id="run40">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Backreaction</p>
+        <h2>Three expansion axes</h2>
+        <p class="fine">Two axes expand at the same rate. Choose the initial shear s and free field velocity u. Both entries are in units of 10⁻⁶.</p>
+        <div class="field"><label for="case40">Initial s and u</label></div>
+        <select id="case40"><option value="0">0 · 100</option><option value="1">400 · 100</option><option value="2" selected>500 · 100</option><option value="3">0 · 1 000</option><option value="4">0.1 · 0.1 · grid</option><option value="5">10 · 0.1 · grid</option></select>
+        <div class="field"><label for="view40">Interval</label></div>
+        <select id="view40"><option value="end">Last part</option><option value="full">Full run</option></select>
+        <div class="field"><label for="time40">Clock label η</label><output id="time40Out" for="time40"></output></div>
+        <input type="range" min="0" max="1000" value="1000" id="time40">
+        <div class="measure"><span>Lower squared speed</span><output id="run40Value"></output></div>
+        <p class="fine">Both signs of the uniform load carry equal energy. These runs do not include a local pulse.</p>
+        <div class="work-links"><a href="../../notes/shear.md">Derivation</a><a href="../../data/shear-bounds.csv" download>Bounds · CSV</a><a href="../../data/shear.csv" download>CSV</a><a href="../../analysis/shear_bounds.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Squared propagation speed by axis</span></div>
+          <canvas id="run40Plot" role="img" aria-label="Squared propagation speed by axis"></canvas>
+          <figcaption>Green shows axes one and two, violet the third. Equal values overlap. Pink marks negative squared speeds.</figcaption></figure>
+        <dl class="numbers"><div><dt>Expansion H</dt><dd id="run40N0"></dd></div><div><dt>Kinetic D</dt><dd id="run40N1"></dd></div><div><dt>c₃²</dt><dd id="run40N2"></dd></div></dl>
+        <p class="fine" id="run40Note"></p>
+        <p class="fine">Values above one exceed the speed of light squared. Only the homogeneous solution is continued past zero.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="gradient40">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Beyond homogeneity</p>
+        <h2>A transverse wave</h2>
+        <p class="fine">At a point with background expansion, no shear and no signal, change the spatial gradient p of the clock rate. The rate itself is one.</p>
+        <div class="field"><label for="epoch40">Label η</label><output id="epoch40Out" for="epoch40"></output></div>
+        <input type="range" min="270" max="550" value="531" id="epoch40">
+        <div class="field"><label for="fraction40">Gradient p / p*</label><output id="fraction40Out" for="fraction40"></output></div>
+        <input type="range" min="0" max="125" value="100" id="fraction40">
+        <div class="measure"><span>Transverse squared speed</span><output id="gradient40Value"></output></div>
+        <p class="fine">At p = p* the transverse roots merge, while the radial roots remain distinct. This is a local test.</p>
+        <div class="work-links"><a href="../../notes/shear-gradient.md">Proof</a><a href="../../data/shear-gradient.csv" download>CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Squared speeds versus clock gradient</span></div>
+          <canvas id="gradient40Plot" role="img" aria-label="Squared speeds versus clock gradient"></canvas>
+          <figcaption>Pink shows the transverse direction. Green and violet show the squared radial roots. The horizontal axis is p / p*.</figcaption></figure>
+        <dl class="numbers"><div><dt>p* × 10⁶</dt><dd id="gradient40N0"></dd></div><div><dt>p × 10⁶</dt><dd id="gradient40N1"></dd></div><div><dt>Light at p × 10⁶</dt><dd id="gradient40N2"></dd></div></dl>
+        <p class="fine" id="gradient40Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="state40">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Nearby data</p>
+        <h2>Clock rate</h2>
+        <p class="fine">On the slice η = 0.520 vary the rate v at fixed scale and field value. The gravitational constraint fixes the new expansion rate.</p>
+        <div class="field"><label for="shift40">(v − 1) × 10⁷</label><output id="shift40Out" for="shift40"></output></div>
+        <input type="range" min="0" max="400" value="100" id="shift40">
+        <div class="measure"><span>Squared wave speed</span><output id="state40Value"></output></div>
+        <p class="fine">Each point describes a different state. A zero crossing is also verified along a single local solution.</p>
+        <div class="work-links"><a href="../../notes/cutoff.md">Calculation</a><a href="../../data/cutoff.csv" download>CSV</a><a href="../../analysis/cutoff.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Squared speed versus clock rate change</span></div>
+          <canvas id="state40Plot" role="img" aria-label="Squared speed versus clock rate change"></canvas>
+          <figcaption>The horizontal scale is the change in v in units of 10⁻⁷. The dashed line marks light speed.</figcaption></figure>
+        <dl class="numbers"><div><dt>D × 10⁶</dt><dd id="state40N0"></dd></div><div><dt>N × 10⁶</dt><dd id="state40N1"></dd></div><div><dt>H</dt><dd id="state40N2"></dd></div></dl>
+        <p class="fine" id="state40Note"></p>
+        
+      </div>
+    </section>
+    <section class="paper-row" id="contact40">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Detector fields</p>
+        <h2>Switching the detector</h2>
+        <p class="fine">We test one scattering channel at both edges of the second detector window. M is the reduced Planck mass and L the minimum scale.</p>
+        <div class="field"><label for="window40">Time left, (T − η) / h</label><output id="window40Out" for="window40"></output></div>
+        <input type="range" min="0" max="1024" value="55" id="window40">
+        <div class="measure"><span>Local ML threshold × 10⁻⁹</span><output id="contact40Value"></output></div>
+        <p class="fine">The full window requires ML > 9.90 × 10⁹ in this test. Increasing L weakens the coupling.</p>
+        <div class="work-links"><a href="../../notes/cutoff.md">Assumptions</a><a href="../../data/cutoff-window.csv" download>CSV</a><a href="../signal/difference.html">Readout ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>ML threshold in billions</span></div>
+          <canvas id="contact40Plot" role="img" aria-label="ML threshold in billions"></canvas>
+          <figcaption>Time runs from right to left. Green shows the local threshold and violet the window function times ten.</figcaption></figure>
+        <dl class="numbers"><div><dt>W₂</dt><dd id="contact40N0"></dd></div><div><dt>On · peak</dt><dd id="contact40N1"></dd></div><div><dt>Off · peak</dt><dd id="contact40N2"></dd></div></dl>
+        <p class="fine" id="contact40Note"></p>
+        <p class="fine">This is a local high-energy test. The full range of validity of the theory remains unknown.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The past of the initial ball — Branch τ</title>
+  <meta name="description" content="The original model has a curvature singularity in the past of the centre. Can the initial data and the detector readings stay the same if we change that history?">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/precursor-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/precursor.js"></script>
+  <link rel="alternate" hreflang="ru" href="precursor.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="precursor.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Gravity · Initial conditions &nbsp; / &nbsp; 0.33</p>
+      <h1>The past of the initial ball</h1>
+      <p class="lead">The original model has a curvature singularity in the past of the centre. Can the initial data and the detector readings stay the same if we change that history?</p>
+      <div class="jump"><a href="#history33">Past</a><a href="#cone">Causal limits</a><a href="#escape">Visibility</a><a href="parent.html">Bit readout ↗</a><a href="wall.html">Dynamics at the edge ↗</a></div>
+    </section>
+    <section class="paper-row" id="history33">
+      <div class="inputs">
+        <p class="kicker">01   /   Same initial data</p>
+        <h2>Two past histories</h2>
+        <div class="field"><label for="beta33">Plateau height β</label><output id="beta33Out" for="beta33"></output></div>
+        <input type="range" id="beta33" min="0" max="500" step="1" value="0"><div class="measure"><span>Inside the ball</span><output id="outcome33" aria-live="polite"></output></div><p class="fine">At β = 0 we recover the original law. The slider changes the potential only beyond the initial range of the field. The laws coincide along the future path of the record.</p><div class="work-links"><a href="../../notes/precursor.md">Proof ↗</a><a href="../../notes/past.md">Centre ↗</a><a href="../../data/precursor.csv" download>β · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>How far back the data reach</span></div>
+          <canvas id="cap33" role="img" aria-label="How far back the data reach"></canvas>
+          <figcaption>Time runs into the past from the wide end to the right. Rings bound the exact central solution in comoving coordinates. A pink cut marks divergent curvature.</figcaption></figure><dl class="numbers"><div><dt>Time to singularity s∗</dt><dd id="time33"></dd></div><div><dt>Margin b − s∗</dt><dd id="margin33"></dd></div><div><dt>Minimum of f</dt><dd id="minimum33"></dd></div></dl><figure><div class="fig-head"><span>Allowed trajectory · H² / r<sub>c</sub>² = f(x)</span></div>
+          <canvas id="cubic33" role="img" aria-label="Allowed trajectory · H² / r_c² = f(x)"></canvas>
+          <figcaption>Start at x = 1 and move left into the past. At a simple zero of f the scale factor reaches its maximum. If f stays positive, the homogeneous reference has no past singularity.</figcaption></figure><p class="fine">At β ≈ 0.516553 the minimum touches zero. This threshold is for the homogeneous continuation. The finite ball ceases to determine the solution earlier.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="cone">
+      <div class="inputs">
+        <p class="kicker">02   /   Separate check</p>
+        <h2>Sensitivity to the potential</h2>
+        <div class="field"><label for="delay33">Step delay u</label><output id="delay33Out" for="delay33"></output></div>
+        <input type="range" id="delay33" min="0" max="300" step="1" value="150"><div class="measure"><span>Central region</span><output id="verdict33" aria-live="polite"></output></div><p class="fine">Here we move the first step of the potential. This also changes the outer layer. At u ≤ 0.15 a singularity follows for either sign of the bit. At u ≥ 0.22 the homogeneous singularity is beyond the reach of the ball data.</p><div class="work-links"><a href="../../data/past.csv" download>Results · CSV</a><a href="../../data/past-layer.csv" download>Layer · CSV</a><a href="../../tests/check_past.py">Bounds ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Time to the singularity s∗</span></div>
+          <canvas id="delayPlot33" role="img" aria-label="Time to the singularity s∗"></canvas>
+          <figcaption>Green follows the homogeneous solution. The inner edge of the record sets the lower boundary b = 1.128047. The ball ends at 1.20. Inside the band the perturbation matters to the conclusion.</figcaption></figure><dl class="numbers"><div><dt>Field shift</dt><dd id="step33"></dd></div><div><dt>s∗</dt><dd id="star33"></dd></div><div><dt>b − s∗</dt><dd id="reserve33"></dd></div></dl><p class="fine"><strong>What can a bit reveal?</strong> In the first experiment at β = 0 and β = 1, the same detector sees identical fields and geometry. With the same bit, noise law and equal priors, the best chance of identifying the law is 50%.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="escape">
+      <div class="inputs">
+        <p class="kicker">03   /   External inflow</p>
+        <h2>Is the sender visible?</h2>
+        <label class="pick" for="slice33">Initial slice</label>
+        <select id="slice33"><option value="smooth" selected>Smooth profile</option><option value="early">Early bound</option><option value="late">Late bound</option><option value="anchor">Sphere x = 1</option></select><div class="field"><label for="mass33">Final mass B = 2M / L</label><output id="mass33Out" for="mass33"></output></div>
+        <input type="range" id="mass33" min="0" max="188" step="1" value="156"><div class="measure"><span>Outgoing light</span><output id="visible33" aria-live="polite"></output></div><p class="fine">The exterior pulse is specified independently. If light from the inner edge of the known exterior stays behind the horizon, the sender is hidden too. If it escapes, sender visibility depends on the unsolved intermediate region.</p><div class="work-links"><a href="../../notes/access.md">Proof ↗</a><a href="../../data/access.csv" download>Front · CSV</a><a href="exterior.html">Horizon ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Front radius minus horizon radius</span></div>
+          <canvas id="access33" role="img" aria-label="Front radius minus horizon radius"></canvas>
+          <figcaption>The horizontal axis gives B. Zero marks the critical ray. Grey curves bound the possible tilts of the initial slice.</figcaption></figure><dl class="numbers"><div><dt>Front x</dt><dd id="front33"></dd></div><div><dt>Gap x − B</dt><dd id="gap33"></dd></div><div><dt>Threshold B∗</dt><dd id="limit33"></dd></div></dl><p class="fine">At 2.35 ≤ B ≤ 4.8 the sender is hidden for all admissible tilts from the vacuum edge. At B ≤ 2.10 the exterior calculation is insufficient. A regular continuation requires radiation from the background scalar just behind the front. It does not distinguish the two signs.</p><div class="work-links"><a href="../../analysis/precursor.py">Python</a><a href="../../tests/check_precursor.py">Verification ↗</a><a href="../../analysis/access.py">Exterior ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

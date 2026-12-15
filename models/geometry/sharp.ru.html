@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Где сосредоточена энергия перед коллапсом? · Ветвь τ</title>
+  <meta name="description" content="Приближение к максимальному изменению поля требует определённого распределения начальной энергии. В сферической модели удалось вычислить это распределение и связать его со временем падения.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/sharp.js"></script>
+  <link rel="alternate" hreflang="en" href="sharp.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .pair dd[id$="C63"] {color:var(--mint)} .pair dd[id$="A63"] {color:var(--violet)} .observatory .scope svg{height:auto;cursor:crosshair;touch-action:pan-y}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+    @media(max-width:600px){.scope svg text{font-size:17px}.scope svg polyline{stroke-width:2.9}}
+  .observatory .scope .numbers dd {font-size:clamp(16px,1.63vw,22px)} .observatory .scope svg {cursor:default} .observatory .scope .fine+.work-links {margin-top:18px} .observatory .ticks button {padding:7px 0} .observatory .ticks {gap:12px;justify-content:flex-start} .observatory .scope .fine b{color:white} .observatory .scope .field {margin-top:8px} .observatory .scope .sharp-note {border-left:2px solid var(--mint);padding-left:14px} .observatory .scope .numbers dd{font-size:clamp(16px,1.5vw,21px)} .observatory .scope .numbers dt{line-height:1.35} </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="sharp.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">0.63 &nbsp; / &nbsp; Математическая физика · На проверке</p>
+      <h1>Где сосредоточена энергия перед коллапсом?</h1>
+      <p class="lead">Приближение к максимальному изменению поля требует определённого распределения начальной энергии. В сферической модели удалось вычислить это распределение и связать его со временем падения.</p>
+      <div class="jump"><a href="#energy63">Распределение</a><a href="#clock63">Время падения</a><a href="../../notes/saturation.ru.html">Теорема ↗</a><a href="../../notes/upper.ru.html">Верхняя оценка ↗</a></div>
+    </section>
+    <section class="paper-row" id="energy63">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; До падения</p>
+        <h2>Профиль энергии</h2>
+        <p class="fine">На начальном срезе поле равно нулю. Энергия заключена в его производной по нормали. Выберите массу M и конечный радиус ρ. За единицу длины принят первый радиус измерения.</p>
+        <div class="ticks"><button type="button" data-study="0">Два участка</button><button type="button" data-study="1">Тонкая оболочка</button><button type="button" data-study="2">Глубокое падение</button></div>
+        <p class="fine" id="parameters63"></p>
+        <div class="field"><label for="position63">Квадрат радиуса на срезе</label><output id="positionOut63" for="position63"></output></div><input id="position63" type="range" min="0" max="1000" step="1" value="200">
+        <div class="work-links"><button class="button" id="unit63" type="button">r = 1</button><a href="../../notes/saturation.ru.html#saturation-eq-5">Формула (5)</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Доля энергии внутри радиуса</span><span class="key"><i class="mint"></i>E(≤ r) / E</span></div>
+        <svg role="img" aria-label="Накопленная доля энергии в пределе" id="series63" viewBox="0 0 560 247"></svg>
+        <figcaption>По горизонтали квадрат начального площадного радиуса. Вертикальный скачок означает, что конечная доля энергии сосредоточена во всё более узком диапазоне радиусов.</figcaption></figure>
+        <dl class="numbers pair"><div><dt>Внутри и на границе</dt><dd id="enclosedC63"></dd></div><div><dt>На сфере r = 1</dt><dd id="shell63"></dd></div></dl>
+        <p class="fine" id="reading63"></p>
+        <p class="fine sharp-note">Это предел для последовательностей, приближающихся к максимуму. Каждый отдельный срез гладкий. Универсальный профиль обычного коллапса отсюда не следует.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="clock63">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; При падении</p>
+        <h2>Что покажут часы</h2>
+        <p class="fine">На пути от 1 до ρ обе будущие световые производные радиуса отрицательны. Максимальный модуль приливного воздействия на всём пути ограничен величиной b.</p>
+        <div class="work-links"><a href="coefficient.ru.html">Выбор массы и радиуса</a><a href="../../notes/saturation.ru.html#saturation-eq-2">Формула (2)</a></div>
+      </div>
+      <div class="scope">
+        <dl class="numbers pair"><div><dt>Коэффициент при √E (ln b)¹⁄⁴</dt><dd id="coefficientC63"></dd></div><div><dt>Предел ln Δτ / ln b</dt><dd id="eta63"></dd></div></dl>
+        <p class="fine" id="duration63"></p>
+        <p class="fine">При приближении к максимуму логарифм местной массы в конце пути растёт как ln b. Это масса Мизнера — Шарпа внутри захваченной области. Масса ADM на бесконечности зафиксирована.</p>
+      </div>
+    </section>
+    <section class="paper-row">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Статус</p>
+        <h2>Границы вывода</h2>
+        <div class="work-links"><a href="../../notes/saturation.md">Markdown</a><a href="../../tests/check_sharp.py">Python ↓</a><a href="../../notes/coefficient.ru.html#coefficient-17">Литература</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine"><b>Верхняя и нижняя оценки совпали в ведущем порядке с точным коэффициентом.</b> Использованы уравнения Эйнштейна с одним безмассовым скалярным полем без потенциала, заряда и космологической постоянной. Ошибка для конечного b пока неизвестна.</p>
+        <p class="fine sharp-note">Рукопись прошла внутреннюю проверку с участием ИИ. Внешней рецензии нет. Сохранность приёмника, отскок и передача бита не установлены.</p>
+        <div class="work-links"><a href="../../notes/coefficient.ru.html#coefficient-eq-28">Снизу</a><a href="../../notes/upper.ru.html#upper-eq-2">Сверху</a><a href="../../notes/saturation.ru.html#saturation-eq-1">Равенство</a><a href="../../notes/saturation.ru.html#saturation-6">Проверка</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

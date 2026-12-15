@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Граница скалярной модели — Ветвь τ</title>
+  <meta name="description" content="Для заданной геометрии обычное скалярное поле со связью с кривизной не заменяет источник отскока. Противоречие возникает на пути сигнала ещё до считывания.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/barrier-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/barrier.js"></script>
+  <link rel="alternate" hreflang="en" href="barrier.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="barrier.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Передача бита · Геометрия &nbsp; / &nbsp; 0.39</p>
+      <h1>Граница скалярной модели</h1>
+      <p class="lead">Для заданной геометрии обычное скалярное поле со связью с кривизной не заменяет источник отскока. Противоречие возникает на пути сигнала ещё до считывания.</p>
+      <div class="jump"><a href="#arc39">Путь луча</a><a href="#counter39">Два теста</a><a href="#frame39">Другие теории</a><a href="../signal/difference.ru.html">Чтение бита ↗</a><a href="shear.ru.html">Устойчивость ↗</a></div>
+    </section>
+    <section class="paper-row" id="arc39">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Конечный отрезок</p>
+        <h2>Два нуля на одном луче</h2>
+        <p class="fine">Пусть коэффициент F при кривизне положителен. Световое уравнение тогда запрещает два соседних нуля вспомогательной функции y. На выбранном пути такие нули есть.</p>
+        <div class="field"><label for="case39">Тест · начало η</label></div>
+        <select id="case39"><option value="A">A · −0,130</option><option value="B">B · −0,050</option><option value="C">C · −0,199</option></select>
+        <div class="field"><label for="arcTime39">Конформное время η</label><output id="arcTime39Out" for="arcTime39"></output></div>
+        <input type="range" min="0" max="1000" value="600" id="arcTime39">
+        <div class="measure"><span>Второй нуль · строгие границы</span><output id="arc39Value"></output></div>
+        <p class="fine">В A и B кинетический вклад в световом направлении неотрицателен. В C он может опускаться до −0,45 (dF/dλ)²/F. Остальная материя даёт неотрицательный вклад.</p>
+        <div class="work-links"><a href="../../notes/barrier.md">Доказательство ↗</a><a href="../../data/barrier-bounds.csv" download>Границы · CSV</a><a href="../../analysis/barrier.py">Python</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Проверочная функция y вдоль сигнала</span></div>
+          <canvas id="arc39Plot" role="img" aria-label="Проверочная функция y вдоль сигнала"></canvas>
+          <figcaption>Белая вертикаль — отскок. Фиолетовый — положительный участок y. Зелёная точка — выбранный момент. Ноль y не означает потери сигнала.</figcaption></figure>
+        <dl class="numbers"><div><dt>y</dt><dd id="arc39N0"></dd></div><div><dt>dy / dη</dt><dd id="arc39N1"></dd></div><div><dt>Радиус / L</dt><dd id="arc39N2"></dd></div></dl>
+        <p class="fine" id="arc39Note"></p>
+        <p class="fine">Фон показан в единицах минимального масштаба L. На точной траектории достаточно малого сигнала второй нуль сохраняется, его время может сдвинуться.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="counter39">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Поправки к гравитации</p>
+        <h2>Один коэффициент для двух тестов</h2>
+        <p class="fine">В однородной части геометрии квадратичные поправки оставляют один свободный коэффициент q. При неотрицательной кинетике обе границы должны быть не выше нуля одновременно.</p>
+        <div class="field"><label for="beta39">Коэффициент q × 10³</label><output id="beta39Out" for="beta39"></output></div>
+        <input type="range" min="-90" max="90" value="0" id="beta39">
+        <div class="measure"><span>Хотя бы одна невязка больше</span><output id="counter39Value"></output></div>
+        <p class="fine">q нормирован на минимальное F на концах двух тестовых отрезков. Для любого выбора доказана граница 1,56.</p>
+        <div class="work-links"><a href="../../notes/barrier.md">Расчёт ↗</a><a href="../../notes/barrier-quantum.md">Квантовые поля ↗</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Нижние границы нормированной невязки</span></div>
+          <canvas id="counter39Plot" role="img" aria-label="Нижние границы нормированной невязки"></canvas>
+          <figcaption>Зелёный — A, фиолетовый — B. При улучшении одной оценки ухудшается другая. Серым выделены значения ниже нуля.</figcaption></figure>
+        <dl class="numbers"><div><dt>Тест A</dt><dd id="counter39N0"></dd></div><div><dt>Тест B</dt><dd id="counter39N1"></dd></div><div><dt>Совместимы</dt><dd id="counter39N2"></dd></div></dl>
+        <p class="fine" id="counter39Note"></p>
+        <p class="fine">Отдельный квантовый вывод исключает неограниченный рост L при фиксированном числе свободных безмассовых скаляров, фиксированных связях и Fэфф ≥ 0. Численный предел L пока неизвестен.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="frame39">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Система Эйнштейна</p>
+        <h2>Где заканчивается запрет</h2>
+        <p class="fine">При более общей кинетике положительность энергии возмущений ещё допускает другие решения. Сравним две реконструкции однородного фона без импульса.</p>
+        <div class="field"><label for="frameTime39">Конформное время η</label><output id="frameTime39Out" for="frameTime39"></output></div>
+        <input type="range" min="0" max="973" value="973" id="frameTime39">
+        <div class="measure"><span>Верхняя граница F при старте из покоя</span><output id="frame39Value"></output></div>
+        <p class="fine">Обе кривые начинаются с F = 1. Пунктир применим, только если на старте производная F вдоль луча равна нулю.</p>
+        <div class="work-links"><a href="../../notes/einstein-frame.md">Вывод ↗</a><a href="../../data/einstein-frame.csv" download>Истории · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Десятичный логарифм F по времени η</span></div>
+          <canvas id="frame39Plot" role="img" aria-label="Десятичный логарифм F по времени η"></canvas>
+          <figcaption>Зелёный — F стремится к нулю. У фиолетового решения F остаётся положительным на будущем конце, но сфера уже в начале расширяется в обоих световых направлениях в системе Эйнштейна.</figcaption></figure>
+        <dl class="numbers"><div><dt>К нулю</dt><dd id="frame39N0"></dd></div><div><dt>К константе</dt><dd id="frame39N1"></dd></div><div><dt>Радиус / L</dt><dd id="frame39N2"></dd></div></dl>
+        <p class="fine" id="frame39Note"></p>
+        <p class="fine"><strong>Если сохранить оба указателя</strong> и положительную кинетику в системе Эйнштейна, их остаточный градиент требует роста √F R вдоль всего луча. На обычной сфере отправки при kF = 0 это невозможно. Условие касается свободного хвоста прибора 0.37 и полного будущего луча.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>

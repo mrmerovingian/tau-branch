@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dynamics at the edge — Branch τ</title>
+  <meta name="description" content="If we trace collapse backwards, does the entire ball have a regular past? Two calculations track how the field changes curvature in the transition layer.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/wall-data.js"></script>
+  <script defer src="../../assets/axes.js"></script>
+  <script defer src="../../assets/wall.js"></script>
+  <link rel="alternate" hreflang="ru" href="wall.ru.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Branch <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="wall.ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a></div><a class="button download" href="../cosmology/bounce.html#lab">← Calculations</a></div>
+  </div></header>
+  <main class="wrap">
+
+    <section class="paper-title">
+      <p class="kicker">Gravity · Backward evolution &nbsp; / &nbsp; 0.34</p>
+      <h1>Dynamics at the edge</h1>
+      <p class="lead">If we trace collapse backwards, does the entire ball have a regular past? Two calculations track how the field changes curvature in the transition layer.</p>
+      <div class="jump"><a href="../signal/writer.html">Next · 0.35 ↗</a><a href="#profile34">Evolution</a><a href="#thickness">Thickness</a><a href="#arrival34">Arrival at the centre</a><a href="precursor.html">History of the ball ↗</a></div>
+    </section>
+    <section class="paper-row" id="profile34">
+      <div class="inputs">
+        <p class="kicker">01   /   Numerical experiment</p>
+        <h2>Motion of light</h2>
+        <label class="pick" for="law34">Field range Δ</label>
+        <select id="law34"><option value="wide" selected>0.09 · wider range</option><option value="thin">0.0001 · original</option></select><div class="field"><label for="epoch34">Lookback time t</label><output id="epoch34Out" for="epoch34"></output></div>
+        <input type="range" id="epoch34" min="0" max="19" step="1" value="18"><div class="measure"><span>Reference sphere</span><output id="result34" aria-live="polite"></output></div><p class="fine" id="context34"></p><p class="fine">Both cases use β = 1. Changing Δ changes the potential and the layer profile. If both future light fronts expand, the sphere is anti-trapped. Under the null energy condition this can obstruct a complete past.</p><div class="work-links"><a href="../../notes/wall.md">Equations ↗</a><a href="../../data/wall.csv" download>Grids · CSV</a><a href="../../data/wall-focus.csv" download>Check · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Compactness 2m / R by radial label x</span></div>
+          <canvas id="compact34" role="img" aria-label="Compactness 2m / R by radial label x"></canvas>
+          <figcaption>Grey shows the initial slice and purple the selected time. The vertical line marks the reference sphere. The coordinate x measures initial distance from the core edge.</figcaption></figure><dl class="numbers"><div><dt>Label x</dt><dd id="point34"></dd></div><div><dt>2m / R</dt><dd id="value34"></dd></div><div><dt>Curvature ℛ</dt><dd id="ric34"></dd></div></dl><figure><div class="fig-head"><span>Radius derivatives of the two future light fronts</span></div>
+          <canvas id="signs34" role="img" aria-label="Radius derivatives of the two future light fronts"></canvas>
+          <figcaption>Green follows ingoing light, pink follows outgoing light at the reference sphere. Lookback time increases to the right. Positive values mean increasing radius.</figcaption></figure><dl class="numbers"><div><dt>Ingoing</dt><dd id="in34"></dd></div><div><dt>Outgoing</dt><dd id="out34"></dd></div><div><dt>Peak 2m / R</dt><dd id="peak34"></dd></div></dl><p class="fine">The wider case includes a signal with A = 0.01. The two schemes agree on compactness at the reference point to within 3 × 10⁻⁹. Numerical agreement does not establish a complete solution.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="thickness">
+      <div class="inputs">
+        <p class="kicker">02   /   Analytic result</p>
+        <h2>When the layer is too thin</h2>
+        <label class="pick" for="widthLaw">Field range Δ</label>
+        <select id="widthLaw"><option value="thin" selected>0.0001 · original</option><option value="wide">0.09 · wider range</option></select><div class="field"><label for="widthScale">Width relative to threshold</label><output id="widthScaleOut" for="widthScale"></output></div>
+        <input type="range" id="widthScale" min="0" max="80" step="1" value="44"><div class="measure"><span>Minimum dR / dl</span><output id="slope34" aria-live="polite"></output></div><p class="fine">This is a separate family. The field profile now uses proper distance l. A positive minimum means the radius grows outwards everywhere. A negative one means that it already decreases in part of the layer.</p><div class="work-links"><a href="../../notes/wall-width.md">Theorem ↗</a><a href="../../notes/wall-scale.md">Bounds ↗</a><a href="../../data/wall-width.csv" download>Thickness · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Minimum radial derivative in the initial layer</span></div>
+          <canvas id="slopePlot34" role="img" aria-label="Minimum radial derivative in the initial layer"></canvas>
+          <figcaption>One on the horizontal axis is a numerical estimate of a limiting thickness. The proof uses continuity of the solutions and does not assume a unique threshold.</figcaption></figure><dl class="numbers"><div><dt>Thickness w</dt><dd id="physical34"></dd></div><div><dt>Estimate w∗</dt><dd id="critical34"></dd></div><div><dt>Label l / w</dt><dd id="label34"></dd></div></dl><p class="fine"><strong>Proved for this family.</strong> Near a limiting width there are initially untrapped data with an anti-trapped sphere in the past and a trapped sphere in the future. The width of this parameter interval is unknown.</p><p class="fine">For small Δ we prove that w∗ = CΔ² + O(Δ⁴). With this step profile C ≈ 1.60862. Interval bounds at Δ = 0.0001 give 1.60862278 &lt; 10⁸w∗ &lt; 1.60862303.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="arrival34">
+      <div class="inputs">
+        <p class="kicker">03   /   Inner edge</p>
+        <h2>The first signal from the layer</h2>
+        <p class="fine">In the original ball with β = 1 and a sufficiently weak record, the central solution remains smooth just past the first arrival of the disturbance. At the front all derivatives match the control solution without the layer.</p><div class="work-links"><a href="../../notes/arrival.md">Derivation ↗</a><a href="../../tests/check_arrival.py">Verification ↗</a></div>
+      </div>
+      <div class="scope">
+        <p class="fine"><strong>Just behind the front</strong> central scalar curvature is higher than in the control at the same proper time. The difference vanishes faster than any power of distance to the front.</p><p class="fine">This result covers a small part of the layer. Regular preparation of the full original ball and transmission from a visible exterior remain open.</p><div class="work-links"><a href="../../analysis/wall.cpp">Evolution ↗</a><a href="../../analysis/focus.cpp">Characteristics ↗</a><a href="../../tests/check_wall.py">Verification ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.html">← Model</a><a href="../../materials.zip" download>Materials ↓</a></footer>
+</body>
+</html>

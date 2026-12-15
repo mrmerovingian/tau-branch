@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Где поле сохраняет отличие? · Ветвь τ</title>
+  <meta name="description" content="В трёх точных решениях уравнений Эйнштейна поле почти везде стремится к одному значению. Исключения образуют точку, прямую или плоскость.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/evidence.css">
+  <link rel="stylesheet" href="../../assets/nonlinear.css">
+  <link rel="stylesheet" href="../../assets/proof.css">
+  <link rel="stylesheet" href="../../assets/observatory.css">
+  <script defer src="../../assets/strata-samples.js"></script>
+  <script defer src="../../assets/strata.js"></script>
+  <link rel="alternate" hreflang="en" href="strata.html">
+  <script src="../../assets/model-paths.js" defer></script>
+  <script src="../../assets/language.js" defer></script>
+  <style>
+    .observatory .scope .numbers dd {font-size:clamp(16px,1.5vw,23px)}
+    .observatory .ticks {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .observatory .choices label:nth-child(3) {flex:1.45}
+    .observatory .scope svg {display:block;width:100%;margin:10px 0}
+    .observatory .fig-head {flex-wrap:wrap;gap:8px}
+  </style>
+<link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js" data-model></script>
+</head>
+<body class="paper signal evidence nonlinear proof observatory">
+  <header><div class="wrap header-in">
+    <a class="brand" href="../../index.ru.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">Ветвь <i>τ</i></a>
+    <div class="header-tools"><div class="languages" role="group" aria-label="Язык"><a href="strata.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">RU</span></div><a class="button download" href="../cosmology/bounce.ru.html#lab">← К расчётам</a></div>
+  </div></header>
+  <main class="wrap">
+    <section class="paper-title">
+      <p class="kicker">Конформная граница &nbsp; / &nbsp; 0.51</p>
+      <h1>Где поле сохраняет отличие?</h1>
+      <p class="lead">В трёх точных решениях уравнений Эйнштейна поле почти везде стремится к одному значению. Исключения образуют точку, прямую или плоскость.</p>
+      <div class="jump"><a href="#memory51">Чтение бита</a><a href="#profile51">Три решения</a><a href="#power51">Пороги</a><a href="#rigidity51">Единый предел</a><a href="#clock51">Наблюдатель</a><a href="../../notes/phase-strata.ru.html">Доказательства ↗</a></div>
+    </section>
+    <section class="paper-row" id="profile51">
+      <div class="inputs">
+        <p class="kicker">01 &nbsp; / &nbsp; Профиль поля</p>
+        <h2>Что остаётся при приближении к границе?</h2>
+        <fieldset><legend>Множество исключений</legend>
+          <div class="choices"><label><input type="radio" name="shape51" value="point" checked>Точка</label><label><input type="radio" name="shape51" value="line">Прямая</label><label><input type="radio" name="shape51" value="plane">Плоскость</label></div>
+        </fieldset>
+        <div class="field"><label for="depth51">Расстояние до границы s</label><output id="depthOut51" for="depth51"></output></div><input id="depth51" type="range" min="0" max="6" step="1" value="3">
+        <div class="ticks"><button type="button" data-depth="0">1</button><button type="button" data-depth="2">1/4</button><button type="button" data-depth="4">1/16</button><button type="button" data-depth="6">1/64</button></div>
+        <p class="fine">Уменьшайте s. Вдали от выделенного множества отличие исчезает. На самом множестве оно сохраняется даже при усреднении по четырёхмерному шару радиуса s/8.</p>
+        <div class="work-links"><a id="exact51" href="../../notes/phase-strata.ru.html#strata-4">Точное решение</a><a href="../../data/phase-strata.csv">Профили · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Нормированное отклонение D</span><span class="key"><i class="violet"></i>Исключения<i class="mint"></i>Поле</span></div>
+          <svg role="img" aria-label="Исключения в трёх измерениях и поперечный профиль поля" id="fieldPlot51" viewBox="0 0 560 228"></svg>
+          <figcaption>Куб показывает участок трёхмерной границы. Справа дан поперечный срез. D = 0 соответствует общему пределу, D = 1 — значению на выделенном множестве.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Общий предел ψ</dt><dd id="limit51"></dd></div><div><dt>Среднее D в центре</dt><dd id="mean51"></dd></div><div><dt>D при |x| = 1</dt><dd id="away51"></dd></div></dl>
+        <p id="shapeNote51" class="fine" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="power51">
+      <div class="inputs">
+        <p class="kicker">02 &nbsp; / &nbsp; Производные метрики</p>
+        <h2>Когда исчезают исключения?</h2>
+        <p class="fine" id="threshold51"></p>
+        <div class="field"><label for="exponent51">Степень интегрируемости p</label><output id="exponentOut51" for="exponent51"></output></div><input id="exponent51" type="range" min="1" max="5" step="0.25" value="4">
+        <div class="ticks"><button type="button" data-shift="-1">k − 1</button><button type="button" data-shift="0">k</button><button type="button" data-shift="1">k + 1</button></div>
+        <p class="fine">Условие проверяет, конечен ли интеграл модуля первых производных конформной метрики в степени p. Выбор геометрии в первом разделе меняет порог k.</p>
+        <div class="work-links"><a href="../../notes/phase-trace.ru.html">Общая оценка</a><a href="../../notes/phase-strata.ru.html#strata-7">Логарифмическая граница</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Радиальный интеграл Iₚ</span><span>t = ln(1/ε)</span></div>
+          <svg role="img" aria-label="Рост интеграла при уменьшении внутреннего радиуса" id="powerPlot51" viewBox="0 0 560 218"></svg>
+          <figcaption>По горизонтали растёт глубина отсечения t. Интеграл от Rᵏ⁻¹⁻ᵖ берётся от ε до 1. Постоянный угловой множитель вынесен за скобки. Масштаб высоты меняется.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Размерность d</dt><dd id="dim51"></dd></div><div><dt>Порог k = 4 − d</dt><dd id="critical51"></dd></div><div><dt>Предел Iₚ</dt><dd id="atInf51"></dd></div></dl>
+        <p class="fine" id="powerNote51" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="rigidity51">
+      <div class="inputs">
+        <p class="kicker">03 &nbsp; / &nbsp; Непрерывная метрика</p>
+        <h2>Один предел без исключений</h2>
+        <p class="fine">Задайте показатель Гёльдера α и степень роста b интеграла квадрата производных в растянутом шаре. Поле каноническое и ограничено. В потенциале нет плоских интервалов.</p>
+        <div class="field"><label for="holder51">Непрерывность α</label><output id="holderOut51" for="holder51"></output></div><input id="holder51" type="range" min="0.05" max="1" step="0.05" value="0.6">
+        <div class="field"><label for="growth51">Рост b</label><output id="growthOut51" for="growth51"></output></div><input id="growth51" type="range" min="0" max="1" step="0.05" value="0.4">
+        <div class="work-links"><a href="../../notes/phase-rigidity.ru.html">Теорема и доказательство</a><a href="../../notes/phase-rigidity.ru.html#rigidity-6">Чёрная дыра</a></div>
+      </div>
+      <div class="scope">
+        <p class="equation">E(s) ∝ s⁻ᵇ &nbsp; · &nbsp; sᵅ E(s) ∝ sᵅ⁻ᵇ</p>
+        <dl class="numbers"><div><dt>α − b</dt><dd id="margin51"></dd></div><div><dt>Предел sᵅ E(s)</dt><dd id="product51"></dd></div><div><dt>Критерий</dt><dd id="sufficient51"></dd></div></dl>
+        <p id="rigidNote51" class="fine" aria-live="polite"></p>
+        <p class="fine">В геометрии Шварцшильда — де Ситтера значение потенциала на расширяющемся конце равно 3H². Масса чёрной дыры входит в кубический член конформной метрики. По пределу поля её определить нельзя.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="clock51">
+      <div class="inputs">
+        <p class="kicker">04 &nbsp; / &nbsp; Только сферическое решение</p>
+        <h2>Когда прибор пересечёт горизонт?</h2>
+        <div class="field"><label for="start51">Начальный радиус z₀ / zₕ</label><output id="startOut51" for="start51"></output></div><input id="start51" type="range" min="0" max="193" step="1" value="96">
+        <div class="ticks"><button type="button" data-start="0">1</button><button type="button" data-start="64">10⁻²</button><button type="button" data-start="128">10⁻⁴</button><button type="button" data-start="192">10⁻⁶</button><button type="button" data-start="193">Центр</button></div>
+        <p class="fine">Приборы свободно падают вдоль нормалей к начальному срезу. Начальные положения равномерны по собственному объёму внутри космологического горизонта.</p>
+        <div class="work-links"><a href="../../notes/phase-strata.ru.html#strata-8">Вывод закона</a><a href="../../data/phase-clocks.csv">Время · CSV</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Собственное время τₕ</span><span>log₁₀(zₕ / z₀)</span></div>
+          <svg role="img" aria-label="Время пересечения растёт логарифмически при приближении старта к центру" id="timePlot51" viewBox="0 0 560 218"></svg>
+          <figcaption>193 ненулевых радиуса. Время дано в единицах модели. Доля оставшихся внутри отсчитывается от исходного набора приборов. Точный центр лежит за пределами логарифмической шкалы.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Пересечение τₕ</dt><dd id="time51"></dd></div><div><dt>Доля внутри</dt><dd id="remaining51"></dd></div><div><dt>Предел ψ</dt><dd id="final51"></dd></div></dl>
+        <p class="fine" id="timeNote51" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="paper-row" id="memory51">
+      <div class="inputs">
+        <p class="kicker">05 &nbsp; / &nbsp; Однородная Вселенная</p>
+        <h2>Можно ли прочесть затухающий бит?</h2>
+        <fieldset><legend>Прибор измеряет</legend>
+          <div class="choices"><label><input type="radio" name="sense51" value="field" checked>Поле φ</label><label><input type="radio" name="sense51" value="square">Квадрат φ²</label></div>
+        </fieldset>
+        <div class="field"><label for="epoch51">Первый отсчёт J</label><output id="epochOut51" for="epoch51"></output></div><input id="epoch51" type="range" min="0" max="1000" step="1" value="100">
+        <div class="ticks"><button type="button" data-epoch="0">0</button><button type="button" data-epoch="100">100</button><button type="button" data-epoch="500">500</button><button type="button" data-epoch="1000">1000</button></div>
+        <div class="field"><label for="samples51">Число измерений N</label><output id="samplesOut51" for="samples51"></output></div><input id="samples51" type="range" min="1" max="100000" step="1" value="1404">
+        <div class="ticks"><button type="button" data-samples="1">1</button><button type="button" data-samples="100">100</button><button type="button" data-samples="1404">1 404</button><button type="button" data-samples="22418">22 418</button></div>
+        <p class="fine">Записи φ = ±1/√(1 + T) создают одинаковую геометрию. Обе затухают. Считаем знаки равновероятными, шаг времени равным 1, ошибки независимыми и нормальными с σ = 1.</p>
+        <div class="work-links"><a href="../../notes/phase-memory.ru.html">Теорема о чтении</a><a href="../../tests/check_phase_memory.py">Проверка порогов</a></div>
+      </div>
+      <div class="scope">
+        <figure><div class="fig-head"><span>Лучшая точность · %</span><span>Число измерений N</span></div>
+          <svg role="img" aria-label="Вероятность правильного ответа по длине серии" id="memoryPlot51" viewBox="0 0 560 230"></svg>
+          <figcaption>Логарифмическая шкала. Точка отмечает выбранное число измерений. Для каждого N вычислена вероятность оптимального решения по всей серии.</figcaption>
+        </figure>
+        <dl class="numbers"><div><dt>Один отсчёт</dt><dd id="single51"></dd></div><div><dt>Вся серия</dt><dd id="success51"></dd></div><div><dt>Минимум для 95 %</dt><dd id="need51"></dd></div></dl>
+        <p id="memoryNote51" class="fine" aria-live="polite"></p>
+        <p class="fine">Тот же потенциал допускает быстрое затухание как e⁻³ᵀ. В этом режиме даже бесконечная серия при достаточно позднем старте даёт сколь угодно малое преимущество перед угадыванием.</p>
+        <div class="work-links"><a href="../../notes/phase-memory.ru.html#memory-5">Связь с расширением</a><a href="../../notes/phase-memory.ru.html#memory-4">Два режима</a></div>
+      </div>
+    </section>
+    <section class="paper-row" id="detector51">
+      <div class="inputs">
+        <p class="kicker">06 &nbsp; / &nbsp; Один отсчёт</p>
+        <h2>Размер и время измерения</h2>
+        <div class="field"><label for="window51">Длительность / радиус · L/ρ</label><output id="windowOut51" for="window51"></output></div><input id="window51" type="range" min="0" max="81" step="1" value="41">
+        <div class="ticks"><button type="button" data-window="0">0</button><button type="button" data-window="21">0,1</button><button type="button" data-window="41">1</button><button type="button" data-window="61">10</button><button type="button" data-window="81">100</button></div>
+        <div class="field"><label for="contrast51">Отношение R</label><output id="contrastOut51" for="contrast51"></output></div><input id="contrast51" type="range" min="0" max="20" step="0.1" value="5">
+        <p class="fine">Здесь сравниваются два поля с общим пределом в малой области. Датчик усредняет по шару и времени. R = (D₀ + D₁)/(2σρ), где Dᵢ — нормы градиента отклонений со срезкой, σ — шум отсчёта.</p>
+        <div class="work-links"><a href="../../notes/phase-rigidity.ru.html#rigidity-7">Точная норма</a><a href="../../tests/check_phase_detector.py">Квадратура</a></div>
+      </div>
+      <div class="scope">
+        <p class="equation">P ≤ Φ(R · n(L/ρ))</p>
+        <dl class="numbers"><div><dt>Коэффициент n</dt><dd id="norm51"></dd></div><div><dt>Верхняя граница P</dt><dd id="ceiling51"></dd></div><div><dt>Ошибка не ниже</dt><dd id="error51"></dd></div></dl>
+        <p class="fine">Длительность и радиус заданы в растянутой карте. При равных шансах двух записей и общем гауссовом шуме это предел точности одного среднего. Реальная точность может быть ниже. Достижимость границы в уравнениях Эйнштейна не установлена.</p>
+      </div>
+    </section>
+    <section class="paper-row" id="notes51">
+      <div class="inputs"><p class="kicker">07 &nbsp; / &nbsp; Статус</p><h2>Границы вывода</h2></div>
+      <div class="scope">
+        <p class="fine">Для каждого решения подобран положительный потенциал. В трёх примерах конформная метрика ограничена и разрывна на множестве исключений. Теорема § 03 относится к средним поля. Опыт с часами прослеживает отдельные траектории.</p>
+        <p class="fine">Космологический горизонт в опыте с часами возникает в расширяющейся области. Образование дочерней вселенной и перенос бита через отскок остаются открытыми. Внешней рецензии нет. Приоритет не установлен.</p>
+        <div class="work-links"><a href="../../notes/phase-strata.ru.html#strata-9">Проверки и литература</a><a href="../../tests/check_phase_symbol.py">SymPy</a><a href="../../notes/phase-rigidity.ru.html#rigidity-9">Сопоставление</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../index.ru.html">← К модели</a><a href="../../materials.zip" download>Материалы ↓</a></footer>
+</body>
+</html>
